@@ -38,7 +38,7 @@ function symGrid(g,x,y,z=num(0),vals={}){if(g.mid){const{C,A}=middle(g,vals);ret
   for(const p of q)for(const t of p.values())for(const k in t.m)if(t.m[k]<0&&atoms[k]?.fn==='pow')DENS.add(k);
   return q}
 function symAxes(g,x,y,z){ // same steps as axes(), but on sums
-  const Q=!warps(g).length&&rings(g);if(Q){if(!Q.forward)throw Error('long');return[...Q.forward.map(t=>symb(ast(t),{x,y})),symb(ast(g.zs?`(e^(${lit(g.zs)}z)-1)/${lit(g.zs)}`:'z'),{z})]}
+  const Q=rings(g);if(Q){if(!Q.forward)throw Error('long');return[...Q.forward.map(t=>symb(ast(t),{x,y})),symb(ast(g.zs?`(e^(${lit(g.zs)}z)-1)/${lit(g.zs)}`:'z'),{z})]}
   const F=frame(g),one=num(1),less=(m,p)=>add(one,scale(p,-m));
   const inv=d=>{if(constOf(d)!==null)return num(1/constOf(d));return power(d,-1)};
   const sp=(s,p)=>s?scale(add(fn('exp',scale(p,s)),num(-1)),1/s):p,ar=(k,p)=>k?[scale(fn('sin',scale(p,k)),1/k),scale(add(one,scale(fn('cos',scale(p,k)),-1)),1/k)]:[p,num(0)];

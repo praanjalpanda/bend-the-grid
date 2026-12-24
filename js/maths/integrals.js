@@ -16,13 +16,15 @@ function toEnd(f,a){ // f from a to infinity
   const from=careful(f,a,a+1),g=u=>f(a+1/u)/u/u,[v,e]=tanhSinh(g,0,1);if(!(e<1e-8*(1+Math.abs(v)))){const w=split_(g,1e-9,1);if(!(w[1]+Math.abs(g(1e-9)*1e-9)<1e-8*(1+Math.abs(w[0])))){const q=slowEnd(f,a);if(q!==null)return q;TROUBLE||='unsure'}return from+w[0]}return from+v}
 function careful(f,a,b){ // finds the spots where f runs off to infinity, and checks each one before adding anything up
   if(Number.isNaN(a)||Number.isNaN(b))return NaN;if(a===b)return 0;if(a>b)return-careful(f,b,a);if(a===-Infinity&&b===Infinity){const p=toEnd(f,0);return p+toEnd(x=>f(-x),0)}if(b===Infinity)return toEnd(f,a);if(a===-Infinity)return toEnd(x=>f(-x),-b);
-  const n=2000,h=(b-a)/n,v=Array.from({length:n+1},(_,i)=>Math.abs(f(a+h*i))),mid=v.filter(isFinite).sort((x,y)=>x-y)[n>>1]||0,ends=[a],big=x=>{const q=Math.abs(f(x));return isFinite(q)?q:1e300};
+  const n=2000,h=(b-a)/n,v=Array.from({length:n+1},(_,i)=>Math.abs(f(a+h*i))),mid=v.filter(isFinite).sort((x,y)=>x-y)[n>>1]||0,area_=h*v.reduce((s,q)=>s+(isFinite(q)?q:0),0),ends=[a],big=x=>{const q=Math.abs(f(x));return isFinite(q)?q:1e300};
   if(v.filter(q=>Number.isNaN(q)).length>3){TROUBLE='nowhere';return NaN}
   for(let i=1;i<n;i++)if(!isFinite(v[i])||v[i]>=(v[i-1]||0)&&v[i]>=(v[i+1]||0)&&v[i]>8*(mid+1e-9)){let p=a+h*(i-1),q=a+h*(i+1);if(!isFinite(v[i]))p=q=a+h*i;else for(let k=0;k<90;k++){const m=p+(q-p)*.382,w=p+(q-p)*.618;big(m)<big(w)?p=m:q=w}const x=(p+q)/2;if(!isFinite(v[i])||big(x)>1e6*(mid+1))ends.push(near_(x)===x||Math.abs(near_(x)-x)<1e-9?near_(x):x)}
   ends.push(b);let sum=0;for(let i=1;i<ends.length;i++){const[p,q]=[ends[i-1],ends[i]];if(!(q-p>1e-12))continue;
     for(const[at,s]of[[p,1],[q,-1]]){const d=[1e-5,1e-7,1e-9].map(e=>Math.abs(f(at+s*e*(q-p)))),r=Math.log(d[2]/d[1])/Math.log(100);if(d[2]>1e3*(mid+1e-9)&&d[2]>d[1]&&d[1]>d[0]&&r>.995){TROUBLE='diverges';return NaN}}
     let[t,e]=tanhSinh(f,p,q);if(!(e<1e-10*(1+Math.abs(t))))[t,e]=split_(f,p,q);if(!(e<1e-7*(1+Math.abs(t))))TROUBLE||='unsure';sum+=t}
-  return sum}
+  if(ends.length===2&&v.every(isFinite)){let S=0;for(let i=0;i<=n;i++)S+=f(a+h*i)*(i%n?h:h/2);if(Math.abs(sum-S)>.02*area_+1e-300){ // a narrow peak was stepped over, so look at each part of the range by itself
+    const tall=[];for(let i=1;i<n;i++)if(v[i]>v[i-1]&&v[i]>=v[i+1]&&v[i]>4*area_/(b-a))tall.push(i);const cut=[...new Set([...Array.from({length:33},(_,i)=>i/32*n),...tall.slice(0,80).flatMap(i=>[Math.max(0,i-3),i,Math.min(n,i+3)])])].sort((p,q)=>p-q);let t=0,e=0;for(let i=1;i<cut.length;i++){const[q,w]=split_(f,a+h*cut[i-1],a+h*cut[i]);t+=q;e+=w}sum=t;if(!(e<1e-7*(1+Math.abs(t))))TROUBLE||='unsure'}}
+  return Math.abs(sum)<=2e-13*area_?0:sum}
 function endless(f,a){ // f(a) + f(a+1) + ... without end
   let s=0,calm=0,k=a,swing=0;const part=[];for(;k<a+3000;k++){const v=f(k);if(!isFinite(v)){if(calm||k>a+20&&Math.abs(part.at(-1)-part.at(-9))<1e-12*(1+Math.abs(s)))return s;TROUBLE='diverges';return NaN}s+=v;part.push(s);if(!isFinite(s)){TROUBLE='diverges';return NaN}if(Math.abs(v)<=1e-17*Math.abs(s)){if(++calm>8)return s}else calm=0;if(k>a+2900&&v*f(k-1)<0)swing++}
   const big=k=>Math.abs(f(k));if(swing>80){if(!(big(a+2999)<.97*big(a+1000))){TROUBLE='diverges';return NaN}const[v,e]=speedUp(part.slice(0,30));if(!(e<1e-9*(1+Math.abs(v))))TROUBLE='unsure';return v}

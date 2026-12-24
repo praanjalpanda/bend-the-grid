@@ -1,8 +1,10 @@
 // ---------- rewritten equations ----------
 // text -> maths markup. Text only ever holds tokens that parse() accepted or show() made.
+const NAMED=new RegExp('^('+WORDS.filter(w=>w.length>2&&w!=='tone'&&!['int','sum','prod','for','sqrt'].includes(w)).join('|')+')(?=\\()','i');
 function pretty(s){let o='';for(let i=0;i<s.length;i++){const ch=s[i];
   if(ch==='^'){let t;if(s[i+1]==='('){let n=0,j=i+1;do{n+=s[j]==='('?1:s[j]===')'?-1:0;j++}while(n&&j<s.length);t=s.slice(i+2,j-1);i=j-1}else{t=/^-?([\d.]+|[a-z]*)/.exec(s.slice(i+1))[0];i+=t.length}o+=`<sup>${pretty(t)}</sup>`}
-  else if(/[a-zθφ]/i.test(ch)){const w=/^(asinh|acosh|atanh|sinh|cosh|tanh|asin|acos|atan2|atan|sqrt|sin|cos|tan|exp|abs|erf|normalpdf|normalcdf|gamma|log|ln|pi|floor|ceil|round|sign|fact|min|max|mod|ncr|npr|gcd|lcm|int|sum|prod)/i.exec(s.slice(i))?.[0];if(w){o+={pi:'π',sqrt:'√',int:'∫',sum:'Σ',prod:'Π'}[w]||w;i+=w.length-1}else o+=`<i>${ch}</i>`}
+  else if(ch==='_'&&/^_(\w|\()/.test(s.slice(i))){const m=/^_(\w+|\([^()]*\))/.exec(s.slice(i));o+=m?`<sub>${esc(m[1].replace(/^\(|\)$/g,''))}</sub>`:'_';i+=m?m[0].length-1:0}
+  else if(/[a-zθφ]/i.test(ch)){const w=NAMED.exec(s.slice(i))?.[0]||/^(asinh|acosh|atanh|sinh|cosh|tanh|asin|acos|atan2|atan|sqrt|sin|cos|tan|exp|abs|erf|normalpdf|normalcdf|gamma|log|ln|pi|floor|ceil|round|sign|fact|min|max|mod|ncr|npr|gcd|lcm|int|sum|prod)/i.exec(s.slice(i))?.[0];if(w){o+={pi:'π',sqrt:'√',int:'∫',sum:'Σ',prod:'Π'}[w]||w;i+=w.length-1}else o+=`<i>${ch}</i>`}
   else o+=ch==='-'?'−':ch==='*'?'·':ch==='<'?(s[i+1]==='='?(i++,'≤'):'&lt;'):ch==='>'?(s[i+1]==='='?(i++,'≥'):'&gt;'):ch==='&'?'&amp;':ch}return o}
 const tryy=f=>{try{return f()}catch(e){if(e.message!=='long')throw e;return null}};
 function results(){

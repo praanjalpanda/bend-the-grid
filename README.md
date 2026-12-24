@@ -22,6 +22,7 @@ Nothing to install, and no account needed.
 - [Ready-made grids](#ready-made-grids)
 - [One formula for many grids](#one-formula-for-many-grids)
 - [What you can type](#what-you-can-type)
+- [Draw it, get the equation](#draw-it-get-the-equation)
 - [Drawing tools](#drawing-tools)
 - [3D](#3d)
 - [Answers that admit when there isn't one](#answers-that-admit-when-there-isnt-one)
@@ -127,8 +128,22 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Fan | The y-lines meet at a point |
 | Two meeting points | Each family meets at its own point |
 | Both axes bent | Two sets of rings |
+| Isometric, Hexagonal, Light cone | Straight lines at 120° or turned by 45° |
+| Log x, Log y, Log both | Log paper. A power such as `y=x^3` is a straight line on Log both |
+| Smith chart | Resistance and reactance, for radio engineers |
+| Two distances | The address is how far you are from two points |
+| Two angles | The address is two angles, seen from two points |
+| Tangent circles | Circles that all touch at the centre |
+| Hyperbolic, Hyperbolas, Rindler | Three grids made of hyperbolas |
+| Cassini ovals, Inverse Cassini, Inverse elliptic, Cardioid, Rose | Classic curves used as grid lines |
+| Maxwell | The field at the edge of two charged plates |
+| Logarithmic, Ln tan, Ln cosh | More grids from field theory |
 | Complex rule | Your own rule for `w`, such as `w = 6z/(6+z)` |
 | Your own rule | Your own formulas for X and Y |
+
+In 3D there are also prolate and oblate spheroidal, bispherical, toroidal, parabolic, tangent-sphere, cardioidal, ellipsoidal, confocal paraboloidal, conical and 6-sphere grids, and many of the flat ones pulled into tubes.
+
+The formula for each is in [`js/maths/systems.js`](js/maths/systems.js), and shows under **Your rule** when you pick it. These grids keep the numbers the books give them, so on some of them the centre isn't (0, 0). Sizes are picked to fit the view.
 
 ## One formula for many grids
 
@@ -177,7 +192,9 @@ The full list, with a search box and examples you can click, is in the app under
 | `ode(x-y,(0,1))` | one solution curve |
 | `vectorfield(-y, x)` | an arrow field |
 | `heat(sin(x)cos(y))` | a heat map |
-| `complexplot(z^2-1)` | a colour plot of a complex function |
+| `complexplot(z^2-1)`, `mandelbrot()`, `julia(-0.4+0.65i)` | colour plots of complex functions |
+| `a_n=a_{n-1}+a_{n-2}` with `a_1=1`, `a_2=1` | a sequence, drawn as dots |
+| `y=x^2 {x>1 or x<-1}` | a condition with `and` or `or` |
 
 ### Algebra and calculus
 
@@ -193,6 +210,12 @@ The full list, with a search box and examples you can click, is in the app under
 | `dsolve(y'=y, y(0)=1)`, `dsolve(y''+y=0)` | a differential equation, solved as a formula |
 | `laplace(sin(t))`, `invlaplace(1/(s^2+1))` | Laplace transforms, both ways |
 | `taylor(sin(x),0,5)`, `fourier(x, 5)` | a series |
+| `domain(sqrt(x))`, `range(x^2)`, `asymptotes(1/x)`, `period(sin(3x))` | facts about a function |
+| `maximize(x(4-x))`, `minimize(x^2+y^2, x+y=4)` | the biggest or smallest value, with or without a condition |
+| `completesquare(x^2+4x+1)`, `polydiv(x^3-1, x-1)`, `discriminant(...)` | more algebra |
+| `arclength(x^2, 0, 1)`, `volume(sqrt(x), 0, 4)`, `surfacearea(x, 0, 1)` | lengths, and curves spun into solids |
+| `nextterms(1, 4, 9, 16)` | a guess at what comes next |
+| `truthtable(p and q)` | a truth table |
 | `gradient(x^2 y)`, `divergence(x^2, x y)`, `curl(-y, x)` | vector calculus |
 
 Many solutions, derivatives and simple integrals have a **Show steps** button.
@@ -200,13 +223,16 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 ### Numbers, data and chance
 
 - **Statistics:** mean, median, spread, correlation, t-test, histograms, box plots
-- **Distributions:** normal, t, chi-squared, F, binomial, Poisson
-- **Tables:** type or paste data, then fit a line, parabola, cubic, exponential, logarithm, power or wave
+- **Tests and intervals:** z, t, paired t, chi-squared, ANOVA and share tests, confidence intervals, sample size
+- **Charts:** pie, bar, line, step, stem-and-leaf, residual plots
+- **Distributions:** normal, t, chi-squared, F, binomial, Poisson, lognormal, gamma, beta, Weibull, Cauchy, geometric and more, several with their reverse
+- **Tables:** type or paste data, or open a CSV file, then fit a line, parabola, cubic, exponential, logarithm, power or wave
 - **Lists:** `[1...10]`, `[n^2 for n=[1...5]]`, sorting, running totals, filters
-- **Matrices:** determinant, inverse, multiply, row reduce, eigenvalues, eigenvectors, characteristic polynomial, and `dot` and `cross` for points
+- **Matrices:** `A B`, `A+B` and `A^2` typed normally, determinant, inverse, multiply, row reduce, eigenvalues, eigenvectors, characteristic polynomial, and `dot` and `cross` for points
 - **Complex numbers:** `(1+2i)(3-i)`, `e^(i pi)`
 - **Whole numbers:** prime factors, divisors, prime checks, and every digit of answers like `50!` and `2^100`
-- **Units:** `5 km to miles`, `100 f to c`, `100 km/h to mph`
+- **Money:** loan payments, savings, interest
+- **Units:** `5 km to miles`, `5 ft 6 in to cm`, `100 f to c`, `100 km/h to mph`
 
 ### Keypad
 
@@ -216,6 +242,16 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 
 The box under the equations takes plain English, such as `roots of x^2-4` or `area under x^2 from 0 to 3`. One word on its own, such as `int` or `limit`, adds an example you can change.
 
+## Draw it, get the equation
+
+Pick **Pen** in the tool menu and draw. The app tries a line, circle, ellipse, parabola, wave, growth curve and other simple shapes, and shows the equation of the simplest one that fits. **Use this equation** swaps the drawing for it.
+
+If no simple shape fits, it gives a longer curve in `t` that traces your line. **Trace it exactly** always does that.
+
+It also works on bent grids. On the polar grid, a hand-drawn ring comes out as `y = 2`.
+
+**Paint squares** fills squares of the grid, bent or not. You can turn them into an inequality, or play Conway's Game of Life with them. **Rubber** takes away parts of drawings and squares.
+
 ## Drawing tools
 
 The menu at the bottom of the graph has points, segments, lines, arrows, circles, polygons, arcs, midpoints, perpendiculars, tangents, ellipses, hyperbolas, parabolas, reflections, rotations, angles, areas, a pen and more. **Where two curves meet** marks the crossings of two curves you click.
@@ -224,18 +260,22 @@ You can drag points, and anything built from them follows. Everything drawn can 
 
 **Points and paths.** `reflect((1,2), x+1)` reflects a point in a line. `locus(P, a, 0, 2pi)` draws the path of a point P as the slider `a` changes. A point's ⋯ menu can also leave a trail behind it.
 
-**Pictures.** **Add image** puts a picture on the graph, and it can bend with the grid.
+**Text and labels.** **Text** adds words to the graph. Anything in curly brackets is worked out live, so `area = {a^2}` follows the slider `a`. The ⋯ menu also sets the size, when a line shows (`a > 2`), and what a tap does (`a -> a + 1`).
+
+**Matrices.** A 2×2 matrix has a **Bend the grid with it** button.
+
+**Pictures.** **Image** puts a picture on the graph, and it can bend with the grid.
 
 **Colours.** The ⋯ menu takes any colour, including `rgb(255, 0, 0)` and `hsv(120a, 1, 1)`, which can follow a slider.
 
 ## 3D
 
-Switch to **Solid, 3D** for surfaces, solids and curves in space. Drag to turn the view.
+Switch to **3D** for surfaces, solids and curves in space. Drag to turn the view.
 
 - `z=sin(x)cos(y)`, `x^2+y^2+z^2=4`
 - `revolve(sqrt(x),0,3)` spins a curve into a surface
 - cubes, boxes, cylinders, cones, pyramids, prisms, balls, doughnuts
-- cylindrical, spherical, ring, elliptic, parabolic, bipolar and spiral grids
+- cylindrical, spherical, ring, spheroidal, toroidal, ellipsoidal, conical and many more grids
 
 ## Answers that admit when there isn't one
 
@@ -250,10 +290,12 @@ Everything is under **Share**, at the top.
 
 - **Save** keeps named graphs in your browser.
 - **Copy link** puts the whole graph into a link.
-- **Save picture** downloads the graph as a PNG.
+- **Save picture** and **Large picture** download the graph as a PNG. **Print** also prints the equations.
+- **Embed code** gives you HTML that puts the graph on another page.
+- **Older versions** goes back to how the graph was a few minutes ago.
 - **Undo** and **Redo** also work with `Ctrl+Z` and `Ctrl+Y`.
 
-**Privacy.** Your graphs stay in your browser. There is no server behind the app and no tracking code in it. The page does load its libraries and fonts from public hosts (cdnjs, jsDelivr and Google Fonts), and GitHub hosts the page itself, so those services see ordinary web requests.
+**Privacy.** Your graphs stay in your browser. There is no server behind the app and no tracking code in it. If you ask about the weather, an exchange rate or “what is …” something it can’t answer itself, that question alone goes to Open-Meteo, Frankfurter or Wikipedia. Nothing is sent before you ask. The page does load its libraries and fonts from public hosts (cdnjs, jsDelivr and Google Fonts), and GitHub hosts the page itself, so those services see ordinary web requests.
 
 ## How it works
 
@@ -261,9 +303,10 @@ Everything is under **Share**, at the top.
 | --- | --- |
 | `index.html` | the layout, and the list of scripts in the order they load |
 | `css/style.css` | the look, in light and dark, on laptops and phones |
-| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves |
-| `js/page/` | the page: `equation-list`, `grid-panel`, `keypad`, `draw-2d`, `draw-3d`, `save` and so on |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` lists the named grids, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing |
+| `js/page/` | the page: `equation-list`, `grid-panel`, `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
+| `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
 | `test.mjs` | checks the maths; run it with `node test.mjs` |
 
 **Asking each spot for its address.** For most grids the app has an exact formula both ways: from an address to a real spot, and from a real spot back to its address. To draw an equation on a bent grid, it asks the visible spots for their addresses and tests the equation there. So the work depends on the size of the screen, not on how far you have moved from the origin.
@@ -288,10 +331,12 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-You need an internet connection the first time, for the libraries. You also need a recent browser: Chrome or Edge 123, Firefox 125, Safari 17.5, or newer. The 3D view needs WebGL 2.
+You need an internet connection the first time, for the libraries. After that, the website also opens with no internet. A folder opened from disk still needs it. You also need a recent browser: Chrome or Edge 123, Firefox 125, Safari 17.5, or newer. The 3D view needs WebGL 2.
 
 ## Known limits
 
+- On **Hyperbolic** and **Rindler**, parts of the plane have no address, so an equation kept as an equation shows only where they do.
+- `nextterms` finds a rule that fits. Other rules can fit the same numbers.
 - With both axes bent, or with **Keep lines at 90°** off, most addresses belong to two spots. The repeated half is drawn fainter.
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
 - Retain can't hold a shape on a typed rule that folds the grid over itself.

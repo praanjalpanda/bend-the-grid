@@ -1,0 +1,10 @@
+{
+  "name": "Bend the grid",
+  "short_name": "Bend the grid",
+  "description": "A graphing calculator where the grid itself bends.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

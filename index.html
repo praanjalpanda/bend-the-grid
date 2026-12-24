@@ -29,29 +29,36 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.css">
-<link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml"></head><body>
 <header>
 <h1>Bend the grid</h1>
 <fieldset class="seg" aria-label="Dimensions"><label><input type="radio" name="dim" id="d2" checked>2D</label><label><input type="radio" name="dim" id="d3">3D</label></fieldset>
 <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 <span class="gap"></span>
 <button popovertarget="exs">Examples</button><div popover id="exs"><h2>Examples</h2><p class="note" style="margin-bottom:10px">Picking one replaces your equations. Undo brings them back.</p><div id="ex"></div></div>
-<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" style="margin-bottom:8px">Click one to add it.</p><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
+<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
 <button popovertarget="shares">Share</button><div popover id="shares"><h2>Save and share</h2><div id="share">
 <div class="bar"><button id="link">Copy link</button><button id="codeb">Copy code</button><button id="pic" hidden>Save picture</button></div>
+<div class="bar"><button id="print">Print</button><button id="bigpic">Large picture</button><button id="embed">Embed code</button></div>
+<div class="bar"><button id="svg">SVG</button><button id="stl">STL for 3D printing</button></div>
 <div class="bar"><input type="text" id="name" placeholder="Name this graph" aria-label="Name this graph" maxlength="60"><button id="save" style="flex:none">Save</button></div><ul id="saved"></ul>
-<textarea id="code" aria-label="Link or code" placeholder="Paste a link or code here"></textarea><button id="openb">Open link or code</button><p id="told" role="status"></p></div></div>
+<textarea id="code" aria-label="Link or code" placeholder="Paste a link or code here"></textarea><button id="openb">Open link or code</button><p id="told" role="status"></p><details><summary>Older versions</summary><ul id="older"></ul></details></div></div>
 <button popovertarget="views">View</button><div popover id="views"><h2>How the graph looks</h2>
-<div id="set"><label>Colours<select id="theme"><option value="auto">Same as device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-<label><input type="checkbox" id="o1" data-o="grid">Grid lines</label><label><input type="checkbox" id="o2" data-o="small">Half-step lines</label><label><input type="checkbox" id="o3" data-o="nums">Numbers</label><label><input type="checkbox" id="o4" data-o="marks">Mark crossings, peaks and dips</label><label><input type="checkbox" id="o6" data-o="deg">Angles in degrees</label>
+<div id="set"><label>Language<select id="lang"></select></label><label>Colours<select id="theme"><option value="auto">Same as device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label><input type="checkbox" id="o1" data-o="grid">Grid lines</label><label><input type="checkbox" id="o2" data-o="small">Half-step lines</label><label><input type="checkbox" id="o3" data-o="nums">Numbers</label><label><input type="checkbox" id="o4" data-o="marks">Mark crossings, peaks and dips</label><label><input type="checkbox" id="o6" data-o="deg">Angles in degrees</label><label><input type="checkbox" data-o="big">Big lines and numbers, for a projector</label><label><input type="checkbox" data-o="sharp">Strong contrast</label><label><input type="checkbox" data-o="arrows">Arrows on the axes</label><label><input type="checkbox" data-o="clear">See-through surfaces in 3D</label><label><input type="checkbox" data-o="high">Colour 3D surfaces by height</label><label><input type="checkbox" data-o="lock">Lock the view</label><label><input type="checkbox" data-o="exam">Exam mode</label><button id="replay" style="justify-self:start">Replay how it was built</button>
 <label>Name of x-axis<input type="text" id="o7" data-o="nx" maxlength="30"></label><label>Name of y-axis<input type="text" id="o8" data-o="ny" maxlength="30"></label><label>Name of z-axis<input type="text" id="o9" data-o="nz" maxlength="30"></label>
-<div id="win"><label>Left edge of view<input type="text" id="wa" inputmode="decimal"></label><label>Right edge of view<input type="text" id="wb" inputmode="decimal"></label></div></div></div>
+<label>Step on the x-axis<input type="text" data-o="sx" maxlength="20" placeholder="auto"></label><label>Step on the y-axis<input type="text" data-o="sy" maxlength="20" placeholder="auto, or pi/2"></label>
+<div id="win"><label>Left edge of view<input type="text" id="wa" inputmode="decimal"></label><label>Right edge of view<input type="text" id="wb" inputmode="decimal"></label></div><div id="wy"><label>Bottom edge of view<input type="text" id="wc" inputmode="decimal"></label><label>Top edge of view<input type="text" id="wd" inputmode="decimal"></label></div></div></div>
 <button id="gridb" aria-controls="p2" aria-expanded="true">Grid</button>
+<div popover id="practise"><h2>Practice questions</h2><label>Topic<select id="topic" aria-label="Topic"></select></label><p id="quizq" role="status"></p><div id="quizm" class="m"></div><form id="quizf" class="bar"><input type="text" id="quiza" aria-label="Your answer" placeholder="Your answer" autocomplete="off" maxlength="120"><button>Check</button></form><p id="quizsaid" role="status"></p><div class="bar"><button id="quiznext">Next question</button><button id="quizshow">Show me</button><button id="quizgraph">Graph it</button></div></div>
 </header>
+<div id="exambar" hidden><span id="examtime"></span><button id="examend">End exam mode</button></div><p id="spoken" class="sr" aria-live="polite"></p>
 <div role="tablist" aria-label="Panels" class="tabs" id="ptabs"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Equations</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Grid</button></div>
 <aside id="p1" aria-label="Equations">
 <div id="eqs"><ol id="rows"></ol>
-<div id="adds"><button id="add">+ Add equation</button><div class="list"><button id="addt">Table</button><button id="addn">Note</button><button id="addf">Folder</button><button id="addi">Image</button><input type="file" id="file" accept="image/*" hidden></div></div></div>
+<div id="adds"><button id="add">+ Add equation</button><div class="list"><button id="addt">Table</button><button id="addn">Note</button><button id="addf">Folder</button><button id="addtext">Text</button><button id="addi">Image</button><button id="csv" title="Open a CSV file as a table">CSV</button><input type="file" id="csvfile" accept=".csv,.tsv,.txt,text/csv" hidden><input type="file" id="file" accept="image/*" hidden></div></div></div>
 <div id="dock"><form id="ask" class="bar"><input type="text" id="words" aria-label="Or ask in words" placeholder="Ask in words: roots of x^2 - 4" maxlength="200"><button>Go</button></form><p id="wordsaid" role="status" class="note"></p>
 <div id="pad"><button id="padt" aria-expanded="false" aria-controls="padb">Keypad: ∫ Σ √ π</button><div id="padb" hidden><div id="padg" role="group" aria-label="Kinds of keys"></div><div id="padk" role="group" aria-label="Keys"></div></div></div></div>
 </aside>
@@ -59,6 +66,7 @@ SOFTWARE.
 <p id="msg" role="status"></p><p id="wait" role="status" hidden>Drawing…</p><div id="tip" hidden></div>
 <div id="ball" hidden></div>
 <div id="tools"><label><span>Tool</span><select id="tool" aria-label="Drawing tool"></select></label></div>
+<div id="cams" hidden><button data-cam="front">Front</button><button data-cam="side">Side</button><button data-cam="top">Top</button><button data-cam="corner">Corner</button><button id="spin" aria-pressed="false">Spin</button></div>
 <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr">Reset view</button><button id="fs" hidden aria-label="Full screen" title="Full screen">⛶</button></div></main>
 <aside id="p2" class="off" aria-label="Grid">
 <div class="head"><h2>Grid</h2><div class="bar"><button id="plainb">Reset</button><button id="hideg">Hide</button></div></div>
@@ -76,17 +84,27 @@ SOFTWARE.
 
 <!-- the maths, in this order; js/worker.js and test.mjs read this list -->
 <script src="js/maths/functions.js"></script>
+<script src="js/maths/more-functions.js"></script>
 <script src="js/maths/algebra.js"></script>
+<script src="js/maths/solver.js"></script>
+<script src="js/maths/commands.js"></script>
+<script src="js/maths/theorems.js"></script>
+<script src="js/maths/explore.js"></script>
+<script src="js/maths/shapes.js"></script>
+<script src="js/maths/advanced.js"></script>
 <script src="js/maths/read.js"></script>
 <script src="js/maths/integrals.js"></script>
 <script src="js/maths/equations.js"></script>
 <script src="js/maths/geometry.js"></script>
+<script src="js/maths/sequences.js"></script>
 <script src="js/maths/units.js"></script>
 <script src="js/maths/analyse.js"></script>
+<script src="js/maths/systems.js"></script>
 <script src="js/maths/grid.js"></script>
 <script src="js/maths/hold.js"></script>
 <script src="js/maths/rewrite.js"></script>
 <script src="js/maths/curves.js"></script>
+<script src="js/maths/sketch.js"></script>
 <script src="js/maths/link.js"></script>
 
 <!-- the page -->
@@ -104,5 +122,8 @@ SOFTWARE.
 <script src="js/page/help.js"></script>
 <script src="js/page/keypad.js"></script>
 <script src="js/page/save.js"></script>
+<script src="js/page/pen.js"></script>
+<script src="js/page/more.js"></script>
+<script src="js/page/study-tools.js"></script>
 <script src="js/page/events.js"></script>
 </body></html>

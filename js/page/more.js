@@ -1,0 +1,52 @@
+// ---------- text with live numbers, showing on a condition, tapping to run, sliders that follow a point ----------
+const liveNumber=t=>{const v=go_(()=>comp(tree(tokens(toText(t)),A.fns),A.env)());return Number.isFinite(v)?nm(v):Array.isArray(A.env[t.trim()])?A.env[t.trim()].map(nm).join(', '):null};
+const labelOf=(r,name)=>r.label?r.label.replace(/\$?\{([^{}]+)\}/g,(all,t)=>liveNumber(t)??all):name;
+const seenNow=r=>!r.when?.trim()||go_(()=>holds(compare(tokens(toText(r.when)),A.fns),A.env,{})())!==false;
+const markStyle=r=>({dot:r.dot,size:+r.ls||1,side:r.lw});
+function runText(t){const o=go_(()=>line(tokens(toText(t)),A.fns,dim===3));if(o?.kind!=='action')return say('A tap action looks like a -> a + 1.');for(const q of o.steps){const v=go_(()=>comp(q.to,A.env)()),i=A.lines.findIndex(l=>l.kind==='const'&&l.name===q.name&&l.literal);if(i>=0&&Number.isFinite(v))rewriteRow(rows[dim][i],`${q.name}=${+v.toPrecision(12)}`)}changed()}
+function tapped(at){const pin=pins().find(q=>q.r.tap&&Math.hypot(q.p[0]-at[0],q.p[1]-at[1])<14);if(pin){runText(pin.r.tap);return true}for(const[id,L]of traced){const r=rows[2].find(q=>q.id===id);if(r?.tap&&L.some(l=>l.some((p,i)=>i&&toPath(at,[l[i-1],p])<9))){runText(r.tap);return true}}return false}
+const sliderRows=()=>new Map(A.lines.map((l,i)=>[l,rows[dim][i]]).filter(([l])=>l.kind==='const'&&l.literal).map(([l,r])=>[l.name,r]));
+function follows(o){const S=sliderRows(),v=o.f?[...letters(['',...o.f])]:[];return!o.literal&&v.length>0&&v.length<3&&v.every(k=>S.has(k))?v:null} // a point like (a, 2a) can be dragged, and its sliders move
+function dragSliders(names,o,want){const S=sliderRows();let p=names.map(n=>A.env[n]);const f=p=>{const e={...A.env};names.forEach((n,i)=>e[n]=p[i]);return o.f.slice(0,2).map(a=>comp(a,e)())},off=p=>{const q=f(p);return Math.hypot(q[0]-want[0],q[1]-want[1])},lim=(v,i)=>{const r=S.get(names[i]);return Math.max(Math.min(+r.min,A.env[names[i]]),Math.min(Math.max(+r.max,A.env[names[i]]),v))};
+  if(names.length===1){const r=S.get(names[0]);let b=off(p);for(let i=0;i<=60;i++){const v=[r.min+(r.max-r.min)*i/60],d=off(v);if(d<b-1e-9&&d<.5*b){b=d;p=v}}}
+  for(let it=0;it<25;it++){const q=f(p),h=1e-5,J=p.map((v,i)=>{const w=[...p];w[i]+=h;const z=f(w);return[(z[0]-q[0])/h,(z[1]-q[1])/h]}),d=[want[0]-q[0],want[1]-q[1]],M=J.map((a,i)=>[...J.map((b,j)=>a[0]*b[0]+a[1]*b[1]+(i===j?1e-9:0)),a[0]*d[0]+a[1]*d[1]]),s=MAT.rref(M).map(r=>r.at(-1));if(s.length<p.length||!s.every(isFinite))break;let k=1;const w=off(p);while(k>1e-3&&!(off(p.map((v,i)=>lim(v+k*s[i],i)))<=w))k/=2;if(k<=1e-3)break;p=p.map((v,i)=>lim(v+k*s[i],i))}
+  names.forEach((n,i)=>rewriteRow(S.get(n),`${n.replace(/_(\w+)/,'_{$1}')}=${snap_(S.get(n),p[i])}`));changed()}
+const snap_=(r,v)=>{const s=evalText(r.st||'',A.env);return s>0?+(Math.round(v/s)*s).toPrecision(12):+v.toFixed(3)};
+
+// ---------- actions that repeat ----------
+const ticks=new Map(),stopTick=id=>{clearInterval(ticks.get(id));ticks.delete(id)};
+function toggleTick(r){if(ticks.has(r.id))stopTick(r.id);else ticks.set(r.id,setInterval(()=>{const l=rows[dim],i=l.indexOf(r),o=A.lines[i];if(i<0||o?.kind!=='action')return stopTick(r.id);if(!document.hidden)runSteps(o)},Math.max(40,+r.ms||500)));for(const u of ui.values())u.sig='';extras()}
+
+// ---------- answers in words, with tables ----------
+function answerHtml(o){const a=o.answer,line_=t=>`<div class="m">${a.plain?esc(t):mathsy(t)}</div>`;return(a.said||[]).map(t=>`<p class="big">${esc(t)}</p>`).join('')+(a.lines||[]).map(line_).join('')+(a.note?`<p>${esc(a.note)}</p>`:'')+(a.table?`<div class="scroll"><table class="ans">${a.table.map((r,i)=>`<tr>${r.map(c=>`<${i||a.maths?'td':'th'}>${a.maths?pretty(c):esc(c)}</${i||a.maths?'td':'th'}>`).join('')}</tr>`).join('')}</table></div>`:'')+(a.graph&&dim===2?`<button data-graph="${esc(a.graph.join('; '))}">Graph ${a.graph.length>1?'them':'this'}</button>`:'')}
+const bendBy=m=>{go({...PLAIN,own:['x','y'].map((_,i)=>`${+m[i][0].toPrecision(6)}x+${+m[i][1].toPrecision(6)}y`).concat('')});if(document.body.classList.contains('nogrid')&&innerWidth>1020)$('gridb').click()}; // a 2 by 2 matrix is a rule for where each point goes
+
+// ---------- suggestions while typing a name ----------
+const KNOWN=()=>{const m=new Map();for(const l of Object.values(dim===3?{...HELP3,...HELP}:HELP))for(const[c,t]of l){const w=/^(?:y=)?([a-z]+)\(/.exec(c)?.[1];if(w&&!m.has(w))m.set(w,[c.replace(/^y=/,''),t])}return m};
+function suggest(r){const box=ui.get(r.id)?.li.querySelector('.hints');if(!box)return;const w=/([a-zA-Z]{2,})\s*$/.exec(toText(r.tex).replace(/\s+/g,''))?.[1].toLowerCase()||'';let hit=[];for(let k=w;k.length>1&&!hit.length;k=k.slice(1))hit=[...KNOWN()].filter(([n])=>n.startsWith(k)&&n!==k).slice(0,4).map(([n,[c,t]])=>[n,c,t,k.length]);
+  box.innerHTML=hit.map(([n,c,t,k])=>`<button data-fill="${n}" data-had="${k}"><b>${esc(c)}</b><span>${esc(t)}</span></button>`).join('')}
+function fillIn(r,d){const u=ui.get(r.id);for(let i=0;i<+d.had;i++)u.key('k:Backspace');u.key('t:'+d.fill+'(');ui.get(r.id).li.querySelector('.hints').innerHTML=''}
+
+// ---------- how the page looks, printing, pictures, other files ----------
+function applyLook(){document.documentElement.toggleAttribute('data-contrast',opt.sharp);$('cams').hidden=dim===2;applyExam();$('wy').hidden=dim===3}
+function camera(k){const v=views[3];({front:()=>{v.yaw=0;v.tip=0},side:()=>{v.yaw=-Math.PI/2;v.tip=0},top:()=>{v.yaw=0;v.tip=1.57},corner:()=>{v.yaw=HOME[3].yaw;v.tip=HOME[3].tip}})[k]?.();later();remember()}
+let spinning=0;const spin=()=>{if(dim!==3||!spinning)return;views[3].yaw-=.008;later();spinning=requestAnimationFrame(spin)};
+function toggleSpin(){if(spinning){cancelAnimationFrame(spinning);spinning=0}else spinning=requestAnimationFrame(spin);$('spin').setAttribute('aria-pressed',!!spinning);$('spin').textContent=spinning?'Stop':'Spin'}
+$('cams').onclick=e=>{const k=e.target.dataset.cam;if(k)camera(k);else if(e.target.id==='spin')toggleSpin()};
+function printGraph(){const el=document.documentElement,was=el.dataset.theme;el.dataset.theme='light';fast=false;draw();const done=()=>{if(was)el.dataset.theme=was;else delete el.dataset.theme;later()};addEventListener('afterprint',done,{once:true});setTimeout(()=>print(),dim===2?450:150)}
+$('print').onclick=()=>{$('shares').hidePopover();printGraph()};
+async function bigPicture(){if(!ONWEB)return;crisp=3/Math.min(3,devicePixelRatio||1)*1;crisp=Math.max(crisp,2);fast=false;draw();for(let i=0;dim===2&&!settled&&i<80;i++)await new Promise(r=>setTimeout(r,50));const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.fillStyle=css('--bg');x.fillRect(0,0,c.width,c.height);if(dim===3)x.drawImage(glc,0,0);x.drawImage(cv,0,0);crisp=1;later();c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bent-grid-large.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);told(`Large picture sent to your downloads, ${c.width} by ${c.height}.`)})}
+$('bigpic').hidden=!ONWEB;$('bigpic').onclick=bigPicture;
+$('embed').onclick=async()=>{const c=await pack(brief());if(c.length>LINKMAX)return told('This graph is too big to go inside another page.');const t=`<iframe src="${HOMEPAGE}#${c}" width="800" height="560" style="border:0" title="Bend the grid" allowfullscreen></iframe>`;$('code').value=t;try{await navigator.clipboard.writeText(t);told('Copied. Paste it into the HTML of your own page.')}catch{$('code').select();told('Copy the text above.')}};$('embed').hidden=!ONWEB;
+function csvRows(t){const o=[[]];let c='',q=false;const sep=(t.split('\n')[0].match(/\t/g)||[]).length?'\t':(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',';for(let i=0;i<t.length;i++){const k=t[i];if(q){if(k==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=k}else if(k==='"')q=true;else if(k===sep){o.at(-1).push(c);c=''}else if(k==='\n'){o.at(-1).push(c.replace(/\r$/,''));c='';o.push([])}else c+=k}if(c||o.at(-1).length)o.at(-1).push(c);return o.filter(r=>r.some(v=>v.trim()))}
+$('csv').onclick=()=>$('csvfile').click();$('csvfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>3e6)return say('That file is too big. Use one under 3 MB.');const l=csvRows(await f.text());if(!l.length)return say('I found no rows in that file.');const n=Math.min(12,Math.max(...l.map(r=>r.length))),num_=v=>v.trim()!==''&&Number.isFinite(+v),head=l[0].every(v=>!num_(v)),used=new Set(rows[dim].flatMap(q=>q.cols||[]));let k=1;while([...'xyzuvwabcdfg'].some(c=>used.has(c+'_'+k)))k++;
+  const d=l.slice(head?1:0,2001).map(r=>Array.from({length:n},(_,j)=>num_(r[j]??'')?String(+r[j]):''));if(head)insert(null,'Columns: '+l[0].slice(0,n).map((h,j)=>`${'xyzuvwabcdfg'[j]}${k} is ${h.trim()}`).join(', '),{type:'note',quiet:true});insert(null,'',{type:'table',cols:Array.from({length:n},(_,j)=>'xyzuvwabcdfg'[j]+'_'+k),data:d})};
+$('addtext').onclick=()=>addText([views[dim].x??0,views[dim].y??0]);
+function addText(at,keep=true){const n=insert(null,dim===2?pt(+at[0].toFixed(2),+at[1].toFixed(2)):'\\left(0,0,0\\right)',{label:'Text',dot:'none',ls:1.4,keep,quiet:true}),li=ui.get(n.id).li;li.querySelector('.more').click();li.scrollIntoView({block:'nearest'});const i=li.querySelector('[data-s=label]');i.focus();i.select()}
+
+// older versions: one every few minutes while you work, kept in this browser
+const PAST=()=>local_.get(KEY+'-past')||[];function keepVersion(){const l=PAST(),now_=Date.now();if(l[0]&&now_-l[0].t<18e4)return;const d=state(),s=JSON.stringify([d.rows,d.g]);if(l[0]?.s===s||s.length>4e5)return;let o=[{t:now_,s,d},...l].slice(0,12);while(o.length&&!local_.set(KEY+'-past',o))o=o.slice(0,-1)}
+function drawPast(){$('older').innerHTML=PAST().map((p,i)=>`<li><button data-past="${i}">${new Date(p.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</button></li>`).join('')||'<li class="note">None yet. One is kept every few minutes.</li>'}
+$('shares').addEventListener('toggle',drawPast);$('older').onclick=e=>{const i=e.target.dataset.past;if(i===undefined)return;const p=PAST()[i];keepAs('Before going back',state());open_(p.d);told('Went back. The newer one is saved as “Before going back”.')};
+
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&ONWEB&&!/^(localhost|127\.)/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); // lets the page open with no internet after the first visit
