@@ -13,50 +13,29 @@ Updated 24 December 2026, after the big round of additions.
 - Log axes, and 46 more ready-made grids, 22 flat and 24 in 3D: the named coordinate systems from Maple, Wolfram, MathWorld and Wikipedia.
 - Two extras: draw a shape and get its equation, and Game of Life on the grid.
 
+- Everything that was on the "could run on GitHub" list, apart from the short list below.
+- Finite groups, knots, lattices, theorems, some chemistry, weather, exchange rates and Wikipedia summaries.
+
 ## Still missing, and it could run on GitHub
 
 | Feature | From | Size |
 | --- | --- | --- |
-| Map projections, coordinates for the hyperbolic plane, and Jacobi elliptic grids | G W | M |
-| Different scale on x and y | D G | M |
-| Number line for one letter: `x^2>5` | W | M |
-| Layers, and bringing a curve to the front | G | S |
-| Input box on the graph, tick boxes that show and hide | G | S |
-| Change a whole table column with one action | D | M |
-| Replay of how a drawing was built | G | M |
-| `7 choose 3` and `17 mod 5` in a normal line (`ncr(7,3)` and `mod(17,5)` work) | W | S |
-| Guess the exact form of any decimal | W | M |
-| All solutions at once: π/6 + 2πn | W | M |
-| Get rid of a letter from several equations, resultant | G W | M |
+| Layers | G | S |
+| Input box on the graph itself | G | S |
 | Worked steps for more kinds of question | W | L |
-| Fourier transform, Laurent series, fractional derivatives | W | L |
-| Region of a double integral, shaded | W | M |
 | More kinds of differential equation solved as a formula | G W | L |
-| Lists built from two letters at once | D | S |
-| Venn diagrams, logic circuits | W | M |
 | Your own best-fit formula against plain lists | D | M |
 | Shaded areas for every distribution | G | M |
-| Compass, shear, stretch, parts of a conic (focus, axes) | G | S |
-| Shortest path, best round trip | G | M |
-| Checks: are these parallel, equal, on one circle? | G | M |
-| Nets of solids, tilings | G W | L |
-| 3D: colour by height or formula, endless cones, export for 3D printing | D G | M |
-| Jordan form | G | M |
-| Poles and residues, harmonic conjugates, quaternions | W | L |
-| Picture as SVG | D | M |
 | Spreadsheet with cells like `A1` | G | L |
-| Moving points from the keyboard, with spoken values, and Braille (moving the view works) | D G | L |
-| Other languages, exam mode, practice questions, a notebook page | D G W | L |
+| Moving points from the keyboard (moving the view and walking along a curve work) | D G | M |
+| A notebook page | W | L |
 
-## Can't, or not worth it
+## Can't, without a server or money
 
 | Feature | From | Why |
 | --- | --- | --- |
-| Weather, money rates, people, places, chemistry data | W | Needs huge live data and a paid service. Your page has no server. |
-| Understanding any sentence, and word problems | W | Needs an AI service, which costs money per question |
-| Photo of a problem | W | Same |
+| Understanding any sentence, word problems, photo of a problem | W | Needs an AI service, which costs money per question |
 | Accounts, classes, shared editing | D G | Needs a server, and then you hold students' data |
-| Finite groups, knots, lattices, theorem look-up | W | Very few people would use them |
 
 ## How the first list was made
 

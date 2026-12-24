@@ -138,6 +138,9 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Cassini ovals, Inverse Cassini, Inverse elliptic, Cardioid, Rose | Classic curves used as grid lines |
 | Maxwell | The field at the edge of two charged plates |
 | Logarithmic, Ln tan, Ln cosh | More grids from field theory |
+| Maps of the Earth | 21 projections, with longitude and latitude as the address: Mercator, Mollweide, Hammer, Gall–Peters, globe, cones, the Werner heart and more |
+| Poincaré disc, Klein disc, Half-plane, Hyperbolic axes | The hyperbolic plane, four ways |
+| Stretched | A different scale on x and y |
 | Complex rule | Your own rule for `w`, such as `w = 6z/(6+z)` |
 | Your own rule | Your own formulas for X and Y |
 
@@ -216,6 +219,10 @@ The full list, with a search box and examples you can click, is in the app under
 | `arclength(x^2, 0, 1)`, `volume(sqrt(x), 0, 4)`, `surfacearea(x, 0, 1)` | lengths, and curves spun into solids |
 | `nextterms(1, 4, 9, 16)` | a guess at what comes next |
 | `truthtable(p and q)` | a truth table |
+| `allsolutions(sin(x)=1/2)` | every answer, with `+ 2πn` |
+| `eliminate(x=t^2, y=t^3, t)`, `resultant(...)`, `groebner(...)` | get rid of a letter |
+| `prove((a+b)^2 = a^2+2a b+b^2)` | whether two sides are always equal |
+| `residue(...)`, `poles(...)`, `laurent(...)`, `fouriertransform(...)` | complex and Fourier analysis |
 | `gradient(x^2 y)`, `divergence(x^2, x y)`, `curl(-y, x)` | vector calculus |
 
 Many solutions, derivatives and simple integrals have a **Show steps** button.
@@ -233,6 +240,18 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 - **Whole numbers:** prime factors, divisors, prime checks, and every digit of answers like `50!` and `2^100`
 - **Money:** loan payments, savings, interest
 - **Units:** `5 km to miles`, `5 ft 6 in to cm`, `100 f to c`, `100 km/h to mph`
+
+### Groups, knots and patterns
+
+| Type | For |
+|---|---|
+| `group(D4)`, `groupsoforder(12)` | facts about finite groups |
+| `knot(trefoil)`, `knot(3, 4)` | a knot, with its Alexander and Jones polynomials |
+| `lattice(E8)`, `hasse(60)` | lattices of both kinds |
+| `tiling(4.8.8)`, `penrose(5)`, `wallpaper(p4g)`, `net(dodecahedron)` | tilings, wallpaper patterns and unfolded solids |
+| `venn(a and not b)`, `circuit((a and b) or not c)` | pictures of logic |
+| `theorem(pythagoras)` | look up one of 105 theorems |
+| `balance(C3H8 + O2 = CO2 + H2O)`, `molarmass(C6H12O6)` | chemistry |
 
 ### Keypad
 
@@ -291,9 +310,12 @@ Everything is under **Share**, at the top.
 - **Save** keeps named graphs in your browser.
 - **Copy link** puts the whole graph into a link.
 - **Save picture** and **Large picture** download the graph as a PNG. **Print** also prints the equations.
+- **SVG** saves a flat graph as a drawing you can scale. **STL** saves a 3D surface for 3D printing.
 - **Embed code** gives you HTML that puts the graph on another page.
 - **Older versions** goes back to how the graph was a few minutes ago.
 - **Undo** and **Redo** also work with `Ctrl+Z` and `Ctrl+Y`.
+
+**Practice questions** are under **Examples**. **View** has exam mode, a replay of how the graph was built, and buttons in Spanish, French, German or Hindi.
 
 **Privacy.** Your graphs stay in your browser. There is no server behind the app and no tracking code in it. If you ask about the weather, an exchange rate or “what is …” something it can’t answer itself, that question alone goes to Open-Meteo, Frankfurter or Wikipedia. Nothing is sent before you ask. The page does load its libraries and fonts from public hosts (cdnjs, jsDelivr and Google Fonts), and GitHub hosts the page itself, so those services see ordinary web requests.
 
@@ -345,7 +367,7 @@ You need an internet connection the first time, for the libraries. After that, t
 - Because the centre stays at (0, 0), an axis turns into rings as soon as it bends at all. The slide from flat to bent shows only in the **How far to bend it** animation.
 - On a few grids, such as log-polar and spiral, no address lands on the centre, so the address (0, 0) sits beside it.
 - Some rewritten equations are too long to show in full.
-- `solve` looks for answers from −50 to 50 unless the equation is a polynomial. Add limits to look further: `solve(sin(x)=x/90, x, -200, 200)`.
+- `solve` gives every answer when an equation repeats, like `sin(x)=1/2`. For other equations that aren’t polynomials it looks closely from −50 to 50 and roughly beyond. Add limits to look closely further out: `solve(sin(x)=x/90, x, -200, 200)`.
 - It has been tested in Chromium browsers. Safari, Firefox and real phones have not been tried yet, only checked against what they support.
 
 ## Libraries
@@ -359,7 +381,9 @@ These are loaded from public hosts and are not part of this repository. Each has
 | [nerdamer](https://github.com/jiggzson/nerdamer) 1.1.13 | algebra | MIT |
 | Hanken Grotesk, STIX Two Text | fonts | SIL Open Font License |
 
-The app takes inspiration from Desmos, GeoGebra and Wolfram Alpha. It is not connected to any of them.
+Weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0, free for non-commercial use), exchange rates from [Frankfurter](https://frankfurter.dev), and summaries from Wikipedia (CC BY-SA).
+
+The code here was written for this project. Desmos, GeoGebra and Wolfram Alpha are trademarks of their owners. The app takes inspiration from them, but is not connected to or endorsed by any of them, and uses none of their code, artwork or text.
 
 ## Licence
 
