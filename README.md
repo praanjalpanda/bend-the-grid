@@ -137,14 +137,22 @@ Under the grid settings, in 2D:
 - **Show where neighbouring lines meet** draws the focal curves: one dot for polar, a star shape for elliptic.
 - **Mark special points** finds each point where the lines have no single direction, with its index.
 - **Extra families of lines** adds diagonals, or up to 5 more directions.
+- **Mark where each line bends most and least**, and **Show the evolute of each line**.
+- More to colour by: how lopsided the lines are (aberrancy), which conic they follow (affine curvature), and the two Laplace invariants.
+
+In 3D, **Colour the grid by** paints three sheets that cut through the space: box size, angles, distortion, and the bend, spread and twist of each family. **Cut through at** moves the sheets, and takes a slider's name too.
 
 **About this grid** lists the numbers near the middle of the view, and what is true everywhere: 90° lines, same shapes, same areas, straight lines, Chebyshev, harmonic, slip-lines, separable. It checks many points, so treat it as strong evidence, not a proof. In 3D it shows the bend, spread, twist and uneven spread of each family.
 
-**Keep this true** locks right angles, shapes, areas or straight lines, and switches off every setting that would break it.
+It also lists facts about whole lines, for every line of an axis: what kind of curve it is, whether it closes, how far it turns in all, its sharpest and flattest spots, its bending energy, and in 3D its twist and writhe. Each fact says if it is the same for all of that axis's lines, or how it changes from one to the next.
 
-### Two grids in one
+**Keep this true** locks right angles, shapes, areas, straight lines, equal-sided cells, Chebyshev, harmonic, slip-lines, circular lines or cell corners on a circle. It switches off every setting that would break the lock.
 
-Under **Your rule**, pick a grid for one side of a line and another grid for the other side, then press **Join them**. The **{ }** button beside a rule writes your own rule in pieces.
+### Many grids in one
+
+Under **Your rule**, each row gives one part of the picture its own grid: where `x` or `y` is below or above a number, within a distance of the centre, or where your own rule holds, such as `x>0 and y>0`. **+ Add another grid** adds a row, up to 40, and every change shows at once. Where two rows cover the same place, the higher one wins.
+
+With **Keep shape**, the app writes the equation out for each part. The **{ }** button beside a rule writes your own rule in pieces.
 
 Also in the **Grid** panel:
 
@@ -178,6 +186,8 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Two angles | The address is two angles, seen from two points |
 | Tangent circles | Circles that all touch at the centre |
 | Hyperbolic, Hyperbolas, Rindler | Three grids made of hyperbolas |
+| Three, four, five and six foci | Ovals where the distances to all the points multiply to the same number |
+| Elliptic sine, Elliptic cosine | Jacobi's functions as grids |
 | Cassini ovals, Inverse Cassini, Inverse elliptic, Cardioid, Rose | Classic curves used as grid lines |
 | Maxwell | The field at the edge of two charged plates |
 | Logarithmic, Ln tan, Ln cosh | More grids from field theory |
@@ -187,7 +197,7 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Complex rule | Your own rule for `w`, such as `w = 6z/(6+z)` |
 | Your own rule | Your own formulas for X and Y |
 
-In 3D there are also prolate and oblate spheroidal, bispherical, toroidal, parabolic, tangent-sphere, cardioidal, ellipsoidal, confocal paraboloidal, conical and 6-sphere grids, and many of the flat ones pulled into tubes.
+In 3D there are also prolate and oblate spheroidal, bispherical, toroidal, parabolic, tangent-sphere, cardioidal, ellipsoidal, confocal paraboloidal, conical and 6-sphere grids, six kinds of cyclide grid (bi-cyclide, flat-ring, disc, cap, Dupin and the general confocal ones), and many of the flat ones pulled into tubes.
 
 The formula for each is in [`js/maths/systems.js`](js/maths/systems.js), and shows under **Your rule** when you pick it. These grids keep the numbers the books give them, so on some of them the centre isn't (0, 0). Sizes are picked to fit the view.
 
@@ -368,9 +378,11 @@ Everything is under **Share**, at the top.
 - **Older versions** goes back to how the graph was a few minutes ago.
 - **Undo** and **Redo** also work with `Ctrl+Z` and `Ctrl+Y`.
 
-**Colours.** Open a graph’s ⋯ menu and press + to pick any colour. The **Colours** tab of the grid panel does the same for the axes, the grid lines and the background.
+**Colours.** Press the coloured ring beside a graph to pick any colour. **Colours**, at the top, lists every graph, the axes, the grid lines and the background.
 
-**Notebook page**, under **View**, puts a wide list beside a smaller graph, for notes and working. You can also drag the edge of the list to make it wider.
+**Side columns.** Drag the edge of either column to resize it. Push it all the way, or click the edge, to hide it. Click or drag the edge again to bring it back.
+
+**Notebook page**, under **View**, puts a wide list beside a smaller graph, for notes and working.
 
 **Play as music**, under **View**, plays every curve at once. The height is the note (60 is middle C) and x is the time in seconds.
 

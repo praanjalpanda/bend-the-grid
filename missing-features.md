@@ -10,11 +10,12 @@ Updated 25 December 2026.
 - All 10 of the "build first" list.
 - All 6 wrong answers. Only `5e3` is still read as 5 × e × 3 in an equation. In tables and settings it means 5000.
 - Most of the small items in the other lists. **Help** in the app has every command, with a search box.
-- Log axes, and 46 more ready-made grids, 22 flat and 24 in 3D: the named coordinate systems from Maple, Wolfram, MathWorld and Wikipedia.
+- Log axes, and more than 60 other ready-made grids: the named coordinate systems from Maple, Wolfram, MathWorld and Wikipedia.
 - Two extras: draw a shape and get its equation, and Game of Life on the grid.
 
 - Everything that was on the "could run on GitHub" list, apart from the short list below.
 - Layers, boxes on the graph, a spreadsheet, shaded chances for 18 distributions, best fit for plain lists, moving points from the keyboard, a notebook page, Greek letters and more differential equations.
+- Any number of joined grids, cyclide grids, ovals with up to six foci, 3D heat maps, and side columns you can drag.
 - Finite groups, knots, lattices, theorems, some chemistry, weather, exchange rates and Wikipedia summaries.
 
 ## Still missing, and it could run on GitHub

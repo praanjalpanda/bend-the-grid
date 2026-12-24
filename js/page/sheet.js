@@ -31,5 +31,4 @@ function playGraph(){if(dim!==2)return say('Music works in 2D.');sound?.stop();c
 $('playg').onclick=()=>{if(!$('playline').hidden)return sound?.stop();playGraph()};
 
 // ---------- a wider or narrower list ----------
-const widen=w=>{const v=Math.round(Math.max(260,Math.min(innerWidth*.6,w)));document.body.style.setProperty('--left',v+'px');$('grow').setAttribute('aria-valuenow',v);local_.set(KEY+'-left',v)};{const w=local_.get(KEY+'-left');if(Number.isFinite(w))widen(w)}
-$('grow').addEventListener('pointerdown',e=>{e.preventDefault();$('grow').setPointerCapture(e.pointerId)});$('grow').addEventListener('pointermove',e=>{if($('grow').hasPointerCapture(e.pointerId))widen(e.clientX)});$('grow').addEventListener('keydown',e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(d){e.preventDefault();widen($('p1').offsetWidth+d)}});$('grow').addEventListener('dblclick',()=>widen(320));
+

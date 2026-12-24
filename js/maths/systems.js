@@ -7,6 +7,17 @@ const PI2=2*Math.PI,WIDE=[-Infinity,Infinity],AWAY=[0,Infinity],FULLTURN=[-Math.
 const acosh_=(p,q)=>{const s=`((sqrt((${p}+1)^2+(${q})^2)+sqrt((${p}-1)^2+(${q})^2))/2)`;return[`acosh(${s})`,`(2step(${q})-1)*acos(${p}/${s})`]}; // the complex cosh, backwards
 const cosh2=([x,y],n)=>n%2?[-x,-y+(n-1)*Math.PI]:[x,y+n*Math.PI],round_=([x,y],n)=>[x,y+n*PI2],turned=[[-1,-1]],R2='(x^2+y^2)',ANG='atan2(y,x)';
 const oval=`(1+e^x cos(y))`,oval_=`(e^x sin(y))`,OV=`sqrt(${oval}^2+${oval_}^2)`,OA=`(atan2(${oval_},${oval})/2)`;
+// Jacobi's elliptic functions with m = 1/2, of a complex number. KK is a quarter of the way round
+const KK=1.8540746773013719,jac=v=>['sn','cn','dn'].map(f=>`jacobi${f}(${v},0.5)`),[SX,CX,DX]=jac('x'),[SY,CY,DY]=jac('y'),LAM=`(1-${DX}^2${SY}^2)`,SN=[`${SX}${DY}/${LAM}`,`${CX}${DX}${SY}${CY}/${LAM}`],CN=[`${CX}${CY}/${LAM}`,`${SX}${DX}${SY}${DY}/${LAM}`]; // CN: the second part has its sign turned round
+function snBack(a,b){ // the z with sn(z) = a + ib, for a, b >= 0: Carlson's integral, by halving. Written out in plain numbers, because it runs for every spot on the screen
+  const s=a*a-b*b,q=2*a*b;let xr=1-s,xi=-q,yr=1-s/2,yi=-q/2,zr=1,zi=0;if(a>1&&!q)xi=yi=-1e-300;
+  for(let i=0;i<11;i++){let r=Math.hypot(xr,xi);const pr=Math.sqrt(Math.max(0,(r+xr)/2)),pi=(xi<0?-1:1)*Math.sqrt(Math.max(0,(r-xr)/2));r=Math.hypot(yr,yi);const qr=Math.sqrt(Math.max(0,(r+yr)/2)),qi=(yi<0?-1:1)*Math.sqrt(Math.max(0,(r-yr)/2));r=Math.hypot(zr,zi);const sr=Math.sqrt(Math.max(0,(r+zr)/2)),si=(zi<0?-1:1)*Math.sqrt(Math.max(0,(r-zr)/2));
+    const lr=pr*qr-pi*qi+qr*sr-qi*si+sr*pr-si*pi,li=pr*qi+pi*qr+qr*si+qi*sr+sr*pi+si*pr;xr=(xr+lr)/4;xi=(xi+li)/4;yr=(yr+lr)/4;yi=(yi+li)/4;zr=(zr+lr)/4;zi=(zi+li)/4}
+  const mr=(xr+yr+zr)/3,mi=(xi+yi+zi)/3,m=mr*mr+mi*mi,over=(p,u)=>[(p*mr+u*mi)/m,(u*mr-p*mi)/m],[Xr,Xi]=over(mr-xr,mi-xi),[Yr,Yi]=over(mr-yr,mi-yi),er=Xr*Yr-Xi*Yi-((Xr+Yr)**2-(Xi+Yi)**2),ei=Xr*Yi+Xi*Yr-2*(Xr+Yr)*(Xi+Yi),r=Math.sqrt(m),ur=Math.sqrt(Math.max(0,(r+mr)/2)),ui=(mi<0?-1:1)*Math.sqrt(Math.max(0,(r-mr)/2)),n=ur*ur+ui*ui,cr=1-er/10,ci=-ei/10,vr=(ur*cr+ui*ci)/n,vi=(ur*ci-ui*cr)/n;return[a*vr-b*vi,a*vi+b*vr]}
+function cnBack(a,b){ // the z with cn(z) = a - ib
+  if(a<0){const q=cnBack(-a,-b);return[2*KK-q[0],-q[1]]}const B=Math.abs(b),p=1-a*a+B*B,q=2*a*B,r=Math.hypot(p,q),z=snBack(Math.sqrt(Math.max(0,(r+p)/2)),Math.sqrt(Math.max(0,(r-p)/2)));return[z[0],b<0?-z[1]:z[1]]}
+const signed=(f,a,b)=>{const q=f(Math.abs(a),Math.abs(b));return[a<0?-q[0]:q[0],b<0?-q[1]:q[1]]};
+const manyFoci=n=>{const T=`(${n}atan2(y,x))`,R=`(sqrt(x^2+y^2)/2)^${n}`;return{to:[`2${OV}^(1/${n})cos(atan2(${oval_},${oval})/${n})`,`2${OV}^(1/${n})sin(atan2(${oval_},${oval})/${n})`],from:[`ln((${R}cos${T}-1)^2+(${R}sin${T})^2)/2`,`atan2(${R}sin${T},${R}cos${T}-1)`],turn:[0,PI2],also:round_,twins:Array.from({length:n-1},(_,i)=>({turn:(i+1)*PI2/n})),span:[WIDE,FULLTURN],focus:Array.from({length:n},(_,i)=>[2*Math.cos(i*PI2/n),2*Math.sin(i*PI2/n),0])}}; // z = 2(1 + e^w)^(1/n): along each oval, the distances to the n foci multiply to the same number
 function maxwell(X,Y){ // z + 1 + e^z = w has no short way back, so it takes Newton steps from a good first guess
   const q=[X-1,Y];let[a,b]=Math.abs(Y)<=Math.PI&&q[0]<1?q:[Math.log(Math.hypot(...q)),Math.atan2(q[1],q[0])];
   for(let i=0;i<60;i++){const E=Math.exp(a),c=E*Math.cos(b),s=E*Math.sin(b),f=a+c-q[0],g=b+s-q[1],p=1+c,m=p*p+s*s;if(!(m>1e-24))break;const da=(f*p+g*s)/m,db=(g*p-f*s)/m,k=Math.min(1,1/Math.hypot(da,db));a-=k*da;b-=k*db;if(Math.hypot(da,db)<1e-14)break}return[a,b]}
@@ -21,6 +32,9 @@ const SYSTEMS={
   Hyperbolic:{part:true,to:['y e^x','y e^(-x)'],from:['ln(x/y)/2','sign(x)sqrt(x y)'],rest:[0,1,0]},
   Hyperbolas:{to:[`sqrt(2sqrt${R2})cos(${ANG}/2)`,`sqrt(2sqrt${R2})sin(${ANG}/2)`],from:['(x^2-y^2)/2','x y'],twins:turned},
   'Cassini ovals':{to:[`2sqrt(${OV})cos${OA}`,`2sqrt(${OV})sin${OA}`],from:['ln((x^2/4-y^2/4-1)^2+(x y/2)^2)/2','atan2(x y/2,x^2/4-y^2/4-1)'],turn:[0,PI2],also:round_,twins:turned,span:[WIDE,FULLTURN],focus:[[-2,0,0],[2,0,0]]},
+  'Three foci':manyFoci(3),'Four foci':manyFoci(4),'Five foci':manyFoci(5),'Six foci':manyFoci(6),
+  'Elliptic sine':{to:SN.map(t=>`3${t}`),at:(X,Y)=>signed(snBack,X/3,Y/3),turn:[2*KK,2*KK],also:([x,y],n)=>n%2?[2*KK*Math.sign(n)-x,-y]:[x,y+n*KK],span:[[-KK,KK],[-KK,KK]]},
+  'Elliptic cosine':{to:[`3${CN[0]}`,`3${CN[1]}`],at:(X,Y)=>cnBack(X/3,Y/3),turn:[0,2*KK],also:([x,y],n)=>n===1?[-x,-y]:n===-1?[4*KK-x,-y]:Math.abs(n)===2?[2*KK-x,n*KK-y]:[2*KK+x,y+2*KK*Math.sign(n)],span:[[0,2*KK],[-KK,KK]],rest:[KK,0,0]},
   'Inverse Cassini':{to:[`3cos${OA}/sqrt(${OV})`,`3sin${OA}/sqrt(${OV})`],from:[`ln((9(x^2-y^2)/${R2}^2-1)^2+(18x y/${R2}^2)^2)/2`,`atan2(18x y/${R2}^2,9(x^2-y^2)/${R2}^2-1)`],turn:[0,PI2],also:round_,twins:turned,span:[WIDE,FULLTURN]},
   'Inverse elliptic':{to:['3cosh(x)cos(y)/(cosh(x)^2-sin(y)^2)','3sinh(x)sin(y)/(cosh(x)^2-sin(y)^2)'],from:acosh_(`(3x/${R2})`,`(3y/${R2})`),turn:[0,PI2],also:cosh2,span:[AWAY,FULLTURN],rest:[1,0,0]},
   Cardioid:{to:[`4(x^2-y^2)/${R2}^2`,`8x y/${R2}^2`],from:[`2cos(${ANG}/2)/sqrt(sqrt${R2})`,`2sin(${ANG}/2)/sqrt(sqrt${R2})`],also:([x,y],n)=>n===1?[-x,-y]:null,span:[AWAY,WIDE],rest:[1,1,0]},
@@ -47,6 +61,12 @@ Object.assign(SYSTEMS,{
   Stretched:{to:['x','y/5'],from:['x','5y']}});
 const ROUND='sqrt(x^2+y^2)',about=(p,q)=>[`${p}cos(z)`,`${p}sin(z)`,q],STEP3=[.5,Math.PI/6,Math.PI/6],four=[[1,-1,1],[1,1,-1],[1,-1,-1]],flip3=`(${ROUND}^2+z^2)`; // a flat system spun round the z-axis
 const long_=(r,h)=>[...acosh_(h,r),ANG],wide__=(r,h)=>{const s=`((sqrt((${r}+1)^2+(${h})^2)+sqrt((${r}-1)^2+(${h})^2))/2)`;return[`acosh(${s})`,`atan2(${r}/${s},${h}/sqrt(${s}^2-1))`,ANG]};
+function dupinBack(X,Y,Z){ // the nearest line across: the shortest way to the ellipse of centres
+  const a=3,c=.8,b=Math.sqrt(a*a-c*c),far=t=>Math.hypot(X-a*Math.cos(t),Y-b*Math.sin(t),Z)+c*Math.cos(t);let t=0,d=Infinity;for(let i=0;i<48;i++){const v=far(i*Math.PI/24);if(v<d){d=v;t=i*Math.PI/24}}
+  const slope=t=>{const p=X-a*Math.cos(t),q=Y-b*Math.sin(t);return(p*a*Math.sin(t)-q*b*Math.cos(t))/Math.hypot(p,q,Z)-c*Math.sin(t)};let lo=t-Math.PI/24,hi=t+Math.PI/24;for(let i=0;i<54;i++){const m=(lo+hi)/2;slope(m)<0?lo=m:hi=m}t=(lo+hi)/2;d=far(t);
+  const C=Math.cos(t),S=Math.sin(t),p=C*(a*d-c*X),q=b*S*d-Y*c*C,u=Math.abs(p)>Math.abs(q)?(d*c+b*b*C-a*X)/p:a*(b*S-Y)/q;return d>a+1e-9?[NaN,NaN,NaN]:[Math.atan2(S,C),Math.atan2(Z*(a-c*C*u)/(b*(c*C-d)),u),d]}
+function cyclideBack(X,Y,Z){ // each address is a root of one equation, and each root has its own stretch to itself
+  const[p,q,r]=[X/2,Y/2,Z/2].map(v=>v*v),m=p+q+r,F=t=>p/t+q/(t-1)+r/(t-2)+(m-1)**2/4/(t-3)-(m+1)**2/4/(t-4),find=(a,b)=>{for(let i=0;i<60;i++){const t=(a+b)/2;F(t)>0?a=t:b=t}return(a+b)/2};return[find(0,1),find(1,2),(m<1?-1:1)*Math.sqrt(Math.max(0,3-find(2,3)))]}
 const SYSTEMS3={
   'Prolate spheroidal':{to:about('2sinh(x)sin(y)','2cosh(x)cos(y)'),from:long_(`(${ROUND}/2)`,'(z/2)'),span:[AWAY,HALFTURN,FULLTURN],rest:[1,Math.PI/3,0],step:STEP3},
   'Oblate spheroidal':{to:about('2cosh(x)sin(y)','2sinh(x)cos(y)'),from:wide__(`(${ROUND}/2)`,'(z/2)'),span:[AWAY,HALFTURN,FULLTURN],rest:[1,Math.PI/3,0],step:STEP3},
@@ -60,8 +80,15 @@ const SYSTEMS3={
   Ellipsoidal:{to:['x y z/2','sqrt((x^2-1)(y^2-1)(1-z^2)/3)','sqrt((x^2-4)(4-y^2)(4-z^2)/3)/2'],span:[[2,Infinity],[1,2],[-1,1]],twins:four,rest:[2.5,1.5,.5],step:[.5,.25,.25]},
   'Confocal paraboloidal':{to:['2sqrt((x-1)(1-y)(1-z))','2sqrt(-x y z)','x+y+z-1'],span:[[1,Infinity],[-Infinity,0],[0,1]],twins:[[-1,1,1],[1,-1,1],[-1,-1,1]],rest:[2,-1,.5],step:[.5,.5,.25]},
   Conical:{to:['x y z/2','x sqrt((y^2-1)(1-z^2)/3)','x sqrt((4-y^2)(4-z^2)/3)/2'],span:[AWAY,[1,2],[-1,1]],twins:four,rest:[3,1.5,.5],step:[1,.25,.25]},
+  // Moon and Spencer's cyclide systems: the elliptic sine and cosine, spun round. K/6 is about 0.31
+  'Bi-cyclide':{to:about(`2${SN[1]}`,`2${SN[0]}`),way:(X,Y,Z)=>[...signed(snBack,Z/2,Math.hypot(X,Y)/2),Math.atan2(Y,X)],span:[[-KK,KK],[0,KK],FULLTURN],rest:[.6,.9,0],step:[.3,.3,Math.PI/6]},
+  'Flat-ring cyclide':{to:about(`2${SN[0]}`,`2${SN[1]}`),way:(X,Y,Z)=>[...signed(snBack,Math.hypot(X,Y)/2,Z/2),Math.atan2(Y,X)],span:[[0,KK],[-KK,KK],FULLTURN],rest:[.9,.6,0],step:[.3,.3,Math.PI/6]},
+  'Disc cyclide':{to:about(`2${CN[0]}`,`2${CN[1]}`),way:(X,Y,Z)=>[...cnBack(Math.hypot(X,Y)/2,Z/2),Math.atan2(Y,X)],span:[[0,KK],[-KK,KK],FULLTURN],rest:[.9,.6,0],step:[.3,.3,Math.PI/6]},
+  'Cap cyclide':{to:(()=>{const q=2**.25,D=`((${SN[0]})^2+(${SN[1]}+${q})^2)`;return about(`5(${SN[0]})/${D}`,`5((${SN[1]}+${q})/${D}-${.5/q})`)})(),way:(X,Y,Z)=>{const q=2**.25,r=Math.hypot(X,Y)/5,h=Z/5+.5/q,m=r*r+h*h;return[...signed(snBack,r/m,h/m-q),Math.atan2(Y,X)]},span:[[0,KK],[-KK,KK],FULLTURN],rest:[.9,.6,0],step:[.3,.3,Math.PI/6]},
+  'Dupin cyclides':{to:(()=>{const D='(3-0.8cos(x)cos(y))',b=Math.sqrt(9-.64);return[`(z(0.8-3cos(x)cos(y))+8.36cos(x))/${D}`,`${b}sin(x)(3-z cos(y))/${D}`,`${b}sin(y)(0.8cos(x)-z)/${D}`]})(),way:dupinBack,span:[FULLTURN,FULLTURN,[.8,3]],rest:[0,0,1.6],step:[Math.PI/6,Math.PI/6,.4]}, // parallel cyclides, the ring lines on them, and the straight lines across
+  'Confocal cyclides':{to:(()=>{const D='(sqrt((4-x)(4-y)(1+z^2)/24)-z sqrt((3-x)(3-y)/6))';return[`2sqrt(x y(3-z^2)/24)/${D}`,`2sqrt((1-x)(y-1)(2-z^2)/6)/${D}`,`2sqrt((2-x)(2-y)(1-z^2)/4)/${D}`]})(),way:cyclideBack,span:[[0,1],[1,2],[-1,1]],twins:[[-1,1,1],[1,-1,1],[1,1,-1],[-1,-1,1],[-1,1,-1],[1,-1,-1],[-1,-1,-1]],rest:[.5,1.5,-.25],step:[.25,.25,.25]}, // the general case: three families, none of them spun
   '6-sphere':{to:['x','y','z'].map(v=>`6${v}/(x^2+y^2+z^2)`),from:['x','y','z'].map(v=>`6${v}/(x^2+y^2+z^2)`),rest:[1,1,1]}};
 const typed=own=>own.map((t,i)=>toText(t||'').replace(/[\s*]/g,'')||'xyz'[i]).join(';'),systemOf=new Map(),readySystems=()=>{ // made on first use, once everything it needs has loaded
   for(const l of[SYSTEMS,SYSTEMS3])for(const[name,s]of Object.entries(l)){s.name=name;s.own=[0,1,2].map(i=>toTex(s.to[i]||''));s.flat=l===SYSTEMS;s.twins??=[];systemOf.set(typed(s.own),s)}};
-function named(g){if(!g.own||/^w=/.test(g.own[0]))return null;if(!systemOf.size)readySystems();return systemOf.get(typed(g.own))||null} // a rule typed the same way counts too
+function named(g){if(!g.own||/^(w=|join:)/.test(g.own[0]))return null;if(!systemOf.size)readySystems();return systemOf.get(typed(g.own))||null} // a rule typed the same way counts too
 const wayFrom=s=>s.way??=s.at?(...p)=>[...s.at(p[0],p[1]),p[2]??0]:s.from?(f=>(x,y,z=0)=>f.map(k=>k(x,y,z)))([0,1,2].map(i=>comp(ast(s.from[i]||'xyz'[i])))):null; // spot -> address, or null where it has to be searched for

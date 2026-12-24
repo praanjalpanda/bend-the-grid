@@ -21,6 +21,7 @@ function shape3(G,P,L,step,rg){ // surfaces and lines, rebuilt only when somethi
   for(const{r,o:o_}of list){const real_=P.addr&&r.keep&&(o_.kind==='eq'||o_.kind==='ineq'),o=real_?{...o_,parts:o_.parts.map(p=>onRings(P,p,G))}:o_,name=css(colour(r)),col=rgb(name),f=r.keep&&!real_?P:id,both=f===P?[P,...P.twins||(P.other?[P.other]:[])]:[f];let any=false;al=opt.clear?Math.min(r.al,.45):r.al;
     if(o.at){geo.marks.push([f(...o.at),nm(+o.value.toFixed(2))+(o.unit||''),name,true]);continue}
     if(o.kind==='table'){for(const s of o.sets){if(r.join)ribbon(flatPaths([s],f,12)[0]||[],2.5,col);for(const q of s)geo.marks.push([f(...q),'',name,false])}continue}
+    if(o.kind==='heat'){const paint_=o.parts[0].paint;if(f===P)for(const f of both)heatSheets(f,rg,L,surf,q=>paint_(...q),P.rest);else heatSheets(id,real,L,surf,q=>paint_(...q),[0,0,0]);empty(r,false);continue}
     for(const p of o.parts){
       if(o.kind==='point'){if(p.ok()){geo.marks.push([(f===P?spotOn(P,r):f)(...p.fn.map(k=>k())),labelOf(r,o.name),name,undefined,markStyle(r)]);any=true}}
       else if(o.kind==='path'){for(const l of flatPaths(p.paths,f,24)){ribbon(l,r.width+1,col);any=true}if(p.fill){const l=p.paths[0].slice(0,-1),c=l.reduce((s,q)=>vadd(s,q,1/l.length),[0,0,0]),M=10,pts=[],t=[];for(let i=0;i<l.length;i++){const a=l[i],b=l[(i+1)%l.length];for(let u=0;u<=M;u++)for(let v=0;v<=M;v++){const e=a.map((q,j)=>q+(b[j]-q)*v/M);pts.push(f(...c.map((q,j)=>q+(e[j]-q)*u/M)));if(u<M&&v<M){const k=pts.length-1;t.push(k,k+1,k+M+2,k,k+M+2,k+M+1)}}}surf(pts,t,col)}}
@@ -41,6 +42,7 @@ function shape3(G,P,L,step,rg){ // surfaces and lines, rebuilt only when somethi
     for(let j=0;j<3;j++)line(j,P.rest,3.2)}
   else if(opt.grid){for(const[a,b]of[[0,1],[1,2],[2,0]])for(let n=-4*m;n<=4*m;n++){if(!n&&!P.rest.some(Boolean))continue;const s=n*step;for(const[j,k]of[[a,b],[b,a]])if(s>=rg[k][0]&&s<=rg[k][1]){const q=[...P.rest];q[k]=s;line(j,q,1.3)}}
     for(let j=0;j<3;j++)line(j,P.rest,3.2)}
+  const see3=SEE3[opt.see];if(see3){al=.8;for(const f of[P,...P.twins||(P.other?[P.other]:[])])heatSheets(f,rg,L,surf,gridPaint(f,see3),P.rest);al=1}
   geo.solid={vert,tri};gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,geo.s.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vert),gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(tri),gl.DYNAMIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,geo.l.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ln),gl.DYNAMIC_DRAW);geo.nl=ln.length/11}
 const steps3=(sys,step)=>[0,1,2].map(j=>sys?.step?.[j]??((sys?.span?.[j]||[Infinity])[0]===-Math.PI?Math.PI/6:step)); // angles go in twelfths of a turn

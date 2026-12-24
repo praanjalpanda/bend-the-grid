@@ -209,7 +209,12 @@ Pinch (+) or bulge (−)|Pellizco (+) o bulto (−)|Pincement (+) ou bosse (−)
 Squeeze along the diagonal|Compresión en diagonal|Compression en diagonale|Entlang der Diagonale stauchen|विकर्ण पर दबाव
 Length of those waves|Longitud de esas ondas|Longueur de ces ondes|Länge dieser Wellen|इन तरंगों की लंबाई
 Roughness|Aspereza|Rugosité|Rauheit|खुरदरापन
-Two grids in one|Dos cuadrículas en una|Deux grilles en une|Zwei Gitter in einem|एक में दो ग्रिड
+Many grids in one|Varias cuadrículas en una|Plusieurs grilles en une|Viele Gitter in einem|एक में कई ग्रिड
++ Add another grid|+ Añadir otra cuadrícula|+ Ajouter une grille|+ Weiteres Gitter|+ एक और ग्रिड जोड़ें
+Your graphs|Tus gráficas|Vos graphiques|Deine Graphen|आपके ग्राफ़
+Axes, grid lines and background|Ejes, líneas y fondo|Axes, lignes et fond|Achsen, Linien und Hintergrund|अक्ष, रेखाएँ और पृष्ठभूमि
+Show the evolute of each line|Mostrar la evoluta de cada línea|Montrer la développée de chaque ligne|Evolute jeder Linie zeigen|हर रेखा का इवोल्यूट दिखाएँ
+Cyclides|Cíclidas|Cyclides|Zykliden|साइक्लाइड
 Join them|Unirlas|Les joindre|Verbinden|जोड़ें
 Background|Fondo|Arrière-plan|Hintergrund|पृष्ठभूमि
 Name of x-axis|Nombre del eje x|Nom de l’axe x|Name der x-Achse|x-अक्ष का नाम

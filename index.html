@@ -39,6 +39,7 @@ SOFTWARE.
 <span class="gap"></span>
 <button popovertarget="exs">Examples</button><div popover id="exs"><h2>Examples</h2><p class="note" style="margin-bottom:10px">Picking one replaces your equations. Undo brings them back.</p><div id="ex"></div></div>
 <button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
+<button popovertarget="cols" id="colb"><i class="hue_"></i>Colours</button><div popover id="cols"><h2>Colours</h2><p class="note" style="margin-bottom:8px">Click anything to change its colour.</p><h3>Your graphs</h3><div id="colg" class="tints"></div><h3>Axes, grid lines and background</h3><div id="tintc" class="tints"></div></div>
 <button popovertarget="shares">Share</button><div popover id="shares"><h2>Save and share</h2><div id="share">
 <div class="bar"><button id="link">Copy link</button><button id="codeb">Copy code</button><button id="pic" hidden>Save picture</button></div>
 <div class="bar"><button id="print">Print</button><button id="bigpic">Large picture</button><button id="embed">Embed code</button></div>
@@ -57,7 +58,7 @@ SOFTWARE.
 <div popover id="pieces" aria-labelledby="piecet"><h2 id="piecet"></h2><p class="note">Leave an end empty for “goes on forever”. Press ≤ or &lt; to switch whether the end counts.</p><div id="piecel"></div><button id="piecea">+ Add a piece</button><div class="pieceb"><label>Everywhere else<input type="text" id="pieceo" placeholder="nothing"></label><label>Letter<select id="piecev"><option>x</option><option>y</option><option>t</option></select></label></div><p id="piecesaid" class="bad" role="status"></p><p class="note">You can also type it: y = x^2 if x < 0 else 2x, or {x in [0, 3): x^2}.</p></div>
 <div popover id="picker" aria-labelledby="pickt"><h2 id="pickt"></h2><div id="pickq" role="slider" tabindex="0" aria-label="How strong and how bright" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pickd"></i></div>
 <input type="range" id="pickh" min="0" max="359" aria-label="Hue"><div class="pickl"><i id="picks"></i><input type="text" id="pickx" aria-label="Colour code" maxlength="40" spellcheck="false" autocomplete="off"><button id="pickc">Copy</button><select id="pickf" aria-label="Kind of code"><option value="hex">Hex</option><option value="rgb">RGB</option><option value="hsl">HSL</option></select></div>
-<div id="pickw" class="sw" aria-label="Your colours"></div><div id="pickm" class="sw"></div><div class="bar"><button id="pickr">Random palette</button><button id="picke" class="dark">Export colours</button></div><p id="picksaid" class="note" role="status"></p></div>
+<div id="pickb" class="sw" aria-label="Usual colours"></div><div id="pickw" class="sw" aria-label="Your colours"></div><div id="pickm" class="sw"></div><div class="bar"><button id="pickr">Random palette</button><button id="picke" class="dark">Export colours</button></div><p id="picksaid" class="note" role="status"></p></div>
 <div id="exambar" hidden><span id="examtime"></span><button id="examend">End exam mode</button></div><p id="spoken" class="sr" aria-live="polite"></p>
 <div role="tablist" aria-label="Panels" class="tabs" id="ptabs"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Equations</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Grid</button></div>
 <aside id="p1" aria-label="Equations">
@@ -69,7 +70,8 @@ SOFTWARE.
 <main><canvas id="gl" hidden></canvas><canvas id="cv" role="img" aria-label="Graph of your equation on the current grid"></canvas>
 <p id="msg" role="status"></p><p id="flash" role="alert" hidden></p><p id="wait" role="status" hidden>Drawing…</p><div id="tip" hidden></div>
 <div id="ball" hidden></div><div id="playline" hidden></div><div id="boxes" hidden></div>
-<div id="grow" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the list" aria-valuemin="260" aria-valuemax="1200" title="Drag to make the list wider"></div>
+<div id="grow" class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Edge of the equations. Arrow keys resize it, Enter hides or shows it" aria-valuemin="230" aria-valuemax="1200" title="Drag to resize. Push it all the way, or click, to hide"><i></i></div>
+<div id="grow2" class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Edge of the grid settings. Arrow keys resize it, Enter hides or shows it" aria-valuemin="230" aria-valuemax="1200" title="Drag to resize. Push it all the way, or click, to hide"><i></i></div>
 <div id="tools"><label><span>Tool</span><select id="tool" aria-label="Drawing tool"></select></label></div>
 <div id="cams" hidden><button data-cam="front">Front</button><button data-cam="side">Side</button><button data-cam="top">Top</button><button data-cam="corner">Corner</button><button id="spin" aria-pressed="false">Spin</button></div>
 <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zoomr">Reset view</button><button id="fs" hidden aria-label="Full screen" title="Full screen">⛶</button></div></main>
@@ -80,10 +82,10 @@ SOFTWARE.
 <div role="tabpanel" id="q1" aria-labelledby="g1"><div id="pre"></div></div>
 <div role="tabpanel" id="q2" aria-labelledby="g2" hidden><p class="note" id="help"></p><div id="sl"></div></div>
 <div role="tabpanel" id="q3" aria-labelledby="g3" hidden><div id="rule"></div></div>
-<div role="tabpanel" id="q4" aria-labelledby="g4" hidden><p class="note">Click one to change it. For a graph, open its ⋯ menu.</p><div id="tints"></div></div>
+<div role="tabpanel" id="q4" aria-labelledby="g4" hidden><p class="note">Click one to change it. For a graph, press the coloured ring beside it.</p><div id="tints" class="tints"></div></div>
 <div id="gridopts"><label class="ck"><input type="checkbox" data-o="right">Keep lines at 90°</label><p class="note" id="square" role="status" hidden></p>
 <label class="ck"><input type="checkbox" id="o5" data-o="orig">Show the plain grid behind</label><label class="ck" id="handl"><input type="checkbox" data-o="hand">Show handles to drag the grid</label></div>
-<label class="mline">Keep this true<select id="hold"></select></label><div class="flatonly"><label class="mline">Colour the grid by<select id="see" data-o="see"></select></label><p id="seesaid" class="note" role="status" hidden></p><label class="mline">Extra families of lines<input type="number" data-o="fam" min="0" max="5" value="0"></label><label class="ck"><input type="checkbox" data-o="tis">Show how small circles stretch</label><label class="ck"><input type="checkbox" data-o="foc">Show where neighbouring lines meet</label><label class="ck"><input type="checkbox" data-o="idx">Mark special points, with their index</label></div>
+<label class="mline">Keep this true<select id="hold"></select></label><div id="seeing"><label class="mline">Colour the grid by<select id="see" data-o="see"></select></label><p id="seesaid" class="note" role="status" hidden></p><div id="cuts" hidden><span>Cut through at</span><label>x <input type="text" data-o="kx" placeholder="auto" maxlength="30"></label><label>y <input type="text" data-o="ky" placeholder="auto" maxlength="30"></label><label>z <input type="text" data-o="kz" placeholder="auto" maxlength="30"></label></div></div><div class="flatonly"><label class="mline">Extra families of lines<input type="number" data-o="fam" min="0" max="5" value="0"></label><label class="ck"><input type="checkbox" data-o="tis">Show how small circles stretch</label><label class="ck"><input type="checkbox" data-o="foc">Show where neighbouring lines meet</label><label class="ck"><input type="checkbox" data-o="idx">Mark special points, with their index</label><label class="ck"><input type="checkbox" data-o="vtx">Mark where each line bends most (dot) and least (square)</label><label class="ck"><input type="checkbox" data-o="evo">Show the evolute of each line</label></div>
 <details id="about"><summary>About this grid</summary><div id="facts"></div></details>
 <details id="out" open><summary>This grid’s formula</summary><div id="res"></div><p id="ghost" hidden>No bent line reaches the grey part, so it shows the plain grid.</p></details>
 </aside>
@@ -114,7 +116,9 @@ SOFTWARE.
 <script src="js/maths/grid.js"></script>
 <script src="js/maths/grid-extra.js"></script>
 <script src="js/maths/measure.js"></script>
+<script src="js/maths/line-facts.js"></script>
 <script src="js/maths/hold.js"></script>
+<script src="js/maths/patches.js"></script>
 <script src="js/maths/rewrite.js"></script>
 <script src="js/maths/curves.js"></script>
 <script src="js/maths/graph-of.js"></script>

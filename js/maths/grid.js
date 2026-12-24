@@ -18,7 +18,7 @@ const arc=(k,p)=>k?[Math.sin(k*p)/k,(1-Math.cos(k*p))/k]:[p,0];
 const same_=g=>Math.hypot(g.ar-g.br,g.ai-g.bi)<1e-7; // α and β count as equal before rounding could spoil the general formula
 const warpStore=new Map();let ruleFns={},ruleKey=''; // the functions you defined, for rules that use them
 function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers and written equations use the same source. ok >= 0 marks first addresses
-  const key=JSON.stringify([...WHOLE.map(k=>g[k]),g.own,DEG,g.own&&ruleKey]);if(warpStore.has(key))return warpStore.get(key);const W=[],push=(X,Y,ok,meet=[])=>W.push({f:[ast(X),ast(Y),['v','z']],ok:ast(ok),meet});
+  if(joinOf(g))return[];  const key=JSON.stringify([...WHOLE.map(k=>g[k]),g.own,DEG,g.own&&ruleKey]);if(warpStore.has(key))return warpStore.get(key);const W=[],push=(X,Y,ok,meet=[])=>W.push({f:[ast(X),ast(Y),['v','z']],ok:ast(ok),meet});
   const q=n=>lit(Math.abs(n)),far=n=>1/Math.abs(n);
   if(g.fe){const k=q(g.fe),a=far(g.fe);g.fe>0?push(`sin(${k}x)cosh(${k}y)/${k}`,`cos(${k}x)sinh(${k}y)/${k}`,`pi/2-abs(${k}x)`,[[a,0,0],[-a,0,0]].map(p=>[p,'focus'])):push(`sinh(${k}x)cos(${k}y)/${k}`,`cosh(${k}x)sin(${k}y)/${k}`,`pi/2-abs(${k}y)`,[[0,a,0],[0,-a,0]].map(p=>[p,'focus']))}
   if(g.fp){const c=lit(-g.fp/2);push(`x+${c}/2*(x^2-y^2)`,`y+${c}x*y`,`1+${c}x`,[[[1/g.fp,0,0],'focus']])}
@@ -33,12 +33,14 @@ function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers a
   else if(g.own)W.push({f:g.own.map((t,i)=>{const a=tree(tokens(toText(t||'xyz'[i])),ruleFns);if([...letters(a)].some(v=>['t','u','v','r','θ'].includes(v)))throw Error('Use x, y and z in the grid rule.');return a}),ok:N(1),meet:[]});
   if(warpStore.size>300)warpStore.clear();warpStore.set(key,W);return W}
 function place(g,env={}){g=resolveGrid(g);return more(place0(withoutMore(g),env),g)}
-function place0(g,env){const b=bare(g),B=place_(b,env),I=inverse(b,env);if(B.twins?.length===1&&I){const gap=(p,X,Y)=>Math.hypot(p[0]-X,p[1]-Y);I.front=(X,Y)=>{const a=I.at(X,Y);return!(gap(B.other(...a),X,Y)<gap(B(...a),X,Y)-1e-9)}}if(B.other&&!B.front&&I?.front){B.front=I.front;B.two=I.two}if(!g.mid){B.inv=I;B.rest=B.system?.rest||[0,0,0];return B}const P=slide(B,g,env);if(B.system)P.rest=B.system.rest||[0,0,0];P.inv=I&&slideBack(I,g,env,P.rest);return P}
+function place0(g,env){if(joinOf(g))return patches(g,env);const b=bare(g),B=place_(b,env),I=inverse(b,env);if(B.twins?.length===1&&I){const gap=(p,X,Y)=>Math.hypot(p[0]-X,p[1]-Y);I.front=(X,Y)=>{const a=I.at(X,Y);return!(gap(B.other(...a),X,Y)<gap(B(...a),X,Y)-1e-9)}}if(B.other&&!B.front&&I?.front){B.front=I.front;B.two=I.two}if(!g.mid){B.inv=I;B.rest=B.system?.rest||[0,0,0];return allSpots(B)}const P=slide(B,g,env);if(B.system)P.rest=B.system.rest||[0,0,0];P.inv=I&&slideBack(I,g,env,P.rest);return allSpots(P)}
+function allSpots(P){ // three or more spots to an address: number them, and find which one a place is
+  if(!(P.twins?.length>1&&P.inv&&P.system?.flat))return P;const l=[P,...P.twins],n=l.length,whirl=P.system.twins[0].turn;P.slots=l;P.slotAt=(X,Y)=>{const a=P.inv.at(X,Y);if(whirl){const p=P(...a),k=Math.round((Math.atan2(Y,X)-Math.atan2(p[1],p[0]))/whirl);return isFinite(k)?((k%n)+n)%n:0}let best=0,d=Infinity;l.forEach((f,i)=>{const p=f(...a),w=Math.hypot(p[0]-X,p[1]-Y);if(w<d-1e-9){d=w;best=i}});return best};P.inv.slotAt=P.slotAt;P.whole=(X,Y)=>l[P.slotAt(X,Y)];return P}
 function place_(g,env){ // the axes first, then the whole-grid bends
   const W=warps(g),A=rings(g)||axes(g);A.axes=A;if(!W.length)return A;const fs=W.map(w=>({f:w.f.map(a=>comp(a,env)),ok:comp(w.ok,env)}));
   const on=(q,from)=>{let good=true;for(let i=from;i<fs.length;i++){const w=fs[i];if(w.ok(q[0],q[1],q[2])<-1e-9)good=false;q=w.f.map(f=>f(q[0],q[1],q[2]))}return[q,good]};
   const sys=named(g),within=sys?.span&&(p=>sys.span.every(([a,b],i)=>p[i]>=a-1e-9&&p[i]<=b+1e-9)),P=(x,y,z=0)=>{const p=A(x,y,z),[q,good]=on(p,0);return[q[0],q[1],q[2],p[3],p[4]&&good&&(!within||within(p))]};
-  if(sys){P.system=sys;if(!sys.flat&&Object.keys(PLAIN).every(k=>g[k]===undefined||g[k]===PLAIN[k]))P.back=wayFrom(sys);if(sys.twins.length){P.twins=sys.twins.map(s=>(x,y,z=0)=>{const p=P(x,y,z);return p.map((v,i)=>i<3?v*(s[i]??1):v)});P.other=P.twins[0]}}else if(A.other)P.other=(x,y,z=0)=>{const p=A.other(x,y,z),[q,good]=on(p,0);return[q[0],q[1],q[2],p[3],p[4]&&good]}; // the mirror images have the same address
+  if(sys){P.system=sys;if(!sys.flat&&Object.keys(PLAIN).every(k=>g[k]===undefined||g[k]===PLAIN[k]))P.back=wayFrom(sys);if(sys.twins.length){P.twins=sys.twins.map(s=>s.turn?((c,k)=>(x,y,z=0)=>{const p=P(x,y,z);return[p[0]*c-p[1]*k,p[0]*k+p[1]*c,p[2],p[3],p[4]]})(Math.cos(s.turn),Math.sin(s.turn)):(x,y,z=0)=>{const p=P(x,y,z);return p.map((v,i)=>i<3?v*(s[i]??1):v)});P.other=P.twins[0]}}else if(A.other)P.other=(x,y,z=0)=>{const p=A.other(x,y,z),[q,good]=on(p,0);return[q[0],q[1],q[2],p[3],p[4]&&good]}; // the mirror images have the same address
   P.axes=A;P.det=A.det;P.meet=[...A.meet.map(([a,p,t])=>[a,on(p,0)[0],t]),...W.flatMap((w,i)=>w.meet.map(([p,t])=>['',on(p,i+1)[0],t]))].filter(m=>m[1].every(isFinite));return P}
 function axes(g){const F=frame(g),{xk,yk,zk,xm,xn,ym,yn,zm,zn}=g,bent=(xk||yk||zk)&&!'xyz'.split('').some(a=>g[a+'c']||g[a+'t']),E=-1e-9;
   // First build the y-z sheet, then carry it along x. Returns [X,Y,Z,side,ok]: side changes where the grid passes through infinity, ok = this is the point's first address.
@@ -96,7 +98,7 @@ function ringLines(P,px,S,W,H,view,step_,{small=true,deep=3}={}){ // both famili
     if(small)for(let l=1;l<=deep;l++)run(step/2**l,l===1?11:24,2+l,true)}
   return out}
 function ranges(g,M){g=resolveGrid(g);return moreSteps(g)?moreLimits(g,ranges0(withoutMore(g),M*4)).map(([a,b])=>[Math.max(a,-M),Math.min(b,M)]):ranges0(g,M)}
-function ranges0(g,M){if(g.mid){const{A}=middle(g),m=M+Math.max(...A.map(Math.abs));return ranges0(bare(g),m).map((l,j)=>[Math.max(-M,l[0]-A[j]),Math.min(M,l[1]-A[j])])}return ranges_(g,M)}
+function ranges0(g,M){if(joinOf(g))return[0,1,2].map(()=>[-M,M]);if(g.mid){const{A}=middle(g),m=M+Math.max(...A.map(Math.abs));return ranges0(bare(g),m).map((l,j)=>[Math.max(-M,l[0]-A[j]),Math.min(M,l[1]-A[j])])}return ranges_(g,M)}
 function ranges_(g,M){ // how far each axis runs before it repeats an address
   const sys=named(g);if(sys)return(sys.span||[]).concat([WIDE,WIDE,WIDE]).slice(0,3).map(([a,b])=>[Math.max(a,Math.min(-M,b)),Math.min(b,Math.max(M,a))]);
   const Q=rings(g);if(Q)return[...Q.lim,[-Infinity,Infinity]].map(([a,b])=>[Math.max(-M,a),Math.min(M,b)]);

@@ -1,6 +1,6 @@
 # Grid properties: what is in the app
 
-Checked against your catalogue on 25 December 2026. Every slider was moved through the real page, in 2D and 3D, and the picture changed each time. Two settings only show in some cases: the direction of an axis that points straight up does nothing, and a few sliders stay grey until the setting they depend on is used.
+Checked against the catalogue on 25 December 2026. Every slider is moved through the real page, in 2D and 3D, and the picture has to change. Two settings only show in some cases: the direction of an axis that points straight up does nothing, and a few sliders stay grey until the setting they depend on is used.
 
 | From the catalogue | In the app |
 |---|---|
@@ -14,16 +14,27 @@ Checked against your catalogue on 25 December 2026. Every slider was moved throu
 | Special conformal inversion | Turn inside out, along x, y or z |
 | Perspective | Horizon, three directions |
 | Confocal gaps | Gap between foci, two pairs |
+| Cyclidic systems | Six cyclide grids in 3D |
+| Ovals with 3 or more foci | Three, four, five and six foci |
 | Focal curves, caustics | Show where neighbouring lines meet |
+| Evolutes, vertices | Show the evolute of each line, Mark where each line bends most and least |
 | Jacobian, angle, Tissot, dilatation, aspect, convergence | Colour the grid by, Show how small circles stretch |
+| Aberrancy, affine curvature, Laplace invariants | Colour the grid by |
+| Heat maps in 3D | Colour the grid by, in 3D, on three sheets you can move |
+| Total curvature, turning, closure, length, bending energy, writhe | About this grid, for every line of each axis |
 | Third family, multigrids | Extra families of lines |
 | Locks: orthogonal, conformal, equal-area, straight | Keep this true |
-| Chebyshev, rhombic, harmonic, Hencky–Prandtl, separable | About this grid says when they hold |
+| Locks: Chebyshev, harmonic, slip-line, rhombic, circular | Keep this true |
+| Separable, Egorov, planar and circular cells | About this grid says when they hold |
+
+## A fact about a curve is a property of an axis
+
+Work out a fact, such as "how far does this line turn in all?", for every line of one axis. Then it belongs to the axis: it is the same for all its lines, it grows or shrinks steadily, or it goes up and down. That is how the app shows them.
 
 ## Left out, and why
 
-- **Locks for Chebyshev, harmonic, Hencky–Prandtl, Egorov, circular and planar cells.** Only the first three have a check here. No small set of sliders keeps them true, except the plain grid.
-- **Facts about one curve:** vertices, total curvature, evolutes, affine and projective curvature. They describe a line, not a grid.
-- **Laplace invariants, Killing tensors, Blaschke curvature, holonomy, writhe.** They would be numbers with nothing to see on the graph.
-- **Cyclidic systems and ovals with 3 or more foci.** Not built.
-- **Heat maps in 3D.** The 3D numbers are in About this grid, at one address.
+- **Locks for separable, Egorov and planar cells.** The settings that keep them can't be combined freely, so a lock would have to switch off nearly everything.
+- **Projective curvature.** It needs so many slopes of slopes that rounding swamps the answer.
+- **Blaschke curvature.** The app's third family is always the diagonals, and for diagonals it is always 0.
+- **Holonomy.** On a flat sheet it says the same as the index of a special point.
+- **Killing tensors.** They say if a grid is separable, which the app already checks directly.
