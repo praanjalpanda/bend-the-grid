@@ -79,6 +79,7 @@ SOFTWARE.
 <label class="ck"><input type="checkbox" id="o5" data-o="orig">Show the plain grid behind</label><label class="ck" id="handl"><input type="checkbox" data-o="hand">Show handles to drag the grid</label></div>
 <details id="out" open><summary>This grid’s formula</summary><div id="res"></div><p id="ghost" hidden>No bent line reaches the grey part, so it shows the plain grid.</p></details>
 </aside>
+<script>addEventListener('error',e=>{const f=e.target?.tagName==='SCRIPT'&&e.target.getAttribute('src');if(!f||!f.startsWith('js/')||document.getElementById('lost'))return;const p=document.createElement('p');p.id='lost';p.setAttribute('role','alert');p.textContent='Part of the page didn’t load ('+f+'). Reload it. If that doesn’t help, an ad blocker may be stopping it, so allow this site there.';document.body.prepend(p)},true)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.js"></script>
 
@@ -98,7 +99,7 @@ SOFTWARE.
 <script src="js/maths/geometry.js"></script>
 <script src="js/maths/sequences.js"></script>
 <script src="js/maths/units.js"></script>
-<script src="js/maths/analyse.js"></script>
+<script src="js/maths/line-reader.js"></script>
 <script src="js/maths/systems.js"></script>
 <script src="js/maths/grid.js"></script>
 <script src="js/maths/hold.js"></script>

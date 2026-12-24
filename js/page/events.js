@@ -8,7 +8,7 @@ let land=()=>{}; // ends a grid move at once, so a switch holds the grid you cho
 function go(to){stopShow();setMorph(1);cancelAnimationFrame(anim);g={...g,own:to.own??null};const a={...g},t0=performance.now(),T=matchMedia('(prefers-reduced-motion:reduce)').matches?0:800;ownBoxes.forEach((b,i)=>b.write(g.own?.[i]??''));const none=o=>!o.own&&Object.keys(PLAIN).every(k=>(o[k]??PLAIN[k])===PLAIN[k]),from=none(a),end=none(to);
   const f=t=>{const p=T?Math.min(1,Math.max(0,(t-t0)/T)):1,q=p*p*(3-2*p);for(const k in PLAIN)g[k]=p<1?a[k]+(to[k]-a[k])*q:to[k];slideIn=p<1?from?q*q:end?(1-q)**2:1:1;anim=p<1?requestAnimationFrame(f):0;update()};land=()=>{cancelAnimationFrame(anim);f(Infinity)};f(performance.now())}
 $('sl').addEventListener('input',e=>{const s=SL.find(s=>s.id===e.target.id);if(!s)return;cancelAnimationFrame(anim);anim=0;slideIn=1;const v=+e.target.value;setTo(s,/inv|rad/.test(s.t)?tidyInv(v):v);setMorph(1);update()});
-$('sl').addEventListener('change',e=>{const s=SL.find(s=>s.id+'n'===e.target.id);if(!s)return;cancelAnimationFrame(anim);anim=0;slideIn=1;const v=KIND[s.t][4](e.target.value.trim().replace('−','-').replace('°',''));if(Number.isFinite(v))setTo(s,v+0);setMorph(1);e.target.value=KIND[s.t][3](g[s.id]);update()});
+$('sl').addEventListener('change',e=>{const s=SL.find(s=>s.id+'n'===e.target.id);if(!s)return;cancelAnimationFrame(anim);anim=0;slideIn=1;const v=KIND[s.t][4](e.target.value.trim().replace('−','-').replace('°',''));if(Number.isFinite(v))setTo(s,v+0);setMorph(1);if(['inv','rad'].includes(s.t)&&Math.abs(+e.target.value)<.1&&+e.target.value)say('0.1 is the smallest this can go, so I used that.');e.target.value=KIND[s.t][3](g[s.id]);update()});
 for(const[i,d]of[['d2',2],['d3',3]])$(i).addEventListener('input',()=>{cancelAnimationFrame(anim);anim=0;slideIn=1;playing.clear();dim=d;build()});
 $('sl').addEventListener('click',e=>{const a=e.target.dataset.reset;if(!a)return;setMorph(1);for(const k in PLAIN)if(k[0]===a&&k!=='sa'&&k!=='sb')g[k]=PLAIN[k];update()});$('plainb').onclick=()=>go(PLAIN);
 for(const b of document.querySelectorAll('[role=tab]'))b.onclick=()=>openTab(b.id);
@@ -58,5 +58,5 @@ const mo=new MutationObserver(()=>{sketches();later()});mo.observe(document.docu
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{sketches();later()});document.fonts?.ready.then(later);
 addEventListener('hashchange',()=>{if(/^#[gsd]-/.test(location.hash))receive(location.hash)});
 
-const hot=window.claude?.hot,start=d=>{const linked=/^#[gsd]-/.test(location.hash)&&!d?.g,old=local_.get(KEY);if(linked&&old)keepAs('Before opening a link or code',old);try{load(d?.g?d:old)}catch{}active=rows[dim][0].id;drawSaved();build();buttons();if(linked)receive(location.hash,true)};
+const hot=window.claude?.hot,start=d=>{const linked=/^#[gsd]-/.test(location.hash)&&!d?.g,old=mine_()||local_.get(KEY);if(linked&&old)keepAs('Before opening a link or code',old);try{load(d?.g?d:old)}catch{}active=rows[dim][0].id;drawSaved();build();buttons();if(linked)receive(location.hash,true)};
 hot?.snapshot?.(state);hot?.ready?hot.ready(start):start(hot?.data)

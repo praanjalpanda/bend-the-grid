@@ -17,7 +17,7 @@ function geometry(cmd,a,d3,env,fns){
     case'circle':if(n[1]!==undefined&&C){if(!d3)throw Error('In 2D use circle(A, 2).');const l=vlen(C);if(!l)throw Error('That direction has no length.');const e=C.map(v=>v/l);let u=cross(e,Math.abs(e[2])<.9?[0,0,1]:[1,0,0]);u=u.map(v=>v/vlen(u));const w=cross(e,u);return{kind:'curve',f:[0,1,2].map(i=>plus(N(A[i]),plus(times(N(n[1]*u[i]),f1('cos',['v','t'])),times(N(n[1]*w[i]),f1('sin',['v','t']))))),slot:{t:0},range:[[0,2*Math.PI]]}}
       if(p.length===3){flat2();const s=vadd(C,A,-1),D=2*(d[0]*s[1]-d[1]*s[0]);if(Math.abs(D)<1e-12)throw Error('Those points are on one line.');const b2=d[0]**2+d[1]**2,c2=s[0]**2+s[1]**2,o=[(s[1]*b2-d[1]*c2)/D,(d[0]*c2-s[0]*b2)/D,0];return ball(vadd(A,o),vlen(o))}
       if(d3)throw Error('Use sphere(A, 2) in 3D.');return ball(A,B?vlen(d):n[1]);
-    case'sphere':if(!d3)throw Error('sphere works in 3D. Use circle here.');return ball(A,B?vlen(d):n[1]);
+    case'sphere':if(!d3)throw Error('sphere works in 3D. Use circle here.');{const r=B?vlen(d):n[1];return{...ball(A,r),value:4/3*Math.PI*Math.abs(r)**3,what:'volume'}}
     case'plane':{if(!d3)throw Error('plane works in 3D.');const q=cross(d,vadd(C,A,-1));if(vlen(q)<1e-12)throw Error('Those points are on one line.');return eq(`${lit(q[0])}x+${lit(q[1])}y+${lit(q[2])}z`,lit(dot(q,A)))}
     case'polygon':return paths([[...p,p[0]]],true);
     case'regular':{flat2();const k=Math.round(n[2]);if(!(k>2&&k<200))throw Error('Use 3 to 199 sides.');const q=[A,B];let s=d;for(let i=2;i<k;i++){const c=Math.cos(2*Math.PI/k),w=Math.sin(2*Math.PI/k);s=[s[0]*c-s[1]*w,s[0]*w+s[1]*c,0];q.push(vadd(q.at(-1),s))}return paths([[...q,A]],true)}
@@ -54,7 +54,7 @@ function geometry(cmd,a,d3,env,fns){
     case'pyramid':{if(!d3)throw Error('pyramid works in 3D.');const b=p.slice(0,-1),T=p.at(-1),q=cross(vadd(b[1],b[0],-1),vadd(b[2],b[0],-1)),h=Math.abs(dot(q,vadd(T,b[0],-1)))/vlen(q);return solid([face(b),...b.map((v,i)=>face([v,b[(i+1)%b.length],T]))],around(b)*h/3)}
     case'prism':{if(!d3)throw Error('prism works in 3D.');const b=p.filter(Boolean),h=n.at(-1),q=cross(vadd(b[1],b[0],-1),vadd(b[2],b[0],-1)),e=q.map(v=>v/vlen(q)*h),t=b.map(v=>vadd(v,e));return solid([face(b),face(t),...b.map((v,i)=>face([v,b[(i+1)%b.length],t[(i+1)%b.length],t[i]]))],around(b)*Math.abs(h))}
     case'torus':{if(!d3)throw Error('torus works in 3D.');const[R,r]=[n[1],n[2]];return solid([(s,t)=>{const u=2*Math.PI*s,v=2*Math.PI*t;return[A[0]+(R+r*Math.cos(v))*Math.cos(u),A[1]+(R+r*Math.cos(v))*Math.sin(u),A[2]+r*Math.sin(v)]}],2*Math.PI**2*R*r*r)}
-    case'ellipsoid':{if(!d3)throw Error('ellipsoid works in 3D.');return{...eq(`(x-${lit(A[0])})^2/${lit(n[1]**2)}+(y-${lit(A[1])})^2/${lit(n[2]**2)}+(z-${lit(A[2])})^2/${lit(n[3]**2)}`,'1')}}
+    case'ellipsoid':{if(!d3)throw Error('ellipsoid works in 3D.');return{...eq(`(x-${lit(A[0])})^2/${lit(n[1]**2)}+(y-${lit(A[1])})^2/${lit(n[2]**2)}+(z-${lit(A[2])})^2/${lit(n[3]**2)}`,'1'),value:4/3*Math.PI*Math.abs(n[1]*n[2]*n[3]),what:'volume'}}
     case'distance':return val(vlen(d),mid([A,B]));case'slope':flat2();return val(d[1]/d[0],mid([A,B]));
     case'angle':{const u=vadd(A,B,-1),w=vadd(C,B,-1),t=Math.acos(Math.max(-1,Math.min(1,dot(u,w)/vlen(u)/vlen(w))));return DEG?val(deg(t),B,'°'):{...val(near_(t)===t?t:t,B),degrees:near_(deg(t))}}
     case'area':return val(around(p),mid(p));

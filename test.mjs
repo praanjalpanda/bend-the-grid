@@ -300,6 +300,7 @@ console.log(n+' named systems checked');
 when('explore',()=>{
 const{explore,EXPLORE,THEOREMS,KNOTS,braidFacts,pat,WALL}=E,all=(t,d3)=>{const o=explore(t,d3);if(!o)throw Error('nothing for '+t);if(o.error)throw Error(t+': '+o.error);return[...(o.answer.said||[]),...(o.answer.lines||[])].join(' | ')},ask=(...l)=>{const o=analyse(l.map(toTex)).lines[0];if(o.error||o.need?.length)throw Error(l[0]+': '+(o.error||o.need));return[...(o.answer?.lines||[]),...(o.answer?.said||[])].join(' | ')||o.said||String(o.value)};
 for(const[n,[eg]]of Object.entries(EXPLORE))all(eg.replace(/ /g,''));for(const k in WALL)all(`wallpaper(${k})`);
+for(const t of['knot(trefoil)','penrose(4)','tiling(4.8.8)','wallpaper(p4g)','net(cube)','circuit(a and b)','hasse(60)','group(D4)','lattice(hexagonal)'])assert(analyse([toTex(t)]).lines[0].parts[0].paths?.length,t+' keeps its picture');
 // groups: orders, subgroups, normal subgroups and classes from the standard tables
 for(const[g,n,sub,norm,cls]of[['S4',24,30,4,5],['A4',12,10,3,4],['D4',8,10,6,5],['Q8',8,6,6,5],['F21',21,10,3,5],['Dic3',12,8,5,6],['V4',4,5,5,4],['D6',12,16,7,6],['Z2xZ4',8,8,8,8],['Z12',12,6,6,12]]){const t=all(`group(${g})`);assert(t.includes(`Order ${n} |`)&&t.includes(`${sub} subgroups, ${norm} of them normal`)&&t.includes(`${cls} conjugacy classes`),`${g}: ${t}`)}
 assert.match(all('group(A5)'),/Simple/);assert.match(all('group(S5)'),/Not solvable: 120 → 60/);assert.match(all('groupsoforder(64)'),/267 groups/);assert.match(all('groupsoforder(16)'),/14 groups.*Z16.*9 more/);

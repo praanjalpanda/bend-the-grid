@@ -32,7 +32,7 @@ function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers a
   else if(g.own&&/^w=/.test(g.own[0])){const[p,q]=complex(tree(tokens(toText(g.own[0].slice(2)||'z'))),[['v','x'],['v','y']]);W.push({f:[p,q,['v','z']],ok:N(1),meet:[]})}
   else if(g.own)W.push({f:g.own.map((t,i)=>{const a=tree(tokens(toText(t||'xyz'[i])));if([...letters(a)].some(v=>['t','u','v','r','θ'].includes(v)))throw Error('Use x, y and z in the grid rule.');return a}),ok:N(1),meet:[]});
   if(warpStore.size>300)warpStore.clear();warpStore.set(key,W);return W}
-function place(g,env={}){const b=bare(g),B=place_(b,env),I=inverse(b,env);if(B.other&&!B.front&&I?.front){B.front=I.front;B.two=I.two}if(!g.mid){B.inv=I;B.rest=B.system?.rest||[0,0,0];return B}const P=slide(B,g,env);if(B.system)P.rest=B.system.rest||[0,0,0];P.inv=I&&slideBack(I,g,env,P.rest);return P}
+function place(g,env={}){const b=bare(g),B=place_(b,env),I=inverse(b,env);if(B.twins?.length===1&&I){const gap=(p,X,Y)=>Math.hypot(p[0]-X,p[1]-Y);I.front=(X,Y)=>{const a=I.at(X,Y);return!(gap(B.other(...a),X,Y)<gap(B(...a),X,Y)-1e-9)}}if(B.other&&!B.front&&I?.front){B.front=I.front;B.two=I.two}if(!g.mid){B.inv=I;B.rest=B.system?.rest||[0,0,0];return B}const P=slide(B,g,env);if(B.system)P.rest=B.system.rest||[0,0,0];P.inv=I&&slideBack(I,g,env,P.rest);return P}
 function place_(g,env){ // the axes first, then the whole-grid bends
   const W=warps(g),A=rings(g)||axes(g);A.axes=A;if(!W.length)return A;const fs=W.map(w=>({f:w.f.map(a=>comp(a,env)),ok:comp(w.ok,env)}));
   const on=(q,from)=>{let good=true;for(let i=from;i<fs.length;i++){const w=fs[i];if(w.ok(q[0],q[1],q[2])<-1e-9)good=false;q=w.f.map(f=>f(q[0],q[1],q[2]))}return[q,good]};
@@ -135,7 +135,7 @@ function slide(B,g,env){ // a whole grid, moved so its centre is at (0, 0)
   if(B.addr)Object.assign(P,slideRings(B,m,rest));else if(B.front){P.front=(X,Y)=>B.front(X+C[0],Y+C[1]);P.two=B.two}if(B.other)P.other=(x,y,z=0)=>{const p=B.other(x+A[0],y+A[1],z+A[2]);return[p[0]-C[0],p[1]-C[1],p[2]-C[2],p[3],p[4]]};
   P.system=B.system;P.twins=B.twins;P.rest=rest;P.det=B.det;P.axes=B.axes;P.meet=B.meet.map(([a,p,t])=>[a,p.map((v,i)=>(v??0)-C[i]),t]);return P}
 function slideBack(I,g,env,rest){const m=middle(g,env),{C,A}=m,off=a=>a&&[a[0]-A[0],a[1]-A[1]];
-  return{...I,at:(X,Y)=>off(I.at(X+C[0],Y+C[1])),same:I.same&&((X,Y,n)=>off(I.same(X+C[0],Y+C[1],n))),front:I.front&&((X,Y)=>I.front(X+C[0],Y+C[1])),box:([a,b,c,d])=>I.box([a+C[0],b+C[0],c+C[1],d+C[1]]).map((l,j)=>l.map(v=>v-A[j])),off:A,lines:I.lines&&slideRings(I.lines,m,rest)}}
+  return{...I,at:(X,Y)=>off(I.at(X+C[0],Y+C[1])),same:I.same&&((X,Y,n)=>{const a=I.same(X+C[0],Y+C[1],n);return a&&[...off(a),a[2]]}),front:I.front&&((X,Y)=>I.front(X+C[0],Y+C[1])),box:([a,b,c,d])=>I.box([a+C[0],b+C[0],c+C[1],d+C[1]]).map((l,j)=>l.map(v=>v-A[j])),off:A,lines:I.lines&&slideRings(I.lines,m,rest)}}
 
 // ---------- every visible spot's address ----------
 function square(g){ // "lines at 90°": when one axis bends, the other axis's lines meet at the centre of its rings, so every address has one place
@@ -157,13 +157,13 @@ function undo_(g){ // each whole-grid bend backwards, with the other addresses t
 function inverse(g,env={}){ // real point -> address, in one step. Not for typed rules, or a bent axis with a meeting point of its own
   let own=null;const sys=named(g);if(sys){const f=sys.flat&&wayFrom(sys);if(!f)return null;own={at:(x,y)=>{const a=f(x,y).slice(0,2);return sys.edge&&!sys.span.every(([p,q],i)=>a[i]>=p-sys.edge&&a[i]<=q+sys.edge)?[NaN,NaN]:a},same:sys.also||(()=>null),per:sys.turn||[0,0]}}else if(g.own){if(!/^w=/.test(g.own[0]))return null;const w=warps(g).at(-1);try{const f=w.f.slice(0,2).map(a=>comp(a,env));own=turnBack((x,y)=>f.map(k=>k(x,y,0)))}catch{}if(!own)return null}
   const B=rings(g,true);if(!B)return null;const W=undo_(g);if(own)W.push(own);const last=W.at(-1),base=(q,z)=>B.addr(q[0],q[1],z),down=(q,i)=>{for(;i>=0;i--)q=W[i].at(q[0],q[1]);return base(q)};
-  const at=(X,Y)=>down([X,Y],W.length-1),ray=W.length?-1:B.fam.findIndex(f=>f.type==='ray'),s=ray<0?0:g['xy'[ray]+'s'],T=ray<0?0:B.fam[ray].lim[1]*2;
-  const same=last?(X,Y,n)=>{const q=last.same(last.at(X,Y),n);return q&&down(q,W.length-2)}:ray<0?null:(X,Y,n)=>{const q=at(X,Y);q[ray]=unspace(s,space(s,q[ray])+n*T);return q};
+  const pair=rings(g)?.other,at=(X,Y)=>down([X,Y],W.length-1),ray=W.length?-1:B.fam.findIndex(f=>f.type==='ray'),s=ray<0?0:g['xy'[ray]+'s'],T=ray<0?0:B.fam[ray].lim[1]*2;
+  const side=p=>pair&&!B.front(p[0],p[1]),same=last?(X,Y,n)=>{let q=last.same(last.at(X,Y),n);if(!q)return q;for(let i=W.length-2;i>=0;i--)q=W[i].at(q[0],q[1]);return[...base(q),side(q)]}:ray<0?null:(X,Y,n)=>{const q=at(X,Y);q[ray]=unspace(s,space(s,q[ray])+n*T);return q};
   const plain=!g.xk&&!g.yk&&!g.xm&&!g.ym&&!g.xs&&!g.ys&&g.xd===90&&g.yd===0,per=W.length===1&&plain?last.per:!W.length&&ray>=0&&!s?[0,1].map(j=>j===ray?T:0):[0,0];
   const box=([x0,x1,y0,y1])=>{const o=[[Infinity,-Infinity],[Infinity,-Infinity]],put=(v,j)=>{if(isFinite(v)){o[j][0]=Math.min(o[j][0],v);o[j][1]=Math.max(o[j][1],v)}};
     for(let i=0;i<=30;i++)for(let k=0;k<=30;k++)at(x0+(x1-x0)*i/30,y0+(y1-y0)*k/30).forEach(put);
     if(!W.length)B.fam.forEach((f,j)=>{const c=f.c||f.M;if(c&&c[0]>=x0&&c[0]<=x1&&c[1]>=y0&&c[1]<=y1)B.lim[j].forEach(v=>put(v,j))});per.forEach((T,j)=>{if(T&&o[j][1]-o[j][0]>.8*T)o[j]=[-T/2,T/2]});return o.map(([a,b])=>a<=b?[a,b]:[0,0])};
-  const pair=rings(g)?.other,front=pair&&((X,Y)=>{let q=[X,Y];for(let i=W.length-1;i>=0;i--)q=W[i].at(q[0],q[1]);return B.front(q[0],q[1])}); // front: is this spot on the origin's side, or the mirrored one?
+  const front=pair&&((X,Y)=>{let q=[X,Y];for(let i=W.length-1;i>=0;i--)q=W[i].at(q[0],q[1]);return B.front(q[0],q[1])}); // front: is this spot on the origin's side, or the mirrored one?
   return{at,same,box,per,front,two:pair&&B.two,lines:W.length?null:B,system:plain?sys:null}}
 function evenStep(T,step){return T/(12*2**Math.max(0,Math.round(Math.log2(T/12/step))))} // lines on a closed direction meet up evenly all the way round
 function gridSteps(I,box,step){return box.map(([a,b],j)=>I.per[j]?evenStep(I.per[j],Math.min(step,(b-a)/6||step)):b-a>0&&((b-a)/step<3||a*b>0&&(b-a)/step>60)?nice((b-a)/10):step)}

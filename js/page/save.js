@@ -3,7 +3,8 @@ const KEY='bend-the-grid';let past=[],at=-1,wait=0;
 const state=()=>({v:5,dim,rows,g,views,opt}),work=()=>JSON.stringify([dim,rows,g,opt]);
 const buttons=()=>{$('undo').disabled=at<1;$('redo').disabled=at>=past.length-1};
 const local_={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
-const keepStep=()=>{clearTimeout(wait);wait=0;const s=work();if(s!==past[at]){past=past.slice(0,at+1).slice(-99);past.push(s);at=past.length-1;buttons();keepVersion()}local_.set(KEY,state())};
+const keepStep=()=>{clearTimeout(wait);wait=0;const s=work();if(s!==past[at]){past=past.slice(0,at+1).slice(-99);past.push(s);at=past.length-1;buttons();keepVersion()}local_.set(KEY,state());try{sessionStorage.setItem(KEY,JSON.stringify(state()))}catch{}}; // each tab also keeps its own copy, so two tabs don't swap graphs on a reload
+const mine_=()=>{try{return JSON.parse(sessionStorage.getItem(KEY))}catch{return null}};
 function remember(){clearTimeout(wait);wait=setTimeout(keepStep,400)}
 function step_(d){if(wait)keepStep();if(past[at+d]===undefined)return;cancelAnimationFrame(anim);anim=0;slideIn=1;playing.clear();at+=d;[dim,rows,g,opt]=JSON.parse(past[at]);build();buttons()}
 function clean(d){ // graphs also arrive by link or code from other people, so take only the parts we know, in the shape we expect
