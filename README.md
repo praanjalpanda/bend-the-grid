@@ -86,7 +86,7 @@ x² + y² = 1
 
 You can switch as many times as you like, on different grids, and the steps stack up. Untick **Retain** to go back to what you typed.
 
-Retain works in 2D for equations, shaded areas, curves and points. Some held equations are too long to write out. The graph is still exact when that happens.
+Retain works in 2D and 3D, for equations, shaded areas, curves, points and surfaces. It also works on rules you type yourself, unless the rule folds the grid over itself. Some held equations have no short formula. The graph is still right when that happens.
 
 ## Bending the grid
 
@@ -190,7 +190,10 @@ The full list, with a search box and examples you can click, is in the app under
 | `derivative(x sin(x))`, `antiderivative(x sin(x))` | slopes and integrals |
 | `int(x^2,x,0,3)`, `sum(1/n^2,n,1,∞)` | an integral with limits, an endless sum |
 | `limit(sin(x)/x, x, 0)` | a limit |
-| `laplace(sin(t))`, `taylor(sin(x),0,5)` | a transform, a series |
+| `dsolve(y'=y, y(0)=1)`, `dsolve(y''+y=0)` | a differential equation, solved as a formula |
+| `laplace(sin(t))`, `invlaplace(1/(s^2+1))` | Laplace transforms, both ways |
+| `taylor(sin(x),0,5)`, `fourier(x, 5)` | a series |
+| `gradient(x^2 y)`, `divergence(x^2, x y)`, `curl(-y, x)` | vector calculus |
 
 Many solutions, derivatives and simple integrals have a **Show steps** button.
 
@@ -200,19 +203,30 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 - **Distributions:** normal, t, chi-squared, F, binomial, Poisson
 - **Tables:** type or paste data, then fit a line, parabola, cubic, exponential, logarithm, power or wave
 - **Lists:** `[1...10]`, `[n^2 for n=[1...5]]`, sorting, running totals, filters
-- **Matrices:** determinant, inverse, multiply, row reduce, eigenvalues
+- **Matrices:** determinant, inverse, multiply, row reduce, eigenvalues, eigenvectors, characteristic polynomial, and `dot` and `cross` for points
 - **Complex numbers:** `(1+2i)(3-i)`, `e^(i pi)`
-- **Whole numbers:** prime factors, divisors, prime checks
+- **Whole numbers:** prime factors, divisors, prime checks, and every digit of answers like `50!` and `2^100`
+- **Units:** `5 km to miles`, `100 f to c`, `100 km/h to mph`
+
+### Keypad
+
+**Keypad**, at the bottom of the panel, has the signs that are hard to type: integrals, sums, limits, slopes, roots, powers, Greek letters and the common functions.
 
 ### In words
 
-The box under the equations takes plain English, such as `roots of x^2-4` or `area under x^2 from 0 to 3`.
+The box under the equations takes plain English, such as `roots of x^2-4` or `area under x^2 from 0 to 3`. One word on its own, such as `int` or `limit`, adds an example you can change.
 
 ## Drawing tools
 
 The menu at the bottom of the graph has points, segments, lines, arrows, circles, polygons, arcs, midpoints, perpendiculars, tangents, ellipses, hyperbolas, parabolas, reflections, rotations, angles, areas, a pen and more. **Where two curves meet** marks the crossings of two curves you click.
 
 You can drag points, and anything built from them follows. Everything drawn can keep its equation or its shape, like anything typed.
+
+**Points and paths.** `reflect((1,2), x+1)` reflects a point in a line. `locus(P, a, 0, 2pi)` draws the path of a point P as the slider `a` changes. A point's ⋯ menu can also leave a trail behind it.
+
+**Pictures.** **Add image** puts a picture on the graph, and it can bend with the grid.
+
+**Colours.** The ⋯ menu takes any colour, including `rgb(255, 0, 0)` and `hsv(120a, 1, 1)`, which can follow a slider.
 
 ## 3D
 
@@ -267,19 +281,20 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-You need an internet connection the first time, for the libraries. You also need a recent browser, with WebGL 2 for the 3D view.
+You need an internet connection the first time, for the libraries. You also need a recent browser: Chrome or Edge 123, Firefox 120, Safari 17.5, or newer. The 3D view needs WebGL 2.
 
 ## Known limits
 
 - With both axes bent, or with **Keep lines at 90°** off, most addresses belong to two spots. The repeated half is drawn fainter.
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
-- Retain can't hold a shape on a grid that has no way back, such as most typed rules.
+- Retain can't hold a shape on a typed rule that folds the grid over itself.
+- `dsolve` handles first-order equations that are separable or straight in y, and second-order ones with fixed numbers in front. Anything else gets a clear no, and `ode(...)` can still draw it.
 - Dragging the grid with handles works in 2D only.
 - Because the centre stays at (0, 0), an axis turns into rings as soon as it bends at all. The slide from flat to bent shows only in the **How far to bend it** animation.
 - On a few grids, such as log-polar and spiral, no address lands on the centre, so the address (0, 0) sits beside it.
 - Some rewritten equations are too long to show in full.
 - `solve` looks for answers from −50 to 50 unless the equation is a polynomial. Add limits to look further: `solve(sin(x)=x/90, x, -200, 200)`.
-- It has been tested in Chromium browsers. Safari, Firefox and real phones have not been tested yet.
+- It has been tested in Chromium browsers. Safari, Firefox and real phones have not been tried yet, only checked against what they support.
 
 ## Libraries
 
