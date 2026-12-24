@@ -28,7 +28,7 @@ function suggest(r){const box=ui.get(r.id)?.li.querySelector('.hints');if(!box)r
 function fillIn(r,d){const u=ui.get(r.id);for(let i=0;i<+d.had;i++)u.key('k:Backspace');u.key('t:'+d.fill+'(');ui.get(r.id).li.querySelector('.hints').innerHTML=''}
 
 // ---------- how the page looks, printing, pictures, other files ----------
-function applyLook(){document.documentElement.toggleAttribute('data-contrast',opt.sharp);$('cams').hidden=dim===2;applyExam();$('wy').hidden=dim===3}
+function applyLook(){document.documentElement.toggleAttribute('data-contrast',opt.sharp);$('cams').hidden=dim===2;applyTints();applyExam();$('wy').hidden=dim===3}
 function camera(k){const v=views[3];({front:()=>{v.yaw=0;v.tip=0},side:()=>{v.yaw=-Math.PI/2;v.tip=0},top:()=>{v.yaw=0;v.tip=1.57},corner:()=>{v.yaw=HOME[3].yaw;v.tip=HOME[3].tip}})[k]?.();later();remember()}
 let spinning=0;const spin=()=>{if(dim!==3||!spinning)return;views[3].yaw-=.008;later();spinning=requestAnimationFrame(spin)};
 function toggleSpin(){if(spinning){cancelAnimationFrame(spinning);spinning=0}else spinning=requestAnimationFrame(spin);$('spin').setAttribute('aria-pressed',!!spinning);$('spin').textContent=spinning?'Stop':'Spin'}

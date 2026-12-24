@@ -315,6 +315,8 @@ Everything is under **Share**, at the top.
 - **Older versions** goes back to how the graph was a few minutes ago.
 - **Undo** and **Redo** also work with `Ctrl+Z` and `Ctrl+Y`.
 
+**Colours.** Open a graph’s ⋯ menu and press + to pick any colour. The **Colours** tab of the grid panel does the same for the axes, the grid lines and the background.
+
 **Practice questions** are under **Examples**. **View** has exam mode, a replay of how the graph was built, and buttons in Spanish, French, German or Hindi.
 
 **Privacy.** Your graphs stay in your browser. There is no server behind the app and no tracking code in it. If you ask about the weather, an exchange rate or “what is …” something it can’t answer itself, that question alone goes to Open-Meteo, Frankfurter or Wikipedia. Nothing is sent before you ask. The page does load its libraries and fonts from public hosts (cdnjs, jsDelivr and Google Fonts), and GitHub hosts the page itself, so those services see ordinary web requests.

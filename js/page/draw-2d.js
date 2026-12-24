@@ -1,6 +1,6 @@
 // ---------- 2D ----------
 const spotOn=(P,r)=>r.far&&P.other?P.other:P,isFar=(q,real,keep)=>{const P=place(now(),A.env);if(!keep||!P.other)return false;const p=P(...q);return!(Math.hypot(p[0]-real[0],p[1]-real[1])<=1e-3*(1+Math.hypot(...real)))}; // an address can fit two mirrored spots, so a point remembers if it is the far one
-const onRings=(P,p,G)=>{const key=p.key+JSON.stringify(G);return{...p,key,raw:p,F:(x,y,z)=>p.F(...P.addr(x,y,z))}}; // 3D: draw an equation by asking every real spot for its address
+const onRings=(P,p,G)=>{const key=p.key+JSON.stringify(G);return{...p,key,raw:p,F:(x,y,z)=>p.F(...P.addr(x,y,z),p.sided&&!!P.front&&!P.front(x,y))}}; // 3D: draw an equation by asking every real spot for its address
 const onGrid=(I,p,G,many)=>{const key=p.key+JSON.stringify(G),at=I.at,sided_=!!I.front&&!!p.via?.length&&p.via.at(-1)[0]==='p';return p.paint?{...p,key,paint:(x,y)=>p.paint(...at(x,y))}:{...p,key,raw:p,sided:sided_,F:(x,y)=>{const a=at(x,y);return p.F(a[0],a[1],0,sided_&&!I.front(x,y))},alts:many?[...(I.same?[-3,-2,-1,1,2,3].map(n=>(x,y)=>{const a=I.same(x,y,n);return a?p.F(a[0],a[1],0,sided_&&(a[2]??!I.front(x,y))):NaN}):[]),...(p.alts||[]).filter(f=>!(sided_&&f.far)).map(f=>(x,y)=>f(...at(x,y)))]:null}}; // the same in 2D. alts: the other addresses each spot has, one turn on and so on
 const edges=()=>{const v=views[2],h=W?W/Math.min(W,H)*v.w/2:v.w/2;return[v.x-h,v.x+h].map(k=>+k.toPrecision(3))};
 let facts_=0,settled=true,dots=[],calm=0,fast=false,traced=new Map();const ink=document.createElement('canvas');
@@ -29,7 +29,7 @@ function draw2(){
     if(o.kind==='path'&&o.parts[0].fill){ctx.fillStyle=css(colour(r));ctx.globalAlpha=(r.type==='cells'?.6:.2)*r.al;for(const l of flatPaths(o.parts[0].paths,f,bent?fine(o.parts[0].paths):1)){ctx.beginPath();trace(l.map(px));ctx.fill()}ctx.globalAlpha=1}}
   const line=(runs,col,w,al)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.globalAlpha=al;ctx.beginPath();for(const l of runs)trace(l.map(px));ctx.stroke();ctx.globalAlpha=1};
   if(opt.orig&&!flat_)for(let h=-m;h<=m;h++){const v=h*step;line([[[v,-far],[v,far]],[[-far,v],[far,v]]],css('--soft'),1,h?.18:.5)}
-  const cx=css('--x'),cy=css('--y');
+  const cx=css('--lx'),cy=css('--ly'),axis_=[css('--y'),css('--x')];
   const whole_=!!I||bends&&covers(P,G,rg),wide_=[G.xk,G.yk].map(k=>k?2/Math.abs(k):0),fade=Math.max(0,Math.min(1,2.4-Math.max(...wide_)/Math.min(hw,hh)/2)); // the far side of a loop fades away once the loop is much bigger than the view
   const real_=I?I.lines?ringLines(I.lines,px,S,W,H,view4,steps,{small:opt.small,deep:fast?2:4}):fieldLines(I,back,W,H,steps,{small:opt.small,fast}):gridLines(P,px,lineBox,step,M,{small:opt.small,deep:fast?2:4,view:[0,0,W,H],fold:!!G.own,own:!!G.own,loops,far_side:fade>0,extra:whole_||!fade?[0,0]:[wide_[1],wide_[0]],near:box}),glow=flat_?1:1.35;
   if(opt.grid){const real=real_;let bare=false;
@@ -41,7 +41,7 @@ function draw2(){
       c.globalCompositeOperation='source-over';ctx.drawImage(ink,0,0,W,H);const t=document.createElement('canvas');t.width=24;t.height=16;const q=t.getContext('2d');q.drawImage(ink,0,0,24,16);bare=q.getImageData(0,0,24,16).data.some((v,i)=>i%4===3&&v>8)}
     $('ghost').hidden=!bare;
     for(const[rank,al]of[[6,.16],[5,.18],[4,.2],[3,.2],[2,.45],[1,.65]])for(const j of[0,1]){ctx.strokeStyle=j?cx:cy;ctx.lineWidth=1;ctx.globalAlpha=Math.min(1,al*glow);ctx.beginPath();for(const l of real)if(l.rank===rank&&l.j===j&&!l.axis&&!l.back)trace(l.pts);ctx.stroke();ctx.globalAlpha=al*(I?.45:.5*fade);ctx.beginPath();for(const l of real)if(l.rank===rank&&l.j===j&&!l.axis&&l.back)trace(l.pts);ctx.stroke()}
-    ctx.lineWidth=2.2;for(const j of[0,1])for(const back of[false,true]){ctx.globalAlpha=back&&I?.4:1;ctx.strokeStyle=j?cx:cy;ctx.beginPath();for(const l of real)if(l.axis&&l.j===j&&!!l.back===back)trace(l.pts);ctx.stroke()}ctx.globalAlpha=1}else $('ghost').hidden=true;
+    ctx.lineWidth=2.2;for(const j of[0,1])for(const back of[false,true]){ctx.globalAlpha=back&&I?.4:1;ctx.strokeStyle=axis_[j];ctx.beginPath();for(const l of real)if(l.axis&&l.j===j&&!!l.back===back)trace(l.pts);ctx.stroke()}ctx.globalAlpha=1}else $('ghost').hidden=true;
   const stroke=(L,w,al,dash=[])=>{w*=thick;ctx.lineWidth=w;ctx.setLineDash(dash.map(d=>d*w/3));for(const far of[false,true]){ctx.globalAlpha=al*(far?.35:1);ctx.beginPath();for(const l of L)if(!!l.far===far)trace(l);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1};
   const halves=l=>{if(!P.two||!l.length)return[l];const o=[];let run=[],was;for(const p of l){const f=!P.front(...back(p));run.push(p);if(was!==undefined&&f!==was){run.far=was;o.push(run);run=[p]}was=f}run.far=was;o.push(run);return o}; // the repeated half of a shape is drawn fainter
   const chains=(p,box,n)=>memo('c'+n+p.key+box,()=>chain(contour(p.F,...box,n)));
