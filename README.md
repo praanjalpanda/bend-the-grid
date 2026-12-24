@@ -73,12 +73,12 @@ The angle starts from straight up and grows clockwise.
 
 ## Retain: hold what you see
 
-Normally, switching between the two locks goes back to the equation you typed. Tick **Retain when I switch**, and the picture stays exactly where it is instead.
+When you switch between the two locks, the picture stays exactly where it is. That is what **Retain when I switch** does, and it is on from the start. Untick it, and switching goes back to the equation you typed instead.
 
 - **Keep equation → Keep shape** holds the bent *shape*. Change to another grid to read that shape's equation there.
 - **Keep shape → Keep equation** holds the rewritten *equation*. Change to another grid to see the shape it makes there.
 
-**Example.** Type `y=1` and choose the **Polar** grid. It is a ring of radius 1. Tick **Retain**, switch to **Keep shape**, then go back to the **Plain** grid. The ring stays, and its ordinary equation appears:
+**Example.** Type `y=1` and choose the **Polar** grid. It is a ring of radius 1. Switch to **Keep shape**, then go back to the **Plain** grid. The ring stays, and its ordinary equation appears:
 
 ```
 x² + y² = 1
