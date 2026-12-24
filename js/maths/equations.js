@@ -20,7 +20,8 @@ function comp(a,env={},slot={x:0,y:1,z:2}){ // syntax tree -> fast function of u
   if(['list','range','for','lf','at','cmp'].includes(a[0]))throw Error('A list can only make several curves.');
   if(a[0]==='stat'||a[0]==='co')throw Error(`${a[1]} can't be used here.`);
   const u=c(a[1]),v=c(a[2]);
-  if(a[0]==='^'&&![...letters(a[2])].some(k=>k in slot||env[k]?.cell)){const e=v(),q=oddRoot(e);if(q)return(p,s,r)=>{const b=u(p,s,r);return b<0?q*(-b)**e:b**e}}
+  if(a[0]==='^'&&![...letters(a[2])].some(k=>k in slot||env[k]?.cell)){const e=v(),q=oddRoot(e);if(q)return(p,s,r)=>{const b=u(p,s,r);return b<0?q*(-b)**e:b**e};if(e===2)return(p,q,r)=>{const b=u(p,q,r);return b*b};if(e===-1)return(p,q,r)=>1/u(p,q,r)} // squares and divisions turn up everywhere, so they skip the slow general power
+  if(a[2][0]==='n'){const k=a[2][1];if(a[0]==='+')return(p,q,r)=>u(p,q,r)+k;if(a[0]==='*')return(p,q,r)=>u(p,q,r)*k}if(a[1][0]==='n'){const k=a[1][1];if(a[0]==='+')return(p,q,r)=>k+v(p,q,r);if(a[0]==='*')return(p,q,r)=>k*v(p,q,r)}
   return a[0]==='+'?(p,q,r)=>u(p,q,r)+v(p,q,r):a[0]==='*'?(p,q,r)=>u(p,q,r)*v(p,q,r):(p,q,r)=>u(p,q,r)**v(p,q,r)}
 const TEST={'=':(a,b)=>Math.abs(a-b)<1e-9,'<':(a,b)=>a<b,'>':(a,b)=>a>b,'<=':(a,b)=>a<=b,'>=':(a,b)=>a>=b};
 const holds=(c,env,slot)=>{const s=c.sides.map(a=>comp(a,env,slot));return(p,q,r)=>c.ops.every((o,i)=>TEST[o](s[i](p,q,r),s[i+1](p,q,r)))};

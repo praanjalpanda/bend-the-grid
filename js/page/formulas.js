@@ -9,8 +9,8 @@ function pretty(s){let o='';for(let i=0;i<s.length;i++){const ch=s[i];
   else o+=ch==='-'?'−':ch==='*'?'·':ch==='<'?(s[i+1]==='='?(i++,'≤'):'&lt;'):ch==='>'?(s[i+1]==='='?(i++,'≥'):'&gt;'):ch==='&'?'&amp;':ch}return o}
 const tryy=f=>{try{return f()}catch(e){if(e.message!=='long')throw e;return null}};
 function results(){
-  const flat_=plain();$('out').hidden=flat_;for(const u of ui.values())if(u.nw.innerHTML)u.nw.innerHTML='';if(flat_&&!rows[dim].some(r=>r.via.length))return;const keep_=[SIZE.terms,SIZE.shown];if(full){SIZE.terms=1500;SIZE.shown=600}
-  try{const J=joinOf(now()),w=J?writtenPatches(J):written();for(const[id,h]of w.rows)if(ui.get(id))ui.get(id).nw.innerHTML=(h.startsWith('<p>There’s no')?'':`<p>${w.held.has(id)?'The equation is now':'On this grid the same shape is'}</p>`)+h;$('res').innerHTML=w.grid||'<p>This grid is too bent for a short formula.</p>'}finally{[SIZE.terms,SIZE.shown]=keep_}}
+  const flat_=plain();$('out').hidden=flat_;$('factsnone').hidden=!flat_;for(const u of ui.values())if(u.nw.innerHTML)u.nw.innerHTML='';if(flat_&&!rows[dim].some(r=>r.via.length))return;const keep_=[SIZE.terms,SIZE.shown];if(full){SIZE.terms=1500;SIZE.shown=600}
+  try{const J=joinOf(now()),w=J?writtenPatches(J):written();for(const[id,h]of w.rows)if(ui.get(id))ui.get(id).nw.innerHTML=(h.startsWith('<p>There’s no')?'':`<p>${w.held.has(id)?'The equation is now':'On this grid the same shape is'}</p>`)+h;$('res').innerHTML=(pointsOf(g)&&pointFormula(pointsOf(g)))||(toolOf(g)&&`<p>Made by <b>${TOOLBOX[toolOf(g).id]?.n||'a tool'}</b>. It’s worked out in numbers, not by one short formula.</p>`)||w.grid||'<p>This grid is too bent for a short formula.</p>'}finally{[SIZE.terms,SIZE.shown]=keep_}}
 const P_ym=G=>{const F=frame(G);return(G.ym||0)-G.xk*dot(F.x.n,F.y.e)},go_text=G=>{const f=tryy(()=>forms(G).i);return f&&tryy(()=>f.map(a=>show(symb(a,{x:letter('X'),y:letter('Y')}),5)))};
 const go_=f=>{try{return f()}catch{return null}};
 function writtenPatches({l,e}){ // each patch has its own equations

@@ -27,6 +27,33 @@ Checked against the catalogue on 25 December 2026. Every slider is moved through
 | Locks: Chebyshev, harmonic, slip-line, rhombic, circular | Keep this true |
 | Separable, Egorov, planar and circular cells | About this grid says when they hold |
 
+## From the two later lists
+
+| From the lists | In the app |
+|---|---|
+| Curvature, torsion, angle and step profiles | Tools, Rules along an axis |
+| Scale factors, their ratios and changes, rotation coefficients | Colour the grid by |
+| Geodesic and normal curvature, geodesic torsion | About this grid, in 3D |
+| Isogonal lines, family compatibility | Tools, Lines that cross at an angle |
+| Principal and conjugate lines, implicit surfaces, normals, offsets | Tools, Lines on a surface, Wrap round a surface |
+| Triply orthogonal test, surface intersections | Tools, Two families of surfaces |
+| Symmetry groups, orbits, one tile, broken symmetry | Tools, Symmetry |
+| Jacobi and Weierstrass functions, periods, poles, limits | Tools, Elliptic functions |
+| Boundary fitting, holes, corner powers, prevertices, Schwarz–Christoffel | Tools, Fit a shape, Polygon from its angles |
+| Tensor eigenwebs, Nijenhuis and Haantjes torsion | Tools, Stress lines, and `nijenhuis(...)`, `haantjes(...)` |
+| Lagrangian, Eulerian and ALE grids, strain, remapping | Tools, Let it flow |
+| Mesh adaptation | Tools, Crowd the lines |
+| Transformation optics | Tools, Bend light, and two ways to colour the grid |
+| Discrete exterior calculus | Tools, Calculus on a mesh |
+| Staggered grids | Tools, Where the numbers sit |
+| Polyhedral and geodesic spheres | Tools, Ball made of pieces |
+| Gauge bundles, holonomy, parallel transport | Tools, Hidden field and its gauge, Carry an arrow round, and `su2loop(...)` |
+| Quantum geometry | Tools, Two energy levels, Meaning, and commands such as `berryphase(...)` and `chern(...)` |
+| Grassmannians, flags, frames, Plücker numbers | Meaning, and `plucker(...)`, `subspaceangles(...)`, `flag(...)`, `frame(...)` |
+| Shape spaces | Meaning, and `procrustes(...)`, `shapebetween(...)`, `meanshape(...)` |
+| Riemann sphere, horospheres, cyclographic map | Ready-made grids in 3D, and Meaning |
+| Points as properties: index, strength, swirl, pull, branches | Points |
+
 ## A fact about a curve is a property of an axis
 
 Work out a fact, such as "how far does this line turn in all?", for every line of one axis. Then it belongs to the axis: it is the same for all its lines, it grows or shrinks steadily, or it goes up and down. That is how the app shows them.
@@ -35,6 +62,6 @@ Work out a fact, such as "how far does this line turn in all?", for every line o
 
 - **Locks for separable, Egorov and planar cells.** The settings that keep them can't be combined freely, so a lock would have to switch off nearly everything.
 - **Projective curvature.** It needs so many slopes of slopes that rounding swamps the answer.
-- **Blaschke curvature.** The app's third family is always the diagonals, and for diagonals it is always 0.
-- **Holonomy.** On a flat sheet it says the same as the index of a special point.
+- **Blaschke curvature of the diagonals** is always 0. For your own third family, the app now says if the three fit together.
 - **Killing tensors.** They say if a grid is separable, which the app already checks directly.
+- **Full light and fluid simulations.** The app shows the rays, the material and the grid's motion, but doesn't solve the wave or flow equations.

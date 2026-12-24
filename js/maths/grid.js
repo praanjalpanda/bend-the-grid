@@ -18,7 +18,7 @@ const arc=(k,p)=>k?[Math.sin(k*p)/k,(1-Math.cos(k*p))/k]:[p,0];
 const same_=g=>Math.hypot(g.ar-g.br,g.ai-g.bi)<1e-7; // α and β count as equal before rounding could spoil the general formula
 const warpStore=new Map();let ruleFns={},ruleKey=''; // the functions you defined, for rules that use them
 function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers and written equations use the same source. ok >= 0 marks first addresses
-  if(joinOf(g))return[];  const key=JSON.stringify([...WHOLE.map(k=>g[k]),g.own,DEG,g.own&&ruleKey]);if(warpStore.has(key))return warpStore.get(key);const W=[],push=(X,Y,ok,meet=[])=>W.push({f:[ast(X),ast(Y),['v','z']],ok:ast(ok),meet});
+  if(madeOf(g))return[];const key=JSON.stringify([...WHOLE.map(k=>g[k]),g.own,DEG,g.own&&ruleKey]);if(warpStore.has(key))return warpStore.get(key);const W=[],push=(X,Y,ok,meet=[])=>W.push({f:[ast(X),ast(Y),['v','z']],ok:ast(ok),meet});
   const q=n=>lit(Math.abs(n)),far=n=>1/Math.abs(n);
   if(g.fe){const k=q(g.fe),a=far(g.fe);g.fe>0?push(`sin(${k}x)cosh(${k}y)/${k}`,`cos(${k}x)sinh(${k}y)/${k}`,`pi/2-abs(${k}x)`,[[a,0,0],[-a,0,0]].map(p=>[p,'focus'])):push(`sinh(${k}x)cos(${k}y)/${k}`,`cosh(${k}x)sin(${k}y)/${k}`,`pi/2-abs(${k}y)`,[[0,a,0],[0,-a,0]].map(p=>[p,'focus']))}
   if(g.fp){const c=lit(-g.fp/2);push(`x+${c}/2*(x^2-y^2)`,`y+${c}x*y`,`1+${c}x`,[[[1/g.fp,0,0],'focus']])}
@@ -33,7 +33,7 @@ function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers a
   else if(g.own)W.push({f:g.own.map((t,i)=>{const a=tree(tokens(toText(t||'xyz'[i])),ruleFns);if([...letters(a)].some(v=>['t','u','v','r','θ'].includes(v)))throw Error('Use x, y and z in the grid rule.');return a}),ok:N(1),meet:[]});
   if(warpStore.size>300)warpStore.clear();warpStore.set(key,W);return W}
 function place(g,env={}){g=resolveGrid(g);return more(place0(withoutMore(g),env),g)}
-function place0(g,env){if(joinOf(g))return patches(g,env);const b=bare(g),B=place_(b,env),I=inverse(b,env);if(B.twins?.length===1&&I){const gap=(p,X,Y)=>Math.hypot(p[0]-X,p[1]-Y);I.front=(X,Y)=>{const a=I.at(X,Y);return!(gap(B.other(...a),X,Y)<gap(B(...a),X,Y)-1e-9)}}if(B.other&&!B.front&&I?.front){B.front=I.front;B.two=I.two}if(!g.mid){B.inv=I;B.rest=B.system?.rest||[0,0,0];return allSpots(B)}const P=slide(B,g,env);if(B.system)P.rest=B.system.rest||[0,0,0];P.inv=I&&slideBack(I,g,env,P.rest);return allSpots(P)}
+function place0(g,env){if(joinOf(g))return patches(g,env);if(pointsOf(g))return points(g,env);if(toolOf(g))return made(g,env);const b=bare(g),B=place_(b,env),I=inverse(b,env);if(B.twins?.length===1&&I){const gap=(p,X,Y)=>Math.hypot(p[0]-X,p[1]-Y);I.front=(X,Y)=>{const a=I.at(X,Y);return!(gap(B.other(...a),X,Y)<gap(B(...a),X,Y)-1e-9)}}if(B.other&&!B.front&&I?.front){B.front=I.front;B.two=I.two}if(!g.mid){B.inv=I;B.rest=B.system?.rest||[0,0,0];return allSpots(B)}const P=slide(B,g,env);if(B.system)P.rest=B.system.rest||[0,0,0];P.inv=I&&slideBack(I,g,env,P.rest);return allSpots(P)}
 function allSpots(P){ // three or more spots to an address: number them, and find which one a place is
   if(!(P.twins?.length>1&&P.inv&&P.system?.flat))return P;const l=[P,...P.twins],n=l.length,whirl=P.system.twins[0].turn;P.slots=l;P.slotAt=(X,Y)=>{const a=P.inv.at(X,Y);if(whirl){const p=P(...a),k=Math.round((Math.atan2(Y,X)-Math.atan2(p[1],p[0]))/whirl);return isFinite(k)?((k%n)+n)%n:0}let best=0,d=Infinity;l.forEach((f,i)=>{const p=f(...a),w=Math.hypot(p[0]-X,p[1]-Y);if(w<d-1e-9){d=w;best=i}});return best};P.inv.slotAt=P.slotAt;P.whole=(X,Y)=>l[P.slotAt(X,Y)];return P}
 function place_(g,env){ // the axes first, then the whole-grid bends
@@ -98,7 +98,7 @@ function ringLines(P,px,S,W,H,view,step_,{small=true,deep=3}={}){ // both famili
     if(small)for(let l=1;l<=deep;l++)run(step/2**l,l===1?11:24,2+l,true)}
   return out}
 function ranges(g,M){g=resolveGrid(g);return moreSteps(g)?moreLimits(g,ranges0(withoutMore(g),M*4)).map(([a,b])=>[Math.max(a,-M),Math.min(b,M)]):ranges0(g,M)}
-function ranges0(g,M){if(joinOf(g))return[0,1,2].map(()=>[-M,M]);if(g.mid){const{A}=middle(g),m=M+Math.max(...A.map(Math.abs));return ranges0(bare(g),m).map((l,j)=>[Math.max(-M,l[0]-A[j]),Math.min(M,l[1]-A[j])])}return ranges_(g,M)}
+function ranges0(g,M){if(madeOf(g))return[0,1,2].map(()=>[-M,M]);if(g.mid){const{A}=middle(g),m=M+Math.max(...A.map(Math.abs));return ranges0(bare(g),m).map((l,j)=>[Math.max(-M,l[0]-A[j]),Math.min(M,l[1]-A[j])])}return ranges_(g,M)}
 function ranges_(g,M){ // how far each axis runs before it repeats an address
   const sys=named(g);if(sys)return(sys.span||[]).concat([WIDE,WIDE,WIDE]).slice(0,3).map(([a,b])=>[Math.max(a,Math.min(-M,b)),Math.min(b,Math.max(M,a))]);
   const Q=rings(g);if(Q)return[...Q.lim,[-Infinity,Infinity]].map(([a,b])=>[Math.max(-M,a),Math.min(M,b)]);
@@ -170,7 +170,7 @@ function inverse(g,env={}){ // real point -> address, in one step. Not for typed
   const front=pair&&((X,Y)=>{let q=[X,Y];for(let i=W.length-1;i>=0;i--)q=W[i].at(q[0],q[1]);return B.front(q[0],q[1])}); // front: is this spot on the origin's side, or the mirrored one?
   return{at,same,box,per,front,two:pair&&B.two,lines:W.length?null:B,system:plain?sys:null}}
 function evenStep(T,step){return T/(12*2**Math.max(0,Math.round(Math.log2(T/12/step))))} // lines on a closed direction meet up evenly all the way round
-function gridSteps(I,box,step){return box.map(([a,b],j)=>I.per[j]?evenStep(I.per[j],Math.min(step,(b-a)/6||step)):b-a>0&&((b-a)/step<3||a*b>0&&(b-a)/step>60)?nice((b-a)/10):step)}
+function gridSteps(I,box,step){const per=I.even||I.per;return box.map(([a,b],j)=>per[j]&&!(I.even&&per[j]<step)?evenStep(per[j],Math.min(step,(b-a)/6||step)):b-a>0&&((b-a)/step<3||a*b>0&&(b-a)/step>60)?nice((b-a)/10):step)}
 const nice=r=>{r/=1.001;const e=10**Math.floor(Math.log10(r)+1e-9),k=r/e;return(k<=1?1:k<=2?2:k<=5?5:10)*e};
 function decades(lo,hi,room){ // round numbers for a log axis: 1, 2, 3 ... 10, 20 ..., fewer when they crowd. room: screen dots for one power of ten
   const o=[],a=Math.floor(Math.log10(lo)+1e-9),b=Math.ceil(Math.log10(hi)-1e-9);if(!(b-a<600))return o;const every=Math.max(1,Math.ceil(24/room));for(let k=a;k<=b;k++)for(const d of room>150?[1,2,3,4,5,6,7,8,9]:room>70?[1,2,5]:k%every?[]:[1]){const v=+(d+'e'+k);if(v>=lo&&v<=hi)o.push([v,d])}return o}

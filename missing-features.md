@@ -16,6 +16,7 @@ Updated 25 December 2026.
 - Everything that was on the "could run on GitHub" list, apart from the short list below.
 - Layers, boxes on the graph, a spreadsheet, shaded chances for 18 distributions, best fit for plain lists, moving points from the keyboard, a notebook page, Greek letters and more differential equations.
 - Any number of joined grids, cyclide grids, ovals with up to six foci, 3D heat maps, and side columns you can drag.
+- Points with an index, strength, swirl and pull that make a grid. Tools for symmetry, flows, bending light, fitting shapes, stress lines, meshes, gauge fields and Berry phase. Addresses that stand for lines, triangles or quantum states. One search box for everything.
 - Finite groups, knots, lattices, theorems, some chemistry, weather, exchange rates and Wikipedia summaries.
 
 ## Still missing, and it could run on GitHub

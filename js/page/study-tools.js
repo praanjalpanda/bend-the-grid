@@ -85,7 +85,21 @@ Hide|Ocultar|Masquer|Ausblenden|छिपाएँ
 Play|Reproducir|Lire|Abspielen|चलाएँ
 Stop|Parar|Arrêter|Stopp|रोकें
 Ready-made|Prediseñadas|Prêtes|Fertige|तैयार
-Each axis|Cada eje|Chaque axe|Jede Achse|हर अक्ष
+Axes|Ejes|Axes|Achsen|अक्ष
+Tools|Herramientas|Outils|Werkzeuge|औज़ार
+Meaning|Significado|Sens|Bedeutung|अर्थ
+Show|Mostrar|Afficher|Anzeigen|दिखाएँ
+Facts|Datos|Infos|Fakten|तथ्य
+Find anything|Buscar|Rechercher|Suchen|कुछ भी खोजें
+Use it|Usar|Utiliser|Benutzen|इस्तेमाल करें
+Take it off|Quitar|Retirer|Entfernen|हटाएँ
+Symmetry|Simetría|Symétrie|Symmetrie|सममिति
+Fit a shape|Ajustar a una forma|Épouser une forme|Form ausfüllen|आकृति में बिठाएँ
+Let it flow|Dejar fluir|Laisser couler|Fließen lassen|बहने दें
+Bend light|Doblar la luz|Courber la lumière|Licht biegen|प्रकाश मोड़ें
+Make a grid|Crear una cuadrícula|Créer une grille|Gitter machen|ग्रिड बनाएँ
+Points|Puntos|Points|Punkte|बिंदु
++ Add a point|+ Añadir un punto|+ Ajouter un point|+ Punkt hinzufügen|+ बिंदु जोड़ें
 Your rule|Tu regla|Votre règle|Eigene Regel|आपका नियम
 How far to bend it|Cuánto doblarla|Degré de courbure|Wie stark biegen|कितना मोड़ें
 Keep lines at 90°|Líneas a 90°|Lignes à 90°|Linien bei 90°|रेखाएँ 90° पर रखें

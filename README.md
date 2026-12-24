@@ -19,6 +19,10 @@ Nothing to install, and no account needed.
 - [A first example](#a-first-example)
 - [Retain: hold what you see](#retain-hold-what-you-see)
 - [Bending the grid](#bending-the-grid)
+- [Finding your way round](#finding-your-way-round)
+- [Points with properties](#points-with-properties)
+- [Tools](#tools)
+- [What an address stands for](#what-an-address-stands-for)
 - [Ready-made grids](#ready-made-grids)
 - [One formula for many grids](#one-formula-for-many-grids)
 - [What you can type](#what-you-can-type)
@@ -99,7 +103,7 @@ There are three ways to do it.
 - the **circle** at the end of an axis turns it
 - the other circles, on some grids, move a pair of foci, meeting points or ring centres. The two always stay balanced around (0, 0)
 
-**Use the sliders or type a number.** Every axis has its own section under **Each axis** in the **Grid** panel. `∞` means straight, or parallel.
+**Use the sliders or type a number.** Every axis has its own section under **Axes** in the **Grid** panel. `∞` means straight, or parallel.
 
 **Pick a ready-made grid**, then change it from there.
 
@@ -138,7 +142,7 @@ Under the grid settings, in 2D:
 - **Mark special points** finds each point where the lines have no single direction, with its index.
 - **Extra families of lines** adds diagonals, or up to 5 more directions.
 - **Mark where each line bends most and least**, and **Show the evolute of each line**.
-- More to colour by: how lopsided the lines are (aberrancy), which conic they follow (affine curvature), and the two Laplace invariants.
+- More to colour by: the length of one step in x or y, how fast steps change, and what the grid would need to be made of to bend light. Also how lopsided the lines are (aberrancy), which conic they follow (affine curvature), and the two Laplace invariants.
 
 In 3D, **Colour the grid by** paints three sheets that cut through the space: box size, angles, distortion, and the bend, spread and twist of each family. **Cut through at** moves the sheets, and takes a slider's name too.
 
@@ -159,6 +163,86 @@ Also in the **Grid** panel:
 - **How far to bend it** slides from the plain grid (0%) to yours (100%). **Play** runs it as an animation.
 - **Keep lines at 90°** is on by default. When one axis bends, the other axis's lines meet at the centre of the rings, so every address has exactly one place. Turn it off to keep those lines parallel.
 - **Show the plain grid behind** draws the ordinary grid under yours.
+
+## Finding your way round
+
+Press **Find anything**, or `Ctrl` + `K`, and type a word such as *foci*, *wind* or *Berry phase*. It searches the grids, sliders, tools, settings, examples and commands, and takes you there.
+
+The **Grid** panel on the right has eight parts:
+
+| Part | What it is for |
+| --- | --- |
+| **Ready-made** | Named grids |
+| **Axes** | Sliders for each axis and for the whole grid |
+| **Points** | Drop points that make a grid round them |
+| **Your rule** | Type your own grid, or join several |
+| **Tools** | Everything in [Tools](#tools) |
+| **Meaning** | Choose what an address stands for |
+| **Show** | Colours, locks and overlays |
+| **Facts** | What is true of this grid, and its formula |
+
+## Points with properties
+
+Most famous grids are only a few points on plain paper. Each point has a position and these properties:
+
+| Property | What it does |
+| --- | --- |
+| **Index** | How many turns the lines make round it: ½ is a focus, 1 a centre, 2 circles that all touch, −1 a crossing |
+| **Strength** | How close the lines are |
+| **Swirl** | How much the lines spiral |
+| **Pull** | Draws nearby lines in, or pushes them out |
+
+One point of index 1 makes the log-polar grid. Two points of index ½ make the elliptic grid, and two of index 1 the bipolar one. Four of index ½ give Jacobi’s elliptic functions, and three give the Weierstrass ℘. A grid can have up to 12 points, and you can drag them.
+
+There are two ways to mix points. **Each keeps its exact index** uses address = C ∫ dz / ((z − a)^m (z − b)^n …). **They add up, like charges** gives each point a term of its own. A dashed line marks where the lines can’t match up all the way round.
+
+## Tools
+
+**Make a grid**
+
+| Tool | What it does |
+| --- | --- |
+| Rules along an axis | Bend, twist, crossing angle and steps that follow a formula |
+| Symmetry | Repeats graphs, axes or a point by turning, mirroring, sliding, resizing or turning inside out. Says if it closes up, and shades one tile |
+| Elliptic functions | sn, cn, dn and ℘, with their periods, zeros and poles |
+| Fit a shape | A grid that follows the edge of any shape, with up to 3 round holes, or flows round its outside |
+| Polygon from its angles | The Schwarz–Christoffel map |
+| Crowd the lines | More lines where a weight is big |
+| Wrap round a surface (3D) | A layer of space round a surface |
+| Ball made of pieces (3D) | Spheres cut from an icosahedron, cube and more, and Goldberg balls |
+
+**Move it, bend light**
+
+| Tool | What it does |
+| --- | --- |
+| Let it flow | A wind carries the grid. **Keep equation** moves a graph along with it, **Keep shape** holds it still |
+| Bend light | A cloak, concentrator, rotator, lens and more, with light rays and what each would have to be made of |
+
+**Draw more on top**
+
+| Tool | What it does |
+| --- | --- |
+| Lines that cross at an angle | A third family, even with a changing angle, and whether it fits the other two |
+| Stress lines | Follows the two directions of a table of numbers, and marks where they get confused |
+| Where the grid gives up | Shades spots with no address and marks extreme cells |
+| Calculus on a mesh | Slope, swirl, spread, and splitting a flow into its three parts |
+| Where the numbers sit | The Arakawa A to E and MAC layouts |
+| Lines on a surface (3D) | Most and least bent lines, slices and their partners, normals |
+| Two families of surfaces (3D) | Where they cut, and if a third can cross both at 90° |
+
+**Space and forces**
+
+| Tool | What it does |
+| --- | --- |
+| Carry an arrow round | How much curved space turns it |
+| Hidden field and its gauge | What changes with the gauge, and what never does |
+| Two energy levels | Berry curvature, Berry phase and Chern number |
+
+Boxes that take a number also take the name of a slider.
+
+## What an address stands for
+
+An address is two numbers, and they don’t have to mean a spot. In **Meaning**, choose a line, a circle, a triangle, a quantum state, a circle in 4D (Hopf), a plane, a line inside a plane, a set of three axes, or a plane in 4D. Your equations stay the same, only the reading changes: with lines, `y = 3cos(x)` is every line through (3, 0).
 
 ## Ready-made grids
 
@@ -197,7 +281,7 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Complex rule | Your own rule for `w`, such as `w = 6z/(6+z)` |
 | Your own rule | Your own formulas for X and Y |
 
-In 3D there are also prolate and oblate spheroidal, bispherical, toroidal, parabolic, tangent-sphere, cardioidal, ellipsoidal, confocal paraboloidal, conical and 6-sphere grids, six kinds of cyclide grid (bi-cyclide, flat-ring, disc, cap, Dupin and the general confocal ones), and many of the flat ones pulled into tubes.
+In 3D there are also prolate and oblate spheroidal, bispherical, toroidal, parabolic, tangent-sphere, cardioidal, ellipsoidal, confocal paraboloidal, conical and 6-sphere grids, the Riemann sphere, horospheres, six kinds of cyclide grid (bi-cyclide, flat-ring, disc, cap, Dupin and the general confocal ones), and many of the flat ones pulled into tubes.
 
 The formula for each is in [`js/maths/systems.js`](js/maths/systems.js), and shows under **Your rule** when you pick it. These grids keep the numbers the books give them, so on some of them the centre isn't (0, 0). Sizes are picked to fit the view.
 
@@ -396,8 +480,8 @@ Everything is under **Share**, at the top.
 | --- | --- |
 | `index.html` | the layout, and the list of scripts in the order they load |
 | `css/style.css` | the look, in light and dark, on laptops and phones |
-| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` lists the named grids, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing |
-| `js/page/` | the page: `equation-list`, `grid-panel`, `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` lists the named grids, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
+| `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
 | `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
 | `test.mjs` | checks the maths; run it with `node test.mjs` |
@@ -409,6 +493,10 @@ Everything is under **Share**, at the top.
 **Grid lines.** Lines are drawn at round numbers. Finer lines appear where there is room and drop out where they would crowd together, so every zoom level shows both families.
 
 **Rewriting equations.** To keep a shape, the app puts the grid's own formulas into your equation, then tidies up the result with rules such as `sin² + cos² = 1`.
+
+**Points.** Each spot’s address is the integral along a path that never crosses a cut. The app keeps values at nearby spots, so each new one needs only a short step.
+
+**Fitting a shape.** The app adds simple poles just outside each corner and picks their strengths by least squares, so the edge becomes a grid line. The lines cross at 90° by construction, and the app tells you how closely they follow the edge.
 
 **Seams.** On some grids a spot has several addresses. An angle can always go round one more time, for example. The app follows the neighbouring addresses too, so closed curves stay closed.
 
@@ -434,7 +522,10 @@ You need an internet connection the first time, for the libraries. After that, t
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
 - Retain can't hold a shape on a typed rule that folds the grid over itself.
 - `dsolve` handles first-order equations that are separable, straight in y, exact, built from y/x, or with one extra power of y. For second-order ones it needs fixed numbers in front, or x², x and a number. Anything else gets a clear no, and `ode(...)` can still draw it.
-- Dragging the grid with handles works in 2D only.
+- Dragging the grid with handles works in 2D only. So do points, joined grids, and the tools that aren’t marked 3D.
+- With two or three uneven holes, a few addresses fit two places in a fitted grid.
+- Grids with many points, and shapes held on a fitted grid, can take up to a second to draw.
+- The calculus tool uses triangles on a sheet. For boxes in space there is only `meshflux(...)`.
 - Because the centre stays at (0, 0), an axis turns into rings as soon as it bends at all. The slide from flat to bent shows only in the **How far to bend it** animation.
 - On a few grids, such as log-polar and spiral, no address lands on the centre, so the address (0, 0) sits beside it.
 - Some rewritten equations are too long to show in full.
