@@ -52,7 +52,7 @@ Each axis has its own settings. Polar coordinates, for example, are just this: b
 ## A first example
 
 1. Type `x^2+y^2=4`. On the plain grid it is a circle of radius 2.
-2. Open the **Grid** tab and choose **Polar**.
+2. In the **Grid** panel on the right, choose **Polar**. On a phone, tap **Grid** first.
 3. With **Keep equation**, the formula is still `x² + y² = 4`, but it now draws a different curve, because `x` and `y` mean different things.
 4. With **Keep shape**, the circle stays a circle, and the app shows its formula on this grid:
 
@@ -98,11 +98,11 @@ There are three ways to do it.
 - the **circle** at the end of an axis turns it
 - the other circles, on some grids, move a pair of foci, meeting points or ring centres. The two always stay balanced around (0, 0)
 
-**Use the sliders or type a number.** Every axis has its own card in the **Grid** tab. `∞` means straight, or parallel.
+**Use the sliders or type a number.** Every axis has its own section under **Each axis** in the **Grid** panel. `∞` means straight, or parallel.
 
 **Pick a ready-made grid**, then change it from there.
 
-Also in the **Grid** tab:
+Also in the **Grid** panel:
 
 - **How far to bend it** slides from the plain grid (0%) to yours (100%). **Play** runs it as an animation.
 - **Keep lines at 90°** is on by default. When one axis bends, the other axis's lines meet at the centre of the rings, so every address has exactly one place. Turn it off to keep those lines parallel.
@@ -159,7 +159,7 @@ To see it happen, choose **Two free points** and drag one point onto the other.
 
 ## What you can type
 
-The full list, with a search box and examples you can click, is in the app under **Everything you can type**. A selection:
+The full list, with a search box and examples you can click, is in the app under **Help**. A selection:
 
 ### Graphs
 
@@ -210,7 +210,7 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 
 ### Keypad
 
-**Keypad**, at the bottom of the panel, has the signs that are hard to type: integrals, sums, limits, slopes, roots, powers, Greek letters and the common functions.
+**Keypad**, at the bottom of the equations panel, has the signs that are hard to type: integrals, sums, limits, slopes, roots, powers, Greek letters and the common functions.
 
 ### In words
 
@@ -246,7 +246,7 @@ Switch to **Solid, 3D** for surfaces, solids and curves in space. Drag to turn t
 
 ## Saving and sharing
 
-Everything is under **Settings**.
+Everything is under **Share**, at the top.
 
 - **Save** keeps named graphs in your browser.
 - **Copy link** puts the whole graph into a link.
@@ -281,7 +281,7 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-You need an internet connection the first time, for the libraries. You also need a recent browser: Chrome or Edge 123, Firefox 120, Safari 17.5, or newer. The 3D view needs WebGL 2.
+You need an internet connection the first time, for the libraries. You also need a recent browser: Chrome or Edge 123, Firefox 125, Safari 17.5, or newer. The 3D view needs WebGL 2.
 
 ## Known limits
 
