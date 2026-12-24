@@ -96,7 +96,7 @@ SOFTWARE.
 <details id="out" open><summary>This grid’s formula</summary><div id="res"></div><p id="ghost" hidden>No bent line reaches the grey part, so it shows the plain grid.</p></details><p id="factsnone" class="note" hidden>This is plain paper. Bend it and its facts and formula show up here.</p></div>
 </div>
 </aside>
-<script>addEventListener('error',e=>{const f=e.target?.tagName==='SCRIPT'&&e.target.getAttribute('src');if(!f||!f.startsWith('js/')||document.getElementById('lost'))return;const p=document.createElement('p');p.id='lost';p.setAttribute('role','alert');p.textContent='Part of the page didn’t load ('+f+'). Reload it. If that doesn’t help, an ad blocker may be stopping it, so allow this site there.';document.body.prepend(p)},true)</script>
+<script>addEventListener('error',e=>{const f=e.target?.tagName==='SCRIPT'&&e.target.getAttribute('src');if(!f||!f.startsWith('js/')||document.getElementById('lost')||window.again_)return;try{if(!sessionStorage.getItem('again')){sessionStorage.setItem('again','1');window.again_=true;location.reload();return}}catch{}const p=document.createElement('p');p.id='lost';p.setAttribute('role','alert');p.textContent='Part of the page didn’t load ('+f+'). Reload it. If that doesn’t help, an ad blocker may be stopping it, so allow this site there.';document.body.prepend(p)},true);addEventListener('load',()=>{try{if(!window.again_&&!document.getElementById('lost'))sessionStorage.removeItem('again')}catch{}})</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.js"></script>
 
