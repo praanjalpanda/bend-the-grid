@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Bend the grid</title>
+<!--
+MIT License
+
+Copyright (c) 2026 Praanjal Panda
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <meta name="claude:search" content="An interactive graphing calculator in 2D and 3D where the grid itself bends. Type equations, inequalities, functions, integrals, matrices, complex numbers or tables, ask in plain words, solve and factor with algebra, or draw points, lines and circles. Set each axis on its own, or use elliptic, parabolic, bipolar and spiral grids or your own rule. Each equation keeps either its formula or its shape. Graphs can be saved and shared by link. Resembles Desmos, GeoGebra or Wolfram Alpha with morphing coordinate systems.">
 <meta name="description" content="A graphing calculator where the grid itself bends. Keep the equation and watch the shape change, or keep the shape and watch the equation change.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -51,6 +74,7 @@ aside>details{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 14px;border-bottom:1px solid var(--line)}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--soft);padding:0 4px}.tabs [aria-selected=true]{color:var(--ink);border-color:var(--hot)}
 #gridopts{padding:12px 14px;border:1px solid var(--line);border-radius:6px}.mo{display:flex;justify-content:space-between}#morph{flex:1;height:44px;accent-color:var(--hot)}.bar #mplay{flex:none}.ck{line-height:1.3}
 #pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pre button{padding:6px;font-size:13px;line-height:1.2;display:grid;gap:4px;justify-items:center;align-content:center}#pre canvas{position:static;inset:auto;width:100%;height:auto;aspect-ratio:3/2;pointer-events:none}
+.ret{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;color:var(--ink)}.ret input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 .steps{margin:6px 0;padding:0 0 0 20px;border:0;list-style:decimal}.steps li{padding:4px 0;border:0;color:var(--ink)}
 .ax h2 button{float:right;min-height:32px;padding:0 10px;font-size:13px;color:var(--soft)}
 #wait{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;padding:6px 12px;background:var(--fill);border:1px solid var(--line);border-radius:6px;font-weight:600}
@@ -115,6 +139,7 @@ button:hover{border-color:var(--ink)}
 <label><input type="checkbox" id="o1" data-o="grid">Grid lines</label><label><input type="checkbox" id="o2" data-o="small">Half-step lines</label><label><input type="checkbox" id="o3" data-o="nums">Numbers</label><label><input type="checkbox" id="o4" data-o="marks">Mark crossings, peaks and dips</label><label><input type="checkbox" id="o6" data-o="deg">Angles in degrees</label>
 <label>Name of x-axis<input type="text" id="o7" data-o="nx" maxlength="30"></label><label>Name of y-axis<input type="text" id="o8" data-o="ny" maxlength="30"></label><label>Name of z-axis<input type="text" id="o9" data-o="nz" maxlength="30"></label>
 <div id="win"><label>Left edge of view<input type="text" id="wa" inputmode="decimal"></label><label>Right edge of view<input type="text" id="wb" inputmode="decimal"></label></div></div>
+<p class="note" style="margin-top:20px">© 2026 Praanjal Panda. Free to use under the MIT License.</p>
 </div>
 </aside>
 <main><canvas id="gl" hidden></canvas><canvas id="cv" role="img" aria-label="Graph of your equation on the current grid"></canvas>
@@ -583,7 +608,7 @@ function leastSquares(res,n){ // Levenberg-Marquardt from a few starting guesses
     if(!best||e<best.e)best={p,e}}
   return best}
 const complexy=a=>{let y=false;walk(a,b=>{if(b[0]==='f'&&['sqrt','ln','log','asin','acos','acosh','atanh'].includes(b[1])||b[0]==='^'&&!(b[2][0]==='n'&&Number.isInteger(b[2][1])))y=true});return y};
-function analyse(items,d3=false){
+function analyse(items,d3=false,vias=[]){
   const fns={},env={},pts={},read=o=>typeof o==='string'?tokens(toText(o)):null,toks=items.map(o=>{try{return read(o)}catch(e){return e}});
   for(const t of toks)if(Array.isArray(t)){const d=defOf(t);if(d&&!fns[d.name])fns[d.name]=d}
   const bad=(o,e)=>Object.assign(o,{kind:'error',error:e.message}),isList=a=>{let y=false;walk(a,b=>{if(b[0]==='stat')return b;if(b[0]==='at'&&Array.isArray(env[b[1][1]])&&b[2][0]==='list'&&b[2].length===2)return b;if(b[0]==='list'||b[0]==='range'||b[0]==='for'||b[0]==='lf'||b[0]==='v'&&Array.isArray(env[b[1]]))y=true});return y};
@@ -650,7 +675,7 @@ function analyse(items,d3=false){
       if(r.kind==='tone'){r.value=comp(fold(r.sides[0]),env)();return r}
       if(r.kind==='value'){if(r.sides.length){const l=evalList(r.sides[0]);r.value=l.length>1||isList(r.sides[0])?l:l[0];r.trouble=TROUBLE;r.summed=has_(r.sides[0],'int')||has_(r.sides[0],'sum');if(!r.trouble&&Number.isNaN(r.value)&&complexy(r.sides[0]))try{const[p,q]=complex(fold(r.sides[0])).map(k=>comp(k,env)());if(isFinite(p+q))r.note='= '+cshow(p,q)}catch{}}return r}
       const ns=(r.sides||[]).length,nf=(r.f||[]).length;
-      r.parts=spread(all).map(A=>{let k=ns+nf;const conds=r.conds.map(c=>({ops:c.ops,sides:c.sides.map(()=>A[k++])}));return build(r.kind,r,A.slice(0,ns),A.slice(ns,ns+nf),conds)});return r
+      r.parts=spread(all).map(A=>{let k=ns+nf;const conds=r.conds.map(c=>({ops:c.ops,sides:c.sides.map(()=>A[k++])}));return build(r.kind,r,A.slice(0,ns),A.slice(ns,ns+nf),conds)});if(!d3&&vias[k_]?.length&&['eq','ineq','curve','point'].includes(r.kind)){r.via=vias[k_];r.parts=r.parts.map(p=>retained(p,r.kind,r.via,env));r.literal=false}return r
     }catch(e){return bad(o,e)}});
   for(const l of lines)if(l.cx&&l.parts)l.text=cshow(...l.parts[0].fn.map(f=>f()));
   return{lines,env,fns,pts}}
@@ -744,7 +769,7 @@ function rings(g,all){
     if(!of.m){const n=X(e,of.e);return{type:'side',at:p=>X(p,of.e)/n,line:u=>({p:mul(e,u),d:of.e}),lim:[-Infinity,Infinity],co:[of.e[1]/n,-of.e[0]/n,0]}}
     const M=mul(of.e,1/of.m);
     if(me.k&&far(M,me.c)<me.r*(1-1e-9)){const o=mul(me.c,-1),turn=Math.sign(X(o,e)),q=sum(M,me.c,-1),spot=u=>{const t=turn*u/me.r,[C,S]=[Math.cos(t),Math.sin(t)];return sum(me.c,[o[0]*C-o[1]*S,o[0]*S+o[1]*C])};
-      return{type:'ray',M,at:p=>{const d=sum(p,M,-1),A=D(d,d),B=D(d,q),t=(-B+Math.sqrt(B*B-A*(D(q,q)-me.r**2)))/A,h=sum(q,d,t);return me.r*turn*Math.atan2(X(o,h),D(o,h))},line:u=>({p:M,d:sum(spot(u),M,-1),ray:true}),lim:[-Math.PI*me.r,Math.PI*me.r]}}
+      return{type:'ray',M,hub:far(M,me.c)<1e-9*me.r?{o,turn,r:me.r}:null,at:p=>{const d=sum(p,M,-1),A=D(d,d),B=D(d,q),t=(-B+Math.sqrt(B*B-A*(D(q,q)-me.r**2)))/A,h=sum(q,d,t);return me.r*turn*Math.atan2(X(o,h),D(o,h))},line:u=>({p:M,d:sum(spot(u),M,-1),ray:true}),lim:[-Math.PI*me.r,Math.PI*me.r]}}
     return{type:'pencil',M,at:p=>{const d=sum(p,M,-1);return X(M,d)/X(e,d)},line:u=>({p:M,d:sum(mul(e,u),M,-1)}),lim:[-Infinity,Infinity],e}});
   if(!all&&ax.some((q,j)=>fam[j].type==='ray'&&far(fam[j].M,q.c)<1e-9*q.r))return null; // the lines meet at the centre itself: that is the polar grid, which axes() writes out neatly
   const curve=(j,n)=>{const l=fam[j].line(space(ax[j].s,n));return l&&(l.c?isFinite(l.r):isFinite(l.d[0]+l.d[1])&&Math.hypot(...l.d)>1e-12)?l:null},addr=(x,y,z)=>{const p=[x,y],o=[0,1].map(j=>unspace(ax[j].s,fam[j].at(p)));if(z!==undefined)o.push(unspace(g.zs,z));return o};
@@ -833,6 +858,38 @@ function seenBox(P,[x0,x1,y0,y1]){ // the addresses in view when there is no for
   for(let i=0;i<24;i++){const t=i/24*4,s=Math.floor(t),f=t-s,to=[[x0+(x1-x0)*f,y0],[x1,y0+(y1-y0)*f],[x1-(x1-x0)*f,y1],[x0,y1-(y1-y0)*f]][s],q=walk_(c,mid,to,14);if(!q){miss++;continue}q.forEach((v,j)=>{box[j][0]=Math.min(box[j][0],v);box[j][1]=Math.max(box[j][1],v)})}
   return miss>5||box.some(([a,b])=>b-a>40*size)?null:box.map(([a,b])=>[a-(b-a)*.06,b+(b-a)*.06])}
 
+// ---------- holding on to a shape or an equation when it switches between the two locks ----------
+// A row can carry steps. Each one names the grid it was switched on: 'i' held the shape, so the row now asks for that grid's addresses; 'p' held the equation, so it now asks where that grid's addresses really are.
+const slim=G=>{const o={};for(const k in PLAIN)if(G[k]!==PLAIN[k])o[k]=G[k];if(G.own)o.own=G.own;return o},fullG=o=>({...PLAIN,own:null,...o}),sameStep=(a,b)=>JSON.stringify(a[1])===JSON.stringify(b[1]);
+const addStep=(via,s)=>{const l=via.at(-1);return!Object.keys(s[1]).length?via:l&&l[0]!==s[0]&&sameStep(l,s)?via.slice(0,-1):[...via,s]}; // going there and back on one grid cancels out
+const moves=(via,env)=>via.map(([k,o])=>{const P=place(fullG(o),env),I=P.inv,to=(x,y)=>{const p=P(x,y);return[p[0],p[1]]},from=I?I.at:()=>[NaN,NaN];return{k,to,from,I,P}});
+function retained(part,kind,via,env){ // the same part, seen through its steps
+  const M=moves(via,env),key=part.key+JSON.stringify(via)+(via.some(s=>s[1].own)?JSON.stringify(env):'');
+  if(part.fn){let was,q;const at=t=>{if(t!==was||!q){was=t;q=part.fn.map(f=>f(t));for(const m of M)q=m.k==='i'?m.to(q[0],q[1]):m.from(q[0],q[1])}return q};return{...part,key,fn:[t=>at(t)[0],t=>at(t)[1]],via}}
+  const F=part.F,through=(x,y,j=-1,other)=>{let q=[x,y];for(let i=M.length-1;i>=0;i--){const m=M[i];q=i===j?other(...q):m.k==='i'?m.from(q[0],q[1]):m.to(q[0],q[1]);if(!q)return NaN}return F(q[0],q[1])},alts=[];
+  if(kind==='eq')M.forEach((m,j)=>{if(m.k==='i'&&m.I?.same)for(const n of[-3,-2,-1,1,2,3])alts.push((x,y)=>through(x,y,j,(X,Y)=>m.I.same(X,Y,n)));if(m.k==='p'&&m.P.other)alts.push((x,y)=>through(x,y,j,(X,Y)=>m.P.other(X,Y)))}); // spots with several addresses, one turn on and so on
+  return{...part,key,F:(x,y)=>through(x,y),alts,via}}
+function forms(g){ // a grid written out both ways, as formulas in x and y. null where there is no short one
+  const L=lit,X=['v','x'],Y=['v','y'],after=(t,q)=>t.map(a=>swap(a,{x:q[0],y:q[1]})),T=l=>l.map(ast),W=warps(g).map(w=>w.f.slice(0,2));let f=null,i=null;
+  const R=rings(g);if(R)f=R.forward?T(R.forward):null;else{const F=frame(g),sp=(s,v)=>s?`((e^(${L(s)}${v})-1)/${L(s)})`:v,u=sp(g.xs,'x'),v=sp(g.ys,'y'),arc_=(k,p)=>k?[`(sin(${L(k)}*${p})/${L(k)})`,`((1-cos(${L(k)}*${p}))/${L(k)})`]:[p,'0'],a=arc_(g.xk,u),b=arc_(g.yk,v),d=g.xm&&g.ym?`(1-${L(g.xm*g.ym)}*${u}*${v})`:'1',A=g.ym?`((1-${L(g.ym)}*${v})/${d})`:'1',B=g.xm?`((1-${L(g.xm)}*${u})/${d})`:'1';
+    f=T([0,1].map(j=>`(${L(F.x.e[j])}*${a[0]}+${L(F.x.n[j])}*${a[1]})*${A}+(${L(F.y.e[j])}*${b[0]}+${L(F.y.n[j])}*${b[1]})*${B}`))}
+  if(f)for(const w of W)f=after(w,f);
+  const Q=!g.own&&rings(g,true);if(Q){const cr=(a,b)=>`(${L(a[0])}*(y-${L(b[1])})-${L(a[1])}*(x-${L(b[0])}))`,dt=(a,b)=>`(${L(a[0])}*(x-${L(b[0])})+${L(a[1])}*(y-${L(b[1])}))`;
+    const t=Q.fam.map((q,j)=>{const s=j?g.ys:g.xs,r=q.type==='ring'?`(${L(q.w*q.r)}-${L(q.w)}*sqrt((x-${L(q.c[0])})^2+(y-${L(q.c[1])})^2))`:q.type==='side'?`(${L(q.co[0])}x+${L(q.co[1])}y)`:q.type==='pencil'?`(${cr(q.M,q.M)}/${cr(q.e,q.M)})`:q.hub?`(${L(q.hub.r*q.hub.turn)}*atan2(${cr(q.hub.o,q.M)},${dt(q.hub.o,q.M)}))`:null;return r&&(s?`(ln(1+${L(s)}${r})/${L(s)})`:r)});
+    if(t.every(Boolean)){i=T(t);const back=[],k=Math.abs(g.fe||g.fb),K=L(k),half=(p,q)=>`((sqrt((${p}+1)^2+(${q})^2)+sqrt((${p}-1)^2+(${q})^2))/2)`,kx=`${K}x`,ky=`${K}y`; // each whole-grid bend backwards, in the same order as undo_
+      if(g.fe){const s=g.fe>0?half(kx,ky):half(ky,kx);back.push(g.fe>0?[`asin(${kx}/${s})/${K}`,`sign(y)*acosh(${s})/${K}`]:[`sign(x)*acosh(${s})/${K}`,`asin(${ky}/${s})/${K}`])}
+      if(g.fp){const c=-g.fp/2,a=`(1+${L(2*c)}x)`,p=`sqrt((sqrt(${a}^2+(${L(2*c)}y)^2)+${a})/2)`;back.push([`(${p}-1)/${L(c)}`,`y/${p}`])}
+      if(g.fb){const K=L(Math.abs(g.fb)),kx=`${K}x`,ky=`${K}y`,ang=v=>`atan2(2*${v},1-(${kx})^2-(${ky})^2)/(2*${K})`,lg=(p,q)=>`ln(((${q})^2+(${p}+1)^2)/((${q})^2+(${p}-1)^2))/(4*${K})`;back.push(g.fb>0?[ang(kx),lg(ky,kx)]:[lg(kx,ky),ang(ky)])}
+      if(g.sa||g.sb){const a=L(g.sa),b=L(g.sb),m=L(g.sa**2+g.sb**2),p=`(1+${a}x-${b}y)`,q=`(${a}y+${b}x)`,l=`(ln(${p}^2+${q}^2)/2)`,t=`atan2(${q},${p})`;back.push([`(${a}${l}+${b}${t})/${m}`,`(${a}${t}-${b}${l})/${m}`])}
+      if(TWO_.some(k=>g[k])){const{ar,ai,br,bi}=g,N=(a,b)=>[`(1-${L(a)}x+${L(b)}y)`,`(-${L(a)}y-${L(b)}x)`],[c,d]=N(ar,ai);if(same_(g))back.push([`(x${c}+y${d})/(${c}^2+${d}^2)`,`(y${c}-x${d})/(${c}^2+${d}^2)`]);else{const[a,b]=N(br,bi),p=L(ar-br),q=L(ai-bi),m=L((ar-br)**2+(ai-bi)**2),l=`(ln((${a}^2+${b}^2)/(${c}^2+${d}^2))/2)`,t=`atan2(${b}${c}-${a}${d},${a}${c}+${b}${d})`;back.push([`(${p}${l}+${q}${t})/${m}`,`(${p}${t}-${q}${l})/${m}`])}}
+      let q=[X,Y];for(const b of back.map(T).reverse())q=after(b,q);i=after(i,q)}}
+  return{f,i}}
+function spelled(part,via){ // a part's own formulas with its steps written in, or null
+  const S=via.map(([k,o])=>{const w=forms(fullG(o));return{f:w.f,i:w.i,k}});
+  if(part.f?.length){let q=part.f.slice(0,2);for(const s of S){const m=s.k==='i'?s.f:s.i;if(!m)return null;q=m.map(a=>swap(a,{x:q[0],y:q[1]}))}return{...part,f:q}}
+  let q=[['v','x'],['v','y']];for(const s of[...S].reverse()){const m=s.k==='i'?s.i:s.f;if(!m)return null;q=m.map(a=>swap(a,{x:q[0],y:q[1]}))}
+  const put=a=>swap(a,{x:q[0],y:q[1]});return{...part,sides:part.sides.map(put),conds:part.conds.map(c=>({ops:c.ops,sides:c.sides.map(put)}))}}
+
 // ---------- 3. Rewrite the equation for the grid ----------
 // A sum is a Map of terms {c: number, m: {atom: power}}. Atoms are letters or functions of other sums.
 const atoms={},SIZE={terms:60,shown:16};
@@ -913,6 +970,7 @@ function rewrite(part,S,d=4,vals={},extra){ // put the grid into an equation, co
   if(!free&&L.size&&R.size){const all=add(L,scale(R,-1)),c=all.get('')?.c||0;if(all.size<L.size+R.size-1&&all.size>(c?1:0)){L=add(all,num(-c));R=num(-c);if(ordered(L)[0].c<0){L=scale(L,-1);R=scale(R,-1)}if(L.size+R.size>SIZE.shown)throw Error('long');return show(L,d)+' = '+show(R,d)+tail}} // both sides share terms, so bring them together
   if(free&&k&&L.size>1){L=add(L,num(-k));R=add(R,num(-k))}
   if(free&&L.size&&ordered(L)[0].c<0){L=scale(L,-1);R=scale(R,-1)}
+  const one=L.size===1&&[...L.values()][0],root_=one&&Object.keys(one.m),k_=R.size?constOf(R):0;if(root_?.length===1&&one.m[root_[0]]===1&&atoms[root_[0]]?.fn==='sqrt'&&k_!==null&&k_/one.c>=0){L=atoms[root_[0]].arg;const c=L.get('')?.c||0;L=add(L,num(-c));R=num((k_/one.c)**2-c)} // sqrt(...) = 2 reads better squared
   if(L.size+R.size>SIZE.shown)throw Error('long');return show(L,d)+' = '+show(R,d)+tail}
 const near0=(a,b)=>Math.abs(a-b)<1e-9;
 const same=(g,skip)=>!g.own&&Object.keys(PLAIN).every(k=>skip.includes(k)||near0(g[k],PLAIN[k]));
@@ -1011,7 +1069,7 @@ function mesh(F,[[x0,x1],[y0,y1],[z0,z1]],N=44){
 
 // ---------- a graph as very short text, because claude.ai only passes short links on to the page ----------
 const SHORT=['\\\\left(','\\\\right)','\\\\frac{','\\\\operatorname{','\\\\sqrt{','\\\\sin','\\\\cos','\\\\theta','\\\\pi','\\\\left\\\\{','\\\\right\\\\}','\\\\left|','\\\\right|','\\\\le','\\\\ge','\\\\cdot']; // as they look inside JSON
-const squeeze=(d,home)=>{const few=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='number'?+v.toPrecision(7):v])),{own,...g}=d.g,v=d.views[d.dim],rows=d.rows[d.dim].map(({quiet,col,...o},i)=>{if(col!==i%6)o.col=col;for(const k of['hide','shut','join','study','far','fixed','steps'])if(!o[k])delete o[k];return Object.keys(o).length===1&&o.tex?o.tex:o});if(own)g.own=own;
+const squeeze=(d,home)=>{const few=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='number'?+v.toPrecision(7):v])),{own,...g}=d.g,v=d.views[d.dim],rows=d.rows[d.dim].map(({quiet,col,...o},i)=>{if(col!==i%6)o.col=col;for(const k of['hide','shut','join','study','far','fixed','steps','retain'])if(!o[k])delete o[k];if(!o.via?.length)delete o.via;return Object.keys(o).length===1&&o.tex?o.tex:o});if(own)g.own=own;
   const l=[rows,few(g),d.dim===3?3:0,d.opt,JSON.stringify(v)===JSON.stringify(home)?0:few(v)];while(l.length>1&&(!l.at(-1)||!Object.keys(l.at(-1)).length&&l.at(-1)!==3))l.pop();
   return SHORT.reduce((s,t,i)=>s.replaceAll(t,String.fromCharCode(i+1)),JSON.stringify(l))};
 const stretch=t=>{const[rows,g={},n,opt={},v]=JSON.parse(SHORT.reduce((s,k,i)=>s.replaceAll(String.fromCharCode(i+1),k),t)),dim=n===3?3:2;return{v:4,dim,rows:{[dim]:rows.map((r,i)=>typeof r==='string'?{tex:r,col:i%6}:{col:i%6,...r})},g,opt,views:v?{[dim]:v}:{}}};
@@ -1025,7 +1083,7 @@ const HOME={2:{x:0,y:0,w:12},3:{w:12,yaw:-.6,tip:.45}};
 const op=(c,...a)=>`\\operatorname{${c}}\\left(${a.join(',')}\\right)`,pt=(a,b,n)=>`${n?n+'=':''}\\left(${a},${b}\\right)`;
 const EX={2:{'Same circle, both ways':[['x^2+y^2=4'],['x^2+y^2=4',{keep:false}]],'Curve with t':[['\\left(3\\sin\\left(3t\\right),3\\sin\\left(2t\\right)\\right)']],'Flower with r and θ':[['r=3\\cos\\left(4\\theta\\right)']],Heart:[['x^2+\\left(y-\\sqrt{\\left|x\\right|}\\right)^2=3']],'Shaded areas':[['y>\\frac{x^2}{2}-2'],['y\\le x']],'Function and its slope':[['f\\left(x\\right)=a\\sin\\left(x\\right)'],["y=f'\\left(x\\right)"],['a=2']],'Area under a curve':[['f\\left(x\\right)=\\frac{x^2}{4}'],['0<y<f\\left(x\\right)\\left\\{0<x<a\\right\\}'],['\\int_0^af\\left(x\\right)dx'],['a=3']],'Family of curves':[['y=\\sin\\left(x\\right)+\\left[-3...3\\right]']],'Curve in pieces':[['y=\\left\\{x<0:-x,x<2:x^2,4\\right\\}']],'Table with best fit':[['',{type:'table',cols:['x_1','y_1'],data:[['0','1.1'],['1','1.9'],['2','3.2'],['3','3.8'],['4','5.1']]}],['y_1\\sim mx_1+b']],'Slope field':[["y'=x-y"],[op('ode','x-y',pt(0,1))]],'Triangle and its circle':[[pt(-2,-1,'A')],[pt(3,-1,'B')],[pt(1,3,'C')],[op('polygon','A','B','C')],[op('circle','A','B','C')],[op('angle','B','A','C')]],'Solve and check':[[op('solve','x^2=x+2')],['y=x^2'],['y=x+2']],'Area with thin bars':[['n=6'],[op('riemann','x^2/4','0','4','n')],['y=x^2/4']],'Bell curve':[['y=\\operatorname{normalpdf}\\left(x,m,s\\right)',{study:true}],['m=0'],['s=1']],'Heat map':[[op('heat','\\sin\\left(x\\right)\\cos\\left(y\\right)')]],'Complex colours':[[op('complexplot','z^3-1')]],'Arrow field':[[op('vectorfield','-y','x')]],'Series closing in':[['y=\\sin\\left(x\\right)'],[op('taylor','\\sin\\left(x\\right)','0','n')],['n=5']],'Bar chart':[['a=\\left[1,2,2,3,3,3,4,4,5\\right]'],[op('histogram','a','1')],[op('mean','a')]]},
  3:{'Same ball, both ways':[['x^2+y^2+z^2=2'],['x^2+y^2+z^2=2',{keep:false}]],Saddle:[['z=\\frac{x^2-y^2}{4}']],Waves:[['z=\\sin\\left(x\\right)\\cos\\left(y\\right)']],Spring:[['\\left(2\\cos\\left(3t\\right),2\\sin\\left(3t\\right),t\\right)',{lo:'-3',hi:'3'}]],'Doughnut with u and v':[['\\left(\\left(2+\\cos\\left(v\\right)\\right)\\cos\\left(u\\right),\\left(2+\\cos\\left(v\\right)\\right)\\sin\\left(u\\right),\\sin\\left(v\\right)\\right)']],'Solid piece':[['x^2+y^2+z^2<6\\left\\{x+y>0\\right\\}']],'Spin a curve':[[op('revolve','\\sqrt{x}','0','3')]],Solids:[[op('cube','\\left(-3,-3,0\\right)','2')],[op('cone','\\left(2,2,0\\right)','\\left(2,2,3\\right)','1')],[op('torus','\\left(0,0,-1\\right)','2','0.5')]],'Plane through 3 points':[['A=\\left(2,0,0\\right)'],['B=\\left(0,2,0\\right)'],['C=\\left(0,0,2\\right)'],[op('plane','A','B','C')],[op('sphere','A','1')]]}};
-let uid=0;const mk=(tex='',o={})=>({tex,type:'',hide:false,keep:true,lo:'0',hi:'2pi',lo2:'0',hi2:'2pi',min:-10,max:10,style:'solid',width:3,label:'',study:false,...o,id:++uid});
+let uid=0;const mk=(tex='',o={})=>({tex,type:'',hide:false,keep:true,lo:'0',hi:'2pi',lo2:'0',hi2:'2pi',min:-10,max:10,style:'solid',width:3,label:'',study:false,retain:false,via:[],...o,id:++uid});
 const paint=l=>l.map((r,i)=>(r.col??=i%6,r)),OPT={right:true,hand:true,grid:true,small:true,nums:true,marks:true,orig:false,deg:false,nx:'x',ny:'y',nz:'z'};
 let dim=2,g={...PLAIN,own:null},opt={...OPT},rows={2:paint([mk('x^2+y^2=c'),mk('c=4')]),3:paint([mk('x^2+y^2+z^2=c'),mk('c=4')])},views={2:{...HOME[2]},3:{...HOME[3]}},busy=0,anim=0,A={lines:[],env:{},fns:{},pts:{}},active=0,tool='move',picks=[],full=false;
 let morph=1; // 0 shows the plain grid, 1 the chosen one
@@ -1093,7 +1151,7 @@ function drawRows(){ui.clear();$('rows').innerHTML='';let shut=false;for(const r
   if(r.type==='note'||r.type==='folder')li.querySelector('.top textarea,.top input').oninput=e=>{r.tex=e.target.value;remember()};
   if(r.type==='table')tableUI(u.ex,r);
   u.ex.addEventListener('click',e=>extraClick(e,r));u.ex.addEventListener('input',e=>{if(e.target.type==='range')setNum(r,+e.target.value)});
-  u.ex.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const v=evalText(e.target.value,A.env);if(Number.isNaN(v)){e.target.value=r[k];return}r[k]=k==='min'||k==='max'?v:e.target.value;if(/^(lo|hi)/.test(k))r.fixed=true;u.sig='';changed()})}}
+  u.ex.addEventListener('change',e=>{if(e.target.dataset.retain){r.retain=e.target.checked;if(!r.retain)r.via=[];changed();return u.ex.querySelector('[data-retain]')?.focus()}const k=e.target.dataset.k;if(!k)return;const v=evalText(e.target.value,A.env);if(Number.isNaN(v)){e.target.value=r[k];return}r[k]=k==='min'||k==='max'?v:e.target.value;if(/^(lo|hi)/.test(k))r.fixed=true;u.sig='';changed()})}}
 const options=r=>`${['note','folder'].includes(r.type)?'':`<div class="sw">${[0,1,2,3,4,5].map(c=>`<button data-c="${c}" style="background:var(--c${c})" aria-label="Colour ${c+1}" aria-pressed="${r.col%6===c}"></button>`).join('')}</div>
   <label>Line <select data-s="style">${['solid','dashed','dotted'].map(s=>`<option${r.style===s?' selected':''}>${s}</option>`).join('')}</select></label><label>Width <input type="range" data-s="width" min="1" max="8" step=".5" value="${+r.width}"></label><label>Label <input type="text" data-s="label" value="${esc(r.label)}"></label>`}
   <div class="list"><button data-m="-1">Move up</button><button data-m="1">Move down</button><button data-copy="1">Duplicate</button>${dim===2&&!['note','folder'].includes(r.type)?'<button data-hear="1">Hear it</button>':''}${r.type===''?`<button data-study="1" aria-pressed="${r.study}">Tell me about it</button>`:''}</div>`;
@@ -1106,7 +1164,12 @@ function insert(r,tex='',o={}){const l=rows[dim],n=mk(tex,{keep:r?.keep??l.at(-1
 function drop(r){const l=rows[dim];l.splice(l.indexOf(r),1);playing.delete(r.id);if(!l.length)l.push(...paint([mk()]));drawRows();changed()}
 const nameOf=r=>A.lines[rows[dim].indexOf(r)]?.name,rewriteRow=(r,t)=>{r.tex=t;ui.get(r.id)?.write?.(t)};
 function setNum(r,v){rewriteRow(r,`${nameOf(r)}=${+v.toFixed(3)}`);changed()}
-function extraClick(e,r){const d=e.target.dataset;if(d.keep){r.keep=d.keep==='1';active=r.id;changed()}
+const canRetain=o=>dim===2&&(['eq','ineq'].includes(o.kind)||['curve','point'].includes(o.kind)&&!o.noun&&!o.many);
+function hold_(r,o,keep){ // switch locks without anything on screen moving. False if this grid can't be worked backwards
+  const G=now(),P=place(G,A.env),s=[keep?'p':'i',slim(G)],back_=addStep(r.via,s).length<r.via.length;if(!Object.keys(s[1]).length)return true;
+  if(o.kind==='point'&&o.literal){const q=o.parts[0].fn.map(f=>f()),to=keep?address(P,q,ranges(G,views[2].w*2).slice(0,2)):spotOn(P,r)(...q);if(!to||!isFinite(to[0]+to[1]))return false;r.far=keep&&isFar(to,q,true);rewriteRow(r,pt(...to.slice(0,2).map(v=>+v.toFixed(4)),o.name?.replace(/_(\w+)/,'_{$1}')));return true}
+  if(!P.inv&&!back_&&(o.kind==='curve'||o.kind==='point')===keep)return false;r.via=addStep(r.via,s);return true}
+function extraClick(e,r){const d=e.target.dataset;if(d.keep){const keep=d.keep==='1',o=A.lines[rows[dim].indexOf(r)];active=r.id;if(keep!==r.keep){if(r.retain&&canRetain(o)&&!hold_(r,o,keep)){setTimeout(()=>note(r,'This grid can’t be worked backwards, so I can’t hold it. Untick Retain to switch.'),120);return later()}r.keep=keep}changed()}
   if(d.add){const l=rows[dim];d.add.split(',').forEach(n=>{l.push(mk(n+'=1',{col:l.length%6}))});drawRows();changed()}
   if(d.steps){r.steps=!r.steps;extras()}
   if(d.graph)insert(r,toTex(d.graph),{quiet:true});const line=A.lines[rows[dim].indexOf(r)];if(d.run)runSteps(line);if(d.tone)beep(line.value);
@@ -1134,7 +1197,7 @@ const exact=(v,o={})=>{ // the number, and its exact form where there is one
   const n=nm(v),t=numeric(v),form=/[a-z\/]/.test(t)&&!o.unit;if(o.trouble==='unsure')return`About ${n}. I couldn’t pin it down exactly.`;return(form?o.summed?`≈ ${n}, which matches ${pretty(t)}`:+n===v?`= ${n}, or ${pretty(t)}`:`= ${pretty(t)} ≈ ${n}`:'= '+n)+(o.unit||'')};
 const spotText=o=>o.kind==='point'&&!o.literal&&!o.many&&!o.cx&&o.parts?.length===1&&o.parts[0].ok()?`(${o.parts[0].fn.slice(0,dim).map(f=>nm(+f().toPrecision(6))).join(', ')})`:'';
 function extras(){rows[dim].forEach((r,i)=>{const o=A.lines[i],u=ui.get(r.id);if(!u||r.type==='note'||r.type==='folder')return;const box=(k,l)=>`<input type="text" data-k="${k}" value="${esc(r[k])}" aria-label="${l}">`;
-  const sig=JSON.stringify([o.kind,o.error,o.need,o.literal,o.kind==='value'||Array.isArray(o.value)?o.value:0,r.keep,playing.has(r.id),r.min,r.max,o.slot,o.fit,o.range,o.text,o.many,o.kind==='cas'?answers.get(o.key)||0:0,o.kind==='path'||o.what?o.value:0,o.kind==='tone'?o.value:0,opt.deg,r.study&&(o.parts?.[0]?.key||1),r.study?[A.env,edges()]:0,r.steps,o.trouble,spotText(o),(o.kind==='point'||o.short)&&plain()]);
+  const sig=JSON.stringify([o.kind,o.error,o.need,o.literal,o.kind==='value'||Array.isArray(o.value)?o.value:0,r.keep,playing.has(r.id),r.min,r.max,o.slot,o.fit,o.range,o.text,o.many,o.kind==='cas'?answers.get(o.key)||0:0,o.kind==='path'||o.what?o.value:0,o.kind==='tone'?o.value:0,opt.deg,r.study&&(o.parts?.[0]?.key||1),r.study?[A.env,edges()]:0,r.steps,r.retain,r.via.length,o.trouble,spotText(o),(o.kind==='point'||o.short)&&plain()]);
   if(sig!==u.sig){u.sig=sig;let h='';const list=v=>`[${v.slice(0,12).map(nm).join(', ')}${v.length>12?', …':''}]`;
     if(o.error)h=`<p class="bad">${esc(o.error)}</p>`;
     else if(o.need?.length)h=`<button data-add="${esc(o.need.join())}">Add slider for ${esc(o.need.join(', '))}</button>`;
@@ -1147,12 +1210,12 @@ function extras(){rows[dim].forEach((r,i)=>{const o=A.lines[i],u=ui.get(r.id);if
     if(spotText(o))h+=`<p>${spotText(o)}</p>`;if(o.text)h+=`<p>= ${mathsy(o.text)}</p>`;if(o.many)h+=`<p>${spots(o.many)}</p>`;
     if((o.kind==='path'||o.what)&&Number.isFinite(o.value)&&!o.at)h+=`<p>${{newton:'Lands on x',volume:'Volume'}[o.what||o.cmd]||'Area'} = ${nm(o.value)}</p>`;
     if(o.fit)h=`<p>${o.fit.map(([v,p])=>`${esc(v)} = ${nm(p)}`).join(', ')}</p><p>Fit quality R² = ${nm(o.r2)}</p>`+h;
-    if((DRAWN.includes(o.kind)||o.at)&&!o.need?.length&&!((o.kind==='point'||o.short)&&plain()))h+=`<div class="keep" role="group" aria-label="When the grid changes"><button data-keep="1" aria-pressed="${r.keep}">Keep equation</button><button data-keep="0" aria-pressed="${!r.keep}">Keep shape</button></div>`;
+    if((DRAWN.includes(o.kind)||o.at)&&!o.need?.length&&!((o.kind==='point'||o.short)&&plain()))h+=`<div class="keep" role="group" aria-label="When the grid changes"><button data-keep="1" aria-pressed="${r.keep}">Keep equation</button><button data-keep="0" aria-pressed="${!r.keep}">Keep shape</button></div>`+(canRetain(o)?`<label class="ck ret"><input type="checkbox" data-retain="1"${r.retain?' checked':''}>Retain when I switch</label>${r.retain?`<p>${r.via.length?`Held from ${r.via.length>1?`${r.via.length} switches`:'your last switch'}. Untick to go back to what you typed.`:'Switching now keeps what you see.'}</p>`:''}`:'');
     if(r.study&&!o.error&&!o.need?.length&&o.kind!=='cas')h+=facts(o);
     (r.type==='table'?u.ex.querySelector('.info'):u.ex).innerHTML=h+'<p class="none"></p>'}
   if(r.type==='table')o.calc?.forEach((c,j)=>{for(const e of u.ex.querySelectorAll(`[data-j="${j}"]`)){e.readOnly=c;if(c){const v=o.cols[j]?.[+e.dataset.i];e.value=Number.isFinite(v)?nm(v):''}}});
   const s=r.type===''&&u.ex.querySelector('input[type=range]');if(s)s.value=o.value})}
-function changed(){A=analyse(rows[dim].map(r=>r.type==='table'?{table:r}:r.type?{note:1}:r.tex),dim===3);rows[dim].forEach((r,i)=>{if(r.type==='pen')A.lines[i]={kind:'path',parts:[{paths:r.pts,sides:[],f:[],conds:[],key:'pen'+r.id}],need:[]}});ends();extras();ask();update()}
+function changed(){A=analyse(rows[dim].map(r=>r.type==='table'?{table:r}:r.type?{note:1}:r.tex),dim===3,rows[dim].map(r=>r.via));rows[dim].forEach((r,i)=>{if(r.type==='pen')A.lines[i]={kind:'path',parts:[{paths:r.pts,sides:[],f:[],conds:[],key:'pen'+r.id}],need:[]}});ends();extras();ask();update()}
 function ends(){if(dim===2)rows[2].forEach((r,i)=>{const o=A.lines[i],p=o?.parts?.[0];if(o?.kind!=='curve'||!p?.fn||!o.slot||o.range||r.fixed||r.lo!=='0'||!['2pi','12pi','360','2160'].includes(r.hi))return;const T=opt.deg&&o.slot.θ===0?360:2*Math.PI,shut=p.fn.every(f=>Math.abs(f(0)-f(T))<1e-6);r.hi=T===360?shut?'360':'2160':shut?'2pi':'12pi'})} // a curve that doesn't close after one turn gets six
 const shown=()=>rows[dim].map((r,i)=>({r,o:A.lines[i]})).filter(({r,o})=>o&&!r.hide&&(DRAWN.includes(o.kind)||o.at)&&!o.need?.length);
 
@@ -1164,13 +1227,18 @@ function pretty(s){let o='';for(let i=0;i<s.length;i++){const ch=s[i];
   else o+=ch==='-'?'−':ch==='*'?'·':ch==='<'?(s[i+1]==='='?(i++,'≤'):'&lt;'):ch==='>'?(s[i+1]==='='?(i++,'≥'):'&gt;'):ch==='&'?'&amp;':ch}return o}
 const tryy=f=>{try{return f()}catch(e){if(e.message!=='long')throw e;return null}};
 function results(){
-  const flat_=plain();$('out').hidden=flat_;for(const u of ui.values())if(u.nw.innerHTML)u.nw.innerHTML='';if(flat_)return;const keep_=[SIZE.terms,SIZE.shown];if(full){SIZE.terms=1500;SIZE.shown=600}
-  try{const w=written();for(const[id,h]of w.rows)if(ui.get(id))ui.get(id).nw.innerHTML='<p>On this grid the same shape is</p>'+h;$('res').innerHTML=w.grid||'<p>This grid is too bent for a short formula.</p>'}finally{[SIZE.terms,SIZE.shown]=keep_}}
+  const flat_=plain();$('out').hidden=flat_;for(const u of ui.values())if(u.nw.innerHTML)u.nw.innerHTML='';if(flat_&&!rows[dim].some(r=>r.via.length))return;const keep_=[SIZE.terms,SIZE.shown];if(full){SIZE.terms=1500;SIZE.shown=600}
+  try{const w=written();for(const[id,h]of w.rows)if(ui.get(id))ui.get(id).nw.innerHTML=`<p>${w.held.has(id)?'The equation is now':'On this grid the same shape is'}</p>`+h;$('res').innerHTML=w.grid||'<p>This grid is too bent for a short formula.</p>'}finally{[SIZE.terms,SIZE.shown]=keep_}}
 function written(){
   const G=now(),d3=dim===3,x=letter('x'),y=letter('y'),z=d3?letter('z'):undefined,cap=full?20000:400;
   const ks=Object.keys(G).filter(k=>(/[k]$/.test(k)||WHOLE.includes(k))&&G[k]).map(k=>Math.abs(G[k])),dg=Math.min(8,4+Math.max(0,Math.round(-2*Math.log10(Math.min(1,...ks))))); // gentle bends need more digits
-  const S=tryy(()=>symGrid(G,x,y,z)),rule=S&&S.slice(0,dim).map((p,i)=>'XYZ'[i]+' = '+show(p,dg)),fits=rule&&rule.join('').length<(rings(G)&&!warps(G).length?1e9:cap);let h='';const Q=!warps(G).length&&rings(G),out=new Map();
-  for(const{r,o}of shown())if(!r.keep&&o.parts&&o.kind!=='path'&&!o.parts[0]?.plain){let caps=false;h='';const m=(t,s='')=>`<div class="m${s}" style="color:${colour(r)}">${pretty(t)}</div>`;
+  const S=tryy(()=>symGrid(G,x,y,z)),rule=S&&S.slice(0,dim).map((p,i)=>'XYZ'[i]+' = '+show(p,dg)),fits=rule&&rule.join('').length<(rings(G)&&!warps(G).length?1e9:cap);let h='';const Q=!warps(G).length&&rings(G),out=new Map(),held=new Set(),flat_=plain(),none=[x,y,num(0)];
+  const own_=(r,o,p)=>{ // a held row, written out on the grid in view
+    const here=['p',slim(G)],end=r.keep?r.via:addStep(r.via,here),cut=end.length<r.via.length,c=(t,s='')=>`<div class="m${s}" style="color:${colour(r)}">${pretty(t)}</div>`,go=f=>{try{return f()}catch{return null}};
+    if(o.f||o.kind==='point'){const q=go(()=>spelled(p,end)),e=q&&go(()=>envFor(q,none,A.env)),t=e&&go(()=>q.f.map((f,i)=>'xy'[i]+' = '+show(symb(f,e),dg)));return t&&t.join('').length<cap+100?t.map(q=>c(q,' s')).join(''):null}
+    const t=go(()=>{if(r.keep||cut||flat_){const q=spelled(p,r.keep||flat_?r.via:end);return q&&rewrite(q,none,dg,A.env)}const q=spelled(p,r.via);return q&&S&&rewrite(q,S,dg,A.env)});return t&&t.length<cap?c(t):null};
+  for(const{r,o}of shown())if(r.via.length&&o.via&&o.parts){let h=o.parts.slice(0,3).map(p=>own_(r,o,p)||'<p>Too long to write out, but the graph is exact.</p>').join('');if(o.parts.length>3)h+=`<p>and ${o.parts.length-3} more like it</p>`;if(/^<p>Too long/.test(h)&&!full)h+='<button data-full="1">Try to write it out</button>';out.set(r.id,h);if(r.keep)held.add(r.id)}
+  if(!flat_)for(const{r,o}of shown())if(!r.keep&&!(r.via.length&&o.via)&&o.parts&&o.kind!=='path'&&!o.parts[0]?.plain){let caps=false;h='';const m=(t,s='')=>`<div class="m${s}" style="color:${colour(r)}">${pretty(t)}</div>`;
     for(const p of o.parts.slice(0,3)){
       if(o.kind==='point'){const to=p.fn.map(f=>f()).slice(0,dim),b=address(place(G,A.env),to,ranges(G,views[dim].w).slice(0,dim));h+=m((o.name?o.name+' = ':'')+(b?`(${b.map(v=>+v.toFixed(3)).join(', ')})`:'no address on this grid'));continue}
       if(o.f){const e=envFor(p,[x,y,z??num(0)],A.env),t=S&&fits&&tryy(()=>S.slice(0,dim).map((s,i)=>show(s,dg)+' = '+show(symb(p.f[i],e),dg)));if(t&&t.join('').length<cap+100)h+=t.map(q=>m(q,' s')).join('');else{caps=true;h+=tryy(()=>p.f.slice(0,dim).map((f,i)=>m('XYZ'[i]+' = '+show(symb(f,e),dg),' s')).join(''))??''}continue}
@@ -1179,7 +1247,7 @@ function written(){
       const q=isPolar(G)&&!letters(['',...p.sides]).has('r')&&tryy(()=>polar(p,G,d3,4,A.env));if(q)h+=`<p>or, with <i>r</i> = ${pretty(show(add(y,num(1/G.xk))))}, <i>θ</i> = ${pretty(show(scale(x,G.xk)))}${d3&&isBall(G)?`, <i>φ</i> = ${pretty(show(scale(z,G.xk)))}`:''}</p>`+m(q)}
     if(o.parts.length>3)h+=`<p>and ${o.parts.length-3} more like it</p>`;
     if(caps)h+=`<p>Written out in full this is ${fits&&!rings(G)?'very':'too'} long, so X and Y are the plain-grid coordinates.</p>`;if(caps&&!full&&!anim&&!(Q&&!Q.forward))h+='<button data-full="1">Write it out anyway</button>';out.set(r.id,h)}
-  const grid=Q?Q.text.length?`<p class="x">The address of a point (X, Y)${d3?', with z as usual':''}</p><div class="m s x">${Q.text.map(pretty).join('<br>')}</div>`:'':fits?`<p class="x">Where the address (${d3?'x, y, z':'x, y'}) really is</p><div class="m s x">${rule.map(pretty).join('<br>')}</div>`:'';return{rows:out,grid}}
+  const grid=Q?Q.text.length?`<p class="x">The address of a point (X, Y)${d3?', with z as usual':''}</p><div class="m s x">${Q.text.map(pretty).join('<br>')}</div>`:'':fits?`<p class="x">Where the address (${d3?'x, y, z':'x, y'}) really is</p><div class="m s x">${rule.map(pretty).join('<br>')}</div>`:'';return{rows:out,grid,held}}
 
 // ---------- drawing, shared ----------
 const css=n=>{cv.style.color=n[0]==='-'?`var(${n})`:n;const c=getComputedStyle(cv).color;cv.style.color='';return c};
@@ -1212,7 +1280,7 @@ const DASH={solid:[],dashed:[9,7],dotted:[1,7]},point2=(o,r,m)=>o.parts.flatMap(
 // ---------- 2D ----------
 const spotOn=(P,r)=>r.far&&P.other?P.other:P,isFar=(q,real,keep)=>{const P=place(now(),A.env);if(!keep||!P.other)return false;const p=P(...q);return!(Math.hypot(p[0]-real[0],p[1]-real[1])<=1e-3*(1+Math.hypot(...real)))}; // an address can fit two mirrored spots, so a point remembers if it is the far one
 const onRings=(P,p,G)=>{const key=p.key+JSON.stringify(G);return{...p,key,raw:p,F:(x,y,z)=>p.F(...P.addr(x,y,z))}}; // 3D: draw an equation by asking every real spot for its address
-const onGrid=(I,p,G,many)=>{const key=p.key+JSON.stringify(G),at=I.at;return p.paint?{...p,key,paint:(x,y)=>p.paint(...at(x,y))}:{...p,key,raw:p,F:(x,y)=>{const a=at(x,y);return p.F(a[0],a[1])},more:many&&I.same?n=>(x,y)=>{const a=I.same(x,y,n);return a?p.F(a[0],a[1]):NaN}:null}}; // the same in 2D. more: the other addresses each spot has, one turn on and so on
+const onGrid=(I,p,G,many)=>{const key=p.key+JSON.stringify(G),at=I.at;return p.paint?{...p,key,paint:(x,y)=>p.paint(...at(x,y))}:{...p,key,raw:p,F:(x,y)=>{const a=at(x,y);return p.F(a[0],a[1])},alts:many?[...(I.same?[-3,-2,-1,1,2,3].map(n=>(x,y)=>{const a=I.same(x,y,n);return a?p.F(a[0],a[1]):NaN}):[]),...(p.alts||[]).map(f=>(x,y)=>f(...at(x,y)))]:null}}; // the same in 2D. alts: the other addresses each spot has, one turn on and so on
 const edges=()=>{const v=views[2],h=W?W/Math.min(W,H)*v.w/2:v.w/2;return[v.x-h,v.x+h].map(k=>+k.toPrecision(3))};
 let facts_=0,settled=true,dots=[],calm=0,fast=false,traced=new Map();const ink=document.createElement('canvas');
 function draw2(){
@@ -1255,7 +1323,7 @@ function draw2(){
   const halves=l=>{if(!P.two||!l.length)return[l];const o=[];let run=[],was;for(const p of l){const f=!P.front(...back(p));run.push(p);if(was!==undefined&&f!==was){run.far=was;o.push(run);run=[p]}was=f}run.far=was;o.push(run);return o}; // the repeated half of a shape is drawn fainter
   const chains=(p,box,n)=>memo('c'+n+p.key+box,()=>chain(contour(p.F,...box,n)));
   const lines=(r,o,p,bent)=>{const f=bent?P:id;if(p.paths)return flatPaths(p.paths,f,bent&&!o.short?fine(p.paths):1).filter(l=>!bent||p.paths.length<10||l.every(q=>q[4])).map(l=>l.map(px));if(o.f)return(bent&&P.other?[P,P.other]:[f]).flatMap((f,i)=>traces(p,span(r,o)[0],f,1500).map(l=>Object.assign(l.map(px),{far:i>0})));const one=o.kind==='ineq',box=bent?one?once:wide:view4,out=[];
-    const N=p.raw?fast?110:260:bent?360:300,L=[...chains(p,box,N)];if(p.more)for(const n of[-3,-2,-1,1,2,3])L.push(...memo('n'+n+N+p.key+box,()=>{const F=p.more(n);let lo=false,hi=false,new_=false;for(let i=0;i<=36;i++)for(let j=0;j<=24;j++){const X=box[0]+(box[1]-box[0])*(i+.31)/37,Y=box[2]+(box[3]-box[2])*(j+.37)/25,v=F(X,Y),w=p.F(X,Y);if(v<0)lo=true;if(v>0)hi=true;if(!(Math.abs(v-w)<=1e-9*(1+Math.abs(v))))new_=true}return lo&&hi&&new_?chain(contour(F,...box,fast?90:200)):[]}));
+    const N=p.raw?fast?110:260:bent?360:300,L=[...chains(p,box,N)];if(p.alts)for(const[n,F]of p.alts.entries())L.push(...memo('n'+n+'/'+N+p.key+box,()=>{let lo=false,hi=false,new_=false;for(let i=0;i<=36;i++)for(let j=0;j<=24;j++){const X=box[0]+(box[1]-box[0])*(i+.31)/37,Y=box[2]+(box[3]-box[2])*(j+.37)/25,v=F(X,Y),w=p.F(X,Y);if(v<0)lo=true;if(v>0)hi=true;if(!(Math.abs(v-w)<=1e-9*(1+Math.abs(v))))new_=true}return lo&&hi&&new_?chain(contour(F,...box,fast?90:200)):[]}));
     for(const l of L){let run=[],side;for(const v of l){const q=f(...v);if(run.length&&q[3]!==side){out.push(run);run=[]}side=q[3];if(one&&!q[4]||!isFinite(q[0]+q[1])){if(run.length)out.push(run);run=[];continue}run.push(px(q))}out.push(run)}return p.raw?out.flatMap(halves):out};
   for(const{r,o,real,live}of rows_){const col=css(colour(r)),bent=r.keep&&!flat_&&!real,f=bent?P:id;ctx.strokeStyle=ctx.fillStyle=col;const mine=[];if(o.kind==='heat')continue;
     if(o.at){marks.push([f(...o.at),nm(+o.value.toFixed(2))+(o.unit||''),col,true]);continue}
@@ -1382,13 +1450,13 @@ const freeName=()=>{for(const s of['',1,2,3,4,5,6,7,8,9])for(const c of'ABCDFGHI
 const spot=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},pxOf=q=>{const v=views[2],S=Math.min(W,H)/v.w;return[(q[0]-v.x)*S+W/2,H/2-(q[1]-v.y)*S]};
 const pins=()=>{const P=place(now(),A.env);return shown().filter(({o})=>o.kind==='point'&&o.parts.length===1).map(({r,o})=>{const q=o.parts[0].fn.map(f=>f()),real=r.keep?spotOn(P,r)(...q):q;return{r,o,real,name:o.name,p:pxOf(real)}})};
 const local=(real,keep)=>keep?address(place(now(),A.env),real,ranges(now(),views[2].w*2).slice(0,2)):real;
-const ofX=r=>{const d=r.type===''&&defOf(tryy(()=>tokens(toText(r.tex)))||[]),m=/^\s*y\s*=(.+)$/.exec(r.tex),o=A.lines[rows[2].indexOf(r)];return o?.kind!=='eq'||o.parts.length>1||letters(o.parts[0].sides[1]).has('y')?null:m?m[1]:d?.params?.length===1?d.name:null}; // the formula, for a curve like y = x^2
+const ofX=r=>{if(r.via.length)return null;const d=r.type===''&&defOf(tryy(()=>tokens(toText(r.tex)))||[]),m=/^\s*y\s*=(.+)$/.exec(r.tex),o=A.lines[rows[2].indexOf(r)];return o?.kind!=='eq'||o.parts.length>1||letters(o.parts[0].sides[1]).has('y')?null:m?m[1]:d?.params?.length===1?d.name:null}; // the formula, for a curve like y = x^2
 function pick(e){const at=spot(e),near=(l,d)=>l.filter(q=>Math.hypot(q.p[0]-at[0],q.p[1]-at[1])<d).sort((a,b)=>Math.hypot(a.p[0]-at[0],a.p[1]-at[1])-Math.hypot(b.p[0]-at[0],b.p[1]-at[1]))[0];
   const pin=near([...pins(),...picks].filter(q=>q.name),14),keep=picks[0]?.keep??pin?.r?.keep??rows[2].at(-1)?.keep??true;
   if(tool==='cross'){let best=[14,null];for(const[id,L]of traced)if(id!==picks[0]?.row)for(const l of L)for(let i=1;i<l.length;i++){const[a,b]=[l[i-1],l[i]],d=[b[0]-a[0],b[1]-a[1]],t=Math.max(0,Math.min(1,((at[0]-a[0])*d[0]+(at[1]-a[1])*d[1])/(d[0]**2+d[1]**2||1))),w=Math.hypot(a[0]+d[0]*t-at[0],a[1]+d[1]*t-at[1]);if(w<best[0])best=[w,id]}
     if(!best[1])return say(picks.length?'Click on another curve.':'Click on a curve.');picks.push({row:best[1],real:back(at)});if(picks.length<2)return later();const R=picks.map(p=>rows[2].find(r=>r.id===p.row)),f=R.map(ofX);
     if(f.every(Boolean)&&R[0].keep===R[1].keep)insert(null,op('intersect',...f),{keep:R[0].keep,quiet:true});else{const l=crossings(traced.get(R[0].id),traced.get(R[1].id)).slice(0,20),keep=R[0].keep;for(const p of l){const q=local(back(p),keep);if(q)insert(null,pt(+q[0].toFixed(4),+q[1].toFixed(4),freeName().replace(/_(\d+)/,'_{$1}')),{keep,quiet:true,far:isFar(q,back(p),keep)})}if(!l.length){useTool('move');return setTimeout(()=>say('Those two don’t meet in this view.'),60)}}return useTool('move')}
-  if(['tangent','normalline','osculating'].includes(tool)){const P=place(now(),A.env);let best=[16,null];for(const{r,o}of shown()){const d=r.type===''&&defOf(tryy(()=>tokens(toText(r.tex)))||[]),m=/^\s*y\s*=(.+)$/.exec(r.tex);if(o.kind!=='eq'||o.parts.length>1||!m&&d?.params?.length!==1)continue;const q=local(back(at),r.keep);if(!q||letters(o.parts[0].sides[1]).has('y'))continue;const y=-o.parts[0].F(q[0],0),z=pxOf(r.keep?P(q[0],y):[q[0],y]),w=Math.hypot(z[0]-at[0],z[1]-at[1]);if(w<best[0])best=[w,[m?m[1]:d.name,q[0],r.keep]]}if(!best[1])return say('Click on a curve like y = x².');insert(null,op(tool,best[1][0],+best[1][1].toFixed(2)),{keep:best[1][2],quiet:true});return useTool('move')}
+  if(['tangent','normalline','osculating'].includes(tool)){const P=place(now(),A.env);let best=[16,null];for(const{r,o}of shown()){const d=r.type===''&&defOf(tryy(()=>tokens(toText(r.tex)))||[]),m=/^\s*y\s*=(.+)$/.exec(r.tex);if(r.via.length||o.kind!=='eq'||o.parts.length>1||!m&&d?.params?.length!==1)continue;const q=local(back(at),r.keep);if(!q||letters(o.parts[0].sides[1]).has('y'))continue;const y=-o.parts[0].F(q[0],0),z=pxOf(r.keep?P(q[0],y):[q[0],y]),w=Math.hypot(z[0]-at[0],z[1]-at[1]);if(w<best[0])best=[w,[m?m[1]:d.name,q[0],r.keep]]}if(!best[1])return say('Click on a curve like y = x².');insert(null,op(tool,best[1][0],+best[1][1].toFixed(2)),{keep:best[1][2],quiet:true});return useTool('move')}
   if(TOOLS[tool][1]===0&&picks.length>2&&pin?.name===picks[0].name)return finish();
   if(pin)picks.push({...pin,keep});else{const real=near(dots,12)?.real||back(at),q=local(real,keep);if(!q)return say('That spot has no address on this grid.');const n=freeName(),v=q.map(c=>+c.toFixed(2));insert(null,pt(v[0],v[1],n.replace(/_(\d+)/,'_{$1}')),{keep,quiet:true,far:isFar(q,real,keep)});picks.push({name:n,keep,real,p:at})}
   if(tool==='pt'){picks=[];return later()}if(picks.length===TOOLS[tool][1])finish();else later()}
@@ -1415,7 +1483,7 @@ const step=t=>/^slope of /.test(t)?'slope of '+pretty(t.slice(9)):pretty(t),tell
 function answer(o,r){const a=answers.get(o.key);if(!a)return'<p>Working it out…</p>';if(a.error)return`<p class="bad">${esc(a.error)}</p>`;const l=a.lines||(a.text?[a.text]:[]),t=(a.text||'').replace(/ \+ C$/,'');
   return l.map(t=>`<div class="m">${t.startsWith('every ')?esc(t):pretty(t)}</div>`).join('')+(a.note?`<p>${esc(a.note)}</p>`:'')+(t&&dim===2&&onlyX(t)?`<button data-graph="${esc('y = '+t)}">Graph this</button>`:'')+(a.steps?`<button data-steps="1" aria-expanded="${!!r.steps}">${r.steps?'Hide steps':'Show steps'}</button>`+(r.steps?`<ol class="steps">${a.steps.map(([w,t])=>`<li>${tell(w)}${t?`<div class="m">${step(t)}</div>`:''}</li>`).join('')}</ol>`:''):'')+(opt.deg?'<p>Algebra always uses radians.</p>':'')}
 const spots=l=>l.slice(0,8).map(p=>`(${p.slice(0,dim).map(v=>+v.toFixed(3)+0).join(', ')})`).join(', ')+(l.length>8?' and more':'');
-function facts(o){let l=[],far=false;const v=o.value;try{
+function facts(o){if(o.via)return'<p>Untick Retain to read about what you typed.</p>';let l=[],far=false;const v=o.value;try{
     if(Array.isArray(v)){const n=v.filter(isFinite);if(n.length)l=[['How many',v.length],...['mean','median','mode','stdev','total','min','max'].filter(k=>STAT[k]).map(k=>[{stdev:'Standard deviation',total:'Total',min:'Smallest',max:'Largest'}[k]||k[0].toUpperCase()+k.slice(1),nm(STAT[k](n))])]}
     else if(typeof v==='number'&&(o.kind==='value'||o.kind==='const'))l=studyNumber(v);
     else if(o.kind==='eq'&&dim===2&&o.parts?.length){const[a,b]=o.parts[0].sides;if(a[0]==='v'&&a[1]==='y'&&!letters(b).has('y')){l=study(b,A.env,edges());far=!l.some(([k])=>k==='Expanded')}else l=studyConic([a,b],A.env)}}catch{}
@@ -1450,9 +1518,10 @@ function remember(){clearTimeout(wait);wait=setTimeout(()=>{const s=work();if(s!
 function step_(d){if(past[at+d]===undefined)return;cancelAnimationFrame(anim);anim=0;playing.clear();at+=d;[dim,rows,g,opt]=JSON.parse(past[at]);build();buttons()}
 function clean(d){ // graphs also arrive by link or code from other people, so take only the parts we know, in the shape we expect
   const n=(v,f,a=-1e6,b=1e6)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.max(a,Math.min(b,+v)):f,s=(v,f='',m=3000)=>typeof v==='string'?v.slice(0,m):f,arr=(v,m)=>Array.isArray(v)?v.slice(0,m):[];
-  const row=r=>{const o=mk(s(r?.tex),{type:['','table','note','folder','pen'].includes(r?.type)?r.type:'',hide:!!r?.hide,keep:r?.keep!==false,shut:!!r?.shut,study:!!r?.study,far:!!r?.far,fixed:!!r?.fixed,join:!!r?.join,col:n(r?.col,0,0,5)|0,lo:s(r?.lo,'0',99),hi:s(r?.hi,'2pi',99),lo2:s(r?.lo2,'0',99),hi2:s(r?.hi2,'2pi',99),min:n(r?.min,-10),max:n(r?.max,10),style:DASH[r?.style]?r.style:'solid',width:n(r?.width,3,1,8),label:s(r?.label,'',80)});
+  const grid_=g=>{const G={...PLAIN,own:null};for(const k in PLAIN)G[k]=n(g?.[k],PLAIN[k],-360,360);if(Array.isArray(g?.own))try{const own=[0,1,2].map(i=>s(g.own[i]));warps({...PLAIN,own});G.own=own}catch{}return G};
+  const row=r=>{const o=mk(s(r?.tex),{type:['','table','note','folder','pen'].includes(r?.type)?r.type:'',hide:!!r?.hide,keep:r?.keep!==false,shut:!!r?.shut,study:!!r?.study,far:!!r?.far,fixed:!!r?.fixed,retain:!!r?.retain,via:r?.retain?arr(r.via,12).filter(q=>Array.isArray(q)&&['i','p'].includes(q[0])).map(q=>[q[0],slim(grid_(q[1]))]).filter(q=>Object.keys(q[1]).length):[],join:!!r?.join,col:n(r?.col,0,0,5)|0,lo:s(r?.lo,'0',99),hi:s(r?.hi,'2pi',99),lo2:s(r?.lo2,'0',99),hi2:s(r?.hi2,'2pi',99),min:n(r?.min,-10),max:n(r?.max,10),style:DASH[r?.style]?r.style:'solid',width:n(r?.width,3,1,8),label:s(r?.label,'',80)});
     if(o.type==='table'){o.cols=arr(r.cols,12).map(c=>s(c,'',200));if(!o.cols.length)o.cols=['x_1','y_1'];o.data=arr(r.data,2000).map(q=>o.cols.map((_,j)=>s(String(q?.[j]??''),'',60)))}if(o.type==='pen')o.pts=arr(r.pts,50).map(l=>arr(l,3000).map(q=>[n(q?.[0],0),n(q?.[1],0),0]));return o};
-  const G={...PLAIN,own:null};for(const k in PLAIN)G[k]=n(d?.g?.[k],PLAIN[k],-360,360);if(Array.isArray(d?.g?.own))try{const own=[0,1,2].map(i=>s(d.g.own[i]));warps({...PLAIN,own});G.own=own}catch{}
+  const G=grid_(d?.g);
   const R={};for(const k of[2,3]){R[k]=arr(d?.rows?.[k],300).map(row);if(!R[k].length)R[k]=paint([mk()])}
   const v=(k,l)=>Object.fromEntries(Object.keys(HOME[k]).map(q=>[q,n(d?.views?.[k]?.[q],HOME[k][q],q==='w'?1e-4:-1e12,q==='w'?1e9:1e12)]));
   return{dim:d?.dim===3?3:2,rows:R,g:G,views:{2:v(2),3:v(3)},opt:Object.fromEntries(Object.entries(OPT).map(([k,f])=>[k,typeof f==='boolean'?typeof d?.opt?.[k]==='boolean'?d.opt[k]:f:s(d?.opt?.[k],f,30)]))}}
