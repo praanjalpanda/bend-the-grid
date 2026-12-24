@@ -33,12 +33,13 @@ function symb(a,env){
   const b=symb(a[2],env),n=constOf(b);if(n!==null)return power(symb(a[1],env),n);
   return a[1][0]==='n'&&a[1][1]===Math.E?fn('exp',b):fn('xpow',symb(a[1],env),b)}
 const DENS=new Set();
-function symGrid(g,x,y,z=num(0),vals={}){if(g.mid){const{C,A}=middle(g,vals);return symGrid(bare(g),add(x,num(A[0])),add(y,num(A[1])),z&&add(z,num(A[2])),vals).map((p,i)=>add(p,num(-C[i])))}let q=symAxes(g,x,y,z);
+function symGrid(g,x,y,z=num(0),vals={}){const M=moreSteps(g);if(!M)return symGrid0(g,x,y,z,vals);const on=(l,q)=>l.map(a=>symb(a,{x:q[0],y:q[1],z:q[2]}));let q=[x,y,z];if(M.early)q=on(M.early[0],q);q=symGrid0(withoutMore(g),...q,vals);for(const s of M.late)q=on(s.f,q);return q}
+function symGrid0(g,x,y,z=num(0),vals={}){if(g.mid){const{C,A}=middle(g,vals);return symGrid0(bare(g),add(x,num(A[0])),add(y,num(A[1])),z&&add(z,num(A[2])),vals).map((p,i)=>add(p,num(-C[i])))}let q=symAxes(g,x,y,z);
   for(const w of warps(g)){const env={x:q[0],y:q[1],z:q[2]};for(const v of letters(['',...w.f]))env[v]??=letter(v);q=w.f.map(a=>symb(a,env))}
   for(const p of q)for(const t of p.values())for(const k in t.m)if(t.m[k]<0&&atoms[k]?.fn==='pow')DENS.add(k);
   return q}
 function symAxes(g,x,y,z){ // same steps as axes(), but on sums
-  const Q=rings(g);if(Q){if(!Q.forward)throw Error('long');return[...Q.forward.map(t=>symb(ast(t),{x,y})),symb(ast(g.zs?`(e^(${lit(g.zs)}z)-1)/${lit(g.zs)}`:'z'),{z})]}
+  if('xyz'.split('').some(a=>g[a+'c']||g[a+'t']))throw Error('long');const Q=rings(g);if(Q){if(!Q.forward)throw Error('long');return[...Q.forward.map(t=>symb(ast(t),{x,y})),symb(ast(g.zs?`(e^(${lit(g.zs)}z)-1)/${lit(g.zs)}`:'z'),{z})]}
   const F=frame(g),one=num(1),less=(m,p)=>add(one,scale(p,-m));
   const inv=d=>{if(constOf(d)!==null)return num(1/constOf(d));return power(d,-1)};
   const sp=(s,p)=>s?scale(add(fn('exp',scale(p,s)),num(-1)),1/s):p,ar=(k,p)=>k?[scale(fn('sin',scale(p,k)),1/k),scale(add(one,scale(fn('cos',scale(p,k)),-1)),1/k)]:[p,num(0)];

@@ -103,6 +103,29 @@ There are three ways to do it.
 
 **Pick a ready-made grid**, then change it from there.
 
+### Twist, waves and more
+
+These settings work last, on the finished grid, around its centre. You can mix them with any grid above.
+
+| Setting | What it does |
+|---|---|
+| Curvature of space | Draws the grid as if the paper were a ball (+) or a saddle (−) |
+| Twist | Turns the grid more, the further out you go |
+| Pinch or bulge | Pulls the middle in or pushes it out, like a lens |
+| Cone | Cuts out part of the circle and joins the edges |
+| Squeeze along the diagonal | Stretches one diagonal and shrinks the other, with areas unchanged |
+| Horizon | Perspective, like a floor going away from you |
+| Waves in the x or y lines | Makes the lines wavy, with a height and a length |
+| Roughness | Shakes the lines a little |
+| Break and fold | Slides one side of the grid along, or folds it over |
+| Twist and taper up z | The same ideas going upward, in 3D |
+
+Each axis also has **step size**, **spread out from the middle**, **how fast the bend changes** and, in 3D, **torsion**, which turns a bent axis out of its plane.
+
+### Two grids in one
+
+Under **Your rule**, pick a grid for one side of a line and another grid for the other side, then press **Join them**. The **{ }** button beside a rule writes your own rule in pieces.
+
 Also in the **Grid** panel:
 
 - **How far to bend it** slides from the plain grid (0%) to yours (100%). **Play** runs it as an animation.
@@ -189,6 +212,8 @@ The full list, with a search box and examples you can click, is in the app under
 | `(3sin(3t), 3sin(2t))` | a curve with t |
 | `r=3cos(4θ)` | a polar curve |
 | `y={x<0: -x, x^2}` | a curve in pieces |
+| `y = x^2 if x < 0 else 2x` | the same, in words |
+| `y={x in [0, 3): x^2, 1}` | pieces by interval |
 | `y=sin(x)+[-3...3]` | several curves at once |
 | `a=2` | a slider, which can also play by itself |
 | `y'=x-y` | a slope field |
@@ -198,6 +223,8 @@ The full list, with a search box and examples you can click, is in the app under
 | `complexplot(z^2-1)`, `mandelbrot()`, `julia(-0.4+0.65i)` | colour plots of complex functions |
 | `a_n=a_{n-1}+a_{n-2}` with `a_1=1`, `a_2=1` | a sequence, drawn as dots |
 | `y=x^2 {x>1 or x<-1}` | a condition with `and` or `or` |
+
+**Pieces.** The **Pieces** button opens a small form with one row for each piece: the formula, where it starts and where it ends. It tells you about gaps and overlaps. On the graph, a filled dot means the end belongs to that piece, and a hollow dot means it doesn't.
 
 ### Algebra and calculus
 
@@ -233,6 +260,8 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 - **Tests and intervals:** z, t, paired t, chi-squared, ANOVA and share tests, confidence intervals, sample size
 - **Charts:** pie, bar, line, step, stem-and-leaf, residual plots
 - **Distributions:** normal, t, chi-squared, F, binomial, Poisson, lognormal, gamma, beta, Weibull, Cauchy, geometric and more, several with their reverse
+- **Chances with a picture:** `chance(normal, 90, 120, 100, 15)` works out the chance between two values and shades it. It knows 18 distributions
+- **Spreadsheet:** cells with formulas such as `=A1*2` and `=SUM(A1:A5)`, which can use your sliders
 - **Tables:** type or paste data, or open a CSV file, then fit a line, parabola, cubic, exponential, logarithm, power or wave
 - **Lists:** `[1...10]`, `[n^2 for n=[1...5]]`, sorting, running totals, filters
 - **Matrices:** `A B`, `A+B` and `A^2` typed normally, determinant, inverse, multiply, row reduce, eigenvalues, eigenvectors, characteristic polynomial, and `dot` and `cross` for points
@@ -283,6 +312,10 @@ You can drag points, and anything built from them follows. Everything drawn can 
 
 **Matrices.** A 2×2 matrix has a **Bend the grid with it** button.
 
+**Boxes on the graph.** The ⋯ menu can show a box for a slider or an equation on the graph itself, and set which layer it is drawn on.
+
+**From the keyboard.** Click the graph, then hold `Shift` and press an arrow key to move the chosen point.
+
 **Pictures.** **Image** puts a picture on the graph, and it can bend with the grid.
 
 **Colours.** The ⋯ menu takes any colour, including `rgb(255, 0, 0)` and `hsv(120a, 1, 1)`, which can follow a slider.
@@ -317,7 +350,11 @@ Everything is under **Share**, at the top.
 
 **Colours.** Open a graph’s ⋯ menu and press + to pick any colour. The **Colours** tab of the grid panel does the same for the axes, the grid lines and the background.
 
-**Practice questions** are under **Examples**. **View** has exam mode, a replay of how the graph was built, and buttons in Spanish, French, German or Hindi.
+**Notebook page**, under **View**, puts a wide list beside a smaller graph, for notes and working. You can also drag the edge of the list to make it wider.
+
+**Play as music**, under **View**, plays every curve at once. The height is the note (60 is middle C) and x is the time in seconds.
+
+**Practice questions** are under **Help**. **View** has exam mode, a replay of how the graph was built, and buttons in Spanish, French, German or Hindi.
 
 **Privacy.** Your graphs stay in your browser. There is no server behind the app and no tracking code in it. If you ask about the weather, an exchange rate or “what is …” something it can’t answer itself, that question alone goes to Open-Meteo, Frankfurter or Wikipedia. Nothing is sent before you ask. The page does load its libraries and fonts from public hosts (cdnjs, jsDelivr and Google Fonts), and GitHub hosts the page itself, so those services see ordinary web requests.
 
@@ -364,7 +401,7 @@ You need an internet connection the first time, for the libraries. After that, t
 - With both axes bent, or with **Keep lines at 90°** off, most addresses belong to two spots. The repeated half is drawn fainter.
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
 - Retain can't hold a shape on a typed rule that folds the grid over itself.
-- `dsolve` handles first-order equations that are separable or straight in y, and second-order ones with fixed numbers in front. Anything else gets a clear no, and `ode(...)` can still draw it.
+- `dsolve` handles first-order equations that are separable, straight in y, exact, built from y/x, or with one extra power of y. For second-order ones it needs fixed numbers in front, or x², x and a number. Anything else gets a clear no, and `ode(...)` can still draw it.
 - Dragging the grid with handles works in 2D only.
 - Because the centre stays at (0, 0), an axis turns into rings as soon as it bends at all. The slide from flat to bent shows only in the **How far to bend it** animation.
 - On a few grids, such as log-polar and spiral, no address lands on the centre, so the address (0, 0) sits beside it.

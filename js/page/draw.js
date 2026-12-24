@@ -15,7 +15,7 @@ function labels(P,px,steps,rg,axes,marks,turns_=[]){ // numbers along each axis,
     all.sort((a,b)=>a[0]-b[0]);for(const[,j,v]of all){const p=px(at(j,v)),t=word(v,turns_[j]);if(edge&&p&&(j?p[1]<16||p[1]>H-16:p[0]<20||p[0]>W-20))continue;tag(t,fit(p),v||sys?(j?-8-2.6*t.length:0):-11,j?0:13,v||sys?css('--'+axes[j]):ink,4+3.6*t.length)}}
   for(const[j,a]of axes.entries()){const n=opt['n'+a]||a;tag(n,px(at(j,Math.min(rg[j][1],steps[j]*1.45))),j?8+4*n.length:0,j?0:-13,css('--'+a),4+4*n.length)}}
 const store=new Map(),memo=(k,f)=>{if(store.has(k))return store.get(k);if(store.size>120)store.clear();const v=f();store.set(k,v);return v};
-const say=t=>{$('msg').textContent=t},empty=(r,on)=>{note(r,on?'Nothing to see in this view.':ui.get(r.id)?.why||'')},note=(r,t)=>{const n=ui.get(r.id)?.ex.querySelector('.none');if(n&&n.textContent!==t)n.textContent=t};
+const say=t=>{$('msg').textContent=t},empty=(r,on,L)=>{const p=on&&L?.flat().filter(q=>isFinite(q[0]+q[1])&&Math.abs(q[0])+Math.abs(q[1])<1e6);if(!p?.length||dim===3)return note(r,on?'Nothing to see in this view.':ui.get(r.id)?.why||'');const n=ui.get(r.id)?.ex.querySelector('.none');if(n&&!n.querySelector('button'))n.innerHTML='It’s outside this view. <button data-goto="1">Go to it</button>'},note=(r,t)=>{const n=ui.get(r.id)?.ex.querySelector('.none');if(n&&n.textContent!==t)n.textContent=t};
 const span=(r,o)=>o.range||[[r.lo,r.hi],[r.lo2,r.hi2]].slice(0,Object.keys(o.slot).length).map(p=>p.map(s=>evalText(s,A.env)));
 function traces(p,[a,b],f,n){ // a parametric curve as unbroken runs of real points
   const out=[];let run=[],side;const end=()=>{if(run.length>1)out.push(run);run=[]};

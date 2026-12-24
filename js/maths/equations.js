@@ -14,6 +14,8 @@ function comp(a,env={},slot={x:0,y:1,z:2}){ // syntax tree -> fast function of u
   if(a[0]==='rec'){const R=a[3].ready(env),u=c(a[2]);return(p,q,r)=>R.at(u(p,q,r))}
   if(a[0]==='mf')throw Error(`${a[1]} needs a matrix, like ${a[1]}([[1,2],[3,4]]).`);
   if(a[0]==='slope'){const cell={cell:true,val:0},s2={...slot};delete s2[a[3]];const f=comp(a[1],{...env,[a[3]]:cell},s2),at=c(a[2]);return(p,q,r)=>{const x=at(p,q,r),h=1e-3*Math.max(1,Math.abs(x)),g=k=>{cell.val=x+k*h;return f(p,q,r)};return(8*(g(1)-g(-1))-(g(2)-g(-2)))/12/h}}
+  if(a[0]==='pick'){const l=a[1],u=c(a[2]);return(p,q,r)=>l[Math.round(u(p,q,r))]??NaN} // the 'data' label sits at 0, so item 1 is l[1]
+  if(a[0]==='pick2'){const l=a[1],w=l[1],u=c(a[2]),v=c(a[3]);return(p,q,r)=>{const i=Math.round(u(p,q,r)),j=Math.round(v(p,q,r));return j>=1&&j<=w&&i>=1?l[2+(i-1)*w+j-1]??NaN:NaN}}
   if(a[0]==='tup')throw Error('Points can only be added, subtracted and scaled.');
   if(['list','range','for','lf','at','cmp'].includes(a[0]))throw Error('A list can only make several curves.');
   if(a[0]==='stat'||a[0]==='co')throw Error(`${a[1]} can't be used here.`);
@@ -56,6 +58,7 @@ function line(t,fns,d3){
     if(space.some(s=>L.has(s)))throw Error(`Use t inside the brackets, like (cos(t), sin(t))${d3?', or u and v for a surface':''}.`);
     if(L.has('u')||L.has('v')){if(!d3)throw Error('Use t for a curve. u and v make surfaces in 3D.');return{kind:'surf',f,conds,name,slot:{u:0,v:1}}}
     return L.has('t')?{kind:'curve',f,conds,name,slot:{t:0}}:{kind:'point',f,conds,name,slot:{},literal:f.every(a=>a[0]==='n')}}
+  if(!fns.y&&t.some(k=>k[0]==='v'&&k[1]==="y''")&&t.some(k=>k[0]==='='))return line([['c','dsolve'],['('],...t,[')']],fns,d3); // an equation about slopes is solved as one
   if(t[0][1]==="y'"&&t[1]?.[0]==='='&&!d3&&!fns.y)return{kind:'geo',cmd:'slopefield',args:[['expr',tree(t.slice(2),fns)]],conds,name};
   const c=compare(t,fns);let L=letters(['',...c.sides]);
   if(!d3&&L.has('z'))throw Error('z only works in 3D. Switch to 3D above.');

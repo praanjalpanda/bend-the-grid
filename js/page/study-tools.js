@@ -130,7 +130,118 @@ Common|Comunes|Courantes|Häufige|सामान्य
 Graph paper|Papel milimetrado|Papier graphique|Zeichenpapier|ग्राफ़ पेपर
 Physics|Física|Physique|Physik|भौतिकी
 Maps of the Earth|Mapas de la Tierra|Cartes de la Terre|Erdkarten|पृथ्वी के नक्शे
-Make your own|Haz la tuya|Créez la vôtre|Eigene bauen|अपना बनाएँ`.split('\n').map(l=>l.split('|'));
+Make your own|Haz la tuya|Créez la vôtre|Eigene bauen|अपना बनाएँ
+Pieces|A trozos|Par morceaux|Stückweise|टुकड़ों में
+Sheet|Hoja|Feuille|Tabellenblatt|शीट
+Calculus|Cálculo|Analyse|Analysis|कलन
+Functions|Funciones|Fonctions|Funktionen|फलन
+Signs|Signos|Signes|Zeichen|चिह्न
+Greek|Griego|Grec|Griechisch|यूनानी
+Point|Punto|Point|Punkt|बिंदु
+Segment|Segmento|Segment|Strecke|रेखाखंड
+Line|Recta|Droite|Gerade|रेखा
+Ray|Semirrecta|Demi-droite|Strahl|किरण
+Arrow|Flecha|Flèche|Pfeil|तीर
+Circle from centre|Círculo desde el centro|Cercle par son centre|Kreis vom Mittelpunkt|केंद्र से वृत्त
+Where two curves meet|Donde se cortan dos curvas|Intersection de deux courbes|Schnitt zweier Kurven|दो वक्र जहाँ मिलते हैं
+Circle through 3 points|Círculo por 3 puntos|Cercle par 3 points|Kreis durch 3 Punkte|3 बिंदुओं से वृत्त
+Polygon|Polígono|Polygone|Vieleck|बहुभुज
+Regular polygon|Polígono regular|Polygone régulier|Regelmäßiges Vieleck|सम बहुभुज
+Arc|Arco|Arc|Bogen|चाप
+Midpoint|Punto medio|Milieu|Mittelpunkt|मध्यबिंदु
+Middle line|Mediatriz|Médiatrice|Mittelsenkrechte|लंब समद्विभाजक
+Perpendicular line|Perpendicular|Perpendiculaire|Senkrechte|लंब रेखा
+Parallel line|Paralela|Parallèle|Parallele|समांतर रेखा
+Angle bisector|Bisectriz|Bissectrice|Winkelhalbierende|कोण समद्विभाजक
+Tangent|Tangente|Tangente|Tangente|स्पर्श रेखा
+Ellipse|Elipse|Ellipse|Ellipse|दीर्घवृत्त
+Hyperbola|Hipérbola|Hyperbole|Hyperbel|अतिपरवलय
+Parabola|Parábola|Parabole|Parabel|परवलय
+Conic through 5 points|Cónica por 5 puntos|Conique par 5 points|Kegelschnitt durch 5 Punkte|5 बिंदुओं से शांकव
+Reflect|Reflejar|Symétrie|Spiegeln|परावर्तन
+Rotate 90°|Girar 90°|Tourner de 90°|Um 90° drehen|90° घुमाएँ
+Translate|Trasladar|Translater|Verschieben|स्थानांतरण
+Enlarge × 2|Ampliar × 2|Agrandir × 2|Vergrößern × 2|2 गुना बड़ा करें
+Distance|Distancia|Distance|Abstand|दूरी
+Angle|Ángulo|Angle|Winkel|कोण
+Area|Área|Aire|Fläche|क्षेत्रफल
+Slope|Pendiente|Pente|Steigung|ढाल
+Line at right angles to a curve|Normal a una curva|Normale à une courbe|Normale einer Kurve|वक्र पर अभिलंब
+Best-fitting circle|Círculo osculador|Cercle osculateur|Krümmungskreis|सबसे सटीक वृत्त
+Circle inside a triangle|Círculo inscrito|Cercle inscrit|Inkreis|अंतर्वृत्त
+Centre of the outer circle|Circuncentro|Centre du cercle circonscrit|Umkreismittelpunkt|परिकेंद्र
+Where the heights meet|Ortocentro|Orthocentre|Höhenschnittpunkt|लंबकेंद्र
+Outline around points|Contorno de puntos|Contour des points|Hülle um Punkte|बिंदुओं की बाहरी रेखा
+Pen: draw and get its equation|Lápiz: dibuja y obtén su ecuación|Stylo : dessinez, obtenez l’équation|Stift: zeichnen und Gleichung erhalten|कलम: बनाएँ और समीकरण पाएँ
+Paint squares|Pintar cuadros|Peindre des carrés|Kästchen ausmalen|खाने रंगें
+Rubber|Borrador|Gomme|Radierer|रबर
+Front|Frente|Face|Vorne|सामने
+Side|Lado|Côté|Seite|बगल
+Top|Arriba|Dessus|Oben|ऊपर
+Corner|Esquina|Coin|Ecke|कोना
+Spin|Girar|Tourner|Drehen|घुमाएँ
+Log-polar|Log-polar|Log-polaire|Log-polar|लॉग-ध्रुवीय
+Elliptic|Elíptica|Elliptique|Elliptisch|दीर्घवृत्तीय
+Parabolic|Parabólica|Parabolique|Parabolisch|परवलयिक
+Bipolar|Bipolar|Bipolaire|Bipolar|द्विध्रुवीय
+Stretched|Estirada|Étirée|Gestreckt|खिंचा हुआ
+Isometric|Isométrica|Isométrique|Isometrisch|सममितीय
+Hexagonal|Hexagonal|Hexagonale|Hexagonal|षट्कोणीय
+Log x|Log x|Log x|Log x|लॉग x
+Log y|Log y|Log y|Log y|लॉग y
+Log both|Log ambos|Log x et y|Log beide|दोनों लॉग
+Spiral|Espiral|Spirale|Spirale|सर्पिल
+Globe|Globo|Globe|Globus|ग्लोब
+Distances and angles|Distancias y ángulos|Distances et angles|Abstände und Winkel|दूरियाँ और कोण
+The hyperbolic plane|El plano hiperbólico|Le plan hyperbolique|Die hyperbolische Ebene|अतिपरवलयिक समतल
+Your own rule|Tu propia regla|Votre propre règle|Eigene Regel|आपका अपना नियम
+Whole grid|Toda la cuadrícula|Toute la grille|Ganzes Gitter|पूरा ग्रिड
+Direction (°)|Dirección (°)|Direction (°)|Richtung (°)|दिशा (°)
+Radius of curvature|Radio de curvatura|Rayon de courbure|Krümmungsradius|वक्रता त्रिज्या
+Meeting point, how far out|Punto de encuentro, a qué distancia|Point de rencontre, à quelle distance|Treffpunkt, wie weit draußen|मिलन बिंदु कितनी दूर
+Spacing, × each step|Separación, × cada paso|Espacement, × à chaque pas|Abstand, × je Schritt|दूरी, हर चरण ×
+Step size, ×|Tamaño del paso, ×|Taille du pas, ×|Schrittweite, ×|चरण का आकार, ×
+Spread out from the middle|Separación desde el centro|Écart depuis le centre|Von der Mitte gestreckt|बीच से फैलाव
+How fast the bend changes|Rapidez con que cambia la curva|Vitesse de variation de la courbure|Wie schnell sich die Krümmung ändert|मोड़ कितनी तेज़ी से बदलता है
+Twist, waves and more|Torsión, ondas y más|Torsion, ondes et plus|Drehung, Wellen und mehr|मरोड़, तरंगें और अधिक
+Twist: turns more, further out|Torsión: gira más hacia fuera|Torsion : tourne plus loin du centre|Drehung: weiter außen stärker|मरोड़: बाहर की ओर अधिक घुमाव
+Pinch (+) or bulge (−)|Pellizco (+) o bulto (−)|Pincement (+) ou bosse (−)|Kneifen (+) oder Wölben (−)|दबाव (+) या उभार (−)
+Squeeze along the diagonal|Compresión en diagonal|Compression en diagonale|Entlang der Diagonale stauchen|विकर्ण पर दबाव
+Length of those waves|Longitud de esas ondas|Longueur de ces ondes|Länge dieser Wellen|इन तरंगों की लंबाई
+Roughness|Aspereza|Rugosité|Rauheit|खुरदरापन
+Two grids in one|Dos cuadrículas en una|Deux grilles en une|Zwei Gitter in einem|एक में दो ग्रिड
+Join them|Unirlas|Les joindre|Verbinden|जोड़ें
+Background|Fondo|Arrière-plan|Hintergrund|पृष्ठभूमि
+Name of x-axis|Nombre del eje x|Nom de l’axe x|Name der x-Achse|x-अक्ष का नाम
+Name of y-axis|Nombre del eje y|Nom de l’axe y|Name der y-Achse|y-अक्ष का नाम
+Name of z-axis|Nombre del eje z|Nom de l’axe z|Name der z-Achse|z-अक्ष का नाम
+Step on the x-axis|Paso en el eje x|Pas sur l’axe x|Schritt auf der x-Achse|x-अक्ष पर चरण
+Step on the y-axis|Paso en el eje y|Pas sur l’axe y|Schritt auf der y-Achse|y-अक्ष पर चरण
+Arrows on the axes|Flechas en los ejes|Flèches sur les axes|Pfeile an den Achsen|अक्षों पर तीर
+Big lines and numbers, for a projector|Líneas y números grandes, para proyector|Lignes et nombres épais, pour projecteur|Große Linien und Zahlen, für Beamer|प्रोजेक्टर के लिए बड़ी रेखाएँ और अंक
+Same scale on both axes|Misma escala en ambos ejes|Même échelle sur les deux axes|Gleicher Maßstab auf beiden Achsen|दोनों अक्षों पर समान पैमाना
+Fit height to the graph|Ajustar altura al gráfico|Ajuster la hauteur au graphique|Höhe an Graph anpassen|ऊँचाई ग्राफ़ के अनुसार करें
+Play as music|Tocar como música|Jouer en musique|Als Musik abspielen|संगीत की तरह बजाएँ
+Notebook page: a wide list beside a smaller graph|Cuaderno: lista ancha junto a un gráfico menor|Cahier : liste large et graphique réduit|Notizbuch: breite Liste, kleinerer Graph|नोटबुक: चौड़ी सूची और छोटा ग्राफ़
+Left edge of view|Borde izquierdo|Bord gauche|Linker Rand|दृश्य का बायाँ किनारा
+Right edge of view|Borde derecho|Bord droit|Rechter Rand|दृश्य का दायाँ किनारा
+Bottom edge of view|Borde inferior|Bord inférieur|Unterer Rand|दृश्य का निचला किनारा
+Top edge of view|Borde superior|Bord supérieur|Oberer Rand|दृश्य का ऊपरी किनारा
+Topic|Tema|Sujet|Thema|विषय
+Graph it|Graficar|Tracer|Zeichnen|ग्राफ़ बनाएँ
+Everywhere else|En el resto|Partout ailleurs|Sonst überall|बाकी हर जगह
+Copy|Copiar|Copier|Kopieren|कॉपी
+Drawing…|Dibujando…|Tracé en cours…|Zeichne…|बना रहा है…
+Mandelbrot|Mandelbrot|Mandelbrot|Mandelbrot|मैंडलब्रॉट
+Heart|Corazón|Cœur|Herz|दिल
+Shaded areas|Zonas sombreadas|Zones ombrées|Schattierte Flächen|छायांकित क्षेत्र
+Slope field|Campo de pendientes|Champ de pentes|Richtungsfeld|ढाल क्षेत्र
+Bell curve|Campana de Gauss|Courbe en cloche|Glockenkurve|घंटी वक्र
+Heat map|Mapa de calor|Carte de chaleur|Heatmap|ताप मानचित्र
+Bar chart|Gráfico de barras|Diagramme en barres|Balkendiagramm|दंड आरेख
+Orbit round the sun|Órbita alrededor del sol|Orbite autour du soleil|Bahn um die Sonne|सूर्य की परिक्रमा
+Straight flight on a map|Vuelo recto en un mapa|Vol direct sur une carte|Gerader Flug auf einer Karte|नक्शे पर सीधी उड़ान
+Music from an equation|Música de una ecuación|Musique d’une équation|Musik aus einer Gleichung|समीकरण से संगीत`.split('\n').map(l=>l.split('|'));
 let tongue=local_.get(KEY+'-lang')||'en';const firstText=new WeakMap(),inTongue=t=>{const i=Object.keys(TONGUES).indexOf(tongue)+1;return i?SAID.find(r=>r[0]===t)?.[i]||t:t};
 function translate(root=document.body){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,.mq-editable-field,.m,textarea,#cmdl,#quizm')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let n;n=w.nextNode();){const was=firstText.get(n),t=was&&n.data===was[1]?was[0]:n.data,k=t.trim();if(!k)continue;const v=t.replace(k,()=>inTongue(k));if(v!==n.data)n.data=v;if(v!==t)firstText.set(n,[t,v])}}
 $('lang').innerHTML=`<option value="en">English</option>${Object.entries(TONGUES).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}`;$('lang').value=tongue;$('lang').onchange=e=>{tongue=e.target.value;local_.set(KEY+'-lang',tongue);document.documentElement.lang=tongue;translate();watchWords()};

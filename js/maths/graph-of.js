@@ -1,0 +1,18 @@
+// ---------- drawing y = f(x): every edge found, every jump cut, and fast waves shown as the solid band they are ----------
+function explicitOf(p){ // y = f(x) or x = f(y), with conditions that need only the same letter -> { f, j }, or null
+  if(p.explicit!==undefined)return p.explicit;let o=null;const s=p.sides,ok=p.ops?.length===1&&p.ops[0]==='='&&s?.length===2&&!p.fn&&!p.paths&&!p.via?.length;
+  if(ok)for(const[j,v,w]of[[0,'x','y'],[1,'y','x']])for(const k of[0,1])if(!o&&s[k][0]==='v'&&s[k][1]===w&&!letters(s[1-k]).has(w)&&!letters(s[1-k]).has('z')&&p.conds.every(c=>!letters(['',...c.sides]).has(w)&&!letters(['',...c.sides]).has('z')))o={j,f:j?t=>p.at_(1-k)(0,t):t=>p.at_(1-k)(t,0),ok:j?t=>p.held(0,t):t=>p.held(t,0)};
+  return p.explicit=o}
+const choppy=p=>{let y=p.conds?.length>0;for(const s of p.sides||[])walk(s,b=>{if(b[0]==='pw'||b[0]==='pick'||b[0]==='pick2'||b[0]==='f'&&['floor','ceil','round','sign','frac','step'].includes(b[1])||b[0]==='f2'&&b[1]==='mod')y=true});return y};
+function graphOf(e,x0,x1,cols,tall,{per=8,whole=false}={}){ // -> runs of [x, y]. cols: pixels across. tall: pixels for one step of y
+  const h=(x1-x0)/cols,y=x=>e.ok(x)?e.f(x):NaN,out=[];let run=[],px_=NaN,py=NaN;const end=()=>{if(run.length===1)run.push([run[0][0]+h*.02,run[0][1]]);if(run.length)out.push(run);run=[]};
+  const edge=(a,b)=>{let v=y(a);for(let i=0;i<26;i++){const m=(a+b)/2,q=y(m);if(isFinite(q)){a=m;v=q}else b=m}return[a,v]}; // a is in, b is out
+  const jump=(a,p,b,q)=>{const first=Math.abs(q-p);for(let i=0;i<26;i++){const m=(a+b)/2,v=y(m);if(!isFinite(v))return[a,p,b,q];if(Math.abs(v-p)>Math.abs(q-v)){b=m;q=v}else{a=m;p=v}if(Math.abs(q-p)<first*.3)return null}return[a,p,b,q]};
+  const lo=new Float64Array(cols).fill(NaN),hi=new Float64Array(cols).fill(NaN),all=[];let waves=0;
+  for(let c=0;c<cols;c++){const l=[];let turns=0,dir=0,a=Infinity,b=-Infinity,n=0,was=NaN;for(let k=0;k<per;k++){const x=x0+h*(c+(k+((c*per+k)*.6180339887%1)*.9)/per),v=y(x);l.push([x,v]);if(isFinite(v)){n++;if(isFinite(was)&&v!==was){const d=v>was?1:-1;if(dir&&d!==dir)turns++;dir=d}was=v;a=Math.min(a,v);b=Math.max(b,v)}}all.push(l);if(turns>2&&(b-a)*tall>1.5&&n>3){const m=per*8;for(let k=0;k<m;k++){const v=y(x0+h*(c+(k+(k*.6180339887%1))/m));if(v<a)a=v;if(v>b)b=v}lo[c]=a;hi[c]=b;waves++}}
+  for(let c=0;c<cols;c++){const l=all[c];if(lo[c]===lo[c]){const a=lo[c],b=hi[c],f=l.find(p=>isFinite(p[1]))[0],up=run.length&&Math.abs(run.at(-1)[1]-b)<Math.abs(run.at(-1)[1]-a);run.push(up?[f,b]:[f,a],up?[f,a]:[f,b]);[px_,py]=[l.at(-1)[0],NaN];if(!(lo[c+1]===lo[c+1]))[px_,py]=l.findLast(p=>isFinite(p[1]));continue}
+    let a=null,b=null,first=true;const calm=l.every(p=>isFinite(p[1]));for(const[x,v]of l){const A=isFinite(py),B=isFinite(v);
+      if(A&&!B){run.push([px_,py],edge(px_,x));end()}else if(!A&&B){const e=isNaN(px_)?null:edge(x,px_);end();if(e&&e[0]!==x)run.push(e);run.push([x,v])}
+      else if(A&&B&&Math.abs(v-py)*tall>3){const q=jump(px_,py,x,v);if(q){run.push([q[0],q[1]]);end();run.push([q[2],q[3]])}run.push([x,v])}else if(B&&(first||!calm))run.push([x,v]);if(B){first=false;if(!a||v<a[1])a=[x,v];if(!b||v>b[1])b=[x,v]}px_=x;py=v}
+    if(calm&&a&&(b[1]-a[1])*tall>.3){const last=l.at(-1);if(run.at(-1)[0]<Math.min(a[0],b[0]))run.push(...(a[0]<b[0]?[a,b]:[b,a]));if(run.at(-1)[0]<last[0])run.push(last)}}
+  end();if(whole)return Object.assign(out,{waves});const thin=out.map(r=>{const o=[r[0]];for(let i=1;i<r.length-1;i++){const p=o.at(-1),q=r[i],n=r[i+1];if(q[0]-p[0]>h*24||Math.abs(p[1]+(n[1]-p[1])*(q[0]-p[0])/(n[0]-p[0]||1)-q[1])*tall>.04||!(n[0]>p[0]))o.push(q)}if(r.length>1)o.push(r.at(-1));return o});return Object.assign(thin,{waves})}

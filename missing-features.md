@@ -1,6 +1,6 @@
 # What Desmos, GeoGebra and Wolfram Alpha have that Bend the grid still doesn't
 
-Updated 24 December 2026, after the big round of additions.
+Updated 25 December 2026.
 
 - **From:** D = Desmos, G = GeoGebra, W = Wolfram Alpha.
 - **Size:** S = small, M = medium, L = large.
@@ -14,21 +14,16 @@ Updated 24 December 2026, after the big round of additions.
 - Two extras: draw a shape and get its equation, and Game of Life on the grid.
 
 - Everything that was on the "could run on GitHub" list, apart from the short list below.
+- Layers, boxes on the graph, a spreadsheet, shaded chances for 18 distributions, best fit for plain lists, moving points from the keyboard, a notebook page, Greek letters and more differential equations.
 - Finite groups, knots, lattices, theorems, some chemistry, weather, exchange rates and Wikipedia summaries.
 
 ## Still missing, and it could run on GitHub
 
 | Feature | From | Size |
 | --- | --- | --- |
-| Layers | G | S |
-| Input box on the graph itself | G | S |
-| Worked steps for more kinds of question | W | L |
-| More kinds of differential equation solved as a formula | G W | L |
-| Your own best-fit formula against plain lists | D | M |
-| Shaded areas for every distribution | G | M |
-| Spreadsheet with cells like `A1` | G | L |
-| Moving points from the keyboard (moving the view and walking along a curve work) | D G | M |
-| A notebook page | W | L |
+| Worked steps for every kind of question (now: slopes, integrals, limits, equations, differential equations, determinants, inverses, row reduction) | W | L |
+| Every kind of differential equation (8 kinds are solved now) | G W | L |
+| Spreadsheet cells used directly in equations (now they plot through a table) | G | M |
 
 ## Can't, without a server or money
 

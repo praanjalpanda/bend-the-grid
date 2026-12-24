@@ -32,12 +32,12 @@ function gridLines(P,px,box,step,M,{small=true,deep=3,view=[0,0,1,1],plain=false
   return out}
 function covers(P,g,rg){ // do the lines reach everywhere? With one looped axis they do when the other axis's lines all start from inside the loop
   if(g.xk&&g.yk)return false;const j=g.xk?0:1,m=P.axes.meet.find(q=>q[0]===(j?'x':'y'))?.[1];if(!m)return false;const[a,b]=rg[j];let sum=0,was=null;for(let i=0;i<=240;i++){const t=a+(b-a)*i/240,p=j?P.axes(0,t):P.axes(t,0),u=[p[0]-m[0],p[1]-m[1]];if(was)sum+=Math.atan2(was[0]*u[1]-was[1]*u[0],was[0]*u[0]+was[1]*u[1]);was=u}return Math.abs(sum)>6}
-function touches(F,x0,x1,y0,y1,N=300){ // places where F reaches zero without crossing it, like (x-y)^2 = 0
+function touches(F,x0,x1,y0,y1,N=300){ const lowest=(p,q,r,s)=>{let x=p,y=q,h=r,k=s,m=Math.abs(F(x,y));for(let i=0;i<90&&m;i++){let hit=false;for(const[a,b]of[[h,0],[-h,0],[0,k],[0,-k]]){const v=Math.abs(F(x+a,y+b));if(v<m){m=v;x+=a;y+=b;hit=true}}if(!hit){h/=2;k/=2}}return[x,y,m]}; // places where F reaches zero without crossing it, like (x-y)^2 = 0
   const dx=(x1-x0)/N,dy=(y1-y0)/N,W=N+1,v=new Float64Array(W*W),out=[];for(let j=0;j<W;j++)for(let i=0;i<W;i++)v[j*W+i]=F(x0+i*dx,y0+j*dy);
   for(let j=1;j<N;j++)for(let i=1;i<N;i++)for(const[a,b]of[[1,0],[0,1]]){const c=v[j*W+i],l=v[(j-b)*W+i-a],r=v[(j+b)*W+i+a],m=Math.abs(c);if(!(m<=Math.abs(l)&&m<=Math.abs(r))||c>0&&(l<0||r<0)||c<0&&(l>0||r>0))continue;
     const s=Math.abs(l)+Math.abs(r);if(!(s>0)||!isFinite(s))continue;const bend=Math.abs(l)+Math.abs(r)-2*m,low=bend>0?m-(Math.abs(r)-Math.abs(l))**2/8/bend:m;if(low>.3*s)continue;
     let p=-1,q=1;const at=t=>[x0+(i+a*t)*dx,y0+(j+b*t)*dy],f=t=>Math.abs(F(...at(t)));for(let k=0;k<44;k++){const u=p+(q-p)*.382,w=p+(q-p)*.618;f(u)<f(w)?q=w:p=u}
-    if(f((p+q)/2)<1e-7*s)out.push(at((p+q)/2))}
+    if(f((p+q)/2)<1e-7*s)out.push(at((p+q)/2));else if(a){const up=Math.abs(v[(j-1)*W+i]),dn=Math.abs(v[(j+1)*W+i]);if(m<=up&&m<=dn){const z=lowest(...at(0),dx,dy);if(z[2]<1e-9*(s+up+dn))out.push([z[0],z[1]])}}}
   return out}
 function chain(seg){ // loose pieces -> long lines
   const at=new Map(),used=new Uint8Array(seg.length/2),out=[],key=p=>p[0]+','+p[1];

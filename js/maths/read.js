@@ -4,7 +4,8 @@ const GEO={segment:'PP',line:'PP',ray:'PP',vector:'PP',circle:'PP|Pn|PPP|PnP',sp
 const WORDS=[...new Set([...Object.keys(FN),...Object.keys(FN2),...Object.keys(STAT),...Object.keys(ALIAS),...Object.keys(RECIP),...Object.keys(GEO),...Object.keys(FNN),...Object.keys(LISTF),...Object.keys(MAT),...Object.keys(CAS),...Object.keys(ASK),'int','sum','prod','for','tone'])].sort((a,b)=>b.length-a.length);
 const TOKEN_WORD=new Set(WORDS);const NOT_LETTERS=['x','y','z','t','u','v','θ','e','r'];let DEG=false;const setDegrees=b=>{DEG=b};
 const wholeNames=s=>s.replace(/([a-z]*) *\bpi +([a-z]*)(?= *\()|([a-z]+)pi +(?=\()/g,(m,a,b='',c)=>{a??=c;for(let k=0;k<=a.length;k++)if(a.length-k+b.length&&TOKEN_WORD.has(a.slice(k)+'pi'+b))return a.slice(0,k)+(k?' ':'')+a.slice(k)+'pi'+b;return m}); // the maths box turns the pi inside piechart into π
-const toText=s=>wholeNames(plainText(s));
+const toText=s=>easy(wholeNames(plainText(s)));
+const GREEK={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',rho:'ρ',sigma:'σ',tau:'τ',chi:'χ',psi:'ψ',omega:'ω'},GREEK_TEX=Object.fromEntries(Object.entries(GREEK).filter(([k])=>k!=='varepsilon').map(([k,v])=>[v,`\\${k} `]));
 function plainText(s){ // LaTeX from the maths box -> plain text for tokens()
   if(!/\\|[\^_]\{/.test(s))return s;let i=0;
   const inside=u=>{const S=s,I=i;s=u;i=0;let o='';while(i<s.length)o+=one();s=S;i=I;return o};
@@ -22,9 +23,9 @@ function plainText(s){ // LaTeX from the maths box -> plain text for tokens()
     if(w==='left'||w==='right'){if(s[i]==='\\'){i+=2;return s[i-1]}const d=s[i++];return d==='|'?w==='left'?' abs(':')':d}
     if(w==='operatorname'||w==='mathrm'||w==='text')return' '+group()+' ';
     if(w==='log'&&s[i]==='_'){i++;const b=group();if(s.startsWith('\\left(',i)){let o='',n=0;do{const c=one();n+=(c.match(/[([]/g)||[]).length-(c.match(/[)\]]/g)||[]).length;o+=c}while(n>0&&i<s.length);if(!n)return` logbase(${o.trim().slice(1,-1)},${b})`;return` (1/ln(${b})) ln ${o}`}return` (1/ln(${b})) ln `}
-    return{to:'->',rightarrow:'->',cdot:'*',times:'*',div:'/',le:'<=',leq:'<=',ge:'>=',geq:'>=',sim:'~',theta:'θ',phi:'φ',infty:'∞',' ':' ','{':'{','}':'}'}[w]??` ${w} `}
+    return{to:'->',rightarrow:'->',cdot:'*',times:'*',div:'/',le:'<=',leq:'<=',ge:'>=',geq:'>=',sim:'~',theta:'θ',phi:'φ',...(/^(gamma|beta|zeta|eta)$/.test(w)&&/^\s*(\\left)?\(/.test(s.slice(i))?{}:GREEK),infty:'∞',' ':' ','{':'{','}':'}'}[w]??` ${w} `}
   let o='';while(i<s.length)o+=one();return o}
-const TOKEN=new RegExp(`\\s*(?:(\\.\\.\\.|<=|>=|->|[-+*/^(),=<>|{}[\\]:!~])|(\\d+(?:\\.(?!\\.)\\d*)?|\\.\\d+)|\\.([xyz])(?![a-z])|∂([a-zA-Z])|(∞|infinity)|(${WORDS.map(w=>SOFT.has(w)?w+'(?=\\s*\\()':w).join('|')})|((?:pi|theta)|[a-zA-Zθφ](?:_\\w+)?'*))`,'iy');
+const TOKEN=new RegExp(`\\s*(?:(\\.\\.\\.|<=|>=|->|[-+*/^(),=<>|{}[\\]:!~])|(\\d+(?:\\.(?!\\.)\\d*)?|\\.\\d+)|\\.([xyz])(?![a-z])|∂([a-zA-Z])|(∞|infinity)|(${WORDS.map(w=>SOFT.has(w)?w+'(?=\\s*\\()':w).join('|')})|((?:pi|theta)|[a-zA-Zθφαβγδεζηκλμνξρστχψω](?:_\\w+)?'*))`,'iy');
 function tokens(src){
   const two=/\d\.\d+\.\d[\d.]*/.exec(src);if(two)throw Error(`I can't read ${two[0]}. It has two decimal points.`);
   const s=src.replace(/(?<![\w.])\d{1,3}(?:[ \u00a0]+\d{3})+(?![\d.]|\s*\/)/g,m=>m.replace(/\s/g,'')).replace(/²/g,'^2').replace(/³/g,'^3').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/√/g,'sqrt').replace(/π/g,'pi').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/…/g,'...').replace(/(\d+(?:\.\d+)?)\s*%\s*of(?![a-z])/gi,'($1/100)*').replace(/(\d+(?:\.\d+)?)\s*%/g,'($1/100)').replace(/(?<![\w.)\]}^])(\d+)(?:\s+(\d+)\/(\d+)|\s*\(\((\d+)\)\/\((\d+)\)\))(?![\w.(^])/g,(m,a,b,c,d,e)=>+(b??d)<+(c??e)?`(${a}+${b??d}/${c??e})`:m).replace(/\blog_\(?(\w+)\)?\s*\(((?:[^()]|\([^()]*\))*)\)/g,'logbase($2,$1)').replace(/\blog_\(?(\w+)\)?\s*(?=\()/g,'(1/ln($1)) ln ').replace(/(\d+|(?<![a-z])[a-z]|\([^(),]*\))\s*(choose|mod)\s*(\d+|[a-z](?![a-z])|\([^(),]*\))/g,(m,a,w,b)=>`${w==='mod'?'mod':'ncr'}(${a},${b})`).replace(/\s+$/,''),t=[];
@@ -78,9 +79,9 @@ function tree(t,fns={}){ // tokens -> syntax tree
     if(k[0]==='D'){const a=term();return diff(a,k[1])}
     if(k[0]==='i'){if(!is('('))throw Error('Not finished yet.');i++;if(is(',')||is(')'))throw Error('Not finished yet.');const b=expr();if(!is(','))throw Error(k[1]==='int'?'End the integral with dx.':'Not finished yet.');i++;const v=t[i++];if(v?.[0]!=='v')throw Error('Write the start like n = 1.');need(',');const a=expr();need(',');const c=expr();need(')');return[k[1],v[1],b,a,c]}
     if(k[0]==='|'){const a=expr();need('|');return f1('abs',a)}
-    if(k[0]==='['){const a=expr();if(is('for')){i++;const v=t[i++];if(v?.[0]!=='v')throw Error('Use it like [n^2 for n = [1...5]].');need('=');const l=expr();let r=['for',a,v[1],l];while(is(',')&&t[i+1]?.[0]==='v'&&t[i+2]?.[0]==='='){i++;const w=t[i++][1];need('=');r=['for',r,w,expr()]}need(']');return r}
+    if(k[0]==='['){const slot_=()=>is(',')&&t[i+1]?.[0]!=='...'||is(']')?N(NaN):expr();if(is(']'))throw Error('That list is empty.');const a=slot_();if(is('for')){i++;const v=t[i++];if(v?.[0]!=='v')throw Error('Use it like [n^2 for n = [1...5]].');need('=');const l=expr();let r=['for',a,v[1],l];while(is(',')&&t[i+1]?.[0]==='v'&&t[i+2]?.[0]==='='){i++;const w=t[i++][1];need('=');r=['for',r,w,expr()]}need(']');return r}
       if(t[i]&&CMP.includes(t[i][0])){const c=test(a);need(']');return['cmp',['ops',...c.ops],...c.s]}
-      if(is('...')||is(',')&&t[i+1]?.[0]==='...'){if(is(','))i++;i++;if(is(','))i++;const b=expr();need(']');return['range',a,b]}const r=[a];while(is(',')){i++;r.push(expr())}need(']');return['list',...r]}
+      if(is('...')||is(',')&&t[i+1]?.[0]==='...'){if(is(','))i++;i++;if(is(','))i++;const b=is(']')?N(Infinity):expr();need(']');return['range',a,b]}const r=[a];while(is(',')){i++;r.push(slot_())}need(']');return['list',...r]}
     if(k[0]==='f'){let p,a,f=k[1];if(is('^')){i++;p=is('-')?(i++,neg(atom())):atom()}
       if(is('(')){i++;const r=list(')');if(r.length===2){if(f==='round')return['fn','roundto',...r];if(f==='log')return['f2','logbase',...r];if(f==='gamma')return times(f1('gamma',r[0]),['f2','gammaregularized',...r]);if(f==='lambertw')return f1(isN(r[1],-1)?'lambertwlow':'lambertw',r[0])}if(LISTF[f])return['lf',f,...r];
         if(FNN[f]){const[least,rest]=FNN[f],most=least+rest.length;if(r.length<least||r.length>most)throw Error(`${f} takes ${least===most?least:least+' to '+most} values.`);return['fn',f,...r,...rest.slice(r.length-least).map(N)]}
