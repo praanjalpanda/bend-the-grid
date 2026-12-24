@@ -1,0 +1,6 @@
+// ---------- a graph as very short text, because claude.ai only passes short links on to the page ----------
+const SHORT=['\\\\left(','\\\\right)','\\\\frac{','\\\\operatorname{','\\\\sqrt{','\\\\sin','\\\\cos','\\\\theta','\\\\pi','\\\\left\\\\{','\\\\right\\\\}','\\\\left|','\\\\right|','\\\\le','\\\\ge','\\\\cdot']; // as they look inside JSON
+const squeeze=(d,home)=>{const few=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='number'?+v.toPrecision(7):v])),{own,...g}=d.g,v=d.views[d.dim],rows=d.rows[d.dim].map(({quiet,col,...o},i)=>{if(col!==i%6)o.col=col;for(const k of['hide','shut','join','study','far','fixed','steps'])if(!o[k])delete o[k];if(!o.via?.length)delete o.via;return Object.keys(o).length===1&&o.tex?o.tex:o});if(own)g.own=own;
+  const l=[rows,few(g),d.dim===3?3:0,d.opt,JSON.stringify(v)===JSON.stringify(home)?0:few(v)];while(l.length>1&&(!l.at(-1)||!Object.keys(l.at(-1)).length&&l.at(-1)!==3))l.pop();
+  return SHORT.reduce((s,t,i)=>s.replaceAll(t,String.fromCharCode(i+1)),JSON.stringify(l))};
+const stretch=t=>{const[rows,g={},n,opt={},v]=JSON.parse(SHORT.reduce((s,k,i)=>s.replaceAll(String.fromCharCode(i+1),k),t)),dim=n===3?3:2;return{v:5,dim,rows:{[dim]:rows.map((r,i)=>typeof r==='string'?{tex:r,col:i%6}:{col:i%6,...r})},g,opt,views:v?{[dim]:v}:{}}};

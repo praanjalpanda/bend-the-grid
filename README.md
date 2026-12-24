@@ -257,7 +257,14 @@ Everything is under **Share**, at the top.
 
 ## How it works
 
-Everything is in one file, `index.html`: the layout, the maths and the drawing.
+| Where | What is in it |
+| --- | --- |
+| `index.html` | the layout, and the list of scripts in the order they load |
+| `css/style.css` | the look, in light and dark, on laptops and phones |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves |
+| `js/page/` | the page: `equation-list`, `grid-panel`, `keypad`, `draw-2d`, `draw-3d`, `save` and so on |
+| `js/worker.js` | runs algebra in the background |
+| `test.mjs` | checks the maths; run it with `node test.mjs` |
 
 **Asking each spot for its address.** For most grids the app has an exact formula both ways: from an address to a real spot, and from a real spot back to its address. To draw an equation on a bent grid, it asks the visible spots for their addresses and tests the equation there. So the work depends on the size of the screen, not on how far you have moved from the origin.
 
@@ -269,11 +276,11 @@ Everything is in one file, `index.html`: the layout, the maths and the drawing.
 
 **Seams.** On some grids a spot has several addresses. An angle can always go round one more time, for example. The app follows the neighbouring addresses too, so closed curves stay closed.
 
-**Algebra.** Solving and factoring run in the background, so a hard question can't freeze the page. They stop after 12 seconds.
+**Algebra.** Solving and factoring run in the background, so a hard question can't freeze the page. They stop after 12 seconds. If you open `index.html` straight from a folder, browsers don't allow that, so algebra runs on the page itself with no time limit.
 
 ## Running it yourself
 
-There is no build step. Download `index.html` and open it in a browser, or serve the folder:
+There is no build step. Download the whole folder and open `index.html` in a browser, or serve the folder:
 
 ```
 python -m http.server 8000

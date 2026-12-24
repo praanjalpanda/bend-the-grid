@@ -1,0 +1,15 @@
+// ---------- handles: take hold of the grid and bend it ----------
+const far1=u=>Math.abs(u)>BIG?0:1/(Math.sign(u||1)*Math.max(.1,Math.abs(+u.toFixed(2)))); // a distance on screen -> the number the grid keeps
+function bendTo(a,k){ // a new radius. If the other axis's lines meet at this axis's centre, they keep doing so
+  const q=dim===3?g:flat(g),F=frame(q);for(const[b,m]of a==='x'?[['y','m']]:a==='y'?[['x','m']]:[['y','n']]){const s=dot(F[a].n,F[b].e);if(g[a+'k']&&g[b+m]&&Math.abs(g[b+m]-g[a+'k']*s)<1e-9)g[b+m]=k*s}g[a+'k']=k}
+function grips(){if(dim!==2||!opt.hand||morph<1||g.own||tool!=='move'||anim)return[];const G=now(),W_=WHOLE.filter(k=>G[k]),o=[],v=views[2].w,D=v*.36,dot2=(a,b)=>a[0]*b[0]+a[1]*b[1],C=middle(G).C,put=p=>[p[0]-C[0],p[1]-C[1]],pair=(p,name,set,col=['--ink','--ink'])=>{for(const s of[1,-1])o.push({p:[s*p[0],s*p[1]],col:col[s>0?0:1],round:1,name,set:q=>set([s*q[0],s*q[1]])})}; // the centre itself never moves, so there is no handle for it
+  if(W_.length&&W_.every(k=>TWO_.includes(k))){const at=(a,b)=>{const m=G[a]**2+G[b]**2;return m?[G[a]/m,-G[b]/m]:null},A=at('ar','ai'),B=at('br','bi');if(A&&B)pair(put(A),'Drag the two points apart, or together to join them',([x,y])=>{if(Math.hypot(x,y)<v*.015)x=y=0;if(Math.hypot(...C)<.5&&!x&&!y)return;for(const[a,b,s]of[['ar','ai',1],['br','bi',-1]]){const X=C[0]+s*x,Y=C[1]+s*y,m=X*X+Y*Y;if(m<.01)return;g[a]=+(X/m).toFixed(5);g[b]=+(-Y/m).toFixed(5)}});return o}
+  if(W_.length){const k=W_[0],a=1/Math.abs(G[k]||1);if(W_.length>1)return[];
+    if(k==='fe')pair(G.fe>0?[a,0]:[0,a],'Drag this focus',([x,y])=>{g.fe=Math.abs(x)>=Math.abs(y)?far1(Math.abs(x)):-far1(Math.abs(y))});
+    if(k==='fb')pair(G.fb>0?[0,a]:[a,0],'Drag this meeting point',([x,y])=>{g.fb=Math.abs(y)>=Math.abs(x)?far1(Math.abs(y)):-far1(Math.abs(x))});return o}
+  const F=frame(G),both=G.xk&&G.yk;for(const a of'xy'){const k=G[a+'k'],e=F[a].e,n=F[a].n,L=k?Math.min(D,2.2/Math.abs(k)):D,at=t=>{const[p,w]=arc(k,t);return put([e[0]*p+n[0]*w,e[1]*p+n[1]*w])},way=q=>Math.atan2(q[0],q[1])*180/Math.PI,hub=k?put([n[0]/k,n[1]/k]):[0,0];
+    o.push({p:at(L),col:'--'+a,round:1,name:`Drag to turn the ${a}-axis`,set:q=>{const lean=way(at(L))-G[a+'d'];let d=Math.round(way(q)-lean);d=((d+180)%360+360)%360-180;g[a+'d']=d}});
+    o.push({p:at(L/2),col:'--'+a,name:`Drag to bend the ${a}-axis`,set:k?q=>bendTo(a,Math.sign(g[a+'k'])*far1(Math.max(.1,Math.hypot(q[0]-hub[0],q[1]-hub[1])))):q=>{if(Math.abs(dot2([q[0]+C[0],q[1]+C[1]],n))>v*.02)bendTo(a,far1(Math.max(.1,Math.hypot(...q))))}})}
+  if(both)pair(put([F.x.n[0]/G.xk,F.x.n[1]/G.xk]),'Drag the centre of these rings',([x,y])=>{for(const[a,s]of[['x',1],['y',-1]]){const d=2*s*(x*F[a].n[0]+y*F[a].n[1]);if(Math.abs(d)>.1)bendTo(a,far1(d))}},['--x','--y']);
+  else if(!G.xk&&!G.yk&&G.xm&&G.ym)pair(put(F.x.e.map(c=>c/G.xm)),'Drag where these lines meet',([x,y])=>{for(const[a,s]of[['x',1],['y',-1]]){const d=2*s*(x*F[a].e[0]+y*F[a].e[1]);if(Math.abs(d)>.1)g[a+'m']=far1(d)}},['--x','--y']);
+  return o.filter(h=>h.p.every(isFinite))}

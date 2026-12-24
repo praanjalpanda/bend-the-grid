@@ -1,0 +1,181 @@
+// ---------- 2. The grid: address (x,y,z) -> real point (X,Y,Z) ----------
+// Every axis has its own settings, first letter = axis:
+//   d direction in degrees clockwise from straight up, l lift out of the flat plane, k bend (1/radius), r which way it bends,
+//   s spacing, m and n = 1/(meeting point). xm: x-lines close in as you step along y, xn: as you step along z.
+//   fe, fp, fb = 1/distance to the foci of ellipses, one parabola focus, and two meeting points. sa, sb: spiral growth and turn. These bend the finished grid.
+//   ym: y-lines along x, yn: y-lines along z. zm: z-lines along y, zn: z-lines along x.
+const PLAIN={xd:90,xk:0,xm:0,xs:0,yd:0,yk:0,ym:0,ys:0,zd:0,zk:0,zm:0,zs:0,xl:0,xr:0,xn:0,yl:0,yr:0,yn:0,zl:90,zr:90,zn:0,fe:0,fp:0,fb:0,sa:0,sb:0,ar:0,ai:0,br:0,bi:0};
+const WHOLE=['fe','fp','fb','sa','sb','ar','ai','br','bi'],TWO_=['ar','ai','br','bi'],flat=g=>({...PLAIN,...Object.fromEntries(['xd','xk','xm','xs','yd','yk','ym','ys',...WHOLE].map(k=>[k,g[k]])),own:g.own});
+const snap=v=>Math.abs(v)<1e-12?0:Math.abs(v-1)<1e-12?1:v,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function frame(g){ // unit vectors along each axis (e), and sideways where it bends (n)
+  const F={};for(const a of'xyz'){const[t,l,r]=[g[a+'d'],g[a+'l'],g[a+'r']].map(d=>d*Math.PI/180),{sin:S,cos:C}=Math;
+    const e=[S(t)*C(l),C(t)*C(l),S(l)],p=[C(t),-S(t),0],q=[-S(t)*S(l),-C(t)*S(l),C(l)];
+    F[a]={e:e.map(snap),n:p.map((v,i)=>snap(v*C(r)+q[i]*S(r)))}}
+  const det=dot(F.x.e,cross(F.y.e,F.z.e)),in_=(v,c)=>Math.abs(det)<1e-9?0:snap(dot(v,c)/det);
+  F.det=det;F.zy=in_(F.z.n,cross(F.z.e,F.x.e));F.yz=in_(F.y.n,cross(F.x.e,F.y.e));return F}
+const space=(s,x)=>s?Math.expm1(s*x)/s:x, unspace=(s,u)=>s?(1+s*u>0?Math.log(1+s*u)/s:-Infinity*Math.sign(s)):u;
+const arc=(k,p)=>k?[Math.sin(k*p)/k,(1-Math.cos(k*p))/k]:[p,0];
+const same_=g=>Math.hypot(g.ar-g.br,g.ai-g.bi)<1e-7; // α and β count as equal before rounding could spoil the general formula
+const warpStore=new Map();
+function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers and written equations use the same source. ok >= 0 marks first addresses
+  const key=JSON.stringify([...WHOLE.map(k=>g[k]),g.own,DEG]);if(warpStore.has(key))return warpStore.get(key);const W=[],push=(X,Y,ok,meet=[])=>W.push({f:[ast(X),ast(Y),['v','z']],ok:ast(ok),meet});
+  const q=n=>lit(Math.abs(n)),far=n=>1/Math.abs(n);
+  if(g.fe){const k=q(g.fe),a=far(g.fe);g.fe>0?push(`sin(${k}x)cosh(${k}y)/${k}`,`cos(${k}x)sinh(${k}y)/${k}`,`pi/2-abs(${k}x)`,[[a,0,0],[-a,0,0]].map(p=>[p,'focus'])):push(`sinh(${k}x)cos(${k}y)/${k}`,`cosh(${k}x)sin(${k}y)/${k}`,`pi/2-abs(${k}y)`,[[0,a,0],[0,-a,0]].map(p=>[p,'focus']))}
+  if(g.fp){const c=lit(-g.fp/2);push(`x+${c}/2*(x^2-y^2)`,`y+${c}x*y`,`1+${c}x`,[[[1/g.fp,0,0],'focus']])}
+  if(g.fb){const k=q(g.fb),a=far(g.fb);g.fb>0?push(`sin(2${k}x)/(${k}(cos(2${k}x)+cosh(2${k}y)))`,`sinh(2${k}y)/(${k}(cos(2${k}x)+cosh(2${k}y)))`,`pi/2-abs(${k}x)`,[[0,a,0],[0,-a,0]].map(p=>[p,'lines meet'])):push(`sinh(2${k}x)/(${k}(cosh(2${k}x)+cos(2${k}y)))`,`sin(2${k}y)/(${k}(cosh(2${k}x)+cos(2${k}y)))`,`pi/2-abs(${k}y)`,[[a,0,0],[-a,0,0]].map(p=>[p,'lines meet']))}
+  if(g.sa||g.sb){const a=lit(g.sa),b=lit(g.sb),m=g.sa**2+g.sb**2,A=lit(g.sa/m),B=lit(g.sb/m),E=`e^(${a}x-${b}y)`,t=`(${b}x+${a}y)`;push(`${A}(${E}cos${t}-1)+${B}${E}sin${t}`,`${A}${E}sin${t}-${B}(${E}cos${t}-1)`,`pi-abs${t}`,[[[-g.sa/m,g.sb/m,0],'centre']])}
+  if(TWO_.some(k=>g[k])){ // w = (e^((α-β)z) - 1)/(α e^((α-β)z) - β). Lines run between 1/α and 1/β. When α = β that is 0/0, so its limit w = z/(1+cz) is written out
+    const{ar,ai,br,bi}=g,p=ar-br,q_=ai-bi,L=lit,pt_=(a,b)=>a||b?[[[a/(a*a+b*b),-b/(a*a+b*b),0],'lines meet']]:[];
+    if(same_(g)){const a=`(1+${L(ar)}x-${L(ai)}y)`,b=`(${L(ai)}x+${L(ar)}y)`,m=`(${a}^2+${b}^2)`;push(`(x${a}+y${b})/${m}`,`(y${a}-x${b})/${m}`,'1',pt_(ar,ai))}
+    else{const E=`e^(${L(p)}x-${L(q_)}y)`,t=`(${L(q_)}x+${L(p)}y)`,u=`(${E}cos${t}-1)`,v=`${E}sin${t}`,a=`(${L(ar)}${E}cos${t}-${L(ai)}${E}sin${t}-${L(br)})`,b=`(${L(ar)}${E}sin${t}+${L(ai)}${E}cos${t}-${L(bi)})`,m=`(${a}^2+${b}^2)`;push(`(${u}${a}+${v}${b})/${m}`,`(${v}${a}-${u}${b})/${m}`,`pi-abs${t}`,[...pt_(ar,ai),...pt_(br,bi)])}}
+  if(g.own&&/^w=/.test(g.own[0])){const[p,q]=complex(tree(tokens(toText(g.own[0].slice(2)||'z'))),[['v','x'],['v','y']]);W.push({f:[p,q,['v','z']],ok:N(1),meet:[]})}
+  else if(g.own)W.push({f:g.own.map((t,i)=>{const a=tree(tokens(toText(t||'xyz'[i])));if([...letters(a)].some(v=>['t','u','v','r','θ'].includes(v)))throw Error('Use x, y and z in the grid rule.');return a}),ok:N(1),meet:[]});
+  if(warpStore.size>300)warpStore.clear();warpStore.set(key,W);return W}
+function place(g,env={}){const b=bare(g),B=place_(b,env),I=inverse(b,env);if(!g.mid){B.inv=I;B.rest=[0,0,0];return B}const P=slide(B,g,env);P.inv=I&&slideBack(I,g,env,P.rest);return P}
+function place_(g,env){ // the axes first, then the whole-grid bends
+  const A=axes(g),W=warps(g);A.axes=A;if(!W.length)return rings(g)||A;const fs=W.map(w=>({f:w.f.map(a=>comp(a,env)),ok:comp(w.ok,env)}));
+  const on=(q,from)=>{let good=true;for(let i=from;i<fs.length;i++){const w=fs[i];if(w.ok(q[0],q[1],q[2])<-1e-9)good=false;q=w.f.map(f=>f(q[0],q[1],q[2]))}return[q,good]};
+  const P=(x,y,z=0)=>{const p=A(x,y,z),[q,good]=on(p,0);return[q[0],q[1],q[2],p[3],p[4]&&good]};
+  P.axes=A;P.det=A.det;P.meet=[...A.meet.map(([a,p,t])=>[a,on(p,0)[0],t]),...W.flatMap((w,i)=>w.meet.map(([p,t])=>['',on(p,i+1)[0],t]))].filter(m=>m[1].every(isFinite));return P}
+function axes(g){const F=frame(g),{xk,yk,zk,xm,xn,ym,yn,zm,zn}=g,bent=xk||yk||zk,E=-1e-9;
+  // First build the y-z sheet, then carry it along x. Returns [X,Y,Z,side,ok]: side changes where the grid passes through infinity, ok = this is the point's first address.
+  const at=(u,v,w)=>{const a=arc(xk,u),b=arc(yk,v),c=arc(zk,w);
+    const d1=1-yn*zm*v*w,hy=(1-zm*w)/d1,hz=(1-yn*v)/d1,y0=v*hy,y1=c[1]*F.zy*hz,z0=w*hz,z1=b[1]*F.yz*hy,Y=y0+y1,Z=z0+z1; // y1, z1: how far z leans into y, and y into z
+    const d2=1-ym*u*(xm*y0+xn*y1),d3=1-zn*u*(xn*z0+xm*z1),A=(1-ym*Y)*(1-zn*Z)/(d2*d3),B=(1-xm*u)/d2*hy,C=(1-xn*u)/d3*hz,o=[0,0,0];
+    for(let i=0;i<3;i++)o[i]=(F.x.e[i]*a[0]+F.x.n[i]*a[1])*A+(F.y.e[i]*b[0]+F.y.n[i]*b[1])*B+(F.z.e[i]*c[0]+F.z.n[i]*c[1])*C;
+    o.push((d1>0)+2*(d2>0)+4*(d3>0),!bent||d1>0&&d2>0&&d3>0&&(!xk||1-ym*Y>E&&1-zn*Z>E)&&(!yk||1-xm*u>E&&1-zm*w>E)&&(!zk||1-yn*v>E&&1-xn*u>E));return o};
+  const P=(x,y,z=0)=>at(space(g.xs,x),space(g.ys,y),space(g.zs,z));
+  P.meet=[];for(const a of'xyz')for(const m of[g[a+'m'],g[a+'n']])if(m){const[p,q]=arc(g[a+'k'],1/m);P.meet.push([a,F[a].e.map((e,i)=>e*p+F[a].n[i]*q),'lines meet'])}
+  P.det=F.det;return P}
+// ---------- bent lines are rings around one centre ----------
+// Each family of lines depends only on its own settings: bent ones are full circles with a shared centre, straight ones stay parallel or meet at their point.
+// So a real point's address can be read straight off: which ring it is on, and which line. An address can belong to two mirrored spots: P gives the one on the origin's side, P.other the far one.
+const REST=['xl','xr','xn','yl','yr','yn','zd','zk','zm','zn','zl','zr'];
+function rings(g,all){
+  if(!(all||g.xk||g.yk)||g.xk&&g.xm||g.yk&&g.ym||REST.some(k=>g[k]!==PLAIN[k]))return null;const F=frame(g);if(Math.abs(F.det)<1e-6)return null;
+  const X=(a,b)=>a[0]*b[1]-a[1]*b[0],D=(a,b)=>a[0]*b[0]+a[1]*b[1],mul=(a,k)=>[a[0]*k,a[1]*k],sum=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k],far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const ax=[['x',g.xk,g.xm,g.xs],['y',g.yk,g.ym,g.ys]].map(([a,k,m,s])=>({a,k,m,s,e:F[a].e.slice(0,2),c:k?mul(F[a].n,1/k):null,r:k?1/Math.abs(k):0})); // c, r: the centre and size of the axis's own ring
+  const fam=[0,1].map(j=>{const me=ax[j],of=ax[1-j],e=me.e; // the lines that this coordinate counts, which belong to the other axis
+    if(of.k){const w=Math.sign(D(e,of.c)),r=of.r;return{type:'ring',at:p=>{const x=p[0]-of.c[0],y=p[1]-of.c[1];return w*(r-Math.sqrt(x*x+y*y))},line:u=>r-w*u>=0?{c:of.c,r:r-w*u}:null,lim:w>0?[-Infinity,r]:[-r,Infinity],w,r,c:of.c}}
+    if(!of.m){const n=X(e,of.e);return{type:'side',at:p=>X(p,of.e)/n,line:u=>({p:mul(e,u),d:of.e}),lim:[-Infinity,Infinity],co:[of.e[1]/n,-of.e[0]/n,0]}}
+    const M=mul(of.e,1/of.m);
+    if(me.k&&far(M,me.c)<me.r*(1-1e-9)){const o=mul(me.c,-1),turn=Math.sign(X(o,e)),q=sum(M,me.c,-1),spot=u=>{const t=turn*u/me.r,[C,S]=[Math.cos(t),Math.sin(t)];return sum(me.c,[o[0]*C-o[1]*S,o[0]*S+o[1]*C])};
+      return{type:'ray',M,hub:far(M,me.c)<1e-9*me.r?{o,turn,r:me.r}:null,at:p=>{const d=sum(p,M,-1),A=D(d,d),B=D(d,q),t=(-B+Math.sqrt(B*B-A*(D(q,q)-me.r**2)))/A,h=sum(q,d,t);return me.r*turn*Math.atan2(X(o,h),D(o,h))},line:u=>({p:M,d:sum(spot(u),M,-1),ray:true}),lim:[-Math.PI*me.r,Math.PI*me.r]}}
+    return{type:'pencil',M,at:p=>{const d=sum(p,M,-1);return X(M,d)/X(e,d)},line:u=>({p:M,d:sum(mul(e,u),M,-1)}),lim:[-Infinity,Infinity],e}});
+  if(!all&&ax.some((q,j)=>fam[j].type==='ray'&&far(fam[j].M,q.c)<1e-9*q.r))return null; // the lines meet at the centre itself: that is the polar grid, which axes() writes out neatly
+  const curve=(j,n)=>{const l=fam[j].line(space(ax[j].s,n));return l&&(l.c?isFinite(l.r):isFinite(l.d[0]+l.d[1])&&Math.hypot(...l.d)>1e-12)?l:null},addr=(x,y,z)=>{const p=[x,y],o=[0,1].map(j=>unspace(ax[j].s,fam[j].at(p)));if(z!==undefined)o.push(unspace(g.zs,z));return o};
+  const meet_=(a,b)=>{if(a.c&&b.c){const d=far(a.c,b.c),t=(d*d+a.r**2-b.r**2)/2/d,h=a.r**2-t*t;if(!(h>=-1e-12*a.r**2))return[];const u=mul(sum(b.c,a.c,-1),1/d),m=sum(a.c,u,t),k=Math.sqrt(Math.max(0,h));return[sum(m,[-u[1],u[0]],k),sum(m,[-u[1],u[0]],-k)]}
+    if(a.c)[a,b]=[b,a];const q=sum(a.p,b.c,-1),A=D(a.d,a.d),B=D(a.d,q),C=B*B-A*(D(q,q)-b.r**2);if(!(C>=-1e-12*A*b.r**2))return[];const k=Math.sqrt(Math.max(0,C));return[(-B+k)/A,(-B-k)/A].filter(t=>!a.ray||t>0).map(t=>sum(a.p,a.d,t))};
+  const turn=p=>{const h=1e-6*(1+Math.hypot(...p)),d=[0,1].map(j=>[fam[j].at([p[0]+h,p[1]])-fam[j].at([p[0]-h,p[1]]),fam[j].at([p[0],p[1]+h])-fam[j].at([p[0],p[1]-h])]);return X(d[0],d[1])},s0=Math.sign(turn([0,0]));
+  const find=side=>(x,y,z=0)=>{const Z=space(g.zs,z),a=curve(0,x),b=a&&curve(1,y),l=b?meet_(a,b):[],base=a&&!a.c?sum(a.p,a.d):[0,0],mine=l.filter(p=>turn(p)*s0>=0).sort((p,q)=>far(p,base)-far(q,base)),first=mine[0]||(l.length>1?l[0]:null),p=side?first:l.find(q=>q!==first);return p?[p[0],p[1],Z,7,isFinite(p[0]+p[1])]:[NaN,NaN,Z,7,false]};
+  const P=find(true);P.other=find(false);P.addr=addr;P.curve=curve;P.two=fam.some((f,j)=>f.type==='ring'&&fam[1-j].type!=='ray');P.front=(X,Y)=>turn([X,Y])*s0>=0;P.fam=fam;P.det=F.det;P.lim=[0,1].map(j=>fam[j].lim.map(u=>isFinite(u)?unspace(ax[j].s,u):u));
+  P.meet=[...ax.filter(q=>q.k).map(q=>['',[...q.c,0],'centre']),...[0,1].filter(j=>fam[j].M).map(j=>[ax[1-j].a,[...fam[j].M,0],'lines meet'])];
+  const f=v=>String(+Math.abs(v).toPrecision(5)),off=(n,c)=>Math.abs(c)<1e-9?n:`(${n} ${c<0?'+':'-'} ${f(c)})`,lin=l=>l.map((k,i)=>[k,'XY'[i]||'']).filter(([k])=>Math.abs(k)>1e-9).map(([k,n],i)=>(i?k<0?' - ':' + ':k<0?'-':'')+(n&&Math.abs(Math.abs(k)-1)<1e-9?n:f(k)+n)).join('')||'0';
+  P.text=fam.map((q,j)=>{const t=q.type==='ring'?`${q.w<0?'':f(q.r)+' - '}sqrt(${off('X',q.c[0])}^2 + ${off('Y',q.c[1])}^2)${q.w<0?' - '+f(q.r):''}`:q.type==='side'?lin(q.co):q.type==='pencil'?`(${lin([-q.M[1],q.M[0],0])})/(${lin([-q.e[1],q.e[0],q.e[1]*q.M[0]-q.e[0]*q.M[1]])})`:null,s=ax[j].s;return t&&ax[j].a+' = '+(s?`ln(1 ${s<0?'-':'+'} ${f(s)}(${t}))/${s<0?'(-'+f(s)+')':f(s)}`:t)}).filter(Boolean);
+  const one=ax[0].k&&ax[1].k?-1:ax[0].k?0:1,b=ax[one],o=ax[1-one]; // written out with x and y: one ring family crossed by parallel lines
+  if(b?.k&&!o.m){const c=D(o.e,b.c),w=Math.sign(c),t=q=>q.s?`((e^(${lit(q.s)}${q.a})-1)/${lit(q.s)})`:q.a,u=t(b),v=t(o),B=`(${lit(D(b.e,o.e))}${u}-${lit(c)})`,root=`sqrt(${B}^2-${u}^2+${v}^2-${lit(2*b.r*w)}${v})`;P.forward=[0,1].map(i=>`${lit(b.e[i])}${u}-${lit(o.e[i])}${B}-${lit(w*o.e[i])}${root}`)}
+  return P}
+function outline(l,px,S,W,H){ // a ring or line as screen points. Very big rings are followed only where they pass the view
+  if(l.c){const R=l.r*S,[x,y]=px(l.c),n=Math.round(Math.max(60,Math.min(720,R*2)));if(R<5000)return Array.from({length:n+1},(_,i)=>[x+R*Math.cos(i/n*2*Math.PI),y+R*Math.sin(i/n*2*Math.PI)]);
+    const t=Math.atan2(H/2-y,W/2-x),h=2*(W+H)/R;return Array.from({length:201},(_,i)=>[x+R*Math.cos(t+h*(i/100-1)),y+R*Math.sin(t+h*(i/100-1))])}
+  const a=px(l.p),b=px([l.p[0]+l.d[0],l.p[1]+l.d[1]]),L=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/L,(b[1]-a[1])/L],t=(W/2-a[0])*d[0]+(H/2-a[1])*d[1],h=W+H,from=l.ray?Math.max(l.from||0,t-h):t-h,at=t=>[a[0]+d[0]*t,a[1]+d[1]*t];if(from>=t+h)return[];
+  if(l.from&&!l.ray)return[...(t-h<-l.from?[at(t-h),at(Math.min(t+h,-l.from)),[NaN,NaN]]:[]),...(t+h>l.from?[at(Math.max(t-h,l.from)),at(t+h)]:[])];return[at(from),at(t+h)]}
+function ringLines(P,px,S,W,H,view,step_,{small=true,deep=3}={}){ // both families, finer where there is room, across whatever is in view
+  const out=[],[x0,x1,y0,y1]=view,seen=[[],[]];for(let i=0;i<=24;i++)for(let k=0;k<=24;k++)P.addr(x0+(x1-x0)*i/24,y0+(y1-y0)*k/24).forEach((v,j)=>isFinite(v)&&seen[j].push(v));
+  for(const j of[0,1]){const q=P.fam[j],on=q.c||q.M,step=Array.isArray(step_)?step_[j]:step_;if(on&&on[0]>=x0&&on[0]<=x1&&on[1]>=y0&&on[1]<=y1)seen[j].push(...P.lim[j].filter(isFinite));let lo=Infinity,hi=-Infinity;for(const v of seen[j]){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+    const gap=(n,s)=>{const a=P.curve(j,n),b=P.curve(j,n+s)||P.curve(j,n-s);if(!a||!b)return[null,0];if(a.c)return[a,Math.abs(a.r-b.r)*S];if(q.type==='side')return[a,Math.abs((b.p[0]-a.p[0])*a.d[1]-(b.p[1]-a.p[1])*a.d[0])*S];return[a,Math.abs(Math.atan2(a.d[0]*b.d[1]-a.d[1]*b.d[0],a.d[0]*b.d[0]+a.d[1]*b.d[1]))]};
+    const home=P.rest?.[j]||0,add_=(n,s,least,rank)=>{const[l,w]=gap(n,s);if(!l||!w||l.c&&l.r*S<.5)return;if(q.M){if(least)l.from=Math.max(16,least*2)/w;if(l.from>4*(W+H)&&l.from>Math.hypot(px(q.M)[0]-W/2,px(q.M)[1]-H/2)+W+H)return}else if(w<least)return;const pts=outline(l,px,S,W,H);if(pts.length<2)return;if(!P.two)return void out.push({j,rank,axis:Math.abs(n-home)<1e-9,pts});let run=[],was; // the far half repeats addresses, so it is marked
+      for(const p of pts.length===2?Array.from({length:81},(_,i)=>[0,1].map(k=>pts[0][k]+(pts[1][k]-pts[0][k])*i/80)):pts){const f=P.front((p[0]-W/2)/S+(x0+x1)/2,(H/2-p[1])/S+(y0+y1)/2);run.push(p);if(was!==undefined&&f!==was){if(run.length>1)out.push({j,rank,axis:Math.abs(n-home)<1e-9,back:!was,pts:run});run=[p]}was=f}if(run.length>1)out.push({j,rank,axis:Math.abs(n-home)<1e-9,back:!was,pts:run})};
+    const near=60*step,mid=Math.round(Math.max(lo,Math.min(hi,0))/step)*step,a=Math.max(lo,mid-3*near),b=Math.min(hi,mid+3*near); // straight-line fans run off to infinity, so their far lines come in ever wider steps
+    const run=(s,least,rank,odd)=>{for(let i=Math.floor(a/s);i<=Math.ceil(b/s);i++)if(!odd||i%2)add_(i*s,s,i&&Math.abs(i*s-home)>1e-9?least:0,rank)};run(step,7,1);if(home&&Math.abs(home/step-Math.round(home/step))>1e-9)add_(home,step,0,1);
+    if(q.M&&q.type==='pencil')for(let e=Math.min(0,Math.floor(Math.log2((q.size||Math.hypot(...q.M))/step))-3);e<24;e++)for(const n of[1,3,5,6,7])for(const w of[-1,1])add_(w*n*2**e*step,step*2**e,9,2); // the lines crowd up towards the sideways one, so take fewer and fewer of them
+    if(small)for(let l=1;l<=deep;l++)run(step/2**l,l===1?11:24,2+l,true)}
+  return out}
+function ranges(g,M){if(g.mid){const{A}=middle(g),m=M+Math.max(...A.map(Math.abs));return ranges(bare(g),m).map((l,j)=>[Math.max(-M,l[0]-A[j]),Math.min(M,l[1]-A[j])])}return ranges_(g,M)}
+function ranges_(g,M){ // how far each axis runs before it repeats an address
+  const Q=!warps(g).length&&rings(g);if(Q)return[...Q.lim,[-Infinity,Infinity]].map(([a,b])=>[Math.max(-M,a),Math.min(M,b)]);
+  const W=WHOLE.filter(k=>g[k]);if(W.length&&!g.own&&!TWO_.some(k=>g[k])&&WHOLE.slice(0,3).concat('s').filter(k=>k==='s'?g.sa||g.sb:g[k]).length===1&&Object.keys(PLAIN).every(k=>WHOLE.includes(k)||g[k]===PLAIN[k])){ // one whole-grid bend on plain axes: exact limits
+    const h=v=>Math.PI/2/Math.abs(v),lo=[-M,-M,-M],hi=[M,M,M],set=(i,v)=>{lo[i]=Math.max(lo[i],-v);hi[i]=Math.min(hi[i],v)};
+    if(g.fe)set(g.fe>0?0:1,h(g.fe));if(g.fb)set(g.fb>0?0:1,h(g.fb));if(g.fp)g.fp>0?hi[0]=Math.min(M,2/g.fp):lo[0]=Math.max(-M,2/g.fp);if(g.sb&&!g.sa)set(0,2*h(g.sb));if(g.sa&&!g.sb)set(1,2*h(g.sa));
+    return[0,1,2].map(i=>[lo[i],hi[i]])}
+  const other={x:[['y','m'],['z','n']],y:[['x','m'],['z','n']],z:[['y','m'],['x','n']]};
+  return[...'xyz'].map(a=>{let lo=-1e9,hi=1e9;const k=Math.abs(g[a+'k']);if(k){lo=-Math.PI/k;hi=Math.PI/k}
+    for(const[b,m]of other[a]){const v=g[a+m];if(v&&g[b+'k'])v>0?hi=Math.min(hi,1/v):lo=Math.max(lo,1/v)}
+    return[Math.max(-M,unspace(g[a+'s'],lo)),Math.min(M,unspace(g[a+'s'],hi))]})}
+
+// ---------- the centre of every grid sits at (0, 0) ----------
+// g.mid = 1 asks for it (less than 1 only while a grid is on the move). C: where the grid's own centre would be. A: the address it would have. Both are taken away, so the centre is at (0, 0) and its address starts from 0 too.
+const bare=g=>{const{mid,...o}=g;return o},midStore=new Map();
+function outward(g){ // once the centre is fixed, a minus radius only turns the grid over, so distances always count outwards
+  if(g.own||g.zk)return g;const F=frame(g),o={...g};if(!g.xk!==!g.yk){const[a,b]=g.xk?['x','y']:['y','x'],s=dot(F[a].n,F[b].e);if(s*g[a+'k']>1e-9){o[a+'k']=-g[a+'k'];if(Math.abs(g[b+'m']-g[a+'k']*s)<1e-9)o[b+'m']=-g[b+'m']}}
+  if(g.fp>0)o.fp=-g.fp;return o}
+function middle(g,env={}){const key=JSON.stringify(bare(g))+(g.own?JSON.stringify(env):''),t=g.mid||0;let m=midStore.get(key);
+  if(!m){const F=frame(g),avg=l=>l.length?l.reduce((s,p)=>s.map((v,i)=>v+p[i]/l.length),[0,0,0]):[0,0,0],P=place_(bare(g),env),W=WHOLE.some(k=>g[k]);let C=[0,0,0],A=[0,0,0],flat_=true;
+    const rings_=[...'xyz'].filter(a=>g[a+'k']).map(a=>F[a].n.map(v=>v/g[a+'k'])),meets=[...'xyz'].map(a=>{const m=g[a+'m']||g[a+'n'];return m&&F[a==='x'?'x':a].e.map(v=>v/m)}).filter(Boolean);
+    if(g.own){const far=/^w=/.test(g.own[0])&&inverse(bare(g),env)?P(1e9,0):null;C=far&&Math.hypot(far[0],far[1])<1e5?far.slice(0,3).map(near_):P(0,0,0).slice(0,3)}
+    else if(TWO_.some(k=>g[k]))C=avg([['ar','ai'],['br','bi']].filter(([a,b])=>g[a]||g[b]).map(([a,b])=>{const m=g[a]**2+g[b]**2;return[g[a]/m,-g[b]/m,0]}));
+    else if(g.sa||g.sb){const m=g.sa**2+g.sb**2;C=[-g.sa/m,g.sb/m,0]}else if(g.fb||g.fe);else if(g.fp)C=[1/g.fp,0,0];
+    else if(rings_.length)C=g.zk?rings_.sort((p,q)=>Math.hypot(...q)-Math.hypot(...p))[0]:avg(rings_);else C=avg(meets);
+    if(!C.every(isFinite))C=[0,0,0];const one=W||rings_.length+(rings_.length?0:meets.length)===1;
+    if(g.fp&&!g.fe&&!g.fb&&!g.sa&&!g.sb&&!TWO_.some(k=>g[k]))A=[2/g.fp,0,0];
+    else if(!g.own&&(one||g.zk)){const I=g.zk?null:inverse(bare(g),env),a=I?I.at(C[0],C[1]):null;if(a)A=[...a.map(v=>isFinite(v)&&Math.abs(v)<1e4?Math.abs(v-near_(v))<1e-9?near_(v):v:0),0];else if(!g.ys){const l=[g.ym,g.yn].filter(Boolean).map(v=>1/v).sort((p,q)=>Math.abs(p)-Math.abs(q));if(l.length&&!g.yk)A=[0,l[0],0]}}
+    if(midStore.size>400)midStore.clear();midStore.set(key,m={C:C.map(v=>v+0),A:A.map(v=>v+0)})}
+  return{C:m.C.map(v=>v*t),A:m.A.map(v=>v*t)}}
+const slideLine=(l,C)=>l&&(l.c?{...l,c:[l.c[0]-C[0],l.c[1]-C[1]]}:{...l,p:[l.p[0]-C[0],l.p[1]-C[1]]});
+function slideRings(B,{C,A},rest){const P={...B},put=p=>p&&[p[0]-C[0],p[1]-C[1]]; // rings and straight lines, moved over
+  P.addr=(x,y,z)=>{const a=z===undefined?B.addr(x+C[0],y+C[1]):B.addr(x+C[0],y+C[1],z+C[2]);return a.map((v,j)=>v-A[j])};P.curve=(j,n)=>slideLine(B.curve(j,n+A[j]),C);P.front=(X,Y)=>B.front(X+C[0],Y+C[1]);P.lim=B.lim.map((l,j)=>l.map(v=>v-A[j]));P.rest=rest;P.two=B.two;P.det=B.det;
+  P.fam=B.fam.map(f=>({...f,...(f.c?{c:put(f.c)}:{}),...(f.M?{M:put(f.M),size:Math.hypot(...f.M)}:{})}));return P}
+function slide(B,g,env){ // a whole grid, moved so its centre is at (0, 0)
+  const m=middle(g,env),{C,A}=m,P=(x,y,z=0)=>{const p=B(x+A[0],y+A[1],z+A[2]);return[p[0]-C[0],p[1]-C[1],p[2]-C[2],p[3],p[4]]};
+  const same_=(p,q)=>!(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])>1e-9),rest=[0,0,0];[[P(0,.7),P(0,1.9)],[P(.7,0),P(1.9,0)]].forEach(([p,q],j)=>{if(A[j]&&same_(p,q))rest[j]=-A[j]}); // an axis that shrinks to a point is shown where it used to be
+  if(B.addr)Object.assign(P,slideRings(B,m,rest));if(B.other)P.other=(x,y,z=0)=>{const p=B.other(x+A[0],y+A[1],z+A[2]);return[p[0]-C[0],p[1]-C[1],p[2]-C[2],p[3],p[4]]};
+  P.rest=rest;P.det=B.det;P.axes=B.axes;P.meet=B.meet.map(([a,p,t])=>[a,p.map((v,i)=>(v??0)-C[i]),t]);return P}
+function slideBack(I,g,env,rest){const m=middle(g,env),{C,A}=m,off=a=>a&&[a[0]-A[0],a[1]-A[1]];
+  return{...I,at:(X,Y)=>off(I.at(X+C[0],Y+C[1])),same:I.same&&((X,Y,n)=>off(I.same(X+C[0],Y+C[1],n))),box:([a,b,c,d])=>I.box([a+C[0],b+C[0],c+C[1],d+C[1]]).map((l,j)=>l.map(v=>v-A[j])),off:A,lines:I.lines&&slideRings(I.lines,m,rest)}}
+
+// ---------- every visible spot's address ----------
+function square(g){ // "lines at 90°": when one axis bends, the other axis's lines meet at the centre of its rings, so every address has one place
+  const F=frame(g);if(Math.abs(dot(F.x.e,F.y.e))>1e-9||!g.xk===!g.yk||g.xm||g.ym)return g;
+  const s=g.xk?dot(F.x.n,F.y.e):dot(F.y.n,F.x.e);return Math.abs(s)<1-1e-9?g:g.xk?{...g,ym:g.xk*s}:{...g,xm:g.yk*s}}
+const asin_=(X,Y)=>{const s=Math.max(1,(Math.hypot(X+1,Y)+Math.hypot(X-1,Y))/2);return[Math.asin(Math.max(-1,Math.min(1,X/s))),(Y<0?-1:1)*Math.acosh(s)]},atan_=(X,Y)=>[Math.atan2(2*X,1-X*X-Y*Y)/2,Math.log((X*X+(Y+1)**2)/(X*X+(Y-1)**2))/4];
+function turnBack(f){ // w = (az+b)/(cz+d) can be undone exactly: three matching points settle it, three more check it
+  const M=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],S=(a,b)=>[a[0]-b[0],a[1]-b[1]],V=(a,b)=>{const m=b[0]**2+b[1]**2;return[(a[0]*b[0]+a[1]*b[1])/m,(a[1]*b[0]-a[0]*b[1])/m]},z=[[.31,.17],[-1.13,.72],[.94,-1.37]],w=z.map(q=>f(...q)),A=S(z[1],z[2]),B=S(z[1],z[0]),C=S(w[1],w[2]),D=S(w[1],w[0]);
+  const at=(X,Y)=>{const k=V(M(S([X,Y],w[0]),C),M(S([X,Y],w[2]),D));return isFinite(k[0]+k[1])?V(S(M(z[0],A),M(k,M(z[2],B))),S(A,M(k,B))):z[2]};
+  return[[2.3,1.9],[-3.1,.4],[.2,-2.6]].every(q=>{const p=f(...q);if(!isFinite(p[0]+p[1]))return false;const b=at(...p);return Math.hypot(b[0]-q[0],b[1]-q[1])<1e-8})?{at,same:()=>null,per:[0,0]}:null}
+function undo_(g){ // each whole-grid bend backwards, with the other addresses the same spot could have
+  const W=[],pi=Math.PI;
+  if(g.fe){const k=Math.abs(g.fe),T=2*pi/k;W.push(g.fe>0?{at:(X,Y)=>{const[u,v]=asin_(k*X,k*Y);return[u/k,v/k]},same:([x,y],n)=>n%2?[n*T/2-x,-y]:[x+n*T/2,y],per:[T,0]}:{at:(X,Y)=>{const[u,v]=asin_(-k*Y,k*X);return[v/k,-u/k]},same:([x,y],n)=>n%2?[-x,n*T/2-y]:[x,y+n*T/2],per:[0,T]})}
+  if(g.fp){const c=-g.fp/2;W.push({at:(X,Y)=>{const a=1+2*c*X,b=2*c*Y,r=Math.hypot(a,b),p=Math.sqrt(Math.max(0,(r+a)/2)),q=(b<0?-1:1)*Math.sqrt(Math.max(0,(r-a)/2));return[(p-1)/c,q/c]},same:([x,y],n)=>n===1?[-2/c-x,-y]:null,per:[0,0]})}
+  if(g.fb){const k=Math.abs(g.fb),T=pi/k;W.push(g.fb>0?{at:(X,Y)=>{const[u,v]=atan_(k*X,k*Y);return[u/k,v/k]},same:([x,y],n)=>[x+n*T,y],per:[T,0]}:{at:(X,Y)=>{const[u,v]=atan_(-k*Y,k*X);return[v/k,-u/k]},same:([x,y],n)=>[x,y+n*T],per:[0,T]})}
+  if(g.sa||g.sb){const a=g.sa,b=g.sb,m=a*a+b*b;W.push({at:(X,Y)=>{const p=1+a*X-b*Y,q=a*Y+b*X,l=Math.log(Math.hypot(p,q)),t=Math.atan2(q,p);return[(a*l+b*t)/m,(a*t-b*l)/m]},same:([x,y],n)=>[x+2*pi*n*b/m,y+2*pi*n*a/m],per:[a?0:2*pi/Math.abs(b),b?0:2*pi/Math.abs(a)]})}
+  if(TWO_.some(k=>g[k])){const{ar,ai,br,bi}=g,p=ar-br,q=ai-bi,m=p*p+q*q,over_=(a,b,c,d)=>{const n=c*c+d*d;return[(a*c+b*d)/n,(b*c-a*d)/n]};W.push(same_(g)?{at:(X,Y)=>over_(X,Y,1-ar*X+ai*Y,-ar*Y-ai*X),same:()=>null,per:[0,0]}:{at:(X,Y)=>{const[a,b]=over_(1-br*X+bi*Y,-br*Y-bi*X,1-ar*X+ai*Y,-ar*Y-ai*X),l=Math.log(Math.hypot(a,b)),t=Math.atan2(b,a);return[(l*p+t*q)/m,(t*p-l*q)/m]},same:([x,y],n)=>[x+2*pi*n*q/m,y+2*pi*n*p/m],per:[p?0:2*pi/Math.abs(q),q?0:2*pi/Math.abs(p)]})}
+  return W}
+function inverse(g,env={}){ // real point -> address, in one step. Not for typed rules, or a bent axis with a meeting point of its own
+  let own=null;if(g.own){if(!/^w=/.test(g.own[0]))return null;const w=warps(g).at(-1);try{const f=w.f.slice(0,2).map(a=>comp(a,env));own=turnBack((x,y)=>f.map(k=>k(x,y,0)))}catch{}if(!own)return null}
+  const B=rings(g,true);if(!B)return null;const W=undo_(g);if(own)W.push(own);const last=W.at(-1),base=(q,z)=>B.addr(q[0],q[1],z),down=(q,i)=>{for(;i>=0;i--)q=W[i].at(q[0],q[1]);return base(q)};
+  const at=(X,Y)=>down([X,Y],W.length-1),ray=W.length?-1:B.fam.findIndex(f=>f.type==='ray'),s=ray<0?0:g['xy'[ray]+'s'],T=ray<0?0:B.fam[ray].lim[1]*2;
+  const same=last?(X,Y,n)=>{const q=last.same(last.at(X,Y),n);return q&&down(q,W.length-2)}:ray<0?null:(X,Y,n)=>{const q=at(X,Y);q[ray]=unspace(s,space(s,q[ray])+n*T);return q};
+  const plain=!g.xk&&!g.yk&&!g.xm&&!g.ym&&!g.xs&&!g.ys&&g.xd===90&&g.yd===0,per=W.length===1&&plain?last.per:!W.length&&ray>=0&&!s?[0,1].map(j=>j===ray?T:0):[0,0];
+  const box=([x0,x1,y0,y1])=>{const o=[[Infinity,-Infinity],[Infinity,-Infinity]],put=(v,j)=>{if(isFinite(v)){o[j][0]=Math.min(o[j][0],v);o[j][1]=Math.max(o[j][1],v)}};
+    for(let i=0;i<=30;i++)for(let k=0;k<=30;k++)at(x0+(x1-x0)*i/30,y0+(y1-y0)*k/30).forEach(put);
+    if(!W.length)B.fam.forEach((f,j)=>{const c=f.c||f.M;if(c&&c[0]>=x0&&c[0]<=x1&&c[1]>=y0&&c[1]<=y1)B.lim[j].forEach(v=>put(v,j))});per.forEach((T,j)=>{if(T&&o[j][1]-o[j][0]>.8*T)o[j]=[-T/2,T/2]});return o.map(([a,b])=>a<=b?[a,b]:[0,0])};
+  return{at,same,box,per,lines:W.length?null:B}}
+function evenStep(T,step){return T/(12*2**Math.max(0,Math.round(Math.log2(T/12/step))))} // lines on a closed direction meet up evenly all the way round
+function gridSteps(I,box,step){return box.map(([a,b],j)=>I.per[j]?evenStep(I.per[j],Math.min(step,(b-a)/6||step)):b-a>0&&((b-a)/step<3||a*b>0&&(b-a)/step>60)?nice((b-a)/10):step)}
+const nice=r=>{r/=1.001;const e=10**Math.floor(Math.log10(r)+1e-9),k=r/e;return(k<=1?1:k<=2?2:k<=5?5:10)*e};
+function fieldLines(I,back,W,H,steps,{small=true,fast=false}={}){ // lines of a bent grid: the address of every spot, cut at round numbers. Finer lines come in wherever there is room
+  const D=Math.max(fast?11:7,Math.sqrt(W*H/(fast?5000:14000))),nx=Math.ceil(W/D),ny=Math.ceil(H/D),V=nx+1,node=[],at=(i,j)=>I.at(...back([i*D,j*D])),out=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)node.push(at(i,j));
+  const calm=(c,m)=>[0,1].every(j=>{const v=c.map(q=>q[j]),d=Math.max(...v)-Math.min(...v);return Math.abs((v[0]+v[1]+v[2]+v[3])/4-m[j])<=.16*d+1e-12}),span=[0,1].map(j=>I.per[j]||0);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let c=[node[j*V+i],node[j*V+i+1],node[(j+1)*V+i+1],node[(j+1)*V+i]];const m=at(i+.5,j+.5),xy=[[0,0],[1,0],[1,1],[0,1]];let get=null;
+    if(!calm(c,m)){if(!I.same)continue; // a seam runs through here, so take the equivalent addresses that sit closest together
+      get=(X,Y)=>{let b=I.at(X,Y),d=Math.hypot(b[0]-m[0],b[1]-m[1]);for(const n of[-1,1,-2,2]){const q=I.same(X,Y,n);if(!q)continue;const e=Math.hypot(q[0]-m[0],q[1]-m[1]);if(e<d){d=e;b=q}}return b};c=xy.map(([a,b])=>get(...back([(i+a)*D,(j+b)*D])));if(!calm(c,m))continue}
+    for(const k of[0,1]){const v=c.map(q=>q[k]),lo=Math.min(...v),hi=Math.max(...v),g=Math.hypot(v[1]-v[0]+v[2]-v[3],v[3]-v[0]+v[2]-v[1])/2/D;if(!(g>0)||!isFinite(lo+hi))continue;
+      const e=Math.max(-40,Math.ceil(Math.log2((small?12:26)*g/steps[k])-1e-9)),s=steps[k]*2**e;for(let n=Math.ceil(lo/s);n*s<=hi;n++){const u=n*s;if(span[k]&&Math.abs(u+(I.off?.[k]||0))>span[k]/2+1e-9)continue;let q=n,t=s;while(q&&q%2===0&&t/g<60){q/=2;t*=2}
+        const p=[];for(let r=0;r<4;r++){const a=v[r],b=v[(r+1)%4];if((a<u)===(b<u))continue;const A=xy[r],B=xy[(r+1)%4];let w=(u-a)/(b-a);if(!fast)for(let z=0;z<5;z++){const f=(get||I.at)(...back([(i+A[0]+(B[0]-A[0])*w)*D,(j+A[1]+(B[1]-A[1])*w)*D]))[k];let h=(u-f)/(b-a);if(!isFinite(h)||get&&Math.abs(h)>.3)break;h=Math.max(-.3,Math.min(.3,h));w=Math.max(0,Math.min(1,w+h));if(Math.abs(h)<.02)break}p.push([(i+A[0]+(B[0]-A[0])*w)*D,(j+A[1]+(B[1]-A[1])*w)*D])}
+        for(let r=0;r+1<p.length;r+=2)out.push({j:k,rank:t/g>=38?1:t/g>=20?2:3,axis:n===0,value:u,pts:[p[r],p[r+1]]})}}}
+  return out}
+function seenBox(P,[x0,x1,y0,y1]){ // the addresses in view when there is no formula for going backwards: walk there from the origin in small steps
+  const walk_=(q,from,to,n)=>{for(let i=1;i<=n;i++){const T=[from[0]+(to[0]-from[0])*i/n,from[1]+(to[1]-from[1])*i/n];for(let k=0;k<12;k++){const h=1e-6,p=P(...q),a=P(q[0]+h,q[1]),b=P(q[0],q[1]+h),A=(a[0]-p[0])/h,B=(b[0]-p[0])/h,C=(a[1]-p[1])/h,D=(b[1]-p[1])/h,d=A*D-B*C,u=T[0]-p[0],v=T[1]-p[1];if(Math.hypot(u,v)<1e-9)break;if(!(Math.abs(d)>1e-9))return null;q=[q[0]+(D*u-B*v)/d,q[1]+(A*v-C*u)/d]}const e=P(...q);if(!(Math.hypot(e[0]-T[0],e[1]-T[1])<1e-4*(1+Math.hypot(...T))))return null}return q};
+  const mid=[(x0+x1)/2,(y0+y1)/2],size=Math.hypot(x1-x0,y1-y0),o=P(0,0),c=walk_([0,0],[o[0],o[1]],mid,Math.min(400,8+Math.ceil(Math.hypot(...mid)/size*24)));if(!c)return null;const box=[[c[0],c[0]],[c[1],c[1]]];let miss=0;
+  for(let i=0;i<24;i++){const t=i/24*4,s=Math.floor(t),f=t-s,to=[[x0+(x1-x0)*f,y0],[x1,y0+(y1-y0)*f],[x1-(x1-x0)*f,y1],[x0,y1-(y1-y0)*f]][s],q=walk_(c,mid,to,14);if(!q){miss++;continue}q.forEach((v,j)=>{box[j][0]=Math.min(box[j][0],v);box[j][1]=Math.max(box[j][1],v)})}
+  return miss>5||box.some(([a,b])=>b-a>40*size)?null:box.map(([a,b])=>[a-(b-a)*.06,b+(b-a)*.06])}

@@ -1,0 +1,69 @@
+function oddRoot(e){ // powers like 1/3 and 2/3 have a real answer below zero. Gives its sign, or 0 where there is none
+  if(Number.isInteger(e))return 0;for(let q=3;q<100;q+=2){const p=Math.round(e*q);if(Math.abs(e*q-p)<1e-12*q)return p%2?-1:1}return 0}
+function comp(a,env={},slot={x:0,y:1,z:2}){ // syntax tree -> fast function of up to 3 numbers
+  const c=b=>comp(b,env,slot);
+  if(a[0]==='n')return()=>a[1];
+  if(a[0]==='v'){const s=slot[a[1]],v=env[a[1]];if(s===undefined&&Array.isArray(v))throw Error('A list can only make several curves.');return s===0?p=>p:s===1?(p,q)=>q:s===2?(p,q,r)=>r:v?.cell?()=>v.val:()=>v}
+  if(a[0]==='f'){const f=FN[a[1]],u=c(a[2]);return(p,q,r)=>f(u(p,q,r))}
+  if(a[0]==='f2'){const f=FN2[a[1]],u=c(a[2]),v=c(a[3]);return(p,q,r)=>f(u(p,q,r),v(p,q,r))}
+  if(a[0]==='int'||a[0]==='sum'||a[0]==='prod'){const cell={cell:true,val:0},s2={...slot};delete s2[a[1]];const f=comp(a[2],{...env,[a[1]]:cell},s2),lo=c(a[3]),hi=c(a[4]);
+    if(a[0]==='int')return(p,q,r)=>(CAREFUL?careful:integrate)(v=>{cell.val=v;return f(p,q,r)},lo(p,q,r),hi(p,q,r));
+    return(p,q,r)=>{let s=a[0]==='sum'?0:1;const A=Math.round(lo(p,q,r)),B0=Math.round(hi(p,q,r)),B=Math.min(B0,A+(CAREFUL?2e6:5000));if(!isFinite(A)||Number.isNaN(B))return NaN;if(CAREFUL&&a[0]==='sum'&&B0===Infinity)return endless(k=>{cell.val=k;return f(p,q,r)},A);if(CAREFUL&&B<B0)TROUBLE||='unsure';for(let k=A;k<=B;k++){cell.val=k;const v=f(p,q,r);s=a[0]==='sum'?s+v:s*v}return s}}
+  if(a[0]==='pw'){const other=c(a[1]),ps=a.slice(2).map(([k,e])=>[holds({ops:k[1].slice(1),sides:k.slice(2)},env,slot),c(e)]);return(p,q,r)=>{for(const[k,e]of ps)if(k(p,q,r))return e(p,q,r);return other(p,q,r)}}
+  if(a[0]==='fn'){const f=FNN[a[1]][2],u=a.slice(2).map(c);return u.length===1?(p,q,r)=>f(u[0](p,q,r)):u.length===2?(p,q,r)=>f(u[0](p,q,r),u[1](p,q,r)):(p,q,r)=>f(...u.map(k=>k(p,q,r)))}
+  if(a[0]==='slope'){const cell={cell:true,val:0},s2={...slot};delete s2[a[3]];const f=comp(a[1],{...env,[a[3]]:cell},s2),at=c(a[2]);return(p,q,r)=>{const x=at(p,q,r),h=1e-3*Math.max(1,Math.abs(x)),g=k=>{cell.val=x+k*h;return f(p,q,r)};return(8*(g(1)-g(-1))-(g(2)-g(-2)))/12/h}}
+  if(a[0]==='tup')throw Error('Points can only be added, subtracted and scaled.');
+  if(['list','range','for','lf','at','cmp'].includes(a[0]))throw Error('A list can only make several curves.');
+  if(a[0]==='stat'||a[0]==='co')throw Error(`${a[1]} can't be used here.`);
+  const u=c(a[1]),v=c(a[2]);
+  if(a[0]==='^'&&![...letters(a[2])].some(k=>k in slot||env[k]?.cell)){const e=v(),q=oddRoot(e);if(q)return(p,s,r)=>{const b=u(p,s,r);return b<0?q*(-b)**e:b**e}}
+  return a[0]==='+'?(p,q,r)=>u(p,q,r)+v(p,q,r):a[0]==='*'?(p,q,r)=>u(p,q,r)*v(p,q,r):(p,q,r)=>u(p,q,r)**v(p,q,r)}
+const TEST={'=':(a,b)=>Math.abs(a-b)<1e-9,'<':(a,b)=>a<b,'>':(a,b)=>a>b,'<=':(a,b)=>a<=b,'>=':(a,b)=>a>=b};
+const holds=(c,env,slot)=>{const s=c.sides.map(a=>comp(a,env,slot));return(p,q,r)=>c.ops.every((o,i)=>TEST[o](s[i](p,q,r),s[i+1](p,q,r)))};
+const margin=(c,env,slot)=>{const s=c.sides.map(a=>comp(a,env,slot));return(p,q,r)=>{let m=Infinity;for(let i=0;i<c.ops.length;i++){const d=s[i+1](p,q,r)-s[i](p,q,r);m=Math.min(m,c.ops[i][0]==='<'?d:c.ops[i][0]==='>'?-d:-Math.abs(d))}return m}};
+
+// One typed line -> what it is. Kinds: eq, ineq, curve (t or θ), surf (u, v), point, geo, fit, field, const, value, empty.
+const depth=(t,f)=>{let n=0;const o=[[]];for(const k of t){if('([{'.includes(k[0]))n++;if(')]}'.includes(k[0]))n--;if(n===0&&f(k[0]))o.push(k,[]);else o[o.length-1].push(k)}return o};
+const parts_=(t,c)=>depth(t,k=>k===c).filter((_,i)=>i%2===0),compare=(t,fns)=>{const o=depth(t,c=>CMP.includes(c));return{sides:o.filter((_,i)=>i%2===0).map(s=>tree(s,fns)),ops:o.filter((_,i)=>i%2).map(k=>k[0])}};
+const wrapped=t=>{if(t[0]?.[0]!=='('||t.at(-1)[0]!==')')return false;let n=0;for(const[i,k]of t.entries()){if(k[0]==='(')n++;if(k[0]===')'&&!--n&&i<t.length-1)return false}return true};
+const tuple=t=>{if(!wrapped(t))return null;const o=parts_(t.slice(1,-1),',');return o.length>1?o:null};
+function defOf(t){ // f(x) = ...
+  if(t[0]?.[0]!=='v'||NOT_LETTERS.includes(t[0][1])||t[1]?.[0]!=='(')return null;const e=t.findIndex(k=>k[0]===')'),ps=t.slice(2,e);
+  return e>2&&t[e+1]?.[0]==='='&&ps.every((k,i)=>k[0]===(i%2?',':'v'))?{name:t[0][1],params:ps.filter((_,i)=>i%2===0).map(k=>k[1]),toks:t.slice(e+2)}:null}
+function command(t,fns){ // segment(A, (1,2)) and friends
+  const cmd=t[0][1],rest=t.slice(1);if(!rest.length||!wrapped(rest))throw Error(`Use it like ${cmd}(${GEO[cmd].split('|')[0].replace('+','').split('').map((c,i)=>c==='P'?'ABCDEFGH'[i]:c==='n'?String(i+1):c==='l'?'[1,2,2,3]':c==='F'?(i?'x+1':'x^2'):c==='Z'?'z^2-1':'x-y').join(', ')}).`);
+  const args=parts_(rest.slice(1,-1),',').map(s=>{if(!s.length)throw Error('Not finished yet.');const tp=tuple(s);if(tp)return['tuple',...tp.map(q=>tree(q,fns))];if(s[0][0]==='g')return['cmd',command(s,fns)];if(s.length===1&&s[0][0]==='v')return['ref',s[0][1]];return['expr',tree(s,fns)]});
+  return{cmd,args}}
+function line(t,fns,d3){
+  if(!t.length)return{kind:'empty'};const conds=[];
+  while(t.at(-1)?.[0]==='}'){let n=0,i=t.length;do{i--;if(t[i][0]==='}')n++;if(t[i][0]==='{')n--}while(n&&i>0);if(n)throw Error('A bracket is not closed.');const body=t.slice(i+1,-1);if(depth(body,k=>k===':').length>1)break;const c=compare(body,fns);if(!c.ops.length)throw Error('Put a condition in { }, like {x > 0}.');conds.push(c);t=t.slice(0,i)}
+  if(!t.length)throw Error('Put the condition after an equation, like y = x {x > 0}.');
+  const axis=d3?'z':'y',space=d3?['x','y','z']:['x','y'],def=defOf(t);
+  const fit=depth(t,k=>k==='~');if(fit.length>1){if(fit.length>3)throw Error('Use only one ~ sign.');return{kind:'fit',sides:[tree(fit[0],fns),tree(fit[2],fns)],conds}}
+  if(def){const p=def.params;if(!def.toks.length)throw Error('Not finished yet.');if(tuple(def.toks))throw Error('Type the brackets without a name, like (cos(t), sin(t)).');
+    const call=[['v',def.name],['(']];p.forEach((q,i)=>{if(i)call.push([',']);call.push(['v',space[i]||'z'])});call.push([')']);const b=tree(call,fns);
+    if(p.length>(d3?2:1))return{kind:'value',sides:[],conds,note:'Ready to use in other lines.'};return{kind:'eq',sides:[['v',axis],b],ops:['='],conds}}
+  let name='';if(t[0][0]==='v'&&t[1]?.[0]==='='&&t.length>2&&(tuple(t.slice(2))||t[2][0]==='g')&&t[1][0]==='='&&!space.includes(t[0][1])){name=t[0][1];t=t.slice(2)}
+  if(t[0][0]==='c'||t[0][0]==='m'||t[0][0]==='tone'){const n=t[0][1]||'tone',rest=t.slice(1),eg=CAS[n]||(n==='tone'?'tone(440)':n==='matmul'?'matmul([[1,2],[3,4]], [[0,1],[1,0]])':`${n}([[1,2],[3,4]])`);if(!rest.length||!wrapped(rest)||rest.length<3)throw Error(`Use it like ${eg}.`);
+    const args=parts_(rest.slice(1,-1),',').map(s=>{if(!s.length)throw Error('Not finished yet.');if(n==='dsolve'){const at=s[0][0]==='v'&&/^y'?$/.test(s[0][1])&&s[1]?.[0]==='('&&s.findIndex(k=>k[0]===')');if(at>0&&s[at+1]?.[0]==='='&&!s.slice(2,at).some(k=>k[1]==='x'))return{init:s[0][1].length,ops:['='],sides:[tree(s.slice(2,at),fns),tree(s.slice(at+2),fns)]};s=s.map(k=>k[0]==='v'&&/^y'{1,2}$/.test(k[1])?['v','$'+(k[1].length-1)]:k);if(s.some(k=>k[0]==='v'&&/^y'/.test(k[1])))throw Error("I can go up to y''.")}if(!s.some(k=>CMP.includes(k[0]))||t[0][0]!=='c')return tree(s,fns);const c=compare(s,fns);return c.ops.length?c:c.sides[0]});return t[0][0]==='tone'?{kind:'tone',sides:args.slice(0,1),conds}:{kind:t[0][0]==='c'?'cas':'mat',cmd:n,args,conds}}
+  if(depth(t,k=>k==='->').length>1)return{kind:'action',conds,steps:parts_(t,',').map(s=>{const o=depth(s,k=>k==='->');if(o.length!==3||o[0].length!==1||o[0][0][0]!=='v')throw Error('Use it like a -> a + 1.');return{name:o[0][0][1],to:tree(o[2],fns)}})};
+  if(t[0][0]==='g')return{kind:'geo',...command(t,fns),conds,name};
+  const tp=tuple(t);
+  if(tp){if(tp.length>(d3?3:2))throw Error(d3?'Use at most 3 parts.':'3 parts only work in 3D. Switch to 3D above.');const f=tp.map(s=>tree(s,fns));if(d3&&f.length<3)f.push(N(0));const L=letters(['',...f]);
+    if(space.some(s=>L.has(s)))throw Error(`Use t inside the brackets, like (cos(t), sin(t))${d3?', or u and v for a surface':''}.`);
+    if(L.has('u')||L.has('v')){if(!d3)throw Error('Use t for a curve. u and v make surfaces in 3D.');return{kind:'surf',f,conds,name,slot:{u:0,v:1}}}
+    return L.has('t')?{kind:'curve',f,conds,name,slot:{t:0}}:{kind:'point',f,conds,name,slot:{},literal:f.every(a=>a[0]==='n')}}
+  if(t[0][1]==="y'"&&t[1]?.[0]==='='&&!d3&&!fns.y)return{kind:'geo',cmd:'slopefield',args:[['expr',tree(t.slice(2),fns)]],conds,name};
+  const c=compare(t,fns);let L=letters(['',...c.sides]);
+  if(!d3&&L.has('z'))throw Error('z only works in 3D. Switch to 3D above.');
+  const lone=c.sides[0][0]==='v'?c.sides[0][1]:'',plainR=!space.some(s=>L.has(s));
+  if(c.ops.length===1&&c.ops[0]==='='&&lone&&plainR){const R=c.sides[1];
+    if(lone==='r'&&!d3&&!letters(R).has('r')){const turn=DEG?times(['v','θ'],N(Math.PI/180)):['v','θ'];return{kind:'curve',f:[times(R,f1('cos',turn)),times(R,f1('sin',turn))],conds,name,slot:{θ:0}}}
+    if(!NOT_LETTERS.includes(lone)&&!L.has('θ')){if(letters(R).has(lone))throw Error(`${lone} is defined using itself.`);return{kind:'const',name:lone,sides:[R],conds,literal:R[0]==='n'}}}
+  if(!d3&&c.ops.length&&(L.has('θ')||lone==='r')){const at=f1('sqrt',['+',['^',['v','x'],N(2)],['^',['v','y'],N(2)]]),an=['f2','atan2',['v','y'],['v','x']];c.sides=c.sides.map(s=>swap(s,{r:at,θ:DEG?times(an,N(180/Math.PI)):an}));L=letters(['',...c.sides])}
+  const has=space.some(s=>L.has(s));
+  if(!c.ops.length){if(!has&&!L.has('θ'))return{kind:'value',sides:c.sides,conds};if(L.has(axis))throw Error(`Add an = sign, like ${d3?'x^2+y^2+z^2=4':'x^2+y^2=4'}.`);return{kind:'eq',sides:[['v',axis],c.sides[0]],ops:['='],conds}}
+  if(!has)throw Error(L.has('θ')?'Use θ like r = cos(3θ).':`Use ${d3?'x, y or z':'x or y'} in the equation.`);
+  if(c.ops.length>1&&c.ops.includes('='))throw Error('Use only one = sign.');
+  if(c.ops[0]==='='&&isN(c.sides[1],0)){const s=c.sides[0];if(s[0]==='^'&&s[2][0]==='n'&&s[2][1]>0&&s[2][1]%2===0)c.sides[0]=s[1];else if(s[0]==='f'&&s[1]==='abs')c.sides[0]=s[2]} // (…)^2 = 0 only touches zero, … = 0 crosses it
+  return{kind:c.ops[0]==='='?'eq':'ineq',...c,conds,strict:c.ops.some(o=>o==='<'||o==='>')}}
