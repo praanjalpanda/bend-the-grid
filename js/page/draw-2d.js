@@ -39,6 +39,7 @@ function draw2(){
   const cx=css('--lx'),cy=css('--ly'),axis_=[css('--y'),css('--x')];
   const whole_=!!I||bends&&covers(P,G,rg),wide_=[G.xk,G.yk].map(k=>k?2/Math.abs(k):0),fade=Math.max(0,Math.min(1,2.4-Math.max(...wide_)/Math.min(hw,hh)/2)); // the far side of a loop fades away once the loop is much bigger than the view
   const real_=I?P.system?.map||P.system?.disc?mapLines(P,px,steps,box,opt.small&&!fast):I.lines&&view.k===1?ringLines(I.lines,px,S,W,H,view4,steps,{small:opt.small,deep:fast?2:4}):fieldLines(I,back,W,H,steps,{small:opt.small,fast}):gridLines(P,px,lineBox,step,M,{small:opt.small,deep:fast?2:4,view:[0,0,W,H],fold:!!G.own,own:!!G.own,loops,far_side:fade>0,extra:whole_||!fade?[0,0]:[wide_[1],wide_[0]],near:box}),glow=flat_?1:1.35;
+  measuresUnder(P,I,px,back,steps,rg.map(l=>[...l]),S);
   if(opt.grid){const real=real_;let bare=false;
     if(bends&&!G.own&&!whole_){ // no bent line gets to some places, so the plain grid shows there, rubbed out wherever the bent one reaches
       const c=ink.getContext('2d');ink.width=cv.width;ink.height=cv.height;c.setTransform(dpr,0,0,dpr,0,0);c.lineWidth=1;c.strokeStyle=css('--soft');
@@ -68,10 +69,11 @@ function draw2(){
   for(const p of picks)marks.push([[p.real[0],p.real[1]],'',css('--ink')]);
   say(tool!=='move'?hint():Math.abs(P.det)<.02?'x and y point along the same line, so this grid is squashed flat.':'');
   if(opt.arrows&&flat_){const o=px([0,0]);ctx.lineWidth=2.2*thick;for(const[j,x,y,w]of[[0,W-3,o[1],0],[0,3,o[1],Math.PI],[1,o[0],3,-Math.PI/2],[1,o[0],H-3,Math.PI/2]]){if(x<0||y<0||x>W||y>H)continue;ctx.strokeStyle=j?cy:cx;ctx.beginPath();for(const t of[2.6,0,-2.6])ctx.lineTo(x+(t?12*thick*Math.cos(w+t):0),y+(t?12*thick*Math.sin(w+t):0));ctx.stroke()}}
+  measuresOver(P,I,px,steps,rg,view4);
   labels(P,px,steps,rg,['x','y'],marks,[0,1].map(j=>(I?.per?.[j]&&!P.system?.map)||P.system?.turns||own_[j]&&/pi/.test(toText([opt.sx,opt.sy][j]))));
   for(const h of grips()){const[X,Y]=px(h.p);ctx.lineWidth=2.5;ctx.strokeStyle=css(h.col);ctx.fillStyle=css('--bg');ctx.beginPath();h.round?ctx.arc(X,Y,7,0,7):ctx.rect(X-6,Y-6,12,12);ctx.fill();ctx.stroke()}
   settled=false;dots=[];if(rows[2].some(r=>r.study))clearTimeout(facts_),facts_=setTimeout(extras,300);clearTimeout(calm);calm=setTimeout(()=>{ // finer shading and marked points once things stop moving
-    if(fast){fast=false;later();return}settled=true;if(rows_.some(({r,o})=>o.kind==='heat'&&!(r.keep&&!flat_))&&heatKey!==heatNow()){heatKey=heatNow();later();return} // colour maps get a second, sharper pass
+    if(fast){fast=false;later();return}settled=true;go_(gridFacts);if(rows_.some(({r,o})=>o.kind==='heat'&&!(r.keep&&!flat_))&&heatKey!==heatNow()){heatKey=heatNow();later();return} // colour maps get a second, sharper pass
     ctx.lineWidth=2;const place_=(p,col)=>{if(!(p[0]>0&&p[1]>0&&p[0]<W&&p[1]<H))return false;ctx.strokeStyle=css('--bg');ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0],p[1],4.5,0,7);ctx.fill();ctx.stroke();return true};
     for(const{r,o,real}of rows_)if(o.kind==='eq'){const bent=r.keep&&!flat_&&!real,f=bent?P:id,box=bent?wide:view4;ctx.fillStyle=css(colour(r));for(const p of o.parts)for(const v of memo('t'+p.key+box,()=>touches(p.F,...box))){const q=px(f(...v)),lone=!traced.get(r.id)?.length;if(isFinite(q[0]+q[1])){if(lone)empty(r,false);ctx.beginPath();ctx.arc(q[0],q[1],lone?5:r.width/2,0,7);ctx.fill()}}}
     if(!opt.marks)return;

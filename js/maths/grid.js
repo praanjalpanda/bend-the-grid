@@ -4,8 +4,8 @@
 //   s spacing, m and n = 1/(meeting point). xm: x-lines close in as you step along y, xn: as you step along z.
 //   fe, fp, fb = 1/distance to the foci of ellipses, one parabola focus, and two meeting points. sa, sb: spiral growth and turn. These bend the finished grid.
 //   ym: y-lines along x, yn: y-lines along z. zm: z-lines along y, zn: z-lines along x.
-const PLAIN={xd:90,xk:0,xm:0,xs:0,yd:0,yk:0,ym:0,ys:0,zd:0,zk:0,zm:0,zs:0,xl:0,xr:0,xn:0,yl:0,yr:0,yn:0,zl:90,zr:90,zn:0,fe:0,fp:0,fb:0,sa:0,sb:0,ar:0,ai:0,br:0,bi:0,xc:0,yc:0,zc:0,xt:0,yt:0,zt:0,xu:0,yu:0,zu:0,xe:0,ye:0,ze:0,ku:0,tw:0,pw:0,cd:0,bo:0,ho:0,wx:0,wy:0,wl:4,ru:0,fa:0,co:0,tz:0,ta:0};
-const WHOLE=['fe','fp','fb','sa','sb','ar','ai','br','bi'],TWO_=['ar','ai','br','bi'],flat=g=>({...PLAIN,...Object.fromEntries(['xd','xk','xm','xs','yd','yk','ym','ys','xc','yc','xu','yu','xe','ye','ku','tw','pw','cd','bo','ho','wx','wy','wl','ru','fa','co',...WHOLE].map(k=>[k,g[k]])),own:g.own});
+const PLAIN={xd:90,xk:0,xm:0,xs:0,yd:0,yk:0,ym:0,ys:0,zd:0,zk:0,zm:0,zs:0,xl:0,xr:0,xn:0,yl:0,yr:0,yn:0,zl:90,zr:90,zn:0,fe:0,fp:0,fb:0,sa:0,sb:0,ar:0,ai:0,br:0,bi:0,xc:0,yc:0,zc:0,xt:0,yt:0,zt:0,xu:0,yu:0,zu:0,xe:0,ye:0,ze:0,ku:0,tw:0,pw:0,cd:0,bo:0,ho:0,wx:0,wy:0,wl:4,ru:0,fa:0,co:0,tz:0,ta:0,xh:0,yh:0,zh:0,xa:0,ya:0,za:0,qi:0,qc:2,ix:0,iy:0,iz:0,hx:0,hz:0,ts:0,wi:0,wr:0,rv:0,rw:0,e1:0,e2:0};
+const WHOLE=['fe','fp','fb','sa','sb','ar','ai','br','bi'],TWO_=['ar','ai','br','bi'],flat=g=>({...PLAIN,...Object.fromEntries(['xd','xk','xm','xs','yd','yk','ym','ys','xc','yc','xu','yu','xe','ye','ku','tw','pw','cd','bo','ho','wx','wy','wl','ru','fa','co','xh','yh','xa','ya','qi','qc','ix','iy','hx',...WHOLE].map(k=>[k,g[k]])),own:g.own});
 const snap=v=>Math.abs(v)<1e-12?0:Math.abs(v-1)<1e-12?1:v,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 function frame(g){ // unit vectors along each axis (e), and sideways where it bends (n)
   const F={};for(const a of'xyz'){const[t,l,r]=[g[a+'d'],g[a+'l'],g[a+'r']].map(d=>d*Math.PI/180),{sin:S,cos:C}=Math;
@@ -32,22 +32,22 @@ function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers a
   else if(g.own&&/^w=/.test(g.own[0])){const[p,q]=complex(tree(tokens(toText(g.own[0].slice(2)||'z'))),[['v','x'],['v','y']]);W.push({f:[p,q,['v','z']],ok:N(1),meet:[]})}
   else if(g.own)W.push({f:g.own.map((t,i)=>{const a=tree(tokens(toText(t||'xyz'[i])),ruleFns);if([...letters(a)].some(v=>['t','u','v','r','θ'].includes(v)))throw Error('Use x, y and z in the grid rule.');return a}),ok:N(1),meet:[]});
   if(warpStore.size>300)warpStore.clear();warpStore.set(key,W);return W}
-function place(g,env={}){return more(place0(withoutMore(g),env),g)}
+function place(g,env={}){g=resolveGrid(g);return more(place0(withoutMore(g),env),g)}
 function place0(g,env){const b=bare(g),B=place_(b,env),I=inverse(b,env);if(B.twins?.length===1&&I){const gap=(p,X,Y)=>Math.hypot(p[0]-X,p[1]-Y);I.front=(X,Y)=>{const a=I.at(X,Y);return!(gap(B.other(...a),X,Y)<gap(B(...a),X,Y)-1e-9)}}if(B.other&&!B.front&&I?.front){B.front=I.front;B.two=I.two}if(!g.mid){B.inv=I;B.rest=B.system?.rest||[0,0,0];return B}const P=slide(B,g,env);if(B.system)P.rest=B.system.rest||[0,0,0];P.inv=I&&slideBack(I,g,env,P.rest);return P}
 function place_(g,env){ // the axes first, then the whole-grid bends
   const W=warps(g),A=rings(g)||axes(g);A.axes=A;if(!W.length)return A;const fs=W.map(w=>({f:w.f.map(a=>comp(a,env)),ok:comp(w.ok,env)}));
   const on=(q,from)=>{let good=true;for(let i=from;i<fs.length;i++){const w=fs[i];if(w.ok(q[0],q[1],q[2])<-1e-9)good=false;q=w.f.map(f=>f(q[0],q[1],q[2]))}return[q,good]};
   const sys=named(g),within=sys?.span&&(p=>sys.span.every(([a,b],i)=>p[i]>=a-1e-9&&p[i]<=b+1e-9)),P=(x,y,z=0)=>{const p=A(x,y,z),[q,good]=on(p,0);return[q[0],q[1],q[2],p[3],p[4]&&good&&(!within||within(p))]};
-  if(sys){P.system=sys;if(sys.twins.length){P.twins=sys.twins.map(s=>(x,y,z=0)=>{const p=P(x,y,z);return p.map((v,i)=>i<3?v*(s[i]??1):v)});P.other=P.twins[0]}}else if(A.other)P.other=(x,y,z=0)=>{const p=A.other(x,y,z),[q,good]=on(p,0);return[q[0],q[1],q[2],p[3],p[4]&&good]}; // the mirror images have the same address
+  if(sys){P.system=sys;if(!sys.flat&&Object.keys(PLAIN).every(k=>g[k]===undefined||g[k]===PLAIN[k]))P.back=wayFrom(sys);if(sys.twins.length){P.twins=sys.twins.map(s=>(x,y,z=0)=>{const p=P(x,y,z);return p.map((v,i)=>i<3?v*(s[i]??1):v)});P.other=P.twins[0]}}else if(A.other)P.other=(x,y,z=0)=>{const p=A.other(x,y,z),[q,good]=on(p,0);return[q[0],q[1],q[2],p[3],p[4]&&good]}; // the mirror images have the same address
   P.axes=A;P.det=A.det;P.meet=[...A.meet.map(([a,p,t])=>[a,on(p,0)[0],t]),...W.flatMap((w,i)=>w.meet.map(([p,t])=>['',on(p,i+1)[0],t]))].filter(m=>m[1].every(isFinite));return P}
 function axes(g){const F=frame(g),{xk,yk,zk,xm,xn,ym,yn,zm,zn}=g,bent=(xk||yk||zk)&&!'xyz'.split('').some(a=>g[a+'c']||g[a+'t']),E=-1e-9;
   // First build the y-z sheet, then carry it along x. Returns [X,Y,Z,side,ok]: side changes where the grid passes through infinity, ok = this is the point's first address.
-  const arc_=(a,u)=>g[a+'c']||g[a+'t']?windArc(g[a+'k'],g[a+'c'],g[a+'t'],u):arc(g[a+'k'],u),up={};for(const a of'xyz')if(g[a+'t'])up[a]=cross(F[a].e,F[a].n);const at=(u,v,w)=>{const a=arc_('x',u),b=arc_('y',v),c=arc_('z',w);
+  const wind={};for(const a of'xyz')if(g[a+'c'])wind[a]=windTable(g[a+'k'],g[a+'c'],g[a+'a']);const arc_=(a,u)=>wind[a]?wind[a](u):g[a+'t']?windArc(g[a+'k'],g[a+'c'],g[a+'t'],u,g[a+'a']):arc(g[a+'k'],u),up={};for(const a of'xyz')if(g[a+'t'])up[a]=cross(F[a].e,F[a].n);const at=(u,v,w)=>{const a=arc_('x',u),b=arc_('y',v),c=arc_('z',w);
     const d1=1-yn*zm*v*w,hy=(1-zm*w)/d1,hz=(1-yn*v)/d1,y0=v*hy,y1=c[1]*F.zy*hz,z0=w*hz,z1=b[1]*F.yz*hy,Y=y0+y1,Z=z0+z1; // y1, z1: how far z leans into y, and y into z
     const d2=1-ym*u*(xm*y0+xn*y1),d3=1-zn*u*(xn*z0+xm*z1),A=(1-ym*Y)*(1-zn*Z)/(d2*d3),B=(1-xm*u)/d2*hy,C=(1-xn*u)/d3*hz,o=[0,0,0];
     for(let i=0;i<3;i++)o[i]=(F.x.e[i]*a[0]+F.x.n[i]*a[1])*A+(F.y.e[i]*b[0]+F.y.n[i]*b[1])*B+(F.z.e[i]*c[0]+F.z.n[i]*c[1])*C+(up.x?up.x[i]*a[2]*A:0)+(up.y?up.y[i]*b[2]*B:0)+(up.z?up.z[i]*c[2]*C:0);
     o.push((d1>0)+2*(d2>0)+4*(d3>0),!bent||d1>0&&d2>0&&d3>0&&(!xk||1-ym*Y>E&&1-zn*Z>E)&&(!yk||1-xm*u>E&&1-zm*w>E)&&(!zk||1-yn*v>E&&1-xn*u>E));return o};
-  const curl='xyz'.split('').map(a=>g[a+'c']&&!g[a+'t']?[curlEnd(g[a+'k'],g[a+'c'],-1),curlEnd(g[a+'k'],g[a+'c'],1)]:null),P=(x,y,z=0)=>{const q=[space(g.xs,x),space(g.ys,y),space(g.zs,z)],p=at(...q);curl.forEach((l,i)=>{if(l&&!(q[i]>=l[0]-1e-9&&q[i]<=l[1]+1e-9))p[4]=false});return p};
+  const curl='xyz'.split('').map(a=>g[a+'c']&&!g[a+'t']?[curlEnd(g[a+'k'],g[a+'c'],-1,g[a+'a']),curlEnd(g[a+'k'],g[a+'c'],1,g[a+'a'])]:null),P=(x,y,z=0)=>{const q=[space(g.xs,x),space(g.ys,y),space(g.zs,z)],p=at(...q);curl.forEach((l,i)=>{if(l&&!(q[i]>=l[0]-1e-9&&q[i]<=l[1]+1e-9))p[4]=false});return p};
   P.meet=[];for(const a of'xyz')for(const m of[g[a+'m'],g[a+'n']])if(m){const[p,q]=arc(g[a+'k'],1/m);P.meet.push([a,F[a].e.map((e,i)=>e*p+F[a].n[i]*q),'lines meet'])}
   P.det=F.det;return P}
 // ---------- bent lines are rings around one centre ----------
@@ -95,7 +95,7 @@ function ringLines(P,px,S,W,H,view,step_,{small=true,deep=3}={}){ // both famili
     if(q.M&&q.type==='pencil')for(let e=Math.min(0,Math.floor(Math.log2((q.size||Math.hypot(...q.M))/step))-3);e<24;e++)for(const n of[1,3,5,6,7])for(const w of[-1,1])add_(w*n*2**e*step,step*2**e,9,2); // the lines crowd up towards the sideways one, so take fewer and fewer of them
     if(small)for(let l=1;l<=deep;l++)run(step/2**l,l===1?11:24,2+l,true)}
   return out}
-function ranges(g,M){return moreSteps(g)?moreLimits(g,ranges0(withoutMore(g),M*4)).map(([a,b])=>[Math.max(a,-M),Math.min(b,M)]):ranges0(g,M)}
+function ranges(g,M){g=resolveGrid(g);return moreSteps(g)?moreLimits(g,ranges0(withoutMore(g),M*4)).map(([a,b])=>[Math.max(a,-M),Math.min(b,M)]):ranges0(g,M)}
 function ranges0(g,M){if(g.mid){const{A}=middle(g),m=M+Math.max(...A.map(Math.abs));return ranges0(bare(g),m).map((l,j)=>[Math.max(-M,l[0]-A[j]),Math.min(M,l[1]-A[j])])}return ranges_(g,M)}
 function ranges_(g,M){ // how far each axis runs before it repeats an address
   const sys=named(g);if(sys)return(sys.span||[]).concat([WIDE,WIDE,WIDE]).slice(0,3).map(([a,b])=>[Math.max(a,Math.min(-M,b)),Math.min(b,Math.max(M,a))]);
@@ -105,7 +105,7 @@ function ranges_(g,M){ // how far each axis runs before it repeats an address
     if(g.fe)set(g.fe>0?0:1,h(g.fe));if(g.fb)set(g.fb>0?0:1,h(g.fb));if(g.fp)g.fp>0?hi[0]=Math.min(M,2/g.fp):lo[0]=Math.max(-M,2/g.fp);if(g.sb&&!g.sa)set(0,2*h(g.sb));if(g.sa&&!g.sb)set(1,2*h(g.sa));
     return[0,1,2].map(i=>[lo[i],hi[i]])}
   const other={x:[['y','m'],['z','n']],y:[['x','m'],['z','n']],z:[['y','m'],['x','n']]};
-  return[...'xyz'].map(a=>{let lo=-1e9,hi=1e9;const k=Math.abs(g[a+'k']);if(g[a+'c']){lo=curlEnd(g[a+'k'],g[a+'c'],-1);hi=curlEnd(g[a+'k'],g[a+'c'],1)}if(k&&!g[a+'c']&&!g[a+'t']){lo=-Math.PI/k;hi=Math.PI/k}
+  return[...'xyz'].map(a=>{let lo=-1e9,hi=1e9;const k=Math.abs(g[a+'k']);if(g[a+'c']){lo=curlEnd(g[a+'k'],g[a+'c'],-1,g[a+'a']);hi=curlEnd(g[a+'k'],g[a+'c'],1,g[a+'a'])}if(k&&!g[a+'c']&&!g[a+'t']){lo=-Math.PI/k;hi=Math.PI/k}
     for(const[b,m]of other[a]){const v=g[a+m];if(v&&g[b+'k'])v>0?hi=Math.min(hi,1/v):lo=Math.max(lo,1/v)}
     return[Math.max(-M,unspace(g[a+'s'],lo)),Math.min(M,unspace(g[a+'s'],hi))]})}
 
@@ -135,7 +135,7 @@ function slide(B,g,env){ // a whole grid, moved so its centre is at (0, 0)
   const m=middle(g,env),{C,A}=m,P=(x,y,z=0)=>{const p=B(x+A[0],y+A[1],z+A[2]);return[p[0]-C[0],p[1]-C[1],p[2]-C[2],p[3],p[4]]};
   const same_=(p,q)=>!(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])>1e-9),rest=[0,0,0];[[P(0,.7),P(0,1.9)],[P(.7,0),P(1.9,0)]].forEach(([p,q],j)=>{if(A[j]&&same_(p,q))rest[j]=-A[j]}); // an axis that shrinks to a point is shown where it used to be
   if(B.addr)Object.assign(P,slideRings(B,m,rest));else if(B.front){P.front=(X,Y)=>B.front(X+C[0],Y+C[1]);P.two=B.two}if(B.other)P.other=(x,y,z=0)=>{const p=B.other(x+A[0],y+A[1],z+A[2]);return[p[0]-C[0],p[1]-C[1],p[2]-C[2],p[3],p[4]]};
-  P.system=B.system;P.twins=B.twins;P.rest=rest;P.det=B.det;P.axes=B.axes;P.meet=B.meet.map(([a,p,t])=>[a,p.map((v,i)=>(v??0)-C[i]),t]);return P}
+  P.system=B.system;P.back=B.back;P.twins=B.twins;P.rest=rest;P.det=B.det;P.axes=B.axes;P.meet=B.meet.map(([a,p,t])=>[a,p.map((v,i)=>(v??0)-C[i]),t]);return P}
 function slideBack(I,g,env,rest){const m=middle(g,env),{C,A}=m,off=a=>a&&[a[0]-A[0],a[1]-A[1]];
   return{...I,at:(X,Y)=>off(I.at(X+C[0],Y+C[1])),same:I.same&&((X,Y,n)=>{const a=I.same(X+C[0],Y+C[1],n);return a&&[...off(a),a[2]]}),front:I.front&&((X,Y)=>I.front(X+C[0],Y+C[1])),box:([a,b,c,d])=>I.box([a+C[0],b+C[0],c+C[1],d+C[1]]).map((l,j)=>l.map(v=>v-A[j])),off:A,lines:I.lines&&slideRings(I.lines,m,rest)}}
 

@@ -61,6 +61,7 @@ function crossings(A,B,cell=30){ // where two sets of lines (in pixels) cross
   return out}
 function address(P,to,box){ // real point -> grid address: nearest sample, then Newton steps
   if(P.addr||P.inv&&to.length===2){const q=P.addr?P.addr(...to):P.inv.at(...to);return q.every(isFinite)?q.map(v=>Math.abs(v)<1e-9?0:v):null}
+  if(P.back&&to.length===3){const q=P.back(...to),p=P(...q);if(Math.hypot(...to.map((c,i)=>c-p[i]))<1e-6*(1+Math.hypot(...to)))return q}
   const n=box.length,M=n===2?60:16,gap=p=>Math.hypot(...to.map((c,i)=>c-p[i])),seeds=[];
   const scan=(q,i)=>{if(i===n){const p=P(...q);if(p[4]&&isFinite(gap(p)))seeds.push([gap(p),q]);return}for(let k=0;k<=M;k++)scan([...q,box[i][0]+(box[i][1]-box[i][0])*k/M],i+1)};scan([],0);
   seeds.sort((a,b)=>a[0]-b[0]||Math.hypot(...a[1])-Math.hypot(...b[1]));

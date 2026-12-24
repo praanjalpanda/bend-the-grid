@@ -119,8 +119,28 @@ These settings work last, on the finished grid, around its centre. You can mix t
 | Roughness | Shakes the lines a little |
 | Break and fold | Slides one side of the grid along, or folds it over |
 | Twist and taper up z | The same ideas going upward, in 3D |
+| Special point | Gives one point an **index**: ½ is a focus, 1 a centre like polar, 1½ a cardioid's cusp, 2 circles that all touch, −1 crossed hyperbolas. Values in between work too |
+| Turn inside out | Inversion. It keeps small shapes exact, in 2D and 3D |
+| Horizon at the side, or up z | More vanishing points. Straight lines stay straight |
+| Spin into a solid | Turns a flat grid into a 3D one. An elliptic tube becomes spheroidal, a bipolar one bispherical or toroidal |
+| Gaps between foci | Confocal ellipsoids. One gap gives spheroids, two give the ellipsoidal grid |
+| Winding | z-lines go round as they climb, like a helix or the field lines on a ring. It can grow with distance |
 
-Each axis also has **step size**, **spread out from the middle**, **how fast the bend changes** and, in 3D, **torsion**, which turns a bent axis out of its plane.
+Each axis also has **step size**, **spread out from the middle**, **crowd lines towards the edges**, **how fast the bend changes** and along which kind of curve (steady, by a factor, or a log spiral). In 3D there is **torsion**, which turns a bent axis out of its plane.
+
+### See what the grid does
+
+Under the grid settings, in 2D:
+
+- **Colour the grid by** cell size, angle, distortion, long or tall cells, bend, spreading, or which way the lines point. Move the pointer to read the number.
+- **Show how small circles stretch** draws Tissot's ellipses.
+- **Show where neighbouring lines meet** draws the focal curves: one dot for polar, a star shape for elliptic.
+- **Mark special points** finds each point where the lines have no single direction, with its index.
+- **Extra families of lines** adds diagonals, or up to 5 more directions.
+
+**About this grid** lists the numbers near the middle of the view, and what is true everywhere: 90° lines, same shapes, same areas, straight lines, Chebyshev, harmonic, slip-lines, separable. It checks many points, so treat it as strong evidence, not a proof. In 3D it shows the bend, spread, twist and uneven spread of each family.
+
+**Keep this true** locks right angles, shapes, areas or straight lines, and switches off every setting that would break it.
 
 ### Two grids in one
 
