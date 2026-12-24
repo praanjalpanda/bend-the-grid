@@ -1,0 +1,293 @@
+# Bend the grid
+
+A graphing calculator where **the grid itself bends**.
+
+Ordinary graphing tools fix the grid and let you change the equation. Here you can bend the grid too, and for every equation you choose what stays the same:
+
+- **Keep equation:** the formula stays, and its shape changes with the grid.
+- **Keep shape:** the shape stays, and its formula is rewritten live for the new grid.
+
+**Try it: https://praanjalpanda.github.io/bend-the-grid/**
+
+Nothing to install, and no account needed.
+
+---
+
+## Contents
+
+- [The idea](#the-idea)
+- [A first example](#a-first-example)
+- [Retain: hold what you see](#retain-hold-what-you-see)
+- [Bending the grid](#bending-the-grid)
+- [Ready-made grids](#ready-made-grids)
+- [One formula for many grids](#one-formula-for-many-grids)
+- [What you can type](#what-you-can-type)
+- [Drawing tools](#drawing-tools)
+- [3D](#3d)
+- [Answers that admit when there isn't one](#answers-that-admit-when-there-isnt-one)
+- [Saving and sharing](#saving-and-sharing)
+- [How it works](#how-it-works)
+- [Running it yourself](#running-it-yourself)
+- [Known limits](#known-limits)
+- [Libraries](#libraries)
+- [Licence](#licence)
+
+---
+
+## The idea
+
+A coordinate system is a way of giving every spot an address, `(x, y)`. On the usual grid, the lines are straight, evenly spaced and at right angles. None of that is required.
+
+Polar, elliptic, bipolar and other "special" coordinate systems all come from changing how the grid lines behave. So instead of treating each one as a separate topic, this app lets you set the properties of the lines yourself:
+
+| Property | What it does |
+|---|---|
+| **Direction** | Which way the axis points |
+| **Curvature** | How tightly the axis bends. A bent line closes into a ring |
+| **Meeting point** | Where all the lines of a family cross. At infinity, they are parallel |
+| **Spacing** | Whether steps stay equal, or grow and shrink |
+
+Each axis has its own settings. Polar coordinates, for example, are just this: bend the x-axis, and let the y-lines meet at the centre of the rings.
+
+## A first example
+
+1. Type `x^2+y^2=4`. On the plain grid it is a circle of radius 2.
+2. Open the **Grid** tab and choose **Polar**.
+3. With **Keep equation**, the formula is still `x² + y² = 4`, but it now draws a different curve, because `x` and `y` mean different things.
+4. With **Keep shape**, the circle stays a circle, and the app shows its formula on this grid:
+
+   ```
+   y² + 2y − 2y cos(x) − 2cos(x) = 2
+   ```
+
+On this polar grid, `x` is the angle and `y` is the distance outwards from the ring through the origin. The centre is at (0, −1), so the address `(x, y)` sits at:
+
+```
+X = (1 + y) sin(x)
+Y = (1 + y) cos(x) − 1
+```
+
+## Retain: hold what you see
+
+Normally, switching between the two locks goes back to the equation you typed. Tick **Retain when I switch**, and the picture stays exactly where it is instead.
+
+- **Keep equation → Keep shape** holds the bent *shape*. Change to another grid to read that shape's equation there.
+- **Keep shape → Keep equation** holds the rewritten *equation*. Change to another grid to see the shape it makes there.
+
+**Example.** Type `y=1` and choose the **Polar** grid. It is a ring. Tick **Retain**, switch to **Keep shape**, then go back to the **Plain** grid. The ring stays, and its ordinary equation appears:
+
+```
+x² + y² + 2y = 3
+```
+
+You can switch as many times as you like, on different grids, and the steps stack up. Untick **Retain** to go back to what you typed.
+
+Retain works in 2D for equations, shaded areas, curves and points. Some held equations are too long to write out. The graph is still exact when that happens.
+
+## Bending the grid
+
+There are three ways to do it.
+
+**Drag the grid.** With the **Move** tool selected, handles appear on the graph:
+
+- the **square** on an axis bends it
+- the **circle** at the end of an axis turns it
+- the other circles move ring centres, foci and meeting points
+
+**Use the sliders or type a number.** Every axis has its own card in the **Grid** tab. `∞` means straight, or parallel. A plus sign puts a centre or a meeting point on the plus side.
+
+**Pick a ready-made grid**, then change it from there.
+
+Also in the **Grid** tab:
+
+- **How far to bend it** slides from the plain grid (0%) to yours (100%). **Play** runs it as an animation.
+- **Keep lines at 90°** is on by default. When one axis bends, the other axis's lines meet at the centre of the rings, so every address has exactly one place. Turn it off to keep those lines parallel.
+- **Show the plain grid behind** draws the ordinary grid under yours.
+
+## Ready-made grids
+
+In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it really is.
+
+| Grid | What it does |
+|---|---|
+| Plain | The ordinary grid |
+| Tilted | The y-axis leans over |
+| Polar | Rings, and lines from their centre |
+| Log-polar | Polar, with rings that grow by a constant factor: radius `e^y` |
+| Elliptic | Ellipses and hyperbolas around two foci: `w = sin(kz)/k` |
+| Parabolic | Two families of parabolas around one focus: `w = z − (p/4)z²` |
+| Bipolar | Circles through two points: `w = tan(kz)/k` |
+| Spiral | Both families spiral around a centre: `w = (e^(βz) − 1)/β` |
+| Two free points | Lines run between two points you can drag |
+| Both points as one | The same grid when the two points are joined |
+| Fan | The y-lines meet at a point |
+| Two meeting points | Each family meets at its own point |
+| Both axes bent | Two sets of rings |
+| Complex rule | Your own rule for `w`, such as `w = 6z/(6+z)` |
+| Your own rule | Your own formulas for X and Y |
+
+## One formula for many grids
+
+Several of these are the same formula with different numbers. With two complex numbers α and β:
+
+```
+w = (e^((α−β)z) − 1) / (α e^((α−β)z) − β)
+```
+
+The grid lines run between the points `1/α` and `1/β`.
+
+| Choose | You get |
+|---|---|
+| α = β = 0 | the plain grid |
+| β = 0 | log-polar and spiral grids |
+| α = ik, β = −ik | the bipolar grid, `tan(kz)/k` |
+| α = β = c | circles that all touch at one point |
+
+When α = β the formula reads 0/0, so the app uses its limit directly:
+
+```
+w = z / (1 + cz)      and   w = z   when c = 0
+```
+
+To see it happen, choose **Two free points** and drag one point onto the other.
+
+## What you can type
+
+The full list, with a search box and examples you can click, is in the app under **Everything you can type**. A selection:
+
+### Graphs
+
+| Type | For |
+|---|---|
+| `y=sin(x)` | a function |
+| `x^2+y^2=4` | any equation in x and y |
+| `y>x^2/2-2` | a shaded area |
+| `(3sin(3t), 3sin(2t))` | a curve with t |
+| `r=3cos(4θ)` | a polar curve |
+| `y={x<0: -x, x^2}` | a curve in pieces |
+| `y=sin(x)+[-3...3]` | several curves at once |
+| `a=2` | a slider, which can also play by itself |
+| `y'=x-y` | a slope field |
+| `ode(x-y,(0,1))` | one solution curve |
+| `vectorfield(-y, x)` | an arrow field |
+| `heat(sin(x)cos(y))` | a heat map |
+| `complexplot(z^2-1)` | a colour plot of a complex function |
+
+### Algebra and calculus
+
+| Type | For |
+|---|---|
+| `solve(x^2=x+2)` | solve an equation |
+| `solve(x^2+y^2=25, y=x+1)` | solve several together |
+| `solve(x^2<4)` | solve an inequality |
+| `factor(x^2-9)`, `expand((x+1)^3)`, `simplify(...)`, `partfrac(...)` | rearrange |
+| `derivative(x sin(x))`, `antiderivative(x sin(x))` | slopes and integrals |
+| `int(x^2,x,0,3)`, `sum(1/n^2,n,1,∞)` | an integral with limits, an endless sum |
+| `limit(sin(x)/x, x, 0)` | a limit |
+| `laplace(sin(t))`, `taylor(sin(x),0,5)` | a transform, a series |
+
+Many solutions, derivatives and simple integrals have a **Show steps** button.
+
+### Numbers, data and chance
+
+- **Statistics:** mean, median, spread, correlation, t-test, histograms, box plots
+- **Distributions:** normal, t, chi-squared, F, binomial, Poisson
+- **Tables:** type or paste data, then fit a line, parabola, cubic, exponential, logarithm, power or wave
+- **Lists:** `[1...10]`, `[n^2 for n=[1...5]]`, sorting, running totals, filters
+- **Matrices:** determinant, inverse, multiply, row reduce, eigenvalues
+- **Complex numbers:** `(1+2i)(3-i)`, `e^(i pi)`
+- **Whole numbers:** prime factors, divisors, prime checks
+
+### In words
+
+The box under the equations takes plain English, such as `roots of x^2-4` or `area under x^2 from 0 to 3`.
+
+## Drawing tools
+
+The menu at the bottom of the graph has points, segments, lines, arrows, circles, polygons, arcs, midpoints, perpendiculars, tangents, ellipses, hyperbolas, parabolas, reflections, rotations, angles, areas, a pen and more. **Where two curves meet** marks the crossings of two curves you click.
+
+You can drag points, and anything built from them follows. Everything drawn can keep its equation or its shape, like anything typed.
+
+## 3D
+
+Switch to **Solid, 3D** for surfaces, solids and curves in space. Drag to turn the view.
+
+- `z=sin(x)cos(y)`, `x^2+y^2+z^2=4`
+- `revolve(sqrt(x),0,3)` spins a curve into a surface
+- cubes, boxes, cylinders, cones, pyramids, prisms, balls, doughnuts
+- cylindrical, spherical, ring, elliptic, parabolic, bipolar and spiral grids
+
+## Answers that admit when there isn't one
+
+- `int(1/x,x,0,1)` says it diverges. It doesn't print a large number.
+- `0/0` and `tan(pi/2)` are undefined.
+- `sum(1/n^2,n,1,∞)` gives `≈ 1.64493, which matches π²/6`. The word "matches" is deliberate: the app found the exact form by comparing digits, not by proof.
+- Algebra answers are checked with numbers before they are shown.
+
+## Saving and sharing
+
+Everything is under **Settings**.
+
+- **Save** keeps named graphs in your browser.
+- **Copy link** puts the whole graph into a link.
+- **Save picture** downloads the graph as a PNG.
+- **Undo** and **Redo** also work with `Ctrl+Z` and `Ctrl+Y`.
+
+**Privacy.** Your graphs stay in your browser. There is no server behind the app and no tracking code in it. The page does load its libraries and fonts from public hosts (cdnjs, jsDelivr and Google Fonts), and GitHub hosts the page itself, so those services see ordinary web requests.
+
+## How it works
+
+Everything is in one file, `index.html`: the layout, the maths and the drawing.
+
+**Asking each spot for its address.** For most grids the app has an exact formula both ways: from an address to a real spot, and from a real spot back to its address. To draw an equation on a bent grid, it asks the visible spots for their addresses and tests the equation there. So the work depends on the size of the screen, not on how far you have moved from the origin.
+
+**Drawing equations.** The app samples the equation across the view, finds where the two sides cross, and sharpens each crossing before joining them up. In 3D it does the same with small tetrahedra and draws the result with WebGL 2.
+
+**Grid lines.** Lines are drawn at round numbers. Finer lines appear where there is room and drop out where they would crowd together, so every zoom level shows both families.
+
+**Rewriting equations.** To keep a shape, the app puts the grid's own formulas into your equation, then tidies up the result with rules such as `sin² + cos² = 1`.
+
+**Seams.** On some grids a spot has several addresses. An angle can always go round one more time, for example. The app follows the neighbouring addresses too, so closed curves stay closed.
+
+**Algebra.** Solving and factoring run in the background, so a hard question can't freeze the page. They stop after 12 seconds.
+
+## Running it yourself
+
+There is no build step. Download `index.html` and open it in a browser, or serve the folder:
+
+```
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+You need an internet connection the first time, for the libraries. You also need a recent browser, with WebGL 2 for the 3D view.
+
+## Known limits
+
+- With both axes bent, or with **Keep lines at 90°** off, most addresses belong to two spots. The repeated half is drawn fainter.
+- A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
+- Retain can't hold a shape on a grid that has no way back, such as most typed rules.
+- Dragging the grid with handles works in 2D only.
+- Some rewritten equations are too long to show in full.
+- `solve` looks for answers from −50 to 50 unless the equation is a polynomial. Add limits to look further: `solve(sin(x)=x/90, x, -200, 200)`.
+- It has been tested in Chromium browsers. Safari, Firefox and real phones have not been tested yet.
+
+## Libraries
+
+These are loaded from public hosts and are not part of this repository. Each has its own licence.
+
+| Library | Used for | Licence |
+|---|---|---|
+| [MathQuill](https://github.com/mathquill/mathquill) 0.10.1 | typing maths | MPL 2.0 |
+| [jQuery](https://jquery.com) 3.7.1 | needed by MathQuill | MIT |
+| [nerdamer](https://github.com/jiggzson/nerdamer) 1.1.13 | algebra | MIT |
+| Hanken Grotesk, STIX Two Text | fonts | SIL Open Font License |
+
+The app takes inspiration from Desmos, GeoGebra and Wolfram Alpha. It is not connected to any of them.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Praanjal Panda
+
+You may use, change and share it, including in paid work, as long as you keep the copyright notice.
