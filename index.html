@@ -740,7 +740,7 @@ function warps(g){ // whole-grid bends as formulas in x, y (and z), so numbers a
   if(g.own&&/^w=/.test(g.own[0])){const[p,q]=complex(tree(tokens(toText(g.own[0].slice(2)||'z'))),[['v','x'],['v','y']]);W.push({f:[p,q,['v','z']],ok:N(1),meet:[]})}
   else if(g.own)W.push({f:g.own.map((t,i)=>{const a=tree(tokens(toText(t||'xyz'[i])));if([...letters(a)].some(v=>['t','u','v','r','θ'].includes(v)))throw Error('Use x, y and z in the grid rule.');return a}),ok:N(1),meet:[]});
   if(warpStore.size>300)warpStore.clear();warpStore.set(key,W);return W}
-function place(g,env={}){const P=place_(g,env);P.inv=inverse(g,env);return P}
+function place(g,env={}){const b=bare(g),B=place_(b,env),I=inverse(b,env);if(!g.mid){B.inv=I;B.rest=[0,0,0];return B}const P=slide(B,g,env);P.inv=I&&slideBack(I,g,env,P.rest);return P}
 function place_(g,env){ // the axes first, then the whole-grid bends
   const A=axes(g),W=warps(g);A.axes=A;if(!W.length)return rings(g)||A;const fs=W.map(w=>({f:w.f.map(a=>comp(a,env)),ok:comp(w.ok,env)}));
   const on=(q,from)=>{let good=true;for(let i=from;i<fs.length;i++){const w=fs[i];if(w.ok(q[0],q[1],q[2])<-1e-9)good=false;q=w.f.map(f=>f(q[0],q[1],q[2]))}return[q,good]};
@@ -793,14 +793,15 @@ function ringLines(P,px,S,W,H,view,step_,{small=true,deep=3}={}){ // both famili
   const out=[],[x0,x1,y0,y1]=view,seen=[[],[]];for(let i=0;i<=24;i++)for(let k=0;k<=24;k++)P.addr(x0+(x1-x0)*i/24,y0+(y1-y0)*k/24).forEach((v,j)=>isFinite(v)&&seen[j].push(v));
   for(const j of[0,1]){const q=P.fam[j],on=q.c||q.M,step=Array.isArray(step_)?step_[j]:step_;if(on&&on[0]>=x0&&on[0]<=x1&&on[1]>=y0&&on[1]<=y1)seen[j].push(...P.lim[j].filter(isFinite));let lo=Infinity,hi=-Infinity;for(const v of seen[j]){lo=Math.min(lo,v);hi=Math.max(hi,v)}
     const gap=(n,s)=>{const a=P.curve(j,n),b=P.curve(j,n+s)||P.curve(j,n-s);if(!a||!b)return[null,0];if(a.c)return[a,Math.abs(a.r-b.r)*S];if(q.type==='side')return[a,Math.abs((b.p[0]-a.p[0])*a.d[1]-(b.p[1]-a.p[1])*a.d[0])*S];return[a,Math.abs(Math.atan2(a.d[0]*b.d[1]-a.d[1]*b.d[0],a.d[0]*b.d[0]+a.d[1]*b.d[1]))]};
-    const add_=(n,s,least,rank)=>{const[l,w]=gap(n,s);if(!l||!w)return;if(q.M){if(least)l.from=Math.max(16,least*2)/w;if(l.from>4*(W+H)&&l.from>Math.hypot(px(q.M)[0]-W/2,px(q.M)[1]-H/2)+W+H)return}else if(w<least)return;const pts=outline(l,px,S,W,H);if(pts.length<2)return;if(!P.two)return void out.push({j,rank,axis:n===0,pts});let run=[],was; // the far half repeats addresses, so it is marked
-      for(const p of pts.length===2?Array.from({length:81},(_,i)=>[0,1].map(k=>pts[0][k]+(pts[1][k]-pts[0][k])*i/80)):pts){const f=P.front((p[0]-W/2)/S+(x0+x1)/2,(H/2-p[1])/S+(y0+y1)/2);run.push(p);if(was!==undefined&&f!==was){if(run.length>1)out.push({j,rank,axis:n===0,back:!was,pts:run});run=[p]}was=f}if(run.length>1)out.push({j,rank,axis:n===0,back:!was,pts:run})};
+    const home=P.rest?.[j]||0,add_=(n,s,least,rank)=>{const[l,w]=gap(n,s);if(!l||!w||l.c&&l.r*S<.5)return;if(q.M){if(least)l.from=Math.max(16,least*2)/w;if(l.from>4*(W+H)&&l.from>Math.hypot(px(q.M)[0]-W/2,px(q.M)[1]-H/2)+W+H)return}else if(w<least)return;const pts=outline(l,px,S,W,H);if(pts.length<2)return;if(!P.two)return void out.push({j,rank,axis:Math.abs(n-home)<1e-9,pts});let run=[],was; // the far half repeats addresses, so it is marked
+      for(const p of pts.length===2?Array.from({length:81},(_,i)=>[0,1].map(k=>pts[0][k]+(pts[1][k]-pts[0][k])*i/80)):pts){const f=P.front((p[0]-W/2)/S+(x0+x1)/2,(H/2-p[1])/S+(y0+y1)/2);run.push(p);if(was!==undefined&&f!==was){if(run.length>1)out.push({j,rank,axis:Math.abs(n-home)<1e-9,back:!was,pts:run});run=[p]}was=f}if(run.length>1)out.push({j,rank,axis:Math.abs(n-home)<1e-9,back:!was,pts:run})};
     const near=60*step,mid=Math.round(Math.max(lo,Math.min(hi,0))/step)*step,a=Math.max(lo,mid-3*near),b=Math.min(hi,mid+3*near); // straight-line fans run off to infinity, so their far lines come in ever wider steps
-    const run=(s,least,rank,odd)=>{for(let i=Math.floor(a/s);i<=Math.ceil(b/s);i++)if(!odd||i%2)add_(i*s,s,i?least:0,rank)};run(step,7,1);
-    if(q.M&&q.type==='pencil')for(let e=Math.min(0,Math.floor(Math.log2(Math.hypot(...q.M)/step))-3);e<24;e++)for(const n of[1,3,5,6,7])for(const w of[-1,1])add_(w*n*2**e*step,step*2**e,9,2); // the lines crowd up towards the sideways one, so take fewer and fewer of them
+    const run=(s,least,rank,odd)=>{for(let i=Math.floor(a/s);i<=Math.ceil(b/s);i++)if(!odd||i%2)add_(i*s,s,i&&Math.abs(i*s-home)>1e-9?least:0,rank)};run(step,7,1);if(home&&Math.abs(home/step-Math.round(home/step))>1e-9)add_(home,step,0,1);
+    if(q.M&&q.type==='pencil')for(let e=Math.min(0,Math.floor(Math.log2((q.size||Math.hypot(...q.M))/step))-3);e<24;e++)for(const n of[1,3,5,6,7])for(const w of[-1,1])add_(w*n*2**e*step,step*2**e,9,2); // the lines crowd up towards the sideways one, so take fewer and fewer of them
     if(small)for(let l=1;l<=deep;l++)run(step/2**l,l===1?11:24,2+l,true)}
   return out}
-function ranges(g,M){ // how far each axis runs before it repeats an address
+function ranges(g,M){if(g.mid){const{A}=middle(g),m=M+Math.max(...A.map(Math.abs));return ranges(bare(g),m).map((l,j)=>[Math.max(-M,l[0]-A[j]),Math.min(M,l[1]-A[j])])}return ranges_(g,M)}
+function ranges_(g,M){ // how far each axis runs before it repeats an address
   const Q=!warps(g).length&&rings(g);if(Q)return[...Q.lim,[-Infinity,Infinity]].map(([a,b])=>[Math.max(-M,a),Math.min(M,b)]);
   const W=WHOLE.filter(k=>g[k]);if(W.length&&!g.own&&!TWO_.some(k=>g[k])&&WHOLE.slice(0,3).concat('s').filter(k=>k==='s'?g.sa||g.sb:g[k]).length===1&&Object.keys(PLAIN).every(k=>WHOLE.includes(k)||g[k]===PLAIN[k])){ // one whole-grid bend on plain axes: exact limits
     const h=v=>Math.PI/2/Math.abs(v),lo=[-M,-M,-M],hi=[M,M,M],set=(i,v)=>{lo[i]=Math.max(lo[i],-v);hi[i]=Math.min(hi[i],v)};
@@ -810,6 +811,36 @@ function ranges(g,M){ // how far each axis runs before it repeats an address
   return[...'xyz'].map(a=>{let lo=-1e9,hi=1e9;const k=Math.abs(g[a+'k']);if(k){lo=-Math.PI/k;hi=Math.PI/k}
     for(const[b,m]of other[a]){const v=g[a+m];if(v&&g[b+'k'])v>0?hi=Math.min(hi,1/v):lo=Math.max(lo,1/v)}
     return[Math.max(-M,unspace(g[a+'s'],lo)),Math.min(M,unspace(g[a+'s'],hi))]})}
+
+// ---------- the centre of every grid sits at (0, 0) ----------
+// g.mid = 1 asks for it (less than 1 only while a grid is on the move). C: where the grid's own centre would be. A: the address it would have. Both are taken away, so the centre is at (0, 0) and its address starts from 0 too.
+const bare=g=>{const{mid,...o}=g;return o},midStore=new Map();
+function outward(g){ // once the centre is fixed, a minus radius only turns the grid over, so distances always count outwards
+  if(g.own||g.zk)return g;const F=frame(g),o={...g};if(!g.xk!==!g.yk){const[a,b]=g.xk?['x','y']:['y','x'],s=dot(F[a].n,F[b].e);if(s*g[a+'k']>1e-9){o[a+'k']=-g[a+'k'];if(Math.abs(g[b+'m']-g[a+'k']*s)<1e-9)o[b+'m']=-g[b+'m']}}
+  if(g.fp>0)o.fp=-g.fp;return o}
+function middle(g,env={}){const key=JSON.stringify(bare(g))+(g.own?JSON.stringify(env):''),t=g.mid||0;let m=midStore.get(key);
+  if(!m){const F=frame(g),avg=l=>l.length?l.reduce((s,p)=>s.map((v,i)=>v+p[i]/l.length),[0,0,0]):[0,0,0],P=place_(bare(g),env),W=WHOLE.some(k=>g[k]);let C=[0,0,0],A=[0,0,0],flat_=true;
+    const rings_=[...'xyz'].filter(a=>g[a+'k']).map(a=>F[a].n.map(v=>v/g[a+'k'])),meets=[...'xyz'].map(a=>{const m=g[a+'m']||g[a+'n'];return m&&F[a==='x'?'x':a].e.map(v=>v/m)}).filter(Boolean);
+    if(g.own){const far=/^w=/.test(g.own[0])&&inverse(bare(g),env)?P(1e9,0):null;C=far&&Math.hypot(far[0],far[1])<1e5?far.slice(0,3).map(near_):P(0,0,0).slice(0,3)}
+    else if(TWO_.some(k=>g[k]))C=avg([['ar','ai'],['br','bi']].filter(([a,b])=>g[a]||g[b]).map(([a,b])=>{const m=g[a]**2+g[b]**2;return[g[a]/m,-g[b]/m,0]}));
+    else if(g.sa||g.sb){const m=g.sa**2+g.sb**2;C=[-g.sa/m,g.sb/m,0]}else if(g.fb||g.fe);else if(g.fp)C=[1/g.fp,0,0];
+    else if(rings_.length)C=g.zk?rings_.sort((p,q)=>Math.hypot(...q)-Math.hypot(...p))[0]:avg(rings_);else C=avg(meets);
+    if(!C.every(isFinite))C=[0,0,0];const one=W||rings_.length+(rings_.length?0:meets.length)===1;
+    if(g.fp&&!g.fe&&!g.fb&&!g.sa&&!g.sb&&!TWO_.some(k=>g[k]))A=[2/g.fp,0,0];
+    else if(!g.own&&(one||g.zk)){const I=g.zk?null:inverse(bare(g),env),a=I?I.at(C[0],C[1]):null;if(a)A=[...a.map(v=>isFinite(v)&&Math.abs(v)<1e4?Math.abs(v-near_(v))<1e-9?near_(v):v:0),0];else if(!g.ys){const l=[g.ym,g.yn].filter(Boolean).map(v=>1/v).sort((p,q)=>Math.abs(p)-Math.abs(q));if(l.length&&!g.yk)A=[0,l[0],0]}}
+    if(midStore.size>400)midStore.clear();midStore.set(key,m={C:C.map(v=>v+0),A:A.map(v=>v+0)})}
+  return{C:m.C.map(v=>v*t),A:m.A.map(v=>v*t)}}
+const slideLine=(l,C)=>l&&(l.c?{...l,c:[l.c[0]-C[0],l.c[1]-C[1]]}:{...l,p:[l.p[0]-C[0],l.p[1]-C[1]]});
+function slideRings(B,{C,A},rest){const P={...B},put=p=>p&&[p[0]-C[0],p[1]-C[1]]; // rings and straight lines, moved over
+  P.addr=(x,y,z)=>{const a=z===undefined?B.addr(x+C[0],y+C[1]):B.addr(x+C[0],y+C[1],z+C[2]);return a.map((v,j)=>v-A[j])};P.curve=(j,n)=>slideLine(B.curve(j,n+A[j]),C);P.front=(X,Y)=>B.front(X+C[0],Y+C[1]);P.lim=B.lim.map((l,j)=>l.map(v=>v-A[j]));P.rest=rest;P.two=B.two;P.det=B.det;
+  P.fam=B.fam.map(f=>({...f,...(f.c?{c:put(f.c)}:{}),...(f.M?{M:put(f.M),size:Math.hypot(...f.M)}:{})}));return P}
+function slide(B,g,env){ // a whole grid, moved so its centre is at (0, 0)
+  const m=middle(g,env),{C,A}=m,P=(x,y,z=0)=>{const p=B(x+A[0],y+A[1],z+A[2]);return[p[0]-C[0],p[1]-C[1],p[2]-C[2],p[3],p[4]]};
+  const same_=(p,q)=>!(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])>1e-9),rest=[0,0,0];[[P(0,.7),P(0,1.9)],[P(.7,0),P(1.9,0)]].forEach(([p,q],j)=>{if(A[j]&&same_(p,q))rest[j]=-A[j]}); // an axis that shrinks to a point is shown where it used to be
+  if(B.addr)Object.assign(P,slideRings(B,m,rest));if(B.other)P.other=(x,y,z=0)=>{const p=B.other(x+A[0],y+A[1],z+A[2]);return[p[0]-C[0],p[1]-C[1],p[2]-C[2],p[3],p[4]]};
+  P.rest=rest;P.det=B.det;P.axes=B.axes;P.meet=B.meet.map(([a,p,t])=>[a,p.map((v,i)=>(v??0)-C[i]),t]);return P}
+function slideBack(I,g,env,rest){const m=middle(g,env),{C,A}=m,off=a=>a&&[a[0]-A[0],a[1]-A[1]];
+  return{...I,at:(X,Y)=>off(I.at(X+C[0],Y+C[1])),same:I.same&&((X,Y,n)=>off(I.same(X+C[0],Y+C[1],n))),box:([a,b,c,d])=>I.box([a+C[0],b+C[0],c+C[1],d+C[1]]).map((l,j)=>l.map(v=>v-A[j])),off:A,lines:I.lines&&slideRings(I.lines,m,rest)}}
 
 // ---------- every visible spot's address ----------
 function square(g){ // "lines at 90°": when one axis bends, the other axis's lines meet at the centre of its rings, so every address has one place
@@ -848,7 +879,7 @@ function fieldLines(I,back,W,H,steps,{small=true,fast=false}={}){ // lines of a 
     if(!calm(c,m)){if(!I.same)continue; // a seam runs through here, so take the equivalent addresses that sit closest together
       get=(X,Y)=>{let b=I.at(X,Y),d=Math.hypot(b[0]-m[0],b[1]-m[1]);for(const n of[-1,1,-2,2]){const q=I.same(X,Y,n);if(!q)continue;const e=Math.hypot(q[0]-m[0],q[1]-m[1]);if(e<d){d=e;b=q}}return b};c=xy.map(([a,b])=>get(...back([(i+a)*D,(j+b)*D])));if(!calm(c,m))continue}
     for(const k of[0,1]){const v=c.map(q=>q[k]),lo=Math.min(...v),hi=Math.max(...v),g=Math.hypot(v[1]-v[0]+v[2]-v[3],v[3]-v[0]+v[2]-v[1])/2/D;if(!(g>0)||!isFinite(lo+hi))continue;
-      const e=Math.max(-40,Math.ceil(Math.log2((small?12:26)*g/steps[k])-1e-9)),s=steps[k]*2**e;for(let n=Math.ceil(lo/s);n*s<=hi;n++){const u=n*s;if(span[k]&&Math.abs(u)>span[k]/2+1e-9)continue;let q=n,t=s;while(q&&q%2===0&&t/g<60){q/=2;t*=2}
+      const e=Math.max(-40,Math.ceil(Math.log2((small?12:26)*g/steps[k])-1e-9)),s=steps[k]*2**e;for(let n=Math.ceil(lo/s);n*s<=hi;n++){const u=n*s;if(span[k]&&Math.abs(u+(I.off?.[k]||0))>span[k]/2+1e-9)continue;let q=n,t=s;while(q&&q%2===0&&t/g<60){q/=2;t*=2}
         const p=[];for(let r=0;r<4;r++){const a=v[r],b=v[(r+1)%4];if((a<u)===(b<u))continue;const A=xy[r],B=xy[(r+1)%4];let w=(u-a)/(b-a);if(!fast)for(let z=0;z<5;z++){const f=(get||I.at)(...back([(i+A[0]+(B[0]-A[0])*w)*D,(j+A[1]+(B[1]-A[1])*w)*D]))[k];let h=(u-f)/(b-a);if(!isFinite(h)||get&&Math.abs(h)>.3)break;h=Math.max(-.3,Math.min(.3,h));w=Math.max(0,Math.min(1,w+h));if(Math.abs(h)<.02)break}p.push([(i+A[0]+(B[0]-A[0])*w)*D,(j+A[1]+(B[1]-A[1])*w)*D])}
         for(let r=0;r+1<p.length;r+=2)out.push({j:k,rank:t/g>=38?1:t/g>=20?2:3,axis:n===0,value:u,pts:[p[r],p[r+1]]})}}}
   return out}
@@ -860,7 +891,7 @@ function seenBox(P,[x0,x1,y0,y1]){ // the addresses in view when there is no for
 
 // ---------- holding on to a shape or an equation when it switches between the two locks ----------
 // A row can carry steps. Each one names the grid it was switched on: 'i' held the shape, so the row now asks for that grid's addresses; 'p' held the equation, so it now asks where that grid's addresses really are.
-const slim=G=>{const o={};for(const k in PLAIN)if(G[k]!==PLAIN[k])o[k]=G[k];if(G.own)o.own=G.own;return o},fullG=o=>({...PLAIN,own:null,...o}),sameStep=(a,b)=>JSON.stringify(a[1])===JSON.stringify(b[1]);
+const slim=G=>{const o={};for(const k in PLAIN)if(G[k]!==PLAIN[k])o[k]=G[k];if(G.own)o.own=G.own;if(G.mid&&Object.keys(o).length)o.mid=G.mid;return o},fullG=o=>({...PLAIN,own:null,...o}),sameStep=(a,b)=>JSON.stringify(a[1])===JSON.stringify(b[1]);
 const addStep=(via,s)=>{const l=via.at(-1);return!Object.keys(s[1]).length?via:l&&l[0]!==s[0]&&sameStep(l,s)?via.slice(0,-1):[...via,s]}; // going there and back on one grid cancels out
 const moves=(via,env)=>via.map(([k,o])=>{const P=place(fullG(o),env),I=P.inv,to=(x,y)=>{const p=P(x,y);return[p[0],p[1]]},from=I?I.at:()=>[NaN,NaN];return{k,to,from,I,P}});
 function retained(part,kind,via,env){ // the same part, seen through its steps
@@ -869,13 +900,14 @@ function retained(part,kind,via,env){ // the same part, seen through its steps
   const F=part.F,through=(x,y,j=-1,other)=>{let q=[x,y];for(let i=M.length-1;i>=0;i--){const m=M[i];q=i===j?other(...q):m.k==='i'?m.from(q[0],q[1]):m.to(q[0],q[1]);if(!q)return NaN}return F(q[0],q[1])},alts=[];
   if(kind==='eq')M.forEach((m,j)=>{if(m.k==='i'&&m.I?.same)for(const n of[-3,-2,-1,1,2,3])alts.push((x,y)=>through(x,y,j,(X,Y)=>m.I.same(X,Y,n)));if(m.k==='p'&&m.P.other)alts.push((x,y)=>through(x,y,j,(X,Y)=>m.P.other(X,Y)))}); // spots with several addresses, one turn on and so on
   return{...part,key,F:(x,y)=>through(x,y),alts,via}}
-function forms(g){ // a grid written out both ways, as formulas in x and y. null where there is no short one
+function forms(g){if(g.mid){const{C,A}=middle(g),{f,i}=forms(bare(g)),on=(t,p,q)=>t&&t.map((a,j)=>plus(swap(a,{x:plus(['v','x'],N(p[0])),y:plus(['v','y'],N(p[1]))}),N(-q[j])));return{f:on(f,A,C),i:on(i,C,A)}}return forms_(g)}
+function forms_(g){ // a grid written out both ways, as formulas in x and y. null where there is no short one
   const L=lit,X=['v','x'],Y=['v','y'],after=(t,q)=>t.map(a=>swap(a,{x:q[0],y:q[1]})),T=l=>l.map(ast),W=warps(g).map(w=>w.f.slice(0,2));let f=null,i=null;
   const R=rings(g);if(R)f=R.forward?T(R.forward):null;else{const F=frame(g),sp=(s,v)=>s?`((e^(${L(s)}${v})-1)/${L(s)})`:v,u=sp(g.xs,'x'),v=sp(g.ys,'y'),arc_=(k,p)=>k?[`(sin(${L(k)}*${p})/${L(k)})`,`((1-cos(${L(k)}*${p}))/${L(k)})`]:[p,'0'],a=arc_(g.xk,u),b=arc_(g.yk,v),d=g.xm&&g.ym?`(1-${L(g.xm*g.ym)}*${u}*${v})`:'1',A=g.ym?`((1-${L(g.ym)}*${v})/${d})`:'1',B=g.xm?`((1-${L(g.xm)}*${u})/${d})`:'1';
     f=T([0,1].map(j=>`(${L(F.x.e[j])}*${a[0]}+${L(F.x.n[j])}*${a[1]})*${A}+(${L(F.y.e[j])}*${b[0]}+${L(F.y.n[j])}*${b[1]})*${B}`))}
   if(f)for(const w of W)f=after(w,f);
   const Q=!g.own&&rings(g,true);if(Q){const cr=(a,b)=>`(${L(a[0])}*(y-${L(b[1])})-${L(a[1])}*(x-${L(b[0])}))`,dt=(a,b)=>`(${L(a[0])}*(x-${L(b[0])})+${L(a[1])}*(y-${L(b[1])}))`;
-    const t=Q.fam.map((q,j)=>{const s=j?g.ys:g.xs,r=q.type==='ring'?`(${L(q.w*q.r)}-${L(q.w)}*sqrt((x-${L(q.c[0])})^2+(y-${L(q.c[1])})^2))`:q.type==='side'?`(${L(q.co[0])}x+${L(q.co[1])}y)`:q.type==='pencil'?`(${cr(q.M,q.M)}/${cr(q.e,q.M)})`:q.hub?`(${L(q.hub.r*q.hub.turn)}*atan2(${cr(q.hub.o,q.M)},${dt(q.hub.o,q.M)}))`:null;return r&&(s?`(ln(1+${L(s)}${r})/${L(s)})`:r)});
+    const t=Q.fam.map((q,j)=>{const s=j?g.ys:g.xs,r=q.type==='ring'?`(${L(q.w*q.r)}-${L(q.w)}*sqrt((x-${L(q.c[0])})^2+(y-${L(q.c[1])})^2))`:q.type==='side'?`(${L(q.co[0])}x+${L(q.co[1])}y)`:q.type==='pencil'?`(${cr(q.M,q.M)}/${cr(q.e,q.M)})`:q.hub?`(${L(q.hub.r)}*atan2(${L(q.hub.turn)}*${cr(q.hub.o,q.M)},${dt(q.hub.o,q.M)}))`:null;return r&&(s?`(ln(1+${L(s)}${r})/${L(s)})`:r)});
     if(t.every(Boolean)){i=T(t);const back=[],k=Math.abs(g.fe||g.fb),K=L(k),half=(p,q)=>`((sqrt((${p}+1)^2+(${q})^2)+sqrt((${p}-1)^2+(${q})^2))/2)`,kx=`${K}x`,ky=`${K}y`; // each whole-grid bend backwards, in the same order as undo_
       if(g.fe){const s=g.fe>0?half(kx,ky):half(ky,kx);back.push(g.fe>0?[`asin(${kx}/${s})/${K}`,`sign(y)*acosh(${s})/${K}`]:[`sign(x)*acosh(${s})/${K}`,`asin(${ky}/${s})/${K}`])}
       if(g.fp){const c=-g.fp/2,a=`(1+${L(2*c)}x)`,p=`sqrt((sqrt(${a}^2+(${L(2*c)}y)^2)+${a})/2)`;back.push([`(${p}-1)/${L(c)}`,`y/${p}`])}
@@ -925,7 +957,7 @@ function symb(a,env){
   const b=symb(a[2],env),n=constOf(b);if(n!==null)return power(symb(a[1],env),n);
   return a[1][0]==='n'&&a[1][1]===Math.E?fn('exp',b):fn('xpow',symb(a[1],env),b)}
 const DENS=new Set();
-function symGrid(g,x,y,z=num(0),vals={}){let q=symAxes(g,x,y,z);
+function symGrid(g,x,y,z=num(0),vals={}){if(g.mid){const{C,A}=middle(g,vals);return symGrid(bare(g),add(x,num(A[0])),add(y,num(A[1])),z&&add(z,num(A[2])),vals).map((p,i)=>add(p,num(-C[i])))}let q=symAxes(g,x,y,z);
   for(const w of warps(g)){const env={x:q[0],y:q[1],z:q[2]};for(const v of letters(['',...w.f]))env[v]??=letter(v);q=w.f.map(a=>symb(a,env))}
   for(const p of q)for(const t of p.values())for(const k in t.m)if(t.m[k]<0&&atoms[k]?.fn==='pow')DENS.add(k);
   return q}
@@ -1088,7 +1120,8 @@ const paint=l=>l.map((r,i)=>(r.col??=i%6,r)),OPT={right:true,hand:true,grid:true
 let dim=2,g={...PLAIN,own:null},opt={...OPT},rows={2:paint([mk('x^2+y^2=c'),mk('c=4')]),3:paint([mk('x^2+y^2+z^2=c'),mk('c=4')])},views={2:{...HOME[2]},3:{...HOME[3]}},busy=0,anim=0,A={lines:[],env:{},fns:{},pts:{}},active=0,tool='move',picks=[],full=false;
 let morph=1; // 0 shows the plain grid, 1 the chosen one
 const blend=(q,t)=>({...Object.fromEntries(Object.keys(PLAIN).map(k=>[k,PLAIN[k]+(q[k]-PLAIN[k])*t])),own:q.own&&q.own.map((s,i)=>/^w=/.test(s)?`w=${1-t}z+${t}\\left(${s.slice(2)}\\right)`:s.trim()?`${1-t}${'xyz'[i]}+${t}\\left(${s}\\right)`:'')});
-const whole=()=>{const q=dim===3?g:flat(g);return opt.right?square(q):q},now=()=>morph<1?blend(whole(),+morph.toFixed(3)):whole(),plain=()=>{const G=now();return!G.own&&Object.keys(PLAIN).every(k=>G[k]===PLAIN[k])};
+let slideIn=1; // how much of the move to the middle is done, while a grid is changing
+const whole=()=>{const q=outward(dim===3?g:flat(g));return opt.right?square(q):q},now=()=>{const m=+morph.toFixed(3),q=morph<1?blend(whole(),m):whole();return{...q,mid:(morph<1?m*m:1)*slideIn}},plain=()=>{const G=now();return!G.own&&Object.keys(PLAIN).every(k=>G[k]===PLAIN[k])};
 const DRAWN=['eq','ineq','curve','surf','point','path','table','heat'],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=v=>Number.isFinite(v)?String(+v.toPrecision(6)):'undefined';
 
 // ---------- controls: one card per axis, one for the whole grid ----------
@@ -1096,12 +1129,12 @@ const BIG=200,inf=v=>v?String(+(1/v).toFixed(2)):'∞';
 const KIND={ // name in the box, slider limits, value -> text, text -> value
   ang:[-180,180,1,v=>String(+v.toFixed(1)),t=>+t],num:[-1,1,.01,v=>String(+v.toFixed(3)),t=>Math.max(-3,Math.min(3,+t))],
   inv:[-1,1,.01,inf,t=>{if(/^[+-]?(∞|inf.*)?$/i.test(t))return 0;const n=+t;return Math.abs(n)>BIG?0:n===0?NaN:1/(Math.sign(n)*Math.max(.1,Math.abs(n)))}],
-  flip:[-1,1,.01,v=>inf(-v),t=>-KIND.inv[4](t)],
+  rad:[0,1,.01,v=>inf(Math.abs(v)),t=>Math.abs(KIND.inv[4](t))],
   mul:[-1,1,.01,v=>String(+Math.exp(v).toFixed(2)),t=>+t>0?Math.min(2,Math.max(-2,Math.log(+t))):NaN]};
-const face=t=>t==='flip'?-1:1,tidyInv=v=>v&&Math.abs(v)>=1/BIG?1/+(1/v).toFixed(2):0; // the sign says which way the centre is, the same as for meeting points
-const axisRows=a=>{const[p,q]={x:'yz',y:'xz',z:'yx'}[a],bend=a==='y'?'inv':'flip';return dim===2?[['d','Direction (°)','ang'],['k',`Radius of curvature, centre at ${p} =`,bend],['m',`Meeting point, at ${a} =`,'inv'],['s','Spacing, × each step','mul']]
-  :[['d','Direction (°)','ang'],['l','Lift out of the flat plane (°)','ang'],['k',`Radius of curvature, centre at ${p} =`,bend],['r','Which way it bends (°)','ang'],['m',`Meeting point going along ${p}, at ${a} =`,'inv'],['n',`Meeting point going along ${q}, at ${a} =`,'inv'],['s','Spacing, × each step','mul']]};
-const WHOLE_ROWS=[['fe','Two foci (ellipses), at ±','inv'],['fp','One focus (parabolas), at x =','inv'],['fb','Two meeting points (circles), at ±','inv'],['sa','Spiral growth','num'],['sb','Spiral turn','num'],['ar','Two points: α, real part','num'],['ai','α, imaginary part','num'],['br','β, real part','num'],['bi','β, imaginary part','num']];
+const tidyInv=v=>v&&Math.abs(v)>=1/BIG?1/+(1/v).toFixed(2):0;
+const axisRows=a=>{const[p,q]={x:'yz',y:'xz',z:'yx'}[a];return dim===2?[['d','Direction (°)','ang'],['k','Radius of curvature','rad'],['m','Meeting point, how far out','inv'],['s','Spacing, × each step','mul']]
+  :[['d','Direction (°)','ang'],['l','Lift out of the flat plane (°)','ang'],['k','Radius of curvature','rad'],['r','Which way it bends (°)','ang'],['m',`Meeting point going along ${p}, how far out`,'inv'],['n',`Meeting point going along ${q}, how far out`,'inv'],['s','Spacing, × each step','mul']]};
+const WHOLE_ROWS=[['fe','Two foci (ellipses), at ±','inv'],['fp','One focus (parabolas), how wide','rad'],['fb','Two meeting points (circles), at ±','inv'],['sa','Spiral growth','num'],['sb','Spiral turn','num'],['ar','Two points: α, real part','num'],['ai','α, imaginary part','num'],['br','β, real part','num'],['bi','β, imaginary part','num']];
 let SL=[];
 const dial=({id,n,t},who)=>`<div class="r"><label for="${id}n">${n}</label><input type="text" id="${id}n" autocomplete="off"><input type="range" id="${id}" aria-label="${who}, ${n}" min="${KIND[t][0]}" max="${KIND[t][1]}" step="${KIND[t][2]}"></div>`;
 function build(){
@@ -1111,15 +1144,15 @@ function build(){
   ownBoxes=axes_.map((a,i)=>maths($('own'+i),g.own?.[i]??'',v=>setOwn(i,v),`Rule for ${a.toUpperCase()}`));
   $('pre').innerHTML=Object.keys(dim===2?PRE2:PRE3).map(n=>`<button data-p="${n}">${dim===2?'<canvas width="144" height="96" aria-hidden="true"></canvas>':''}${n}</button>`).join('');sketches();
   $('ex').innerHTML=Object.keys(EX[dim]).map(n=>`<button data-e="${n}">${n}</button>`).join('');
-  $('help').textContent='Directions turn clockwise from straight up. ∞ means straight, or parallel. A plus sign puts the centre on the plus side.'+(dim===3?' Drag the picture to turn it.':'');
+  $('help').textContent='Directions turn clockwise from straight up. ∞ means straight, or parallel. The centre of every grid is at (0, 0).'+(dim===3?' Drag the picture to turn it.':'');
   $(dim===3?'d3':'d2').checked=true;glc.hidden=dim===2;drawHelp();$('tool').hidden=dim===3;$('win').hidden=dim===3;$('morph').value=morph*100;for(const e of document.querySelectorAll('[data-o]')){const k=e.dataset.o;e.type==='checkbox'?e.checked=opt[k]:e.value=opt[k]}
   setDegrees(opt.deg);useTool('move');drawRows();changed()}
 let ownBoxes=[];
 function setOwn(i,v){const n=[0,1,2].map(j=>j===i?v:g.own?.[j]??'');const next=n.every(t=>!t.trim())?null:n;
   try{const w=warps({...PLAIN,own:next});const miss=next&&[...letters(['',...w[0].f])].find(v=>!'xyz'.includes(v)&&!(v in A.env));if(miss)throw Error(`Add ${miss} = 1 as an equation first.`);$('ownerr').textContent='';g.own=next;update()}catch(e){$('ownerr').textContent=e.message}}
-const sync=()=>{const q=whole();for(const{id,t}of SL){const v=/^[xy]m$/.test(id)?q[id]:g[id];$(id).value=v*face(t);if(document.activeElement!==$(id+'n'))$(id+'n').value=KIND[t][3](v)}
+const sync=()=>{const q=whole();for(const{id,t}of SL){const v=/^[xy]m$/.test(id)?q[id]:g[id];$(id).value=t==='rad'?Math.abs(v):v;if(document.activeElement!==$(id+'n'))$(id+'n').value=KIND[t][3](v)}
   const bent=g.xk&&g.yk?2:g.xk||g.yk?1:0,held=q.xm!==g.xm||q.ym!==g.ym;$('square').textContent=bent===2?'Both axes are bent, so the lines can’t all cross at 90°, and most addresses show up twice. The far half is fainter.':held?'The straight lines now meet at the centre of the rings, so every address has one place.':bent&&!g.xm&&!g.ym?'The straight lines stay parallel, so most addresses show up twice. The far half is fainter.':'';$('square').hidden=!$('square').textContent};
-function sketches(){if(dim!==2)return;for(const b of $('pre').children){const c=b.firstElementChild,x=c.getContext('2d'),G={...PLAIN,own:null,...PRE2[b.dataset.p]},P=place(G),W=216,H=144,S=16,px=([X,Y])=>[X*S+W/2,H/2-Y*S],back=([X,Y])=>[(X-W/2)/S,(H/2-Y)/S],I=P.inv,view=[-W/2/S,W/2/S,-H/2/S,H/2/S];x.setTransform(2/3,0,0,2/3,0,0);x.clearRect(0,0,W,H);x.lineWidth=2.2;
+function sketches(){if(dim!==2)return;for(const b of $('pre').children){const c=b.firstElementChild,x=c.getContext('2d'),G={...outward({...PLAIN,own:null,...PRE2[b.dataset.p]}),mid:1},P=place(G),W=216,H=144,S=16,px=([X,Y])=>[X*S+W/2,H/2-Y*S],back=([X,Y])=>[(X-W/2)/S,(H/2-Y)/S],I=P.inv,view=[-W/2/S,W/2/S,-H/2/S,H/2/S];x.setTransform(2/3,0,0,2/3,0,0);x.clearRect(0,0,W,H);x.lineWidth=2.2;
     const L=I?I.lines?ringLines(I.lines,px,S,W,H,view,gridSteps(I,I.box(view),1),{small:false}):fieldLines(I,back,W,H,gridSteps(I,I.box(view),1),{small:false}):gridLines(P,px,null,1,8,{small:false,view:[0,0,W,H],own:true,near:seenBox(P,view)||[[-9,9],[-9,9]]});
     for(const j of[0,1]){x.strokeStyle=css(j?'--x':'--y');x.beginPath();for(const l of L)if(l.j===j&&!l.back)l.pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke()}}}
 
@@ -1229,6 +1262,7 @@ const tryy=f=>{try{return f()}catch(e){if(e.message!=='long')throw e;return null
 function results(){
   const flat_=plain();$('out').hidden=flat_;for(const u of ui.values())if(u.nw.innerHTML)u.nw.innerHTML='';if(flat_&&!rows[dim].some(r=>r.via.length))return;const keep_=[SIZE.terms,SIZE.shown];if(full){SIZE.terms=1500;SIZE.shown=600}
   try{const w=written();for(const[id,h]of w.rows)if(ui.get(id))ui.get(id).nw.innerHTML=`<p>${w.held.has(id)?'The equation is now':'On this grid the same shape is'}</p>`+h;$('res').innerHTML=w.grid||'<p>This grid is too bent for a short formula.</p>'}finally{[SIZE.terms,SIZE.shown]=keep_}}
+const P_ym=G=>{const F=frame(G);return(G.ym||0)-G.xk*dot(F.x.n,F.y.e)},go_text=G=>{const f=tryy(()=>forms(G).i);return f&&tryy(()=>f.map(a=>show(symb(a,{x:letter('X'),y:letter('Y')}),5)))};
 function written(){
   const G=now(),d3=dim===3,x=letter('x'),y=letter('y'),z=d3?letter('z'):undefined,cap=full?20000:400;
   const ks=Object.keys(G).filter(k=>(/[k]$/.test(k)||WHOLE.includes(k))&&G[k]).map(k=>Math.abs(G[k])),dg=Math.min(8,4+Math.max(0,Math.round(-2*Math.log10(Math.min(1,...ks))))); // gentle bends need more digits
@@ -1244,10 +1278,11 @@ function written(){
       if(o.f){const e=envFor(p,[x,y,z??num(0)],A.env),t=S&&fits&&tryy(()=>S.slice(0,dim).map((s,i)=>show(s,dg)+' = '+show(symb(p.f[i],e),dg)));if(t&&t.join('').length<cap+100)h+=t.map(q=>m(q,' s')).join('');else{caps=true;h+=tryy(()=>p.f.slice(0,dim).map((f,i)=>m('XYZ'[i]+' = '+show(symb(f,e),dg),' s')).join(''))??''}continue}
       const t=S&&tryy(()=>rewrite(p,S,dg,A.env));
       if(t&&t.length<cap)h+=m(t);else{caps=true;h+=m(tryy(()=>rewrite(p,[letter('X'),letter('Y'),letter('Z')],dg,A.env))??'too long to write out')}
-      const q=isPolar(G)&&!letters(['',...p.sides]).has('r')&&tryy(()=>polar(p,G,d3,4,A.env));if(q)h+=`<p>or, with <i>r</i> = ${pretty(show(add(y,num(1/G.xk))))}, <i>θ</i> = ${pretty(show(scale(x,G.xk)))}${d3&&isBall(G)?`, <i>φ</i> = ${pretty(show(scale(z,G.xk)))}`:''}</p>`+m(q)}
+}
     if(o.parts.length>3)h+=`<p>and ${o.parts.length-3} more like it</p>`;
     if(caps)h+=`<p>Written out in full this is ${fits&&!rings(G)?'very':'too'} long, so X and Y are the plain-grid coordinates.</p>`;if(caps&&!full&&!anim&&!(Q&&!Q.forward))h+='<button data-full="1">Write it out anyway</button>';out.set(r.id,h)}
-  const grid=Q?Q.text.length?`<p class="x">The address of a point (X, Y)${d3?', with z as usual':''}</p><div class="m s x">${Q.text.map(pretty).join('<br>')}</div>`:'':fits?`<p class="x">Where the address (${d3?'x, y, z':'x, y'}) really is</p><div class="m s x">${rule.map(pretty).join('<br>')}</div>`:'';return{rows:out,grid,held}}
+  const back_=Q&&go_text(G),said=G.xk&&!G.yk&&!G.zk&&!warps(G).length&&!G.xs&&!G.ys&&Math.abs(P_ym(G))<1e-9?`<p class="x">y is the distance from the centre, and x is ${Math.abs(Math.abs(G.xk)-1)<1e-9?'the angle':'the distance round a ring of radius '+inf(Math.abs(G.xk))}.</p>`:'';
+  const grid=said+(Q?back_?`<p class="x">The address of a point (X, Y)${d3?', with z as usual':''}</p><div class="m s x">${back_.map((t,i)=>pretty('xy'[i]+' = '+t)).join('<br>')}</div>`:'':fits?`<p class="x">Where the address (${d3?'x, y, z':'x, y'}) really is</p><div class="m s x">${rule.map(pretty).join('<br>')}</div>`:'');return{rows:out,grid,held}}
 
 // ---------- drawing, shared ----------
 const css=n=>{cv.style.color=n[0]==='-'?`var(${n})`:n;const c=getComputedStyle(cv).color;cv.style.color='';return c};
@@ -1259,7 +1294,7 @@ function labels(P,px,steps,rg,axes,marks,turns_=[]){ // numbers along each axis,
   const tag=(s,p,dx,dy,col,wide=13)=>{if(!p)return;const X=p[0]+dx,Y=p[1]+dy;if(!(X>8&&Y>8&&X<W-8&&Y<H-8)||used.some(u=>Math.abs(u[0]-X)<u[2]+wide&&Math.abs(u[1]-Y)<17))return;used.push([X,Y,wide]);ctx.strokeText(s,X,Y);ctx.fillStyle=col;ctx.fillText(s,X,Y)};
   for(const[p,name,col,bare]of marks){const q=px(p);if(!q)continue;if(!bare){ctx.fillStyle=col;ctx.beginPath();ctx.arc(q[0],q[1],bare===undefined?6:4.5,0,7);ctx.fill()}if(name)tag(name,q,bare?0:12,bare?0:-12,col,4+4*String(name).length)}
   for(const[a,p]of P.meet){const q=px(p);if(!q)continue;ctx.fillStyle=css(a?'--'+a:'--ink');ctx.beginPath();ctx.arc(q[0],q[1],4.5,0,7);ctx.fill()}
-  const at=(j,v)=>{const q=[0,0,0];q[j]=v;return P(...q)},edge=dim===2&&plain(),fit=p=>p&&edge?[Math.max(20,Math.min(W-26,p[0])),Math.max(16,Math.min(H-20,p[1]))]:p; // on the plain grid the numbers stay at the edge when an axis is out of view
+  const at=(j,v)=>{if(!v)return P(0,0,0);const q=[...P.rest];q[j]=v;return P(...q)},edge=dim===2&&plain(),fit=p=>p&&edge?[Math.max(20,Math.min(W-26,p[0])),Math.max(16,Math.min(H-20,p[1]))]:p; // on the plain grid the numbers stay at the edge when an axis is out of view
   if(opt.nums){const all=[];for(const j of axes.keys()){const st=steps[j],lo=Math.ceil(rg[j][0]/st-1e-9),hi=Math.floor(rg[j][1]/st+1e-9),mid=Math.max(lo,Math.min(hi,0));for(let n=Math.max(lo,mid-150);n<=Math.min(hi,mid+150);n++)if(n||!j)all.push([Math.abs(n-mid),j,n*st])}
     all.sort((a,b)=>a[0]-b[0]);for(const[,j,v]of all){const p=px(at(j,v)),t=word(v,turns_[j]);if(edge&&p&&(j?p[1]<16||p[1]>H-16:p[0]<20||p[0]>W-20))continue;tag(t,fit(p),v?(j?-8-2.6*t.length:0):-11,j?0:13,v?css('--'+axes[j]):ink,4+3.6*t.length)}}
   for(const[j,a]of axes.entries()){const n=opt['n'+a]||a;tag(n,px(at(j,Math.min(rg[j][1],steps[j]*1.45))),j?8+4*n.length:0,j?0:-13,css('--'+a),4+4*n.length)}}
@@ -1400,9 +1435,9 @@ function shape3(G,P,L,step,rg){ // surfaces and lines, rebuilt only when somethi
     const put=(l,z,w,c)=>{let run=[];const end=()=>{if(run.length>1)ribbon(run,w,c);run=[]};for(const p of outline(l,p=>[p[0],p[1]],1,3*L,3*L))Math.max(Math.abs(p[0]),Math.abs(p[1]))<=1.25*L?run.push([p[0],p[1],z]):end();end()};
     const lay=(j,n,z,w)=>{const l=P.curve(j,n);if(!l)return;if(l.c)put(l,z,w,col[1-j]);else{const k=Math.hypot(...l.d),d=[l.d[0]/k,l.d[1]/k],mid=l.ray?0:-(l.p[0]*d[0]+l.p[1]*d[1]),pts=Array.from({length:97},(_,i)=>{const t=mid+(l.ray?i/96*4*L:(i/48-1)*2*L);return[l.p[0]+d[0]*t,l.p[1]+d[1]*t]});let run=[];for(const p of pts)Math.max(Math.abs(p[0]),Math.abs(p[1]))<=1.02*L?run.push([p[0],p[1],z]):(run.length>1&&ribbon(run,w,col[1-j]),run=[]);if(run.length>1)ribbon(run,w,col[1-j])}};
     const up=space(G.zs,-L),top=space(G.zs,L),post=(p,w)=>{if(p[4]&&Math.max(Math.abs(p[0]),Math.abs(p[1]))<=1.25*L)ribbon([[p[0],p[1],up],[p[0],p[1],top]],w,col[2])};
-    for(let n=-3*m;n<=3*m;n++){const s=n*step,w=n?1.3:3.2,Z=space(G.zs,s);for(const j of[0,1])lay(j,s,0,w);for(const f of[P,P.other]){post(f(s,0),f===P?w:1.3);if(n)post(f(0,s),1.3)}if(n&&Math.abs(n)<=m)for(const j of[0,1])lay(j,0,Z,1.3)}}
-  else if(opt.grid){for(const[a,b]of[[0,1],[1,2],[2,0]])for(let n=-4*m;n<=4*m;n++){if(!n)continue;const s=n*step;for(const[j,k]of[[a,b],[b,a]])if(s>=rg[k][0]&&s<=rg[k][1]){const q=[0,0,0];q[k]=s;line(j,q,1.3)}}
-    for(let j=0;j<3;j++)line(j,[0,0,0],3.2)}
+    for(let n=-3*m;n<=3*m;n++){const s=n*step,Z=space(G.zs,s),[X0,Y0]=P.rest;for(const j of[0,1])if(Math.abs(s-P.rest[j])>1e-9)lay(j,s,0,1.3);for(const f of[P,P.other]){post(f(s,Y0),1.3);if(n)post(f(X0,s),1.3)}if(n&&Math.abs(n)<=m)for(const j of[0,1])lay(j,P.rest[j],Z,1.3)}for(const j of[0,1])lay(j,P.rest[j],0,3.2);post(P(0,0),3.2)}
+  else if(opt.grid){for(const[a,b]of[[0,1],[1,2],[2,0]])for(let n=-4*m;n<=4*m;n++){if(!n&&!P.rest.some(Boolean))continue;const s=n*step;for(const[j,k]of[[a,b],[b,a]])if(s>=rg[k][0]&&s<=rg[k][1]){const q=[...P.rest];q[k]=s;line(j,q,1.3)}}
+    for(let j=0;j<3;j++)line(j,P.rest,3.2)}
   gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,geo.s.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vert),gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(tri),gl.DYNAMIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,geo.l.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ln),gl.DYNAMIC_DRAW);geo.nl=ln.length/11}
 function draw3(){
@@ -1425,19 +1460,18 @@ function update(){const k=JSON.stringify(now());if(k!==gridKey){gridKey=k;full=f
 
 // ---------- handles: take hold of the grid and bend it ----------
 const far1=u=>Math.abs(u)>BIG?0:1/(Math.sign(u||1)*Math.max(.1,Math.abs(+u.toFixed(2)))); // a distance on screen -> the number the grid keeps
-function grips(){if(dim!==2||!opt.hand||morph<1||g.own||tool!=='move'||anim)return[];const G=now(),W_=WHOLE.filter(k=>G[k]),o=[],v=views[2].w,D=v*.36,dot2=(a,b)=>a[0]*b[0]+a[1]*b[1];
-  if(W_.length&&W_.every(k=>TWO_.includes(k))){for(const[c,d,n,e,f]of[['ar','ai','α','br','bi'],['br','bi','β','ar','ai']]){const m=G[c]**2+G[d]**2;if(m)o.push({p:[G[c]/m,-G[d]/m],col:'--ink',round:1,name:`Drag ${n}. Drop it on the other one to join them`,set:([x,y])=>{const k=Math.max(1,Math.hypot(x,y)),h=k/Math.max(1e-9,Math.hypot(x,y)),X=x*h,Y=y*h,q=k*k,w=g[e]**2+g[f]**2;if(w&&Math.hypot(X-g[e]/w,Y+g[f]/w)<v*.015){g[c]=g[e];g[d]=g[f]}else{g[c]=+(X/q).toFixed(4);g[d]=+(-Y/q).toFixed(4)}}})}return o}
-  if(W_.length){const k=W_[0],a=1/Math.abs(G[k]||1);if(W_.filter(k=>k!=='sb').length>1||W_.length>1&&k!=='sa')return[];
-    if(k==='fe')for(const s of[1,-1])o.push({p:G.fe>0?[s*a,0]:[0,s*a],col:'--ink',round:1,name:'Drag this focus',set:([x,y])=>{g.fe=Math.abs(x)>=Math.abs(y)?far1(Math.abs(x)):-far1(Math.abs(y))}});
-    else if(k==='fb')for(const s of[1,-1])o.push({p:G.fb>0?[0,s*a]:[s*a,0],col:'--ink',round:1,name:'Drag this meeting point',set:([x,y])=>{g.fb=Math.abs(y)>=Math.abs(x)?far1(Math.abs(y)):-far1(Math.abs(x))}});
-    else if(k==='fp')o.push({p:[1/G.fp,0],col:'--ink',round:1,name:'Drag the focus',set:([x])=>{g.fp=far1(x)}});
-    else{const m=G.sa**2+G.sb**2,c=k=>Math.max(-1,Math.min(1,+k.toFixed(3)));o.push({p:[-G.sa/m,G.sb/m],col:'--ink',round:1,name:'Drag the centre of the spiral',set:([x,y])=>{const q=Math.max(1,x*x+y*y);g.sa=c(-x/q);g.sb=c(y/q)}})}return o}
-  const F=frame(G);for(const a of'xy'){const b=a==='x'?'y':'x',k=G[a+'k'],e=F[a].e,n=F[a].n,L=k?Math.min(D,2.2/Math.abs(k)):D,at=t=>{const[p,w]=arc(k,t);return[e[0]*p+n[0]*w,e[1]*p+n[1]*w]},s=n[0]*F[b].e[0]+n[1]*F[b].e[1],tied=k&&Math.abs(G[b+'m']-k*s)<1e-9&&Math.abs(s)>.999; // tied: the other axis's lines meet at this axis's centre
-    const bend=k=>{k=Math.abs(k)<.012*12/v?0:tidyInv(k);if(tied&&g[b+'m'])g[b+'m']=k*s;g[a+'k']=k},way=q=>Math.atan2(q[0],q[1])*180/Math.PI;
+function bendTo(a,k){ // a new radius. If the other axis's lines meet at this axis's centre, they keep doing so
+  const q=dim===3?g:flat(g),F=frame(q);for(const[b,m]of a==='x'?[['y','m']]:a==='y'?[['x','m']]:[['y','n']]){const s=dot(F[a].n,F[b].e);if(g[a+'k']&&g[b+m]&&Math.abs(g[b+m]-g[a+'k']*s)<1e-9)g[b+m]=k*s}g[a+'k']=k}
+function grips(){if(dim!==2||!opt.hand||morph<1||g.own||tool!=='move'||anim)return[];const G=now(),W_=WHOLE.filter(k=>G[k]),o=[],v=views[2].w,D=v*.36,dot2=(a,b)=>a[0]*b[0]+a[1]*b[1],C=middle(G).C,put=p=>[p[0]-C[0],p[1]-C[1]],pair=(p,name,set,col=['--ink','--ink'])=>{for(const s of[1,-1])o.push({p:[s*p[0],s*p[1]],col:col[s>0?0:1],round:1,name,set:q=>set([s*q[0],s*q[1]])})}; // the centre itself never moves, so there is no handle for it
+  if(W_.length&&W_.every(k=>TWO_.includes(k))){const at=(a,b)=>{const m=G[a]**2+G[b]**2;return m?[G[a]/m,-G[b]/m]:null},A=at('ar','ai'),B=at('br','bi');if(A&&B)pair(put(A),'Drag the two points apart, or together to join them',([x,y])=>{if(Math.hypot(x,y)<v*.015)x=y=0;if(Math.hypot(...C)<.5&&!x&&!y)return;for(const[a,b,s]of[['ar','ai',1],['br','bi',-1]]){const X=C[0]+s*x,Y=C[1]+s*y,m=X*X+Y*Y;if(m<.01)return;g[a]=+(X/m).toFixed(5);g[b]=+(-Y/m).toFixed(5)}});return o}
+  if(W_.length){const k=W_[0],a=1/Math.abs(G[k]||1);if(W_.length>1)return[];
+    if(k==='fe')pair(G.fe>0?[a,0]:[0,a],'Drag this focus',([x,y])=>{g.fe=Math.abs(x)>=Math.abs(y)?far1(Math.abs(x)):-far1(Math.abs(y))});
+    if(k==='fb')pair(G.fb>0?[0,a]:[a,0],'Drag this meeting point',([x,y])=>{g.fb=Math.abs(y)>=Math.abs(x)?far1(Math.abs(y)):-far1(Math.abs(x))});return o}
+  const F=frame(G),both=G.xk&&G.yk;for(const a of'xy'){const k=G[a+'k'],e=F[a].e,n=F[a].n,L=k?Math.min(D,2.2/Math.abs(k)):D,at=t=>{const[p,w]=arc(k,t);return put([e[0]*p+n[0]*w,e[1]*p+n[1]*w])},way=q=>Math.atan2(q[0],q[1])*180/Math.PI,hub=k?put([n[0]/k,n[1]/k]):[0,0];
     o.push({p:at(L),col:'--'+a,round:1,name:`Drag to turn the ${a}-axis`,set:q=>{const lean=way(at(L))-G[a+'d'];let d=Math.round(way(q)-lean);d=((d+180)%360+360)%360-180;g[a+'d']=d}});
-    o.push({p:at(L/2),col:'--'+a,name:`Drag to bend the ${a}-axis`,set:q=>{const u=dot2(q,e),w=dot2(q,n);bend(Math.max(-10,Math.min(10,2*w/Math.max(1e-9,u*u+w*w))))}});
-    if(k)o.push({p:[n[0]/k,n[1]/k],col:'--'+a,round:1,name:`Drag the centre of the ${a}-axis ring`,set:q=>bend(far1(dot2(q,n)))});
-    if(G[b+'m']&&!tied&&!G[b+'k'])o.push({p:F[b].e.slice(0,2).map(c=>c/G[b+'m']),col:'--'+b,round:1,name:`Drag where the ${b}-lines meet`,set:q=>{g[b+'m']=far1(dot2(q,F[b].e))}})}
+    o.push({p:at(L/2),col:'--'+a,name:`Drag to bend the ${a}-axis`,set:k?q=>bendTo(a,Math.sign(g[a+'k'])*far1(Math.max(.1,Math.hypot(q[0]-hub[0],q[1]-hub[1])))):q=>{if(Math.abs(dot2([q[0]+C[0],q[1]+C[1]],n))>v*.02)bendTo(a,far1(Math.max(.1,Math.hypot(...q))))}})}
+  if(both)pair(put([F.x.n[0]/G.xk,F.x.n[1]/G.xk]),'Drag the centre of these rings',([x,y])=>{for(const[a,s]of[['x',1],['y',-1]]){const d=2*s*(x*F[a].n[0]+y*F[a].n[1]);if(Math.abs(d)>.1)bendTo(a,far1(d))}},['--x','--y']);
+  else if(!G.xk&&!G.yk&&G.xm&&G.ym)pair(put(F.x.e.map(c=>c/G.xm)),'Drag where these lines meet',([x,y])=>{for(const[a,s]of[['x',1],['y',-1]]){const d=2*s*(x*F[a].e[0]+y*F[a].e[1]);if(Math.abs(d)>.1)g[a+'m']=far1(d)}},['--x','--y']);
   return o.filter(h=>h.p.every(isFinite))}
 
 // ---------- drawing tools ----------
@@ -1515,10 +1549,10 @@ const state=()=>({v:4,dim,rows,g,views,opt}),work=()=>JSON.stringify([dim,rows,g
 const buttons=()=>{$('undo').disabled=at<1;$('redo').disabled=at>=past.length-1};
 const local_={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 function remember(){clearTimeout(wait);wait=setTimeout(()=>{const s=work();if(s!==past[at]){past=past.slice(0,at+1).slice(-99);past.push(s);at=past.length-1;buttons()}local_.set(KEY,state())},400)}
-function step_(d){if(past[at+d]===undefined)return;cancelAnimationFrame(anim);anim=0;playing.clear();at+=d;[dim,rows,g,opt]=JSON.parse(past[at]);build();buttons()}
+function step_(d){if(past[at+d]===undefined)return;cancelAnimationFrame(anim);anim=0;slideIn=1;playing.clear();at+=d;[dim,rows,g,opt]=JSON.parse(past[at]);build();buttons()}
 function clean(d){ // graphs also arrive by link or code from other people, so take only the parts we know, in the shape we expect
   const n=(v,f,a=-1e6,b=1e6)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.max(a,Math.min(b,+v)):f,s=(v,f='',m=3000)=>typeof v==='string'?v.slice(0,m):f,arr=(v,m)=>Array.isArray(v)?v.slice(0,m):[];
-  const grid_=g=>{const G={...PLAIN,own:null};for(const k in PLAIN)G[k]=n(g?.[k],PLAIN[k],-360,360);if(Array.isArray(g?.own))try{const own=[0,1,2].map(i=>s(g.own[i]));warps({...PLAIN,own});G.own=own}catch{}return G};
+  const grid_=g=>{const G={...PLAIN,own:null};for(const k in PLAIN)G[k]=n(g?.[k],PLAIN[k],-360,360);if(Array.isArray(g?.own))try{const own=[0,1,2].map(i=>s(g.own[i]));warps({...PLAIN,own});G.own=own}catch{}if(g?.mid)G.mid=1;return G};
   const row=r=>{const o=mk(s(r?.tex),{type:['','table','note','folder','pen'].includes(r?.type)?r.type:'',hide:!!r?.hide,keep:r?.keep!==false,shut:!!r?.shut,study:!!r?.study,far:!!r?.far,fixed:!!r?.fixed,retain:!!r?.retain,via:r?.retain?arr(r.via,12).filter(q=>Array.isArray(q)&&['i','p'].includes(q[0])).map(q=>[q[0],slim(grid_(q[1]))]).filter(q=>Object.keys(q[1]).length):[],join:!!r?.join,col:n(r?.col,0,0,5)|0,lo:s(r?.lo,'0',99),hi:s(r?.hi,'2pi',99),lo2:s(r?.lo2,'0',99),hi2:s(r?.hi2,'2pi',99),min:n(r?.min,-10),max:n(r?.max,10),style:DASH[r?.style]?r.style:'solid',width:n(r?.width,3,1,8),label:s(r?.label,'',80)});
     if(o.type==='table'){o.cols=arr(r.cols,12).map(c=>s(c,'',200));if(!o.cols.length)o.cols=['x_1','y_1'];o.data=arr(r.data,2000).map(q=>o.cols.map((_,j)=>s(String(q?.[j]??''),'',60)))}if(o.type==='pen')o.pts=arr(r.pts,50).map(l=>arr(l,3000).map(q=>[n(q?.[0],0),n(q?.[1],0),0]));return o};
   const G=grid_(d?.g);
@@ -1528,7 +1562,7 @@ function clean(d){ // graphs also arrive by link or code from other people, so t
 function load(d){
   if(d?.g?.phi!=null)d={dim:2,rows:{2:[{tex:d.eq,keep:d.keep},{tex:'c='+d.c,col:1}],3:rows[3]},g:{yd:90-d.g.phi,xk:d.g.k,yk:d.g.j,ym:-d.g.f,xs:d.g.sx,ys:d.g.sy},views:{2:d.view}}; // saved by the first version
   if(d?.rows)({dim,rows,g,views,opt}=clean(d))}
-const open_=d=>{cancelAnimationFrame(anim);anim=0;playing.clear();load(d);active=rows[dim][0].id;build()};
+const open_=d=>{cancelAnimationFrame(anim);anim=0;slideIn=1;playing.clear();load(d);active=rows[dim][0].id;build()};
 function brief(){const strip=(o,base)=>Object.fromEntries(Object.entries(o).filter(([k,v])=>k!=='id'&&JSON.stringify(v)!==JSON.stringify(base[k]))),r0=mk();return{v:4,dim,rows:{[dim]:rows[dim].map(r=>strip(r,r0))},g:strip(g,PLAIN),views:{[dim]:views[dim]},opt:strip(opt,OPT)}} // only what differs from the usual, so links stay short
 const LINKMAX=ONWEB?8000:122; // claude.ai drops a longer # part without a word
 async function pack(d){const t=new Blob([squeeze(d,HOME[d.dim])]),raw=new Uint8Array(await t.arrayBuffer()),z=new Uint8Array(await new Response(t.stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()),b=z.length<raw.length?z:raw;let s='';for(const c of b)s+=String.fromCharCode(c);return(b===z?'d-':'s-')+btoa(s).replace(/=+$/,'').replace(/-/g,'').replace(/[+/]/g,c=>c==='+'?'-0':'-1')} // letters, digits and hyphens only
@@ -1544,15 +1578,16 @@ $('link').onclick=()=>copy(true);$('codeb').onclick=()=>copy(false);$('openb').o
 const wake=ONWEB?Promise.resolve({save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}}):window.claude.use?.('downloads');wake?.then?.(dl=>{if(!dl)return;$('pic').hidden=false;$('pic').onclick=async()=>{for(let i=0;dim===2&&(busy||!settled)&&i<60;i++)await new Promise(r=>setTimeout(r,50));if(dim===3)draw();const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.fillStyle=css('--bg');x.fillRect(0,0,c.width,c.height);if(dim===3)x.drawImage(glc,0,0);x.drawImage(cv,0,0);c.toBlob(b=>dl.save({filename:'bent-grid.png',data:b}).then(()=>told('Picture sent to your downloads.'),()=>told('The picture was not saved.')))}});
 
 // ---------- events ----------
+function setTo(s,v){if(s.id[1]==='k'&&s.a!=='w')bendTo(s.a,v);else g[s.id]=v}
 function setMorph(v){morph=v;$('morph').value=v*100;$('morphn').textContent=Math.round(v*100)+'%'}
 let show_=0;const stopShow=()=>{cancelAnimationFrame(show_);show_=0;$('mplay').textContent='Play'};
 $('morph').oninput=e=>{stopShow();setMorph(+e.target.value/100);update()};
 $('mplay').onclick=()=>{if(show_)return stopShow();if(plain()&&morph===1)return say('Pick a grid first, then play it.');$('mplay').textContent='Stop';const t0=performance.now(),f=t=>{const k=(t-t0)/5000;if(k>=1){setMorph(1);stopShow();return update()}const w=.5+.5*Math.cos(2*Math.PI*k);setMorph(w>.999?1:+w.toFixed(3));update();show_=requestAnimationFrame(f)};show_=requestAnimationFrame(f)};
-function go(to){stopShow();setMorph(1);cancelAnimationFrame(anim);g={...g,own:to.own??null};const a={...g},t0=performance.now(),T=matchMedia('(prefers-reduced-motion:reduce)').matches?0:800;ownBoxes.forEach((b,i)=>b.write(g.own?.[i]??''));
-  const f=t=>{const p=T?Math.min(1,Math.max(0,(t-t0)/T)):1,q=p*p*(3-2*p);for(const k in PLAIN)g[k]=p<1?a[k]+(to[k]-a[k])*q:to[k];anim=p<1?requestAnimationFrame(f):0;update()};f(performance.now())}
-$('sl').addEventListener('input',e=>{const s=SL.find(s=>s.id===e.target.id);if(!s)return;cancelAnimationFrame(anim);anim=0;const v=+e.target.value*face(s.t);g[s.id]=/inv|flip/.test(s.t)?tidyInv(v):v;setMorph(1);update()});
-$('sl').addEventListener('change',e=>{const s=SL.find(s=>s.id+'n'===e.target.id);if(!s)return;cancelAnimationFrame(anim);anim=0;const v=KIND[s.t][4](e.target.value.trim().replace('−','-').replace('°',''));if(Number.isFinite(v))g[s.id]=v+0;setMorph(1);e.target.value=KIND[s.t][3](g[s.id]);update()});
-for(const[i,d]of[['d2',2],['d3',3]])$(i).addEventListener('input',()=>{cancelAnimationFrame(anim);anim=0;playing.clear();dim=d;build()});
+function go(to){stopShow();setMorph(1);cancelAnimationFrame(anim);g={...g,own:to.own??null};const a={...g},t0=performance.now(),T=matchMedia('(prefers-reduced-motion:reduce)').matches?0:800;ownBoxes.forEach((b,i)=>b.write(g.own?.[i]??''));const none=o=>!o.own&&Object.keys(PLAIN).every(k=>(o[k]??PLAIN[k])===PLAIN[k]),from=none(a),end=none(to);
+  const f=t=>{const p=T?Math.min(1,Math.max(0,(t-t0)/T)):1,q=p*p*(3-2*p);for(const k in PLAIN)g[k]=p<1?a[k]+(to[k]-a[k])*q:to[k];slideIn=p<1?from?q*q:end?(1-q)**2:1:1;anim=p<1?requestAnimationFrame(f):0;update()};f(performance.now())}
+$('sl').addEventListener('input',e=>{const s=SL.find(s=>s.id===e.target.id);if(!s)return;cancelAnimationFrame(anim);anim=0;slideIn=1;const v=+e.target.value;setTo(s,/inv|rad/.test(s.t)?tidyInv(v):v);setMorph(1);update()});
+$('sl').addEventListener('change',e=>{const s=SL.find(s=>s.id+'n'===e.target.id);if(!s)return;cancelAnimationFrame(anim);anim=0;slideIn=1;const v=KIND[s.t][4](e.target.value.trim().replace('−','-').replace('°',''));if(Number.isFinite(v))setTo(s,v+0);setMorph(1);e.target.value=KIND[s.t][3](g[s.id]);update()});
+for(const[i,d]of[['d2',2],['d3',3]])$(i).addEventListener('input',()=>{cancelAnimationFrame(anim);anim=0;slideIn=1;playing.clear();dim=d;build()});
 $('sl').addEventListener('click',e=>{const a=e.target.dataset.reset;if(!a)return;setMorph(1);for(const k in PLAIN)if(k[0]===a&&k!=='sa'&&k!=='sb')g[k]=PLAIN[k];update()});$('plainb').onclick=()=>go(PLAIN);
 for(const b of document.querySelectorAll('[role=tab]'))b.onclick=()=>openTab(b.id);
 function openTab(id){for(const b of document.querySelectorAll('[role=tab]')){const on=b.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}}

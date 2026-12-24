@@ -57,15 +57,19 @@ Each axis has its own settings. Polar coordinates, for example, are just this: b
 4. With **Keep shape**, the circle stays a circle, and the app shows its formula on this grid:
 
    ```
-   y² + 2y − 2y cos(x) − 2cos(x) = 2
+   y² = 4
    ```
 
-On this polar grid, `x` is the angle and `y` is the distance outwards from the ring through the origin. The centre is at (0, −1), so the address `(x, y)` sits at:
+On this polar grid, `x` is the angle and `y` is the distance from the centre, so the address `(x, y)` sits at:
 
 ```
-X = (1 + y) sin(x)
-Y = (1 + y) cos(x) − 1
+X = y sin(x)
+Y = y cos(x)
 ```
+
+The angle starts from straight up and grows clockwise.
+
+**The centre of every grid is at (0, 0).** What counts as the centre depends on the grid: the middle of the rings, the focus, the middle of a spiral, or the point where the lines meet. When a grid has two such points, (0, 0) is halfway between them. A grid from your own typed formulas is moved so that the address (0, 0) sits at (0, 0).
 
 ## Retain: hold what you see
 
@@ -74,10 +78,10 @@ Normally, switching between the two locks goes back to the equation you typed. T
 - **Keep equation → Keep shape** holds the bent *shape*. Change to another grid to read that shape's equation there.
 - **Keep shape → Keep equation** holds the rewritten *equation*. Change to another grid to see the shape it makes there.
 
-**Example.** Type `y=1` and choose the **Polar** grid. It is a ring. Tick **Retain**, switch to **Keep shape**, then go back to the **Plain** grid. The ring stays, and its ordinary equation appears:
+**Example.** Type `y=1` and choose the **Polar** grid. It is a ring of radius 1. Tick **Retain**, switch to **Keep shape**, then go back to the **Plain** grid. The ring stays, and its ordinary equation appears:
 
 ```
-x² + y² + 2y = 3
+x² + y² = 1
 ```
 
 You can switch as many times as you like, on different grids, and the steps stack up. Untick **Retain** to go back to what you typed.
@@ -92,9 +96,9 @@ There are three ways to do it.
 
 - the **square** on an axis bends it
 - the **circle** at the end of an axis turns it
-- the other circles move ring centres, foci and meeting points
+- the other circles, on some grids, move a pair of foci, meeting points or ring centres. The two always stay balanced around (0, 0)
 
-**Use the sliders or type a number.** Every axis has its own card in the **Grid** tab. `∞` means straight, or parallel. A plus sign puts a centre or a meeting point on the plus side.
+**Use the sliders or type a number.** Every axis has its own card in the **Grid** tab. `∞` means straight, or parallel.
 
 **Pick a ready-made grid**, then change it from there.
 
@@ -106,7 +110,7 @@ Also in the **Grid** tab:
 
 ## Ready-made grids
 
-In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it really is.
+In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it really is. They leave out the shift that moves each centre to (0, 0).
 
 | Grid | What it does |
 |---|---|
@@ -115,7 +119,7 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Polar | Rings, and lines from their centre |
 | Log-polar | Polar, with rings that grow by a constant factor: radius `e^y` |
 | Elliptic | Ellipses and hyperbolas around two foci: `w = sin(kz)/k` |
-| Parabolic | Two families of parabolas around one focus: `w = z − (p/4)z²` |
+| Parabolic | Two families of parabolas around one focus: `w = (p/4)z²` |
 | Bipolar | Circles through two points: `w = tan(kz)/k` |
 | Spiral | Both families spiral around a centre: `w = (e^(βz) − 1)/β` |
 | Two free points | Lines run between two points you can drag |
@@ -148,6 +152,8 @@ When α = β the formula reads 0/0, so the app uses its limit directly:
 ```
 w = z / (1 + cz)      and   w = z   when c = 0
 ```
+
+As with every grid, the result is then moved so its centre is at (0, 0).
 
 To see it happen, choose **Two free points** and drag one point onto the other.
 
@@ -269,6 +275,8 @@ You need an internet connection the first time, for the libraries. You also need
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
 - Retain can't hold a shape on a grid that has no way back, such as most typed rules.
 - Dragging the grid with handles works in 2D only.
+- Because the centre stays at (0, 0), an axis turns into rings as soon as it bends at all. The slide from flat to bent shows only in the **How far to bend it** animation.
+- On a few grids, such as log-polar and spiral, no address lands on the centre, so the address (0, 0) sits beside it.
 - Some rewritten equations are too long to show in full.
 - `solve` looks for answers from −50 to 50 unless the equation is a polynomial. Add limits to look further: `solve(sin(x)=x/90, x, -200, 200)`.
 - It has been tested in Chromium browsers. Safari, Firefox and real phones have not been tested yet.
