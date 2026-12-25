@@ -1,5 +1,5 @@
 // ---------- events ----------
-function setTo(s,v){if(['right','circles','round'].includes(opt.hold)&&v&&(s.id==='xk'||s.id==='yk'))g[s.id==='xk'?'yk':'xk']=0;if(s.id[1]==='k'&&s.a!=='w')bendTo(s.a,v);else g[s.id]=v}
+function setTo(s,v){if(['right','circles','round'].includes(opt.hold)&&v&&(s.id==='xk'||s.id==='yk'))g[s.id==='xk'?'yk':'xk']=0;if(opt.hold==='split'&&v&&SPLIT_ONE.includes(s.id))for(const k of SPLIT_ONE)if(k!==s.id)g[k]=0;if(s.id[1]==='k'&&s.a!=='w')bendTo(s.a,v);else g[s.id]=v}
 function setMorph(v){morph=v;$('morph').value=v*100;$('morphn').textContent=Math.round(v*100)+'%'}
 let show_=0;const stopShow=()=>{cancelAnimationFrame(show_);show_=0;$('mplay').textContent='Play'};
 $('morph').oninput=e=>{stopShow();setMorph(+e.target.value/100);update()};

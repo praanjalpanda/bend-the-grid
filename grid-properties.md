@@ -78,10 +78,29 @@ Checked in the tests: each black hole grid gives the metric from the books, H3 a
 
 Work out a fact, such as "how far does this line turn in all?", for every line of one axis. Then it belongs to the axis: it is the same for all its lines, it grows or shrinks steadily, or it goes up and down. That is how the app shows them.
 
+## The last ones from the lists (added last)
+
+| From the lists | In the app |
+|---|---|
+| Similarity, affine, Möbius and projective curvature, pedal coordinates | `curvenumbers(...)`, checked by moving, slanting and viewing the curve at an angle |
+| Evolute, involute, parallel, pedal, Whewell, Cesàro, support function | A command for each |
+| Degree and genus | `curvegenus(...)`, exact |
+| Linking, Willmore, umbilics and their index | `linking`, `willmore`, `umbilics` |
+| Striction curve, distribution parameter | `ruled(...)` |
+| Raychaudhuri, expansion, shear, twist | `linefamily(...)` |
+| Godbillon–Vey, Frobenius | `godbillonvey(...)` |
+| Pentaspherical, tetracyclic | `pentaspherical(...)`, `tetracyclic(...)` |
+| Combescure partner, parallel curves as a grid | Tools, Rings round a curve |
+| Ribaucour partner | `ribaucour(...)` |
+| Locks for separable, Egorov and flat cells | Keep this true |
+| Koenigs, incircular, conical | About this grid says when they hold |
+| Symmetry group of the grid, cross ratio | About this grid |
+| Flexion, skewness, cell quality, taper, twisted sides | Colour the grid by |
+
 ## Left out, and why
 
-- **Locks for separable, Egorov and planar cells.** The settings that keep them can't be combined freely, so a lock would have to switch off nearly everything.
-- **Projective curvature.** It needs so many slopes of slopes that rounding swamps the answer.
+- **Colouring the grid by projective curvature.** It needs so many slopes of slopes that rounding swamps the answer. For one curve at a time it works, as `curvenumbers(...)`.
+- **Local land customs and body maps on the brain.** They have no formula or shared standard.
 - **Blaschke curvature of the diagonals** is always 0. For your own third family, the app now says if the three fit together.
 - **Killing tensors.** They say if a grid is separable, which the app already checks directly.
 - **Full light and fluid simulations.** The app shows the rays, the material and the grid's motion, but doesn't solve the wave or flow equations.

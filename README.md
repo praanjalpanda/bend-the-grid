@@ -142,7 +142,7 @@ Under the grid settings, in 2D:
 - **Mark special points** finds each point where the lines have no single direction, with its index.
 - **Extra families of lines** adds diagonals, or up to 5 more directions.
 - **Mark where each line bends most and least**, and **Show the evolute of each line**.
-- More to colour by: the length of one step in x or y, how fast steps change, and what the grid would need to be made of to bend light. Also how lopsided the lines are (aberrancy), which conic they follow (affine curvature), and the two Laplace invariants.
+- More to colour by: the length of one step in x or y, how fast steps change, and what the grid would need to be made of to bend light. Also how lopsided the lines are (aberrancy), which conic they follow (affine curvature), and the two Laplace invariants. And how good the cells are, how much they taper, and how much straight paths turn or speed up (flexion and skewness).
 
 In 3D, **Colour the grid by** paints three sheets that cut through the space: box size, angles, distortion, and the bend, spread and twist of each family. **Cut through at** moves the sheets, and takes a slider's name too.
 
@@ -150,7 +150,9 @@ In 3D, **Colour the grid by** paints three sheets that cut through the space: bo
 
 It also lists facts about whole lines, for every line of an axis: what kind of curve it is, whether it closes, how far it turns in all, its sharpest and flattest spots, its bending energy, and in 3D its twist and writhe. Each fact says if it is the same for all of that axis's lines, or how it changes from one to the next.
 
-**Keep this true** locks right angles, shapes, areas, straight lines, equal-sided cells, Chebyshev, harmonic, slip-lines, circular lines or cell corners on a circle. It switches off every setting that would break the lock.
+It also says which moves of the page leave the grid as it was, such as a quarter turn or turning inside out, and the cross ratio of four lines in a row.
+
+**Keep this true** locks right angles, shapes, areas, straight lines, equal-sided cells, Chebyshev, harmonic, slip-lines, circular lines, cell corners on a circle, or heat and waves that split into x and y (separable). In 3D also flat sides on every box, and Egorov. It switches off every setting that would break the lock.
 
 ### Many grids in one
 
@@ -218,6 +220,7 @@ There are two ways to mix points. **Each keeps its exact index** uses address = 
 | Rules along an axis | Bend, twist, crossing angle and steps that follow a formula |
 | Symmetry | Repeats graphs, axes or a point by turning, mirroring, sliding, resizing or turning inside out. Says if it closes up, and shades one tile |
 | Elliptic functions | sn, cn, dn and ℘, with their periods, zeros and poles |
+| Rings round a curve | Rings that keep the same distance from each other round any oval, egg or rounded shape, with straight lines across them |
 | Fit a shape | A grid that follows the edge of any shape, with up to 3 round holes, or flows round its outside |
 | Polygon from its angles | The Schwarz–Christoffel map |
 | Crowd the lines | More lines where a weight is big |
@@ -382,6 +385,8 @@ The full list, with a search box and examples you can click, is in the app under
 | `int(x^2,x,0,3)`, `sum(1/n^2,n,1,∞)` | an integral with limits, an endless sum |
 | `limit(sin(x)/x, x, 0)` | a limit |
 | `dsolve(y'=y, y(0)=1)`, `dsolve(y''+y=0)` | a differential equation, solved as a formula |
+| `dsolve(y'''-y=0)`, `dsolve(y=x y'+y'^2)`, `dsolve(y''-x y=0)` | any order up to 6, more kinds, and a power series when there is no formula |
+| `odesystem([[1,2],[2,1]], [1,0])`, `centermanifold(...)`, `legendretransform(...)` | systems, slow and fast parts, a curve told by its slopes |
 | `laplace(sin(t))`, `invlaplace(1/(s^2+1))` | Laplace transforms, both ways |
 | `taylor(sin(x),0,5)`, `fourier(x, 5)` | a series |
 | `domain(sqrt(x))`, `range(x^2)`, `asymptotes(1/x)`, `period(sin(3x))` | facts about a function |
@@ -396,7 +401,7 @@ The full list, with a search box and examples you can click, is in the app under
 | `residue(...)`, `poles(...)`, `laurent(...)`, `fouriertransform(...)` | complex and Fourier analysis |
 | `gradient(x^2 y)`, `divergence(x^2, x y)`, `curl(-y, x)` | vector calculus |
 
-Many solutions, derivatives and simple integrals have a **Show steps** button.
+Most of these have a **Show steps** button, from factoring and partial fractions to differential equations. So do many of the questions about numbers and matrices.
 
 ### Numbers, data and chance
 
@@ -405,7 +410,7 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 - **Charts:** pie, bar, line, step, stem-and-leaf, residual plots
 - **Distributions:** normal, t, chi-squared, F, binomial, Poisson, lognormal, gamma, beta, Weibull, Cauchy, geometric and more, several with their reverse
 - **Chances with a picture:** `chance(normal, 90, 120, 100, 15)` works out the chance between two values and shades it. It knows 18 distributions
-- **Spreadsheet:** cells with formulas such as `=A1*2` and `=SUM(A1:A5)`, which can use your sliders
+- **Spreadsheet:** cells with formulas such as `=A1*2` and `=SUM(A1:A5)`, which can use your sliders. Equations can use the cells too: `y = A1 x + B2`, or `mean(A1:A5)`
 - **Tables:** type or paste data, or open a CSV file, then fit a line, parabola, cubic, exponential, logarithm, power or wave
 - **Lists:** `[1...10]`, `[n^2 for n=[1...5]]`, sorting, running totals, filters
 - **Matrices:** `A B`, `A+B` and `A^2` typed normally, determinant, inverse, multiply, row reduce, eigenvalues, eigenvectors, characteristic polynomial, and `dot` and `cross` for points
@@ -453,6 +458,10 @@ Everything here is in **Help**, ready to press.
 | Molecules, crystals and stress | `jacobicoords`, `delocalized`, `chainframes`, `ramachandran`, `kpoint`, `brillouinzone`, `foldk`, `scattering`, `mohr`, `screw` |
 | Beams, light and quantum states | `pseudorapidity`, `rapidity`, `twiss`, `photon`, `ramanshift`, `blochmix`, `stateangles`, `cayleyklein` |
 | Codes and curves | `hilbert`, `morton`, `hough`, `bspline`, `nurbs`, `meanvalue`, `ellipticadd`, `padic`, `jinvariant` |
+| Curves up close | `curvenumbers`, `evolute`, `involute`, `parallelcurve`, `pedalcurve`, `ribaucour`, `cesaro`, `whewell`, `supportcurve`, `curvegenus` |
+| Surfaces and families of lines | `surfacecurvature`, `umbilics`, `willmore`, `ruled`, `linking`, `linefamily`, `godbillonvey`, `tetracyclic`, `pentaspherical` |
+| Weights, data and choices | `naturalneighbour`, `harmonicweights`, `isomap`, `umap`, `shapemodes`, `elasticdistance`, `niche`, `stateprices`, `utility` |
+| Rocks, crystals, particles and sites | `taup`, `ballmodes`, `zoneaxis`, `grain`, `guidingcentre`, `polyspherical`, `boneaxes`, `sitegrid`, `panorama`, `edwards` |
 | Bodies and scans | `talairach`, `dicomspot`, `jointangles`, `chromosome`, `geotransform` |
 
 ### Earth and sky
@@ -472,6 +481,10 @@ These take degrees, and latitude comes first.
 | `planet(jupiter, 2020-12-21)`, `orbit(…)`, `orbitelements(…)`, `kepler(1, 0.5)` | planets and orbits, from 1800 to 2050 |
 | `sunangle(…)`, `hourangle(…)`, `precess(…)`, `longestday(51.5)`, `clime(16)` | the Sun and stars from where you are |
 | `enu(…)`, `ups(85, 30)`, `osgrid(51.5078, -0.1281)`, `indiagrid(28.6139, 77.209)`, `heights(…)`, `eci(…)` | local axes, the poles, Britain, India, heights, and axes that don’t turn |
+| `nationalgrid(India zone IIa, 28.6139, 77.209)`, `fromnationalgrid(…)` | the old Survey of India zones, France, Switzerland, the Netherlands, Ireland, Germany, Japan and more |
+| `mapgrid(proj=tmerc lat_0=0 lon_0=9 …, 52, 9.5)` | any grid in the public register (EPSG), from its PROJ line |
+| `plss(T2N, R3W, 14, NENW)`, `dominion(SW, 14, 2, 3, W4)` | how land is divided in the United States and on the Canadian prairies |
+| `lookangle(…)`, `barycentre(2026-12-25)` | where a satellite is, what it sees, and the balance point of the solar system |
 
 ### Keypad
 
@@ -522,6 +535,7 @@ Switch to **3D** for surfaces, solids and curves in space. Drag to turn the view
 
 ## Answers that admit when there isn't one
 
+- `dsolve(y'=x^2+y^2)` says it found no formula, and gives a power series that ends in “…”.
 - `int(1/x,x,0,1)` says it diverges. It doesn't print a large number.
 - `0/0` and `tan(pi/2)` are undefined.
 - `sum(1/n^2,n,1,∞)` gives `≈ 1.64493, which matches π²/6`. The word "matches" is deliberate: the app found the exact form by comparing digits, not by proof.
@@ -557,7 +571,7 @@ Everything is under **Share**, at the top.
 | --- | --- |
 | `index.html` | the layout, and the list of scripts in the order they load |
 | `css/style.css` | the look, in light and dark, on laptops and phones |
-| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `science-systems` and `science-commands` hold the grids and questions from the sciences, `point-extras` is what a point does nearby, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `science-systems` and `science-commands` hold the grids and questions from the sciences, `curve-commands`, `more-science` and `nation-grids` hold curves, surfaces, data and country maps, `more-slopes` and `more-steps` solve and explain differential equations, `more-measure` holds more facts about a grid, `point-extras` is what a point does nearby, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
 | `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
 | `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
@@ -597,12 +611,14 @@ You need an internet connection the first time, for the libraries. After that, t
 - `stateplane(...)` without a zone lists every zone whose outer box covers the place, so near a border you may have to pick. It uses NAD 83, which is 1 to 2 metres away from GPS.
 - `geomagnetic(...)` treats the Earth as one bar magnet. The real field is lumpier.
 - `sky(...)` uses the sky of the year 2000. It leaves out the slow wobble of the Earth since then, and the bending of light in the air.
-- UTM and MGRS stop at 80° south and 84° north. The polar squares aren’t in.
+- UTM and MGRS stop at 80° south and 84° north. `ups(...)` covers the poles, but not as MGRS squares.
+- `nationalgrid(...)` for older grids moves between models of the Earth with one fixed shift, so it is good to a few metres, or about 10 for the old Indian zones. `dominion(...)` follows the plan, not the real corner posts.
 - `nextterms` finds a rule that fits. Other rules can fit the same numbers.
 - With both axes bent, or with **Keep lines at 90°** off, most addresses belong to two spots. The repeated half is drawn fainter.
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
 - Retain can't hold a shape on a typed rule that folds the grid over itself.
-- `dsolve` handles first-order equations that are separable, straight in y, exact, built from y/x, or with one extra power of y. For second-order ones it needs fixed numbers in front, or x², x and a number. Anything else gets a clear no, and `ode(...)` can still draw it.
+- `dsolve` looks for a formula in about 20 ways. If none fits, it says so and gives a power series and a drawn curve. A power series is only good near its starting point.
+- `curvegenus` goes up to degree 6 and takes a second or two on hard ones.
 - Dragging the grid with handles works in 2D only. So do points, joined grids, and the tools that aren’t marked 3D.
 - With two or three uneven holes, a few addresses fit two places in a fitted grid.
 - Grids with many points, and shapes held on a fitted grid, can take up to a second to draw.
