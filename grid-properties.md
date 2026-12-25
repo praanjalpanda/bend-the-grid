@@ -143,3 +143,21 @@ An index sets how many turns the lines make all the way round, so it can't fade 
 | Three numbers with a + b + c = 0 | Meaning |
 | Lens: flat to wide | Settings, Lens in 3D |
 | Arms, missing angle, triangle on a ball | `conecircle(...)`, `balltriangle(...)` |
+
+## Special cases made general (25 December, evening)
+
+| Before | Now |
+| --- | --- |
+| Break, fold, waves and twist: four controls, straight or round the middle only | Tools, Slide along any curve: all of them in one, along any F(x, y), by any rule, on top of any grid |
+| Ruler: a fixed list | Also any rule for the length of a small step |
+| Paths: one border, two speeds | Slowness can be any rule, so paths curve, and there can be any number of layers |
+| Joined edges: five shapes | Each pair joined, flipped or left open, with a slide, anywhere on the page, by three rulers |
+| Seam check: the line x = a number | Along any curve |
+| Split cells: one area or one point | As many times as a rule says, and differently along x and y |
+| Keep: length, area, ends | Also the total of any rule along the line |
+| Moving grid: steady slide, spin and growth | Any rules in t, with its own size across and up, on top of any grid |
+| Arrow carried round: stretched the same every way | Also any E, F, G |
+| Points: 4 fades, 4 shapes, steady motion, 12 points | Any fade, shape or path as a rule, copies in a lattice, 40 points |
+| Numbers and steps on the x and y axes | On z too, and up to 24 extra families of lines |
+| `solve` with 3 letters, `maximize` and `minimize` with 3, `prove` with 3 | Any number of letters |
+| `conecircle` for squares, `balltriangle` for balls, `windtime` in 2D | Any crossing angle, `curvedtriangle` for any curvature, 3D wind |

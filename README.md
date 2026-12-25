@@ -564,13 +564,14 @@ Everything here is in **Help**, ready to press.
 | `rodrigues([0.1,0.2,0.3])` | rodrigues vector to a turn |
 | `orientation(35, 45, 10)` | crystal orientation from Bunge angles |
 | `wrench([0,0,10], [2,0,0], [0,5,0], [0,0,1])` | several pushes as one wrench |
-| `distances((0,0), (3,4))` | one gap by four rulers |
+| `distances((0,0), (3,4), 3)` | one gap by many rulers, any power too |
 | `windtime((0,0), (6,0), 2, (1,0))` | with the wind and against it |
 | `gapround(350, 10)` | gap between angles that wrap round |
 | `joineddistance(1, 10, 6, (1,0), (9,0))` | distance when edges are joined |
 | `bendangle(1, 1.5, 30)` | how a path bends at a border |
-| `conecircle(3, 1)` | once round a point with 3 arms |
+| `conecircle(3, 1, 90)` | once round a point where any number of lines meet, at any angle |
 | `balltriangle(90, 90, 90)` | a triangle on a ball |
+| `curvedtriangle([1,1,1], -1)` | a triangle in space of any curvature |
 | `contactmodes([0,0,0,1], [2,0,0,1])` | how something resting on a wall can start to move |
 | `texture([[0,0,0],[90,0,0],[35,45,0]], 15, [0,0,0])` | which way the crystals in a metal point (ODF) |
 | `graspcheck([1,0,-1,0], [-1,0,1,0], 0.5)` | will a grip hold? (force closure) |
