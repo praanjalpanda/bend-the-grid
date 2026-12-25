@@ -2,27 +2,15 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Bend the grid</title>
 <!--
-MIT License
+Bend the grid. Copyright (C) 2026 Praanjal Panda
 
-Copyright (c) 2026 Praanjal Panda
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version. It comes WITHOUT ANY WARRANTY, without even
+the implied warranty of merchantability or fitness for a particular purpose. See the LICENSE file,
+or https://www.gnu.org/licenses/.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <meta name="claude:search" content="An interactive graphing calculator in 2D and 3D where the grid itself bends. Type equations, inequalities, functions, integrals, matrices, complex numbers or tables, ask in plain words, solve and factor with algebra, or draw points, lines and circles. Set each axis on its own, or use elliptic, parabolic, bipolar and spiral grids or your own rule. Each equation keeps either its formula or its shape. Graphs can be saved and shared by link.">
 <meta name="description" content="A graphing calculator where the grid itself bends. Keep the equation and watch the shape change, or keep the shape and watch the equation change.">
@@ -38,7 +26,7 @@ SOFTWARE.
 <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 <span class="gap"></span>
 <button id="seekb" title="Ctrl + K"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Find anything</span></button><button popovertarget="exs">Examples</button><div popover id="exs"><h2>Examples</h2><p class="note" style="margin-bottom:10px">Picking one replaces your equations. Undo brings them back.</p><div id="ex"></div></div>
-<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
+<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" id="legal" style="margin-bottom:8px">Bend the grid © 2026 Praanjal Panda. Free software under the <a href="LICENSE" target="_blank" rel="noopener">GNU AGPL</a>, with no warranty.</p><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
 <button popovertarget="cols" id="colb"><i class="hue_"></i>Colours</button><div popover id="cols"><h2>Colours</h2><p class="note" style="margin-bottom:8px">Click anything to change its colour.</p><h3>Your graphs</h3><div id="colg" class="tints"></div><h3>Axes, grid lines and background</h3><div id="tintc" class="tints"></div></div>
 <button popovertarget="shares">Share</button><div popover id="shares"><h2>Save and share</h2><div id="share">
 <div class="bar"><button id="link">Copy link</button><button id="codeb">Copy code</button><button id="pic" hidden>Save picture</button></div>

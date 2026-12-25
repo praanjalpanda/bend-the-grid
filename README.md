@@ -926,6 +926,8 @@ Two things come from others and are in this repository: the H3 maths in `earth-s
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Praanjal Panda
+[GNU Affero General Public License, version 3 or later](LICENSE) © 2026 Praanjal Panda
 
-You may use, change and share it, including in paid work, as long as you keep the copyright notice.
+You may use, change and share it, including in paid work. If you share a changed version, or let people use one over the internet, you have to give them its full code under this same licence, keep the copyright notices, and say what you changed.
+
+Versions up to `8b66939` (25 December 2026) were under the MIT licence. Copies of those stay under it.
