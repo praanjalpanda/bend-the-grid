@@ -290,3 +290,54 @@ The second transcript, the research report from 04:48 and the older catalogues w
 | Worked steps for the rarer questions | 80 kinds of question command, on top of the algebra ones |
 
 `pdesolve` puts each formula back into the equation and its conditions, and refuses to show one that doesn’t fit. Still out: equations with their own x-dependent numbers in front of second slopes, ends that move with time, discs and boxes.
+
+## Points, pass 2 (26 December)
+
+All 56 rows of the second points list, and the ideas it says it didn't reach.
+
+| Row | Property | Where it is |
+| --- | --- | --- |
+| 1–4, 7, 8 | Family (A, D, E), flat directions, hidden dials, rarity, ways down, clean or messy | `criticalpoint(...)` |
+| 5, 6 | Pinch point, triple point | `surfacepoint(...)` |
+| 9–11 | Tidy nearby, countable zoom, no tiny holes | `oddspace(comb)`, also earring, sine, cantor, wedge, plane |
+| 12–15 | Safe, convex and focus radius, shortest loop | `pointradii(...)` on a plane, torus, tube, Möbius strip, Klein bottle, ball, projective plane, saddle plane and cone |
+| 16, 17 | Through traffic, triangle share | `nodescores(...)`, with closeness, eigenvector score, furthest dot and core |
+| 18, 19 | Ollivier and Forman curvature | `edgecurvature(...)` |
+| 20–22 | Triangle centre number, mirror partner, partner line | `trianglecenter(...)`, X(1) to X(21) |
+| 23 | C, L and V points of light | `lightdefect(...)` |
+| 24 | 3D charge | `wrapnumber(...)` |
+| 25 | Gap between two still spots | `zerogap(...)` |
+| 26, 27 | Return time, calm or chaotic | `cyclepoint(...)` |
+| 28 | Landing rays | `landingrays(...)`, for z² + c |
+| 29, 30 | Leverage, Cook's distance | `fitinfluence(...)` |
+| 31 | Lonely score | `lonelyscore(...)`, with hubness |
+| 32–35 | Trail, show only when, colour by rule, helper | Points, How it looks |
+| 36 | Snapping | Points, How it looks, or Snap to for the whole page |
+| 37 | Auto special dots | Was in already |
+| 38–44 | Laser scan fields | CSV button opens `.las` files. `lidarpoint(...)` reads one point. Any point can carry its own facts |
+| 45–47 | Crease, bevel, named weights | `creasecurve(...)`, `bevelcorners(...)`, `skinpoint(...)` |
+| 48–50 | Born or dies, pull between defects, merge distance | Points: Add a pair, Special points pull, Count as one when closer than, Appears at, Gone at. Also `defectpair(...)` |
+| 51 | Charge budget | `indexbudget(...)`, and the Points tab keeps the total |
+| 52 | Berkovich type | `berkovich(...)` |
+| 53 | Hit area | 28 pixels with a mouse, 48 with a finger, or set your own |
+| 54, 56 | Keyboard, spoken position | Click the picture, `N` for the next point, `Shift` + arrows to move it. Show, Read places aloud as |
+| 55 | Hear it | Was in already |
+
+| Not reached by the list | Where it is |
+| --- | --- |
+| Log canonical threshold, unfolding dimension, Thom–Boardman class | `criticalpoint(...)`, `mapkind(...)` |
+| Jump, one-sided values, Lebesgue value, smoothness, subgradient, radius of convergence | `pointlimits(...)`, `convergenceradius(...)` |
+| Winding number, how many addresses land on a spot | `windingnumber(...)`, `surfacepoint(...)` |
+| Extreme and exposed points, normal cone, reach | `normalcone(...)`, `curvereach(...)` |
+| Vertex figure | `cornerkind(...)` |
+| Fermat, Brocard, radical and instantaneous centre | `trianglecenter(...)`, `radicalcenter(...)`, `instantcenter(...)` |
+| Lagrange points, Hill sphere, causal past and future | `lagrangepoints(...)`, `hillsphere(...)`, `lightorder(...)` |
+| Lyapunov exponent, rotation number, escape time, bifurcation type | `lyapunov(...)`, `rotationnumber(...)`, `cyclepoint(...)`, `bifurcationtype(...)` |
+| Intrinsic dimension, uncertainty ellipse | `intrinsicdimension(...)`, `uncertaintyellipse(...)` |
+| Font points, particle life, tolerance, confidence, M value | `fontcurve(...)`. Points: Pull rule and kinds, Circle of doubt, How much it belongs, Facts it carries |
+| Worldline, delay, memory | Points: Its whole path in time, Follows point number, Leaves a trail |
+| Residue fields | `residuefield(...)` |
+| Filters, locales, computable and random points, circular points, horizons, anyons, triple point, stratum, homogeneous, accessible | `pointword(...)`, in words |
+| Markers you can tell apart without colour | Points, Marker |
+
+Limits: families are followed up to E₈. `pointradii` knows the shapes listed, not any surface you type. `landingrays` tries angles that repeat within 8 doublings. Type IV points can't be given by one radius, so `berkovich` explains them instead.

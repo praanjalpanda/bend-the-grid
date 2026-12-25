@@ -176,7 +176,7 @@ The **Grid** panel on the right has eight parts:
 | --- | --- |
 | **Ready-made** | Named grids |
 | **Axes** | Sliders for each axis and for the whole grid |
-| **Points** | Drop points that make a grid round them |
+| **Points** | Drop points that make a grid round them. They can move, follow, pull, merge, vanish, leave a trail, change colour by a rule and carry facts. Press `N` on the picture for the next point, and `Shift` + arrows to move it |
 | **Your rule** | Type your own grid, or join several |
 | **Tools** | Everything in [Tools](#tools) |
 | **Meaning** | Choose what an address stands for |
@@ -649,6 +649,47 @@ Everything here is in **Help**, ready to press.
 | `pdesolve(u_t+6u u_x+u_xxx = 0)` | a wave that never changes shape |
 | `pdesolve(u_t = u_xx+u_yy, u(x,y,0) = sin(x) sin(2y))` | heat on a sheet |
 | `reebgraph((sqrt(x^2+z^2)-2)^2+y^2=0.5)` | slice a closed surface and count its holes |
+| `criticalpoint(x^3-3x y^2, (0,0))` | Which kind of flat spot: ways down, flat ways, family A, D or E |
+| `mapkind((x, y^3+x y), (0,0))` | Does a map fold there, or make a cusp? |
+| `surfacepoint((x y, x, y^2), (0,0))` | Smooth, a pinch, or sheets crossing? |
+| `pointlimits(abs(x), 0)` | Both sides, jump, corner, how smooth |
+| `convergenceradius(1/(1+x^2), 0)` | How far a power series works |
+| `pointradii(torus, 10, 6)` | Safe, convex and focal radius, shortest loop |
+| `curvereach((2cos(t), sin(t)), 0, 2pi)` | How thick you can make a curve |
+| `windingnumber((3cos(t)+cos(3t), 2sin(2t)), (2,0))` | How often a curve goes round a point |
+| `normalcone((0,0),(4,0),(5,3),(1,4), 2)` | Every way that points straight out of a corner |
+| `cornerkind([4,4,4])` | Shapes round a corner: point, flat or ripple |
+| `indexbudget(torus, 1/4, 1/4)` | What the other special points must add up to |
+| `defectpair(1/2, -1/2, 4, 0.1)` | How two special points pull, and when they meet |
+| `wrapnumber((x, y, z), (0,0,0))` | Charge of a 3D spot (hedgehog, Weyl, Bloch) |
+| `lightdefect(1+x, i(1-x)+y, (0,0))` | C, L and V points of light |
+| `zerogap((y, x-1), (x, y-0.2), (0,0))` | Gap between the still spots of two fields |
+| `oddspace(comb)` | Comb, earring and other odd spaces |
+| `pointword(ultrafilter)` | Filter, locale, horizon, anyon and more, in words |
+| `berkovich(5, 0, 1/25)` | Type I, II or III on the p-adic tree |
+| `residuefield(x^3+x+1, 2)` | Points of a line over a small prime |
+| `nodescores([1,2],[2,3],[3,1],[3,4],[4,5])` | Traffic, closeness, triangles, core of each dot |
+| `edgecurvature([1,2],[2,3],[3,1],[3,4],[4,5])` | How a network bends (Forman, Ollivier) |
+| `trianglecenter((0,0), (6,0), (1,4), 13)` | Triangle centres X(1) to X(21), partners |
+| `radicalcenter((0,0),1, (4,0),2, (1,3),1)` | Same power for three circles |
+| `instantcenter((0,0),(1,0), (0,2),(-1,0))` | What a moving piece turns round |
+| `fitinfluence([1,2,3,4,10], [2,3,5,4,9])` | Which points swing a fit (leverage, Cook) |
+| `lonelyscore((0,0),(1,0),(0,1),(1,1),(6,5), 2)` | Points that stand apart |
+| `intrinsicdimension([[0,0,0],[1,1,0.1],[2,2,0],[3.1,3,0],[4,4.2,0.1],[5.3,5,0]])` | How many numbers the data really needs |
+| `uncertaintyellipse([[4,1],[1,2]], (0,0), 0.95)` | Ellipse a guess falls in |
+| `lidarpoint(82, 5, 812, -4, 17)` | Read one point of a laser scan |
+| `fontcurve([[0,0,1],[0,4,0],[4,4,0],[4,0,1]])` | A letter outline, as fonts store it |
+| `creasecurve([[0,0],[4,0],[4,3],[0,3]], [0,1,0.5,0])` | Smooth a shape, keep some corners sharp |
+| `bevelcorners([[0,0],[4,0],[4,3],[0,3]], [0,1,0.5,1], 1)` | Cut the corners off |
+| `skinpoint((2,0), [0.4,0.6], [[0,0,0,0,0],[1,0,90,0,0]])` | A point that follows several bones |
+| `cyclepoint(z^2-1, 0)` | Period, multiplier, calm or chaotic |
+| `landingrays(-1, (1-sqrt(5))/2)` | Outside rays that end at a point |
+| `lyapunov(3.9x(1-x), 0.3)` | Chaos or not |
+| `rotationnumber(x+0.3+0.1sin(2pi x), 0)` | How far round each step goes |
+| `bifurcationtype(a x-x^3, 0, 0)` | Fold, pitchfork, transcritical or doubling |
+| `lagrangepoints(0.0121505)` | Five places that keep up with two bodies |
+| `hillsphere(149600000, 0.0167, 1, 332946)` | How far out a planet keeps a moon |
+| `lightorder((0,0), (5,3))` | Could one event cause the other? |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

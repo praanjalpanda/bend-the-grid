@@ -55,7 +55,7 @@ cv.addEventListener('pointerdown',e=>{fingers.set(e.pointerId,[e.clientX,e.clien
   if(dim===2&&(tool==='paint'||tool==='rub')){hold=tool==='paint'?{paint:{keep:rows[2].findLast(r=>r.type==='cells')?.keep??rows[2].at(-1)?.keep??true}}:{rub:true};tool==='paint'?paintAt(e,true):rubAt(e);return}
   if(dim===2&&tool==='pen'){const keep=rows[2].at(-1)?.keep??true,q=local(back(spot(e)),keep);if(q)hold={pen:[[...q,0]],keep,px:[spot(e)]};return}
   if(dim===2&&tool!=='move'){pick(e);hold={tool,at:spot(e)};return}point(e);
-  const near=e.pointerType==='touch'?24:14,nearest=(l,at,s)=>l.map(q=>[q,Math.hypot(at(q)[0]-s[0],at(q)[1]-s[1])]).filter(q=>q[1]<near).sort((a,b)=>a[1]-b[1])[0]?.[0];
+  const near=e.pointerType==='touch'?24:14,nearest=(l,at,s)=>l.map(q=>[q,Math.hypot(at(q)[0]-s[0],at(q)[1]-s[1])]).filter(q=>q[1]<Math.max(near,(q[0].hit||0)/2)).sort((a,b)=>a[1]-b[1])[0]?.[0];
   if(dim===2){const s=spot(e),h=nearest(grips(),h=>pxOf(h.p),s);if(h){hold={grip:h};$('tip').hidden=true;return}}
   if(dim===2){const s=spot(e),d=nearest(pins().filter(q=>q.r.type===''&&q.r.drag!=='none'&&(q.o.literal||!q.r.via.length&&follows(q.o))),q=>q.p,s);if(d){hold={drag:d.r,name:d.name,from:s,o:d.o,sliders:d.o.literal?null:follows(d.o)};active=d.r.id;return}hold={from:s};return}hold={}});
 cv.addEventListener('pointermove',e=>{const was=fingers.get(e.pointerId);if(!was){if(tool==='move')point(e);return}const v=views[dim],r=cv.getBoundingClientRect(),S=Math.min(r.width,r.height)/v.w,dx=e.clientX-was[0],dy=e.clientY-was[1];
