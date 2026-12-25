@@ -54,6 +54,26 @@ Checked against the catalogue on 25 December 2026. Every slider is moved through
 | Riemann sphere, horospheres, cyclographic map | Ready-made grids in 3D, and Meaning |
 | Points as properties: index, strength, swirl, pull, branches | Points |
 
+## From the list of coordinate systems
+
+| From the list | In the app |
+|---|---|
+| Barycentric, trilinear, homogeneous | Ready-made: Barycentric, Trilinear, Perspective |
+| Lorentz boost, Penrose, FLRW | Ready-made: Moving observer, Penrose diagram, Expanding universe |
+| Schwarzschild, Eddington–Finkelstein, Kruskal–Szekeres, Gullstrand–Painlevé, isotropic, Bondi | Ready-made, under Black holes. All on Kruskal’s page |
+| Boyer–Lindquist | Ready-made in 3D |
+| Action-angle, joint angles | Ready-made: Action and angle, Robot arm |
+| Geodesic polar, Riemann normal, Fermi, isothermal, oblique, geodetic, Gauss–Krüger | Already there under other names. Search finds them |
+| Euler angles, axis-angle, quaternions, principal axes, hyperspherical | `eulerangles`, `axisangle`, `rotation`, `inertia`, `principalaxes`, `hyperspherical` |
+| Miller, reciprocal, fractional, internal coordinates | `miller`, `dspacing`, `reciprocallattice`, `fractional`, `zmatrix`, `dihedral` |
+| Denavit–Hartenberg, view, clip and NDC | `denavit`, `worldtoscreen`, `screentoworld` |
+| ECEF, UTM, MGRS, H3, State Plane, geomagnetic | `ecef`, `utm`, `mgrs`, `hthree`, `stateplane`, `geomagnetic` |
+| Equatorial, ecliptic, galactic, supergalactic, horizontal | `sky(...)`, and Tools, Sky on one ball |
+| Fock states, MDS, t-SNE | `fock`, `ladder`, `mds`, `tsne` |
+| Normal distributions, torus, configuration space, parallel coordinates | Meaning: A bell curve, A doughnut shape, A robot arm, A line between two rulers |
+
+Checked in the tests: each black hole grid gives the metric from the books, H3 and MGRS match the official libraries on every place tried, UTM, ECEF and State Plane match PROJ to within a millimetre, and the sky matches astropy to within a tenth of a second of arc.
+
 ## A fact about a curve is a property of an axis
 
 Work out a fact, such as "how far does this line turn in all?", for every line of one axis. Then it belongs to the axis: it is the same for all its lines, it grows or shrinks steadily, or it goes up and down. That is how the app shows them.

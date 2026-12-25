@@ -69,9 +69,10 @@ function draw2(){
   for(const p of picks)marks.push([[p.real[0],p.real[1]],'',css('--ink')]);
   say(tool!=='move'?hint():Math.abs(P.det)<.02?'x and y point along the same line, so this grid is squashed flat.':'');
   if(opt.arrows&&flat_){const o=px([0,0]);ctx.lineWidth=2.2*thick;for(const[j,x,y,w]of[[0,W-3,o[1],0],[0,3,o[1],Math.PI],[1,o[0],3,-Math.PI/2],[1,o[0],H-3,Math.PI/2]]){if(x<0||y<0||x>W||y>H)continue;ctx.strokeStyle=j?cy:cx;ctx.beginPath();for(const t of[2.6,0,-2.6])ctx.lineTo(x+(t?12*thick*Math.cos(w+t):0),y+(t?12*thick*Math.sin(w+t):0));ctx.stroke()}}
+  extrasOf(P,G,px);
   if(P.seams&&opt.grid)for(const[x,y,u,v]of P.seams(steps))stroke([[px([x,y]),px([x+u*far*3,y+v*far*3])]],1.4,.55,DASH.dashed);
   measuresOver(P,I,px,steps,rg,view4);layersOver(P,I,px,back,steps,rg,view4,S);meaningOver(P,I,px);
-  labels(P,px,steps,rg,['x','y'],marks,[0,1].map(j=>(I?.per?.[j]&&!P.system?.map)||(I?.even?.[j]&&Math.abs(I.even[j]/Math.PI*12-Math.round(I.even[j]/Math.PI*12))<1e-6)||P.system?.turns||own_[j]&&/pi/.test(toText([opt.sx,opt.sy][j]))));
+  labels(P,px,steps,rg,['x','y'],[...marks,...namesOf(P,G)],[0,1].map(j=>(I?.per?.[j]&&!P.system?.map)||(I?.even?.[j]&&Math.abs(I.even[j]/Math.PI*12-Math.round(I.even[j]/Math.PI*12))<1e-6)||P.system?.turns||own_[j]&&/pi/.test(toText([opt.sx,opt.sy][j]))));
   for(const h of grips()){const[X,Y]=px(h.p);ctx.lineWidth=2.5;ctx.strokeStyle=css(h.col);ctx.fillStyle=css('--bg');ctx.beginPath();h.round?ctx.arc(X,Y,7,0,7):ctx.rect(X-6,Y-6,12,12);ctx.fill();ctx.stroke()}
   settled=false;dots=[];if(rows[2].some(r=>r.study))clearTimeout(facts_),facts_=setTimeout(extras,300);clearTimeout(calm);calm=setTimeout(()=>{ // finer shading and marked points once things stop moving
     if(fast){fast=false;later();return}settled=true;go_(gridFacts);if(rows_.some(({r,o})=>o.kind==='heat'&&!(r.keep&&!flat_))&&heatKey!==heatNow()){heatKey=heatNow();later();return} // colour maps get a second, sharper pass
@@ -83,6 +84,10 @@ function draw2(){
     const real_dots=lonely(found);if(real_dots.length<80)for(const p of real_dots)if(place_(p,css('--soft')))dots.push({p,real:back(p),P,rg});
     for(const{r,o}of rows_)if(o.kind==='eq'||o.kind==='curve'){const bent=r.keep&&!flat_;for(const f of bent?copies(P):[id])for(const p of o.parts.map(p=>p.raw||p).slice(0,20))for(const[v,t]of p.sided?[]:few(memo('p'+p.key+(o.f?span(r,o):bent?wide:view4),()=>turns(p,o.f?span(r,o)[0]:null,o.f?null:!bent&&!p.via&&explicitOf(p)?(l=>l.waves?[]:l)(wave(p)):chains(p,bent?wide:view4,bent?360:300))))){const q=px(f(...v));if(place_(q,css(colour(r))))dots.push({p:q,real:back(q),P,rg,text:`${t} (${v.map(n=>+n.toFixed(2)+0).join(', ')})`})}}
   },fast?90:160)}
+const asIs=G=>Object.keys(PLAIN).every(k=>G[k]===PLAIN[k]);
+function extrasOf(P,G,px){ // horizons, edges and names that come with some ready-made grids. Only on the grid as it is, not once more settings bend it further
+  if(!opt.grid||!P.system?.drawn||!asIs(G))return;for(const d of P.system.drawn){if(d.l)inked(d.l.map(q=>px(q)),css(d.hot?'--hot':'--ink'),d.hot?3:1.8,d.hot?.95:.6,d.dash?[8,6]:[])}}
+const namesOf=(P,G)=>opt.nums&&P.system?.drawn&&asIs(G)?P.system.drawn.filter(d=>d.n).map(d=>[d.at,d.n,css(d.hot?'--hot':'--ink'),true]):[];
 let heatKey='';const heatNow=()=>JSON.stringify([views[2],W,H,A.lines.map(o=>o.kind==='heat'?o.parts[0].key:0)]);
 const trails=new Map();
 const back=([X,Y])=>{const v=views[2],S=Math.min(W,H)/v.w;return[(X-W/2)/S+v.x,(H/2-Y)/S/v.k+v.y]};

@@ -228,6 +228,7 @@ There are two ways to mix points. **Each keeps its exact index** uses address = 
 | Calculus on a mesh | Slope, swirl, spread, and splitting a flow into its three parts |
 | Where the numbers sit | The Arakawa A to E and MAC layouts |
 | Lines on a surface (3D) | Most and least bent lines, slices and their partners, normals |
+| Sky on one ball (3D) | The equatorial, ecliptic, galactic, supergalactic and horizontal systems together, with one star read in all five |
 | Two families of surfaces (3D) | Where they cut, and if a third can cross both at 90° |
 
 **Space and forces**
@@ -242,7 +243,7 @@ Boxes that take a number also take the name of a slider.
 
 ## What an address stands for
 
-An address is two numbers, and they don’t have to mean a spot. In **Meaning**, choose a line, a circle, a triangle, a quantum state, a circle in 4D (Hopf), a plane, a line inside a plane, a set of three axes, or a plane in 4D. Your equations stay the same, only the reading changes: with lines, `y = 3cos(x)` is every line through (3, 0).
+An address is two numbers, and they don’t have to mean a spot. In **Meaning**, choose a line, a circle, a triangle, a quantum state, a circle in 4D (Hopf), a plane, a line inside a plane, a set of three axes, a plane in 4D, a bell curve, a doughnut shape (torus), a robot arm, or a line between two rulers (parallel coordinates). Your equations stay the same, only the reading changes: with lines, `y = 3cos(x)` is every line through (3, 0). With two bell curves, it draws the shortest way from one to the other and gives their Fisher distance.
 
 ## Ready-made grids
 
@@ -264,6 +265,14 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Two meeting points | Each family meets at its own point |
 | Both axes bent | Two sets of rings |
 | Isometric, Hexagonal, Light cone | Straight lines at 120° or turned by 45° |
+| Barycentric, Trilinear | Shares of a triangle’s corners, and distances to its sides |
+| Perspective | A flat floor seen by a camera, up to its horizon |
+| Moving observer | Space and time for someone passing at 0.6 of light speed |
+| Penrose diagram | All of flat space and time in one diamond |
+| Expanding universe | Galaxies keep their address while space grows |
+| Schwarzschild, Eddington–Finkelstein, Kruskal–Szekeres, Gullstrand–Painlevé, Isotropic, Bondi, Penrose | One black hole, seven ways, on the same page so you can compare them. The horizon and singularity are marked, and light runs at 45° |
+| Action and angle | A swing: where it is in its cycle, and how big the swing is |
+| Robot arm | The two joint angles of an arm. The spot is its hand |
 | Log x, Log y, Log both | Log paper. A power such as `y=x^3` is a straight line on Log both |
 | Smith chart | Resistance and reactance, for radio engineers |
 | Two distances | The address is how far you are from two points |
@@ -281,9 +290,9 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Complex rule | Your own rule for `w`, such as `w = 6z/(6+z)` |
 | Your own rule | Your own formulas for X and Y |
 
-In 3D there are also prolate and oblate spheroidal, bispherical, toroidal, parabolic, tangent-sphere, cardioidal, ellipsoidal, confocal paraboloidal, conical and 6-sphere grids, the Riemann sphere, horospheres, six kinds of cyclide grid (bi-cyclide, flat-ring, disc, cap, Dupin and the general confocal ones), and many of the flat ones pulled into tubes.
+In 3D there are also Boyer–Lindquist (a turning black hole, with its horizon and the skin where nothing can stand still), prolate and oblate spheroidal, bispherical, toroidal, parabolic, tangent-sphere, cardioidal, ellipsoidal, confocal paraboloidal, conical and 6-sphere grids, the Riemann sphere, horospheres, six kinds of cyclide grid (bi-cyclide, flat-ring, disc, cap, Dupin and the general confocal ones), and many of the flat ones pulled into tubes.
 
-The formula for each is in [`js/maths/systems.js`](js/maths/systems.js), and shows under **Your rule** when you pick it. These grids keep the numbers the books give them, so on some of them the centre isn't (0, 0). Sizes are picked to fit the view.
+The formula for each is in [`js/maths/systems.js`](js/maths/systems.js) and [`js/maths/more-systems.js`](js/maths/more-systems.js), and shows under **Your rule** when you pick it. These grids keep the numbers the books give them, so on some of them the centre isn't (0, 0). Sizes are picked to fit the view.
 
 ## One formula for many grids
 
@@ -396,6 +405,36 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 | `theorem(pythagoras)` | look up one of 105 theorems |
 | `balance(C3H8 + O2 = CO2 + H2O)`, `molarmass(C6H12O6)` | chemistry |
 
+### Turning, crystals, robots and cameras
+
+| Type | For |
+|---|---|
+| `eulerangles(pi/2, 0, pi/6, zyx)`, `axisangle([1,1,1], 2pi/3)`, `rotation([[0,-1,0],[1,0,0],[0,0,1]])` | turn Euler angles, an axis, a quaternion or a table into all the others. All 12 orders work |
+| `inertia([[0,0,0],[4,0,0],[0,3,0]],[1,1,1])`, `principalaxes(...)` | balance point and principal axes |
+| `denavit([[pi/6,0,3,0],[pi/3,0,2,0]])` | where a robot’s hand ends up, from its Denavit–Hartenberg rows |
+| `worldtoscreen(...)`, `screentoworld(...)` | world to view, clip and screen (NDC), and back |
+| `hyperspherical([1,1,1,1])`, `fromhyperspherical(...)` | one distance and the rest angles, in any dimension |
+| `miller(2, 3, infinity)`, `dspacing([1,1,1],[4,4,4,90,90,90])`, `reciprocallattice(...)` | crystal planes and the reciprocal lattice |
+| `fractional(...)`, `fromfractional(...)` | places inside a crystal’s cell |
+| `bondangle(...)`, `dihedral(...)`, `zmatrix(...)`, `fromzmatrix(...)` | molecules as distances, angles and twists |
+| `fock([2,0,1])`, `ladder(4)` | particles in places (Fock states) |
+| `mds(...)`, `tsne(...)` | squeeze a table of distances, or long rows, into a flat picture |
+
+### Earth and sky
+
+These take degrees, and latitude comes first.
+
+| Type | For |
+|---|---|
+| `utm(48.8583, 2.2945)`, `fromutm(31 N, 448252, 5411943)` | UTM |
+| `mgrs(48.8583, 2.2945)`, `mgrs(31U DQ 48251 11943)` | the military grid, both ways |
+| `ecef(48.8583, 2.2945, 330)`, `fromecef(...)` | x, y, z from the middle of the Earth |
+| `hthree(48.8583, 2.2945, 8)`, `hthree(881fb46623fffff)` | H3 hexagons, both ways |
+| `stateplane(40.7128, -74.006)`, `fromstateplane(...)` | the 124 US State Plane zones |
+| `geomagnetic(51.5, -0.13)`, `fromgeomagnetic(...)` | measured from the magnetic axis |
+| `sky(equatorial, 266.405, -28.936)`, `sky(equatorial to galactic, 17h45m40s, -29d0m28s)` | equatorial, ecliptic, galactic, supergalactic and horizontal |
+| `siderealtime(2027-01-01, 21.5, -0.13)` | sidereal time |
+
 ### Keypad
 
 **Keypad**, at the bottom of the equations panel, has the signs that are hard to type: integrals, sums, limits, slopes, roots, powers, Greek letters and the common functions.
@@ -480,11 +519,11 @@ Everything is under **Share**, at the top.
 | --- | --- |
 | `index.html` | the layout, and the list of scripts in the order they load |
 | `css/style.css` | the look, in light and dark, on laptops and phones |
-| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` lists the named grids, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
 | `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
 | `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
-| `test.mjs` | checks the maths; run it with `node test.mjs` |
+| `test.mjs` | checks the maths; run it with `node test.mjs`. `test-places.json` holds answers from pyproj, mgrs, h3 and astropy to compare with |
 
 **Asking each spot for its address.** For most grids the app has an exact formula both ways: from an address to a real spot, and from a real spot back to its address. To draw an equation on a bent grid, it asks the visible spots for their addresses and tests the equation there. So the work depends on the size of the screen, not on how far you have moved from the origin.
 
@@ -516,7 +555,11 @@ You need an internet connection the first time, for the libraries. After that, t
 
 ## Known limits
 
-- On **Hyperbolic** and **Rindler**, parts of the plane have no address, so an equation kept as an equation shows only where they do.
+- On **Hyperbolic**, **Rindler**, **Robot arm** and most of the black holes, parts of the plane have no address, so an equation kept as an equation shows only where they do.
+- `stateplane(...)` without a zone lists every zone whose outer box covers the place, so near a border you may have to pick. It uses NAD 83, which is 1 to 2 metres away from GPS.
+- `geomagnetic(...)` treats the Earth as one bar magnet. The real field is lumpier.
+- `sky(...)` uses the sky of the year 2000. It leaves out the slow wobble of the Earth since then, and the bending of light in the air.
+- UTM and MGRS stop at 80° south and 84° north. The polar squares aren’t in.
 - `nextterms` finds a rule that fits. Other rules can fit the same numbers.
 - With both axes bent, or with **Keep lines at 90°** off, most addresses belong to two spots. The repeated half is drawn fainter.
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
@@ -545,7 +588,7 @@ These are loaded from public hosts and are not part of this repository. Each has
 
 Weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0, free for non-commercial use), exchange rates from [Frankfurter](https://frankfurter.dev), and summaries from Wikipedia (CC BY-SA).
 
-The code here was written for this project. Desmos, GeoGebra and Wolfram Alpha are trademarks of their owners. The app takes inspiration from them, but is not connected to or endorsed by any of them, and uses none of their code, artwork or text.
+Two things come from others and are in this repository: the H3 maths in `earth-sky.js` and its tables follow [Uber’s H3](https://github.com/uber/h3) (Apache 2.0, see [`H3-LICENSE.txt`](H3-LICENSE.txt)), and the State Plane numbers come from the [EPSG registry](https://epsg.org), by way of PROJ. The rest of the code here was written for this project. Desmos, GeoGebra and Wolfram Alpha are trademarks of their owners. The app takes inspiration from them, but is not connected to or endorsed by any of them, and uses none of their code, artwork or text.
 
 ## Licence
 

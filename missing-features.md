@@ -17,6 +17,7 @@ Updated 25 December 2026.
 - Layers, boxes on the graph, a spreadsheet, shaded chances for 18 distributions, best fit for plain lists, moving points from the keyboard, a notebook page, Greek letters and more differential equations.
 - Any number of joined grids, cyclide grids, ovals with up to six foci, 3D heat maps, and side columns you can drag.
 - Points with an index, strength, swirl and pull that make a grid. Tools for symmetry, flows, bending light, fitting shapes, stress lines, meshes, gauge fields and Berry phase. Addresses that stand for lines, triangles or quantum states. One search box for everything.
+- The coordinate systems that were missing: triangles, perspective, space and time, seven views of a black hole, a turning one in 3D, robot arms, crystals, molecules, cameras, map references (UTM, MGRS, H3, State Plane) and the sky.
 - Finite groups, knots, lattices, theorems, some chemistry, weather, exchange rates and Wikipedia summaries.
 
 ## Still missing, and it could run on GitHub
@@ -25,6 +26,7 @@ Updated 25 December 2026.
 | --- | --- | --- |
 | Worked steps for every kind of question (now: slopes, integrals, limits, equations, differential equations, determinants, inverses, row reduction) | W | L |
 | Every kind of differential equation (8 kinds are solved now) | G W | L |
+| Polar map squares (UPS), and sky positions for any year instead of 2000 | W | S |
 | Spreadsheet cells used directly in equations (now they plot through a table) | G | M |
 
 ## Can't, without a server or money
