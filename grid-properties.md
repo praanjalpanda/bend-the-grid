@@ -386,3 +386,73 @@ All 42 rows. "In" means it was there before.
 One number in that list looks wrong: a square with sides of 2 has local feature size 1/√2 ≈ 0.707 at the middle of a side, not 1. The diagonals pass that close.
 
 Limits: families stop at two hidden dials, because past that they have no agreed names. `pointradii` looks as far as 30 unless you give a number. Scans with stored wave shapes don't open.
+
+## Project record 5 (26 December)
+
+Checked section by section. Most of the field-aligned, staggered, ball and orientation parts were in already. The rest is new.
+
+| Section | Already in | Added now |
+|---|---|---|
+| 1, 2. Meshes and their duals | Calculus on a mesh | `facelist`, `dualcell` |
+| 3. Growing tissue | Following stuff as it moves | `tissuecell`, `dividecell`, `neighbourswap`, `morphogen` |
+| 4. Magnetic fields | Tokamak, Boozer, Hamada, field lines | `fluxmap` (O- and X-points, edge line), `magneticisland`, `fluxtube` |
+| 5. Water on land | Heights, slopes | `drainage`: flow, how much gathers, stream order, height above the stream, distance |
+| 6. Lattices, exact numbers, balls | Lattices, ball grids, H3, HEALPix | `crystalcell`, `gaussfactor`, `eisenfactor`, `cyclotomic`, `finitefield`, `hexspot`. Two new balls: 30 rhombi and 120 triangles |
+| 7, 8. Cut cells, staggered grids | Where the numbers sit | `cutcell`, with mirror spot and merging |
+| 9. Rock orientation | Strike, dip, rake, stereonet | `faultstress` |
+| 10. Robot forces | Twist, wrench, grasp, arm freedom | – |
+| 11. Rods, changing connections | Defects | `directororder`, `edgeflip`, `meshedit` |
+| 12. Many grids at once | Layers, split cells | `regrid`, `multigrid` |
+| 13. Jumps | Shock-fitted layer | `shocktube`, `jumpwave`, `brokenfit` |
+| 14. Space-time | Light cones | `timeslab`, `worldsheet` |
+| 15. Where to look at a curve | Chebyshev waves | `gridnodes` (Gauss, Lobatto, Leja, Jacobi and more), `chebfit`, `sparsegrid` |
+| 16. Big blocks of numbers | – | `tensortrain`, also Tucker sizes and shared bits |
+| 17, 19. Patterns that never repeat | Penrose | `foldtiling` (5 to 14-fold), `pinwheel`, `rauzy`, `cutproject`, `socolar`, `modulatedchain` |
+| 18. Links with turns on them | Hidden field and its gauge | `plaquettes` |
+| 20. Circles | – | `circlepacking`, `inversivedistance` |
+| 21. Nets of wires | Networks | `graphwaves`, with turning phases, free or held ends |
+| 22. Made-up materials | – | `honeycomb`, `rotatingsquares`, `bandgap`, `barcount` |
+| 23. Rulers that depend on direction | Your own ruler | `indicatrix` |
+| 24, 25. Events, blocks | Who can cause whom | `causalset`, `sprinkle`, `tetraedges`, `hingebend`, `timetriangles` |
+| 26, 27. Flow programs | – | `velocityset`, `partscheck` |
+| 28. Moving piles | Crowd the lines, Fisher–Rao | `transportplan`, `blurredplan`, `transportmap`, `middlepile`, `belltransport`, `slicedistance`, `growormove`, `codebook`, `powerdiagram`, `fairshare`, `evencells`, `bluenoise`, `farthestpoints`, `evenball` |
+| 29. Splines, smoothing, scattered points | B-splines, NURBS, corner weights | `knotinsert`, `raisedegree`, `basisbumps`, `zoombumps`, `subdivide`, `polyweights`, `entropyweights`, `chordweights`, `scatterfit`, `movingfit`, `particledensity`, `slopeweights` |
+| 30 to 35 | The same things again as lists | – |
+
+## The four review chats, records 2 to 5 (26 December)
+
+Records 3 and 4 only hold what the catalogue and record 4 already gave. Record 2 and the last chapter of record 5 had things of their own.
+
+| Where | What | Now |
+|---|---|---|
+| Record 2, part 1 | Holes, twists, rim-relative holes, smallest pattern | `meshholes` |
+| Record 2, part 1 | Which holes last as the scale grows | `persistence` |
+| Record 2, part 1 | Adding up from a few spots | `cellintegral`, `gridnodes` |
+| Record 2, part 1 | Element shapes, with and without middle spots, in layers | `elementshapes`, `layershapes` |
+| Record 2, part 1 | Shapes and balls that flow | `curveflow`, `roundflow` |
+| Record 2, part 1 | Where straight stops being shortest | `cutlocus`. Safe radius was in as `pointradii` |
+| Record 2, part 1 | Cost of storing a grid, rounding | `gridbytes` |
+| Record 2, part 3 | Kinds of 3D net (Egorov, Guichard) | `lamenet` |
+| Record 2, part 3 | Bäcklund steps | `kinkpair` |
+| Record 2, part 3 | Mirroring in a curve | `mirrorthrough` |
+| Record 2, part 3 | Moments of space (lapse, shift) | `slicetime` |
+| Record 2, part 4 | Circular, conical and isothermic cells | `quadnet`, `cornercone` |
+| Record 2, part 4 | Sheets that swap, ramification | `sheets` |
+| Record 2, part 4 | Size jumps, how many cells a metric asks for | `gradesizes`, `metriccells` |
+| Record 4, part 4 | Cage weights with edges (Green) | `cageweights` |
+| Record 5, part 4 | One number system for boxes, faces, edges, corners | `cellcode` |
+| Record 5, part 11 | Mirrors: chambers, affine, Shi, Catalan, up to E8 | `mirrorgrid` |
+| Record 5, part 11 | Hyperbolic tilings, ideal corners, horocycles, honeycombs | `hypertiling`, `horogrid`, `mirrorhoneycomb` |
+| Record 5, part 11 | Automata: by rule, sums, random, one at a time, reversible, own rule, blocks, networks, hyperbolic | `automaton`, `cellrule`, `life`, `blockautomaton`, `netautomaton`, `hyperautomaton` |
+
+### Where these stop
+
+| What | How far it goes | What is missing for more |
+|---|---|---|
+| Danzer’s tiles | `foldtiling(7)` gives the 7-fold order, with rhombi | The cutting rule for his three triangles |
+| Socolar–Taylor | The triangle lines that force it | The little marks near the corners of each hexagon |
+| Circle packing | Flat | The ball and saddle versions of the angle formula |
+| Even cells on a ball | Equal shares | The cheapest way to move there |
+| Local detail in splines | Along one line (`zoombumps`) | Patches on a surface |
+| Random space-time triangles | One space and one time dimension | The moves for more dimensions |
+| `cutlocus` | About 1 part in 100 | Finer rays |

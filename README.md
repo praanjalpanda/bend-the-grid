@@ -712,6 +712,118 @@ Everything here is in **Help**, ready to press.
 | `flowlines(1, cos(t), (0,0), 6)` | Path line, streak line and streamline |
 | `comesback(mod(x+sqrt(2), 1), 0.2, 0.01)` | Does it come back near its start? |
 | `hopfpoint(a x-y-x(x^2+y^2), x+a y-y(x^2+y^2), (0,0), 0)` | Is a loop born there? (Hopf) |
+| `facelist([1,2,3],[1,3,4],[1,4,2],[2,4,3])` | Is this mesh closed? Handles, rims, sides |
+| `dualcell((0,0), (4,0), (1,3))` | Weights that link a mesh to its crossing mesh |
+| `edgeflip((0,0), (4,0), (2,0.8), (2,-0.8))` | Swap this edge for the other diagonal? |
+| `cutcell(x^2+y^2-4, (1.5,1.5), 1)` | How much of a cell is inside a shape |
+| `regrid([1, 3, 2, 5], 6)` | Move averages to other cells, losing nothing |
+| `multigrid(64)` | Why many grids beat one |
+| `circlepacking([1,2,3],[1,3,4],[1,4,5],[1,5,6],[1,6,2])` | One touching circle for each corner |
+| `inversivedistance((0,0), 1, (3,0), 1)` | One number for how two circles sit |
+| `subdivide(cube, catmull, 2)` | Smooth a solid by cutting its faces (draws in 3D) |
+| `tissuecell([[0,0],[2,0],[2.4,1.4],[1,2.4],[-0.4,1.4]], 3, 3.7)` | Shape number and energy of a living cell |
+| `dividecell([[0,0],[4,0],[4,2],[0,2]])` | Split a cell across its long way |
+| `neighbourswap((0,0), (0.4,0), 0.5)` | Two cells let go, two others touch (T1) |
+| `morphogen(1, 0.04, 10, [6, 2])` | Where a fading signal crosses its marks |
+| `drainage([[9,8,7,8],[8,6,5,7],[7,5,3,6],[6,4,1,5]], 1)` | Flow, stream order, height above the stream |
+| `fluxmap(y^2/2-x^2/2+x^4/4, (0.5,0))` | O-points, X-points and the edge line |
+| `magneticisland(2, 0.5, 30)` | Inside a magnetic island or not |
+| `fluxtube(5, 0.01, 2.5, 3)` | How a bundle of field lines widens |
+| `faultstress([[1,0,0],[0,2,0],[0,0,3]], 0, 60)` | Which way a fault wants to slip |
+| `directororder([10, 20, 185, 200, 15])` | Do rods line up? Do arrows? |
+| `foldtiling(8, 3)` | A pattern with 5 to 14-fold order that never repeats |
+| `pinwheel(3)` | Triangles pointing every way |
+| `rauzy(1500)` | A fractal that tiles the page |
+| `cutproject((sqrt(5)-1)/2, 1, 0)` | A strip of square paper dropped onto a line |
+| `modulatedchain(1, 0.618, 0.1, 0)` | A crystal with a wave through it |
+| `crystalcell(fcc)` | Neighbours and packing of sc, bcc, fcc, hcp, diamond |
+| `hexspot((2.3, 1.1), 1)` | Which hexagon or triangle a spot is in |
+| `gaussfactor(7, 4)` | Split 7 + 4i into primes |
+| `eisenfactor(5, 2)` | The same on a triangle grid |
+| `cyclotomic(12)` | The new steps round a circle |
+| `finitefield(2, 3)` | A number system with 8 numbers |
+| `honeycomb(1, 1, -20)` | Ribs that make it fatter when pulled |
+| `rotatingsquares(1, 30)` | Hinged squares |
+| `bandgap(1, 2, 100)` | Pitches a chain won’t carry |
+| `barcount(8, 13, 2)` | Enough bars to be stiff? |
+| `graphwaves([1,2,1], [2,3,1], [2,4,1.5])` | Notes of a net of wires |
+| `plaquettes([[0,0],[90,90]], [[0,0,0]])` | Field in each square from turns on its links |
+| `causalset((0,0), (1,0.5), (1,-0.6), (2,0), (3,0.2))` | Events, and who can cause whom |
+| `sprinkle(40)` | Random events in a diamond of space-time |
+| `tetraedges([1,1,1,1,1,1])` | Angles and missing angle from edge lengths alone |
+| `hingebend([70.5288,70.5288,70.5288,70.5288,70.5288], 1)` | Curvature round one hinge |
+| `worldsheet((cos(s)cos(t), sin(s)cos(t)), 0, 2pi, 0, pi/2)` | Area a moving string sweeps out |
+| `timeslab(340, 0.5, 0.001)` | Is this time step safe? |
+| `indicatrix(sqrt(x^2+y^2)+0.4x)` | A ruler that depends on direction |
+| `velocityset(D2Q9, 1, (0.1,0))` | Ways to go in a lattice Boltzmann flow |
+| `shocktube([1,0,1], [0.125,0,0.1])` | Two gases and a vanishing wall |
+| `jumpwave(2, 0)` | Does a step stay sharp or fan out? |
+| `partscheck(sin(x), x^2, 0, 1, 10)` | Integration by parts, exact on dots |
+| `transportplan([3,2], [1,4], [[1,4],[2,1]])` | Cheapest way to move piles into holes |
+| `blurredplan([3,2], [1,4], [[1,4],[2,1]], 0.5)` | The same, blurred (Sinkhorn) |
+| `transportmap(1, x, 0, 1)` | Move one pile along a line into another |
+| `middlepile([[0,1,2],[4,8,9]], [1,1])` | The pile halfway between piles |
+| `belltransport([0,0], [[1,0],[0,1]], [3,1], [[4,0],[0,1]])` | Turn one bell cloud into another |
+| `slicedistance([[0,0],[1,0],[0,1]], [[3,0],[4,0],[3,1]])` | Compare clouds by their shadows |
+| `growormove(1, 4, 1.2)` | Distance when stuff may move or grow |
+| `codebook([1,2,2,3,10,11,12,30], 3)` | The best few numbers to stand for many |
+| `powerdiagram([[0,0],[3,0],[1,3]], [0,2,0])` | Cells where some spots count more |
+| `fairshare([[0,0],[3,0],[1,3],[3,3]], [1,1,2,1])` | Cells of exactly the size you ask for |
+| `evencells(30, 40)` | Spots that spread out evenly |
+| `bluenoise(0.6)` | Scattered dots, never crowded |
+| `farthestpoints(25)` | Always the furthest spot next |
+| `basisbumps([0,0,0,1,2,3,3,3], 2)` | The bumps a spline is made of |
+| `knotinsert([0,0,0,1,2,2,2], [[0,0],[1,3],[3,3],[4,0]], 0.5)` | One more handle, same curve |
+| `raisedegree([[0,0],[1,3],[4,0]])` | One power higher, same curve |
+| `zoombumps(2, 3, 7)` | Fine detail in one stretch only |
+| `brokenfit(sin(3x), 0, 2, 4, 1)` | Pieces that needn’t meet |
+| `chebfit(e^x, 6)` | A curve as a few waves |
+| `gridnodes(lobatto, 6)` | Best spots to look at a curve, with weights |
+| `sparsegrid(4)` | Few dots, nearly as good as many |
+| `polyweights([[0,0],[4,0],[5,3],[1,4]], (2,2), 1)` | Corner weights with a dial |
+| `entropyweights([[0,0],[4,0],[5,3],[1,4]], (2,2))` | The most even corner weights |
+| `chordweights([[0,0],[4,0],[5,3],[1,4]], (2,2))` | Corner weights from every chord |
+| `scatterfit([[0,0,1],[2,0,3],[0,2,2],[2,2,6],[1,1,2]], 0.7, (1,0.5))` | Bells through scattered values |
+| `movingfit([[0,1],[1,2],[2,1.5],[3,3],[4,4]], 1, 2.5)` | A smooth curve near scattered points |
+| `particledensity([0, 0.5, 1, 1.5, 2.2, 3], 0.7, 1.2)` | A fluid as loose particles |
+| `slopeweights([0, 0.7, 1.5, 3], 1, 1)` | Slope from values at any spots |
+| `tensortrain([1,2,2,4,3,6,6,12], [2,2,2])` | A big block of numbers as a chain of small ones |
+| `mirrorgrid(G2, affine)` | Pages cut up by mirrors (A2, B2, G2 … E8) |
+| `hypertiling(7, 3)` | Seven-sided tiles, three at a corner |
+| `hypertiling(3, inf)` | Triangles with corners endlessly far away |
+| `mirrorhoneycomb(4, 3, 5)` | Space filled with solids, any name (3D) |
+| `horogrid(0.5)` | Grid of horocycles, or even distances |
+| `socolar(4)` | The one tile that never repeats |
+| `timetriangles(8, 14)` | Random space and time from triangles |
+| `cellcode((2,2,0))` | Name boxes, faces, edges and corners by number |
+| `automaton(30, 40)` | Each row from the one above, by rule number |
+| `automaton(214, 40, reversible)` | One that can run backwards |
+| `cellrule(3.9 (a+2b+c)/4 (1-(a+2b+c)/4), 24, [0.2,0.5,0.2])` | Your own rule, with any numbers |
+| `life(glider, 12)` | The game of life, with your own rule too |
+| `blockautomaton([[0,0],[1,1],[2,1],[5,4]], 20, critters)` | Blocks of four that never lose anything |
+| `netautomaton([[1,2],[2,3],[3,4],[4,5],[5,1],[1,3]], [1], [1], [1,2], 6)` | The same game on a network |
+| `hyperautomaton(7, 3, [1], [], 4)` | And on a saddle-shaped tiling |
+| `meshholes([1,2,3],[1,3,4],[1,4,2],[2,4,3])` | Loops, rooms and twists of a mesh |
+| `persistence([[2,0],[1.7,1],[1,1.8],[0,2],[-1.1,1.7],[-1.8,1],[-2,0],[-1.7,-1.1],[-1,-1.7],[0,-2],[0.9,-1.8],[1.8,-0.9]])` | Which loops in some spots are real |
+| `meshedit(collapse(1,2), [1,2,3],[1,3,4],[1,4,2],[2,4,3])` | Collapse, split, flip, fuse, spike, open |
+| `curveflow([[3,0],[1,1],[0,3],[-1,1],[-3,0],[-1,-1],[0,-3],[1,-1]], shorten, 0.6)` | A shape that pulls itself smooth |
+| `roundflow(3, 2)` | When a ball shrinks away, by each flow |
+| `cutlocus((cos(u)(3+cos(v)), sin(u)(3+cos(v)), sin(v)), (0,0))` | Where straight stops being shortest (3D) |
+| `sheets(y^3 - 3y - x)` | How answers swap when x walks round |
+| `lamenet((u cos(v), u sin(v), w), (2,1,0))` | What kind of net a 3D grid is |
+| `quadnet((0,0), (2,0), (2,1), (0,1))` | Circle, square or kite cell? |
+| `cornercone((1,0,0.3), (0,1,0.3), (-1,0,0.3), (0,-1,0.3))` | Do four faces share a cone? |
+| `kinkpair(1.5, -0.6, 0)` | Two twists mixed by algebra (Bäcklund) |
+| `mirrorthrough(x^2+y^2=4, (1,0.5))` | Mirror a spot in a curve |
+| `elementshapes(8, (0.5, 0))` | How much each spot of an element counts |
+| `layershapes(5)` | Shapes that add up layer by layer |
+| `cellintegral(x^2+y^2, (0,0), (3,0), (4,2), (0,2), 2)` | Add up over a cell from a few spots |
+| `cageweights([[0,0],[4,0],[4,3],[0,3]], (1,1))` | Corner and edge weights (Green) |
+| `gradesizes([1, 1, 0.1, 1, 1, 1], 1.5)` | No sudden jumps in cell size |
+| `metriccells([[400,0],[0,25]], 3)` | How many cells a metric asks for |
+| `gridbytes(200, 100, 16, 10)` | What a grid costs to store, and rounding |
+| `evenball(1+4e^(-3(x^2+y^2)), 12)` | Even cells on a ball by weight (3D) |
+| `slicetime([[-0.75, 0.5], [0.5, 1]])` | Lapse, shift and tilted light |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

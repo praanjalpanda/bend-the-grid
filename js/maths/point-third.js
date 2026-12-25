@@ -1,6 +1,6 @@
 // ---------- point properties, third list: seams, memory, rounding, zooming in, and where things end up ----------
 const THIRD_ASK=(()=>{
-  const r3=v=>say9(Math.abs(v)<1e4?+v:+(+v).toPrecision(9)),sp=p=>`(${p.map(r3).join(', ')})`,rows=(...r)=>({table:[['','Here'],...r.filter(Boolean).map(([a,b])=>[a,typeof b==='number'?r3(b):b])],said:[],plain:true}),bad=t=>{throw Error(t)},isTup=a=>a?.[0]==='tup',near=(a,b,e=1e-6)=>Math.abs(a-b)<e*(1+Math.abs(a)+Math.abs(b)),turn=w=>{w=((w%360)+540)%360-180;return near_(+w.toFixed(6))};
+  const r3=v=>tidyNum(Math.abs(v)<1e4?+v:+(+v).toPrecision(9)),sp=p=>`(${p.map(r3).join(', ')})`,rows=(...r)=>({table:[['','Here'],...r.filter(Boolean).map(([a,b])=>[a,typeof b==='number'?r3(b):b])],said:[],plain:true}),bad=t=>{throw Error(t)},isTup=a=>a?.[0]==='tup',near=(a,b,e=1e-6)=>Math.abs(a-b)<e*(1+Math.abs(a)+Math.abs(b)),turn=w=>{w=((w%360)+540)%360-180;return near_(+w.toFixed(6))};
   // a curve near one end: place, slope, second slope, as numbers in x and y
   const sideOf=(k,i,t)=>{const a=k.args[i],F=(isTup(a)?a.slice(1).map(k.fold):[['v','x'],k.whole(i)]),L=[...letters(['',...F])],v=isTup(a)?L[0]||'t':L.find(q=>q!=='y')||'x';const f=isTup(a)?F:F.map(q=>swap(q,{[v]:['v','x']})),w=isTup(a)?v:'x',D=[f];for(let j=0;j<3;j++)D.push(D[j].map(q=>diff(q,w)));return D.map(l=>l.map(q=>compN(q,[w])(t)))},bend=d=>(d[1][0]*d[2][1]-d[1][1]*d[2][0])/Math.hypot(...d[1])**3;
   const lineOf=P=>lineText(P.filter(p=>p.every(v=>isFinite(v)&&Math.abs(v)<1e4)));
