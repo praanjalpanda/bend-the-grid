@@ -25,8 +25,8 @@ Updated 25 December 2026.
 
 | Feature | From | Size |
 | --- | --- | --- |
-| Worked steps for the rarer questions (about 45 kinds have them now, from factoring to differential equations) | W | L |
-| Differential equations with several variables (partial ones), as formulas. Ordinary ones always get a formula or a power series now | G W | L |
+| More kinds of partial differential equations: discs, boxes, ends that move with time. `pdesolve(...)` does the common ones now | G W | L |
+| Worked steps for looked-up things, like planets and chemistry. 80 question commands have them now, on top of the algebra ones | W | M |
 
 ## Can't, without a server or money
 

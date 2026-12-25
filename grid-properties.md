@@ -281,4 +281,12 @@ The second transcript, the research report from 04:48 and the older catalogues w
 | The sky by the axes of any year | `sky(..., year)` |
 | What each grid’s numbers mean, which it takes, and which come round again | About this grid |
 
-Still out: Reeb graphs of closed surfaces with holes, because they need the surface as a mesh.
+## The last three (25 December, late)
+
+| Idea | Where it is |
+| --- | --- |
+| Reeb graph of a closed surface, holes and all | `reebgraph(...)`, any direction |
+| Partial differential equations, as formulas | `pdesolve(...)`: heat, waves, flow, Laplace, beams, any with fixed numbers in front, on the whole line or between two ends. Also Burgers, Korteweg–de Vries, Fisher, sine-Gordon and the eikonal equation |
+| Worked steps for the rarer questions | 80 kinds of question command, on top of the algebra ones |
+
+`pdesolve` puts each formula back into the equation and its conditions, and refuses to show one that doesn’t fit. Still out: equations with their own x-dependent numbers in front of second slopes, ends that move with time, discs and boxes.

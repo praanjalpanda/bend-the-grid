@@ -639,6 +639,16 @@ Everything here is in **Help**, ready to press.
 | `pseudotorsion([0,0,0],[2,3,1],[5,3,3],[6,6,5],[9,6,7])` | two twists of an RNA letter |
 | `vivaldi([0,0,5], [30,40,10], 80)` | how long a message will take |
 | `sky(equatorial to ecliptic, 80, 20, 1850)` | the sky by another year’s axes |
+| `pdesolve(u_t = u_xx, u(0,t) = 0, u(1,t) = 0, u(x,0) = x(1-x))` | a rod that cools at both ends |
+| `pdesolve(u_t = u_xx, u(x,0) = e^(-x^2))` | heat spreading out |
+| `pdesolve(u_tt = 4u_xx, u(x,0) = e^(-x^2))` | a wave that splits in two |
+| `pdesolve(u_tt = u_xx, u(0,t) = 0, u(pi,t) = 0, u(x,0) = sin(x)+sin(3x))` | a plucked string |
+| `pdesolve(u_xx+u_yy = 0, u(x,0) = cos(2x))` | a stretched sheet (Laplace) |
+| `pdesolve(u_t+x u_x = 0, u(x,0) = sin(x))` | something carried along by a flow |
+| `pdesolve(u_t+u u_x = 0, u(x,0) = e^(-x^2))` | a wave that breaks |
+| `pdesolve(u_t+6u u_x+u_xxx = 0)` | a wave that never changes shape |
+| `pdesolve(u_t = u_xx+u_yy, u(x,y,0) = sin(x) sin(2y))` | heat on a sheet |
+| `reebgraph((sqrt(x^2+z^2)-2)^2+y^2=0.5)` | slice a closed surface and count its holes |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |
