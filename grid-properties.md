@@ -259,3 +259,7 @@ Sections 1 to 21 are the catalogue that was added before. These are the later on
 | 54 sudden jumps | `cusp` | `discriminant`, `umbilics`, `bifurcation` |
 
 Left out: names that hold measurements and have no formula of their own, such as DRAM banks, activity diaries, contact lists and spectral cubes. Reeb spaces and contour trees of a whole surface are not in either, only the one-line version, `mergetree`.
+
+## After reading every file again (25 December, night)
+
+Every note, report and list in the folder was read once more and each named idea was looked for in the app. These had no home yet: `envelope(...)`, `beltrami(...)`, `similaritycurvature(...)`, `cornerexponent(...)`, `husimi(...)`, `detectorspot(...)`, strain (now part of `stretches(...)`), and a scale that crowds lines at the walls. `inf` now means ∞.

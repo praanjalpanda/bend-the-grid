@@ -624,6 +624,12 @@ Everything here is in **Help**, ready to press.
 | `b=before(a)` | what a was before the last change |
 | `b=lastway(a)` | 1 going up, −1 going down |
 | `y=deadzone(x, 0.125, 0.925)` | a joystick’s dead zone |
+| `envelope(y=t x-t^2, -4, 4)` | the edge a family of curves leans on |
+| `beltrami(x+0.3x, y, 1, 1)` | how far a map squashes circles |
+| `similaritycurvature((e^(0.2t)cos(t), e^(0.2t)sin(t)), 1)` | a bend that ignores size |
+| `cornerexponent(270)` | how lines and flows behave at a corner |
+| `husimi(1, 1, 0)` | a quantum spring, never below 0 |
+| `detectorspot(1.2, -0.5, 3.1)` | a spot in a particle detector |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |
