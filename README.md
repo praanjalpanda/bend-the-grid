@@ -183,6 +183,8 @@ The **Grid** panel on the right has eight parts:
 | **Show** | Colours, locks and overlays |
 | **Facts** | What is true of this grid, and its formula |
 
+**On a phone**, the graph is on top and the panel below. Drag the bar between them to resize, push it down to hide the panel, or tap the open tab to hide and show it. Two fingers zoom and move the graph. Examples, Help, saving and the look of the graph are behind the menu button.
+
 ## Points with properties
 
 Most famous grids are only a few points on plain paper. Each point has a position and these properties:

@@ -26,7 +26,7 @@ SOFTWARE.
 -->
 <meta name="claude:search" content="An interactive graphing calculator in 2D and 3D where the grid itself bends. Type equations, inequalities, functions, integrals, matrices, complex numbers or tables, ask in plain words, solve and factor with algebra, or draw points, lines and circles. Set each axis on its own, or use elliptic, parabolic, bipolar and spiral grids or your own rule. Each equation keeps either its formula or its shape. Graphs can be saved and shared by link.">
 <meta name="description" content="A graphing calculator where the grid itself bends. Keep the equation and watch the shape change, or keep the shape and watch the equation change.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.css">
 <link rel="stylesheet" href="css/style.css">
@@ -52,6 +52,7 @@ SOFTWARE.
 <label>Name of x-axis<input type="text" id="o7" data-o="nx" maxlength="30"></label><label>Name of y-axis<input type="text" id="o8" data-o="ny" maxlength="30"></label><label>Name of z-axis<input type="text" id="o9" data-o="nz" maxlength="30"></label>
 <label>Step on the x-axis<input type="text" data-o="sx" maxlength="20" placeholder="auto"></label><label>Step on the y-axis<input type="text" data-o="sy" maxlength="20" placeholder="auto, or pi/2"></label>
 <label><input type="checkbox" data-o="book">Notebook page: a wide list beside a smaller graph</label><button id="playg" style="justify-self:start">Play as music</button><label><input type="checkbox" id="same" data-o="same">Same scale on both axes</label><button id="fity" style="justify-self:start">Fit height to the graph</button><div id="winx"><label>Left edge of view<input type="text" id="wa" inputmode="decimal"></label><label>Right edge of view<input type="text" id="wb" inputmode="decimal"></label></div><div id="winy"><label>Bottom edge of view<input type="text" id="wc" inputmode="decimal"></label><label>Top edge of view<input type="text" id="wd" inputmode="decimal"></label></div></div></div>
+<button id="menub" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div popover id="menu"><button popovertarget="exs">Examples</button><button popovertarget="cmds">Help</button><button popovertarget="shares">Save and share</button><button popovertarget="views">How the graph looks</button><button popovertarget="practise">Practice questions</button></div>
 <button id="gridb" aria-controls="p2" aria-expanded="true">Grid</button>
 <div popover id="practise"><h2>Practice questions</h2><label>Topic<select id="topic" aria-label="Topic"></select></label><p id="quizq" role="status"></p><div id="quizm" class="m"></div><form id="quizf" class="bar"><input type="text" id="quiza" aria-label="Your answer" placeholder="Your answer" autocomplete="off" maxlength="120"><button>Check</button></form><p id="quizsaid" role="status"></p><div class="bar"><button id="quiznext">Next question</button><button id="quizshow">Show me</button><button id="quizgraph">Graph it</button></div></div>
 </header>
@@ -180,4 +181,5 @@ SOFTWARE.
 <script src="js/page/measure-panel.js"></script>
 <script src="js/page/events.js"></script>
 <script src="js/page/find.js"></script>
+<script src="js/page/phone.js"></script>
 </body></html>
