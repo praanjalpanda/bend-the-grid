@@ -103,7 +103,7 @@ function analyse(items,d3=false,vias=[]){
 const nice_whole=(a,env)=>{try{return String(comp(a,env)())}catch{return'that'}};
 function toTex(s){if(/[a-z\d] +[a-z]/i.test(s)&&!/[()=\\{[]/.test(s)&&(tryStep(()=>units(s))||tryStep(()=>quick(s))))return`\\text{${s}}`; // plain words keep their spaces // plain text -> what the maths box reads
   let o='',i=0;const close=j=>{let n=0;for(let k=j;k<s.length;k++){if(s[k]==='(')n++;if(s[k]===')'&&!--n)return k}return s.length};
-  while(i<s.length){const r=s.slice(i);let m;if(r[0]==='^'&&r[1]==='('){const e=close(i+1);o+=`^{${toTex(s.slice(i+2,e))}}`;i=e+1}else if(m=/^\^(-?[\d.]+|[a-zA-Zθ])/.exec(r)){o+=`^{${m[1]}}`;i+=m[0].length}
+  while(i<s.length){const r=s.slice(i);let m;if(r[0]==='^'&&r[1]==='('){const e=close(i+1);o+=`^{${toTex(s.slice(i+2,e))}}`;i=e+1}else if((m=/^\^(-?)([a-z]{2,})\(/.exec(r))&&(m[2]==='sqrt'||WORDS.includes(m[2]))){const e=close(i+m[0].length-1);o+=`^{${toTex(s.slice(i+1,e+1))}}`;i=e+1}else if(m=/^\^(-?)(pi|theta)(?![a-z])/.exec(r)){o+=`^{${m[1]}\\${m[2]} }`;i+=m[0].length}else if(m=/^\^(-?[\d.]+|[a-zA-Zθ])/.exec(r)){o+=`^{${m[1]}}`;i+=m[0].length}
     else if(/^sqrt\(/.test(r)){const e=close(i+4);o+=`\\sqrt{${toTex(s.slice(i+5,e))}}`;i=e+1}
     else if(m=/^int\(/.exec(r)){const e=close(i+3),p=parts_(tokens(s.slice(i+4,e)),','),cut=[];let n=0,c='';for(const k of s.slice(i+4,e)){if('([{'.includes(k))n++;if(')]}'.includes(k))n--;if(k===','&&!n){cut.push(c);c=''}else c+=k}cut.push(c);o+=p.length===4?`\\int_{${toTex(cut[2].trim())}}^{${toTex(cut[3].trim())}}${toTex(cut[0].trim())}d${cut[1].trim()}`:s.slice(i,e+1);i=e+1}
     else if((m=/^(and|or|not|xor|if|else|when|otherwise) /.exec(r))&&!/[a-z]/i.test(s[i-1]||'')){o+=`\\operatorname{${m[1]}}\\ `;i+=m[0].length}

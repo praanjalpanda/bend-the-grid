@@ -116,7 +116,11 @@ Work out a fact, such as "how far does this line turn in all?", for every line o
 | Copies, strength by formula | Points, Copies and strength |
 | Height, line, ring, tipped axis | Points in 3D, In space |
 | Arms, total angle, missing angle, order: one number, shown under each point's index | Points |
-| Which way the seams run, and what all the indexes add up to | Points, All points together |
+| Sheets: how many times round the grid is once round the point | Points, What it does nearby |
+| How much it belongs (fuzzy point) | Points, What it does nearby |
+| Which way the seams run, at any angle or by dragging, and what all the indexes add up to | Points, All points together |
+| Infinity as a point on the page | Points, All points together |
+| An arrow, a touching line, small axes, the grid's own axes, or a small curve (jet) on a point | Points, What to draw on it |
 | Name, colour, size, how solid, hidden, locked or only one way | Points, How it looks |
 | Where a break or fold runs, and at what angle | Axes, Twist, waves and more |
 

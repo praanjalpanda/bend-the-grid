@@ -399,7 +399,17 @@ The full list, with a search box and examples you can click, is in the app under
 | `pointdensity(y > abs(x), (0,0))` | how much of a tiny disc is inside |
 | `meetagain(1/4)` | where shortest paths meet again (conjugate point) |
 | `cutpoints([1,2],[2,3],[3,1],[3,4],[4,5])` | ends, forks and points that hold a network together |
-| `sitesymmetry(p4m, 0, 0)` | which moves keep a spot of a pattern still |
+| `sitesymmetry(p4m, 0, 0)` | which moves keep a spot of a pattern still, and its Wyckoff letter |
+| `pointinset(y > x^2, (1,1))` | inside, edge, crowded or alone, and an end or a fork |
+| `numberkind(1+sqrt(2), pi^2, 3/4)` | fraction, algebraic or transcendental, with the equation it solves |
+| `tangentcount(x^2+y^2=z^2, (0,0,0))` | smooth or not, and how many directions touch it |
+| `jet(sin(x), 1, 3)` | height, slope, bend and so on at one point |
+| `localdimension(abs(x)^(-1/2), 0)` | how crowded an amount is at one point |
+| `multifractal(0.3, 1/3)` | which multifractal class a point is in |
+| `localholes(x*y=0, (0,0))` | local holes (homology) at a point |
+| `separable((0,0), (3,4))` | hausdorff: discs that keep two points apart |
+| `pointspace([1], [1,2], [1,3])` | a small space from its open sets: closed and generic points |
+| `genericpoint(y^2 = x^3)` | the generic point of a curve |
 
 ### Algebra and calculus
 
