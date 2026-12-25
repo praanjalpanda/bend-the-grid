@@ -16,6 +16,7 @@ Updated 25 December 2026.
 - Everything that was on the "could run on GitHub" list, apart from the short list below.
 - Layers, boxes on the graph, a spreadsheet, shaded chances for 18 distributions, best fit for plain lists, moving points from the keyboard, a notebook page, Greek letters and more differential equations.
 - Any number of joined grids, cyclide grids, ovals with up to six foci, 3D heat maps, and side columns you can drag.
+- Points that turn, stretch, ripple, mirror, make holes, carry a grid of their own, move, copy themselves and work in 3D. Breaks and folds anywhere. Grids and commands for sound, control, weather, fusion, orbits, earthquakes, brains, genomes, crystals and more. Later the same day: how the United States and the Canadian prairies divide land, any map grid from the public register, and a way to tie a building site or a dig to the map. What stays out: ways of dividing land that have no formula at all.
 - Points with an index, strength, swirl and pull that make a grid. Tools for symmetry, flows, bending light, fitting shapes, stress lines, meshes, gauge fields and Berry phase. Addresses that stand for lines, triangles or quantum states. One search box for everything.
 - The coordinate systems that were missing: triangles, perspective, space and time, seven views of a black hole, a turning one in 3D, robot arms, crystals, molecules, cameras, map references (UTM, MGRS, H3, State Plane) and the sky.
 - Finite groups, knots, lattices, theorems, some chemistry, weather, exchange rates and Wikipedia summaries.
@@ -24,10 +25,8 @@ Updated 25 December 2026.
 
 | Feature | From | Size |
 | --- | --- | --- |
-| Worked steps for every kind of question (now: slopes, integrals, limits, equations, differential equations, determinants, inverses, row reduction) | W | L |
-| Every kind of differential equation (8 kinds are solved now) | G W | L |
-| Polar map squares (UPS), and sky positions for any year instead of 2000 | W | S |
-| Spreadsheet cells used directly in equations (now they plot through a table) | G | M |
+| More kinds of partial differential equations: discs, boxes, ends that move with time. `pdesolve(...)` does the common ones now | G W | L |
+| Worked steps for looked-up things, like planets and chemistry. 80 question commands have them now, on top of the algebra ones | W | M |
 
 ## Can't, without a server or money
 

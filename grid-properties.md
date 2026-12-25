@@ -78,10 +78,215 @@ Checked in the tests: each black hole grid gives the metric from the books, H3 a
 
 Work out a fact, such as "how far does this line turn in all?", for every line of one axis. Then it belongs to the axis: it is the same for all its lines, it grows or shrinks steadily, or it goes up and down. That is how the app shows them.
 
+## The last ones from the lists (added last)
+
+| From the lists | In the app |
+|---|---|
+| Similarity, affine, Möbius and projective curvature, pedal coordinates | `curvenumbers(...)`, checked by moving, slanting and viewing the curve at an angle |
+| Evolute, involute, parallel, pedal, Whewell, Cesàro, support function | A command for each |
+| Degree and genus | `curvegenus(...)`, exact |
+| Linking, Willmore, umbilics and their index | `linking`, `willmore`, `umbilics` |
+| Striction curve, distribution parameter | `ruled(...)` |
+| Raychaudhuri, expansion, shear, twist | `linefamily(...)` |
+| Godbillon–Vey, Frobenius | `godbillonvey(...)` |
+| Pentaspherical, tetracyclic | `pentaspherical(...)`, `tetracyclic(...)` |
+| Combescure partner, parallel curves as a grid | Tools, Rings round a curve |
+| Ribaucour partner | `ribaucour(...)` |
+| Locks for separable, Egorov and flat cells | Keep this true |
+| Koenigs, incircular, conical | About this grid says when they hold |
+| Symmetry group of the grid, cross ratio | About this grid |
+| Flexion, skewness, cell quality, taper, twisted sides | Colour the grid by |
+
 ## Left out, and why
 
-- **Locks for separable, Egorov and planar cells.** The settings that keep them can't be combined freely, so a lock would have to switch off nearly everything.
-- **Projective curvature.** It needs so many slopes of slopes that rounding swamps the answer.
+- **Colouring the grid by projective curvature.** It needs so many slopes of slopes that rounding swamps the answer. For one curve at a time it works, as `curvenumbers(...)`.
+- **Local land customs, indigenous wayfinding and body maps on the brain.** They have no formula or shared standard.
 - **Blaschke curvature of the diagonals** is always 0. For your own third family, the app now says if the three fit together.
 - **Killing tensors.** They say if a grid is separable, which the app already checks directly.
 - **Full light and fluid simulations.** The app shows the rays, the material and the grid's motion, but doesn't solve the wave or flow equations.
+
+## Points, breaks and folds (later on 25 December)
+
+| Property | Where it is |
+| --- | --- |
+| How a point's effect fades, its soft middle, shape, direction, width and edge | Points, How its effect spreads |
+| A grid of its own, turn, stretch, tilt, ripples, mirror, hole, extra lines | Points, What it does nearby |
+| Which address, order, weight, pinned address | Points, What it acts on |
+| Speed, spin, orbit, pull on other points | Points, How it moves |
+| Copies, strength by formula | Points, Copies and strength |
+| Height, line, ring, tipped axis | Points in 3D, In space |
+| Arms, total angle, missing angle, order: one number, shown under each point's index | Points |
+| Sheets: how many times round the grid is once round the point | Points, What it does nearby |
+| How much it belongs (fuzzy point) | Points, What it does nearby |
+| Which way the seams run, at any angle or by dragging, and what all the indexes add up to | Points, All points together |
+| Infinity as a point on the page | Points, All points together |
+| An arrow, a touching line, small axes, the grid's own axes, or a small curve (jet) on a point | Points, What to draw on it |
+| Name, colour, size, how solid, hidden, locked or only one way | Points, How it looks |
+| Where a break or fold runs, and at what angle | Axes, Twist, waves and more |
+
+An index sets how many turns the lines make all the way round, so it can't fade out. Everything else can.
+
+## Distance, edges, seams and time (last on 25 December)
+
+| Property | Where it is |
+| --- | --- |
+| Ruler: straight, city blocks, biggest step, any power, slow places, wind, or your own E, F, G | Tools, Ruler |
+| Distances by hand | `distances(...)`, `windtime(...)`, `gapround(...)`, `joineddistance(...)` |
+| Joined edges: tube, Möbius strip, doughnut, Klein bottle, projective plane | Tools, Join the edges |
+| Seams: smooth, kink, jump, and whether place, direction and step size match | Tools, Check the seams |
+| Seams a path meets: bend, mirror, wall | Tools, Send a path across, and `bendangle(...)` |
+| Cells split in one area, or finer near a point | Tools, Split the cells |
+| Keep length, area or both ends | Tools, Keep something else |
+| Grid that slides, spins and grows with time | Tools, Let the grid move |
+| Twist (torsion): the gap where a loop should close | Tools, Carry an arrow round |
+| Numbers on an axis by any rule: start elsewhere, flipped, wrapped, uneven | Settings, Numbers on the x-axis |
+| Three numbers with a + b + c = 0 | Meaning |
+| Lens: flat to wide | Settings, Lens in 3D |
+| Arms, missing angle, triangle on a ball | `conecircle(...)`, `balltriangle(...)` |
+
+## Special cases made general (25 December, evening)
+
+| Before | Now |
+| --- | --- |
+| Break, fold, waves and twist: four controls, straight or round the middle only | Tools, Slide along any curve: all of them in one, along any F(x, y), by any rule, on top of any grid |
+| Ruler: a fixed list | Also any rule for the length of a small step |
+| Paths: one border, two speeds | Slowness can be any rule, so paths curve, and there can be any number of layers |
+| Joined edges: five shapes | Each pair joined, flipped or left open, with a slide, anywhere on the page, by three rulers |
+| Seam check: the line x = a number | Along any curve |
+| Split cells: one area or one point | As many times as a rule says, and differently along x and y |
+| Keep: length, area, ends | Also the total of any rule along the line |
+| Moving grid: steady slide, spin and growth | Any rules in t, with its own size across and up, on top of any grid |
+| Arrow carried round: stretched the same every way | Also any E, F, G |
+| Points: 4 fades, 4 shapes, steady motion, 12 points | Any fade, shape or path as a rule, copies in a lattice, 40 points |
+| Numbers and steps on the x and y axes | On z too, and up to 24 extra families of lines |
+| `solve` with 3 letters, `maximize` and `minimize` with 3, `prove` with 3 | Any number of letters |
+| `conecircle` for squares, `balltriangle` for balls, `windtime` in 2D | Any crossing angle, `curvedtriangle` for any curvature, 3D wind |
+
+## The list of 106 axis properties (25 December, evening)
+
+| Rows | Where they are |
+| --- | --- |
+| A1, A2, A4, A14 heading, bend, twist, squeezed axes | Axes; Tools, Rules along an axis |
+| A3, A5, A7, A8, A10, A20 bend by a rule, even or uneven steps, loops, crossings, corners, rough | Tools, An axis along any path |
+| A6, A11 to A13, A15 length, gaps, place, start, no direction | Axes, How each axis is drawn; Tools, Scale of each axis |
+| A9 fork | Tools, Forked axis, and `forkdistance(...)` |
+| A16 to A19 straightest paths, flips, far points, surfaces | Tools, Ruler and Join the edges; Points, Infinity; `x = 2` in 3D |
+| B1 to B9, B19 to B21 every number rule, ends, skips, reference, zoom | Tools, Scale of each axis |
+| B10 to B13 kinds of number and of scale | `numberworld(...)`, `scaletype(...)`, `clockadd(...)`, whole numbers and clocks on an axis |
+| B14 to B18, B22 units, names, groups, bands, calendars, fuzzy marks | Axes, How each axis is drawn |
+| C1 to C6, C9, C12, C19 | Axes, Settings and Ruler; swap x and y with your own rule |
+| C7, C8 two ways to read, partner axes | Tools, Read a point two ways, and `readings(...)` |
+| C10 extra axes with a rule | Tools, More axes with a rule |
+| C11 axes that miss each other | Tools in 3D, Axes that never meet |
+| C13, E3, E4 light, boosts, acceleration | Ready-made: Moving observer, Rindler; `boostaxes(...)` |
+| C14 leaning and stretching axes | Tools, Scale of each axis |
+| C15, C16 second numbers, second view | Axes; Settings |
+| C17, C18 far points as numbers, small loops that miss | `homogeneous(...)`; Tools, Carry an arrow round |
+| D1 to D5 turns, turns through a point, screws, mirrors, two ends | Tools in 3D, Turn axis; Tools, Symmetry; `screwsteps(...)` |
+| D6 to D13 | `fractional`, `principalaxes`, `screw`, `centroidal`, `mapgrid`, `convergence`, `conicparts`, `radicalaxis`; Tools, Middle line of a shape |
+| E1, E2, E5, E7, E8 | Tools, Let the grid move; `wobble(...)`; any slider |
+| E6 axes riding a curve | Tools, Axes that ride a curve; `movingframe(...)` |
+| F1 to F24 | Axes, How each axis is drawn; Settings |
+
+## Axis list, pass 2 (rows 107 to 144)
+
+| Rows | Where they are |
+| --- | --- |
+| 107, 112 to 118, 120 spacing, one multiplier, × 10ⁿ, three levels of marks, end numbers, every nth, touching numbers, break marks | Axes, How each axis is drawn: Marks, Numbers and names, Where it runs |
+| 108 to 111 round ends, zero, soft limits, what counts | the same place, Range that follows the graphs, and `bestrange(...)` |
+| 119 line that stops with the data | Drawn from and to, write `data` |
+| 121 to 123 stripes, lines and bands, pointer lines | Lines, stripes and pointer |
+| 124 pixels for each 1 | Range that follows the graphs |
+| 125 marks that line up | Second row and grid lines |
+| 126 shortest bridge between axes | Tools in 3D, Axes that never meet, A chain of joints |
+| 127, 135 to 139 squareness, errors, tilts, backlash, repeatability | Tools, A machine’s real axes; in 3D, A slide that rolls, pitches and yaws; Scale of each axis, Lands off by |
+| 128, 129, 134 steps, who owns a break, resolution | Scale of each axis, Graphs move in steps, and `stepmap(...)` |
+| 130 a stretch that happens twice | Scale of each axis, Happens twice, and `clocktwice(...)` |
+| 131, 132 doubled number, cells | Where it runs, Doubled numbers; Marks, Each number owns |
+| 133 going back costs more | Scale of each axis, Different going back; Ruler; `onewaydistance(...)` |
+| 140 what an axis moves | Tools, What each axis moves |
+| 141, 142 dead zones | Tools, Joystick dead zone; `deadzone`, `stickx`, `sticky` |
+| 143 goes home when let go | a slider’s settings, When you let go |
+| 144 optic sign | Tools in 3D, A crystal and its light, and `opticsign(...)` |
+| The 8th control, memory | `backlash`, `latch`, `highest`, `lowest`, `before`, `lastway`, each with a letter of its own |
+
+## Axis list, pass 3 (rows 145 to 154)
+
+| Row | Where it is |
+| --- | --- |
+| 145 climb per lap | Scale of each axis, Go round, and climb each time; `climb(...)` |
+| 146 whose axes | Tools, Whose axes? |
+| 147 rule at a fork | Forked axis, Draw a curve on the arms; `forkrule(...)` |
+| 148 read and place marks | Tools, More axes than the page has room for |
+| 149 small and big steps | a slider’s settings, Big step |
+| 150 cell made of pieces | Lines and bands at, like `0..1 every 12 January` |
+| 151 where the cut is | Scale of each axis, start, end and who owns the cut; `wrapto(...)` |
+| 152 forced middle scale | Tools, Straight-line chart; `middlescale(...)` |
+| 153 honesty | Warn me if it exaggerates; `liefactor(...)` |
+| 154 hidden axis | Tools, Hidden axis that picks the ticks; Marks, `cut 0.618`; `quasiticks(...)` |
+
+## Project record 4, sections 22 to 54
+
+Sections 1 to 21 are the catalogue that was added before. These are the later ones. Many names there are another word for something the app already had.
+
+| Section | New | Was already there |
+| --- | --- | --- |
+| 22 materials, beams, shells | `stretches`, `elementspot` | Let it flow (Lagrangian and Eulerian), Wrap round a surface, `movingframe`, Axes that ride a path (Frenet and Bishop), `principalaxes` |
+| 23 sound | `ambisonics`, `steering`, `waveguide` | `ballmodes`, `semitones`, `vocaltract` |
+| 24, 45 gravity and earthquakes | `upward`, `slowness` | `taup`, `geomagnetic`, Earthquake rays |
+| 25 cracks | `cracktip` | Rings round a curve, An axis along any path, Polar |
+| 26 chains | `chainshape`, `wormchain` | `chainframes`, `zmatrix`, `ramachandran` |
+| 27 grains | `fabric` | `voronoi`, `delaunay` |
+| 28 implicit surfaces | `offsetarea`, `gaussmap` | Middle line of a shape, `supportcurve`, Two families of surfaces |
+| 29, 30 flames and charts | `equivalence`, `scalardissipation`, `moistair`, `platesneeded`, `pourbaix`, `corrosion`, Moist air grid | Log x (cooling diagrams), Log both (Ashby), Log y (pressure and enthalpy), Barycentric (three parts) |
+| 31, 39 people, roads, sight | `timeprism`, `isovist` | `leastcost`, `chainage`, `windtime` |
+| 32 memory | `addressparts` | `flatindex`, `morton` |
+| 33 data over places | `variogram`, `lagdistance` | Stretched, Terrain-following, `chainage` |
+| 34 DNA | `dnaspan` | `chromosome` |
+| 35, 47 pictures | `spectralangle`, `motionfield`, `opticalflow` | `epipolar`, `lightfield`, `pca` |
+| 36 atlases | | Cube map, Octahedral map, Ball made of pieces, Join the edges, Check the seams |
+| 37 origami | `foldcorner` | Slide along any curve (folds) |
+| 38, 42 trees and topology | `treedistance`, `mergetree` | `phylotree`, Forked axis, `isomap`, `umap` |
+| 40, 48 fields and phase space | `birkhoff` | Boozer, Hamada, Action and angle, `darboux`, `stokes`, `floquet` |
+| 41 meshes | `gridstretch` | Crowd the lines, Let the grid move, `hilbert`, `morton` |
+| 43 robots | `armfreedom`, `turnsround`, Where an arm can go | Robot arm, `denavit`, A chain of joints |
+| 44, 50 frames and bundles | `surfaceframe` | `frame`, `nulltetrad`, `jet`, `flag` |
+| 46 lines | | `plucker`, `screw`, `dualquaternion`, `ruled`, `linefamily` |
+| 49 equations of change | `wavekind`, `wavecarried`, Spreading heat grid | Light cone |
+| 51 only some moves allowed | `heisenberg`, `sidewaysdistance`, Heisenberg grid | `contactmodes`, Carry an arrow round |
+| 52 cones, orbifolds, blow-ups | | `conecircle`, Join the edges, Bend light (the cloak opens a point into a circle) |
+| 53 geometric algebra | `conformalpoint` | `quaternion`, `dualquaternion`, `homogeneous` |
+| 54 sudden jumps | `cusp` | `discriminant`, `umbilics`, `bifurcation` |
+
+Left out: names that hold measurements and have no formula of their own, such as DRAM banks, activity diaries, contact lists and spectral cubes. `mergetree` is the one-line version of `contourtree`.
+
+## After reading every file again (25 December, night)
+
+Every note, report and list in the folder was read once more and each named idea was looked for in the app. These had no home yet: `envelope(...)`, `beltrami(...)`, `similaritycurvature(...)`, `cornerexponent(...)`, `husimi(...)`, `detectorspot(...)`, strain (now part of `stretches(...)`), and a scale that crowds lines at the walls. `inf` now means ∞.
+
+## The files that had been skipped (25 December, late)
+
+The second transcript, the research report from 04:48 and the older catalogues were read in full too, and the last gaps filled.
+
+| Idea | Where it is |
+| --- | --- |
+| Contour tree of a whole surface (also its Reeb graph, on a flat square) | `contourtree(...)` |
+| Schwarzian: which grids are made from one exponential | `schwarzian(...)` |
+| Puiseux: how a curve leaves a sharp point | `puiseux(...)` |
+| Hamel, quasi-coordinates: moves that don’t commute | `commute(...)` |
+| Kane, Appell: equations of motion | `motionrule(...)` |
+| Stress paths and Cam-Clay | `stresspath(...)` |
+| RNA pseudotorsions | `pseudotorsion(...)` |
+| Vivaldi network places | `vivaldi(...)` |
+| The sky by the axes of any year | `sky(..., year)` |
+| What each grid’s numbers mean, which it takes, and which come round again | About this grid |
+
+## The last three (25 December, late)
+
+| Idea | Where it is |
+| --- | --- |
+| Reeb graph of a closed surface, holes and all | `reebgraph(...)`, any direction |
+| Partial differential equations, as formulas | `pdesolve(...)`: heat, waves, flow, Laplace, beams, any with fixed numbers in front, on the whole line or between two ends. Also Burgers, Korteweg–de Vries, Fisher, sine-Gordon and the eikonal equation |
+| Worked steps for the rarer questions | 80 kinds of question command, on top of the algebra ones |
+
+`pdesolve` puts each formula back into the equation and its conditions, and refuses to show one that doesn’t fit. Still out: equations with their own x-dependent numbers in front of second slopes, ends that move with time, discs and boxes.

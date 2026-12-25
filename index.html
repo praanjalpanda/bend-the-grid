@@ -2,31 +2,19 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Bend the grid</title>
 <!--
-MIT License
+Bend the grid. Copyright (C) 2026 Praanjal Panda
 
-Copyright (c) 2026 Praanjal Panda
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version. It comes WITHOUT ANY WARRANTY, without even
+the implied warranty of merchantability or fitness for a particular purpose. See the LICENSE file,
+or https://www.gnu.org/licenses/.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <meta name="claude:search" content="An interactive graphing calculator in 2D and 3D where the grid itself bends. Type equations, inequalities, functions, integrals, matrices, complex numbers or tables, ask in plain words, solve and factor with algebra, or draw points, lines and circles. Set each axis on its own, or use elliptic, parabolic, bipolar and spiral grids or your own rule. Each equation keeps either its formula or its shape. Graphs can be saved and shared by link.">
 <meta name="description" content="A graphing calculator where the grid itself bends. Keep the equation and watch the shape change, or keep the shape and watch the equation change.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.css">
 <link rel="stylesheet" href="css/style.css">
@@ -38,7 +26,7 @@ SOFTWARE.
 <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 <span class="gap"></span>
 <button id="seekb" title="Ctrl + K"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Find anything</span></button><button popovertarget="exs">Examples</button><div popover id="exs"><h2>Examples</h2><p class="note" style="margin-bottom:10px">Picking one replaces your equations. Undo brings them back.</p><div id="ex"></div></div>
-<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
+<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" id="legal" style="margin-bottom:8px">Bend the grid © 2026 Praanjal Panda. Free software under the <a href="LICENSE" target="_blank" rel="noopener">GNU AGPL</a>, with no warranty.</p><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
 <button popovertarget="cols" id="colb"><i class="hue_"></i>Colours</button><div popover id="cols"><h2>Colours</h2><p class="note" style="margin-bottom:8px">Click anything to change its colour.</p><h3>Your graphs</h3><div id="colg" class="tints"></div><h3>Axes, grid lines and background</h3><div id="tintc" class="tints"></div></div>
 <button popovertarget="shares">Share</button><div popover id="shares"><h2>Save and share</h2><div id="share">
 <div class="bar"><button id="link">Copy link</button><button id="codeb">Copy code</button><button id="pic" hidden>Save picture</button></div>
@@ -50,8 +38,11 @@ SOFTWARE.
 <div id="set"><label>Language<select id="lang"></select></label><label>Colours<select id="theme"><option value="auto">Same as device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label><input type="checkbox" id="o1" data-o="grid">Grid lines</label><label><input type="checkbox" id="o2" data-o="small">Half-step lines</label><label><input type="checkbox" id="o3" data-o="nums">Numbers</label><label><input type="checkbox" id="o4" data-o="marks">Mark crossings, peaks and dips</label><label><input type="checkbox" id="o6" data-o="deg">Angles in degrees</label><label><input type="checkbox" data-o="big">Big lines and numbers, for a projector</label><label><input type="checkbox" data-o="sharp">Strong contrast</label><label><input type="checkbox" data-o="arrows">Arrows on the axes</label><label><input type="checkbox" data-o="clear">See-through surfaces in 3D</label><label><input type="checkbox" data-o="high">Colour 3D surfaces by height</label><label><input type="checkbox" data-o="lock">Lock the view</label><label><input type="checkbox" data-o="exam">Exam mode</label><button id="replay" style="justify-self:start">Replay how it was built</button>
 <label>Name of x-axis<input type="text" id="o7" data-o="nx" maxlength="30"></label><label>Name of y-axis<input type="text" id="o8" data-o="ny" maxlength="30"></label><label>Name of z-axis<input type="text" id="o9" data-o="nz" maxlength="30"></label>
-<label>Step on the x-axis<input type="text" data-o="sx" maxlength="20" placeholder="auto"></label><label>Step on the y-axis<input type="text" data-o="sy" maxlength="20" placeholder="auto, or pi/2"></label>
+<label>Numbers on the x-axis, by a rule<input type="text" data-o="rx" maxlength="60" placeholder="x, or 10^x, mod(x,360)"></label><label>Numbers on the y-axis, by a rule<input type="text" data-o="ry" maxlength="60" placeholder="y"></label><label>Numbers on the z-axis, by a rule<input type="text" data-o="rz" maxlength="60" placeholder="z"></label><label>Snap what I drag to every<input type="text" data-o="snap" maxlength="20" placeholder="off, or 0.5"></label><label>Closest zoom (width)<input type="text" data-o="zmin" maxlength="20" placeholder="no limit"></label><label>Farthest zoom (width)<input type="text" data-o="zmax" maxlength="20" placeholder="no limit"></label><div id="panl"></div>
+<label>Lens in 3D, flat to wide<input type="range" data-o="lens" min="0" max="2" step="0.1"></label>
+<label>Step on the x-axis<input type="text" data-o="sx" maxlength="20" placeholder="auto"></label><label>Step on the y-axis<input type="text" data-o="sy" maxlength="20" placeholder="auto, or pi/2"></label><label>Step on the z-axis<input type="text" data-o="sz" maxlength="20" placeholder="auto"></label>
 <label><input type="checkbox" data-o="book">Notebook page: a wide list beside a smaller graph</label><button id="playg" style="justify-self:start">Play as music</button><label><input type="checkbox" id="same" data-o="same">Same scale on both axes</label><button id="fity" style="justify-self:start">Fit height to the graph</button><div id="winx"><label>Left edge of view<input type="text" id="wa" inputmode="decimal"></label><label>Right edge of view<input type="text" id="wb" inputmode="decimal"></label></div><div id="winy"><label>Bottom edge of view<input type="text" id="wc" inputmode="decimal"></label><label>Top edge of view<input type="text" id="wd" inputmode="decimal"></label></div></div></div>
+<button id="menub" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div popover id="menu"><button popovertarget="exs">Examples</button><button popovertarget="cmds">Help</button><button popovertarget="shares">Save and share</button><button popovertarget="views">How the graph looks</button><button popovertarget="practise">Practice questions</button></div>
 <button id="gridb" aria-controls="p2" aria-expanded="true">Grid</button>
 <div popover id="practise"><h2>Practice questions</h2><label>Topic<select id="topic" aria-label="Topic"></select></label><p id="quizq" role="status"></p><div id="quizm" class="m"></div><form id="quizf" class="bar"><input type="text" id="quiza" aria-label="Your answer" placeholder="Your answer" autocomplete="off" maxlength="120"><button>Check</button></form><p id="quizsaid" role="status"></p><div class="bar"><button id="quiznext">Next question</button><button id="quizshow">Show me</button><button id="quizgraph">Graph it</button></div></div>
 </header>
@@ -68,8 +59,8 @@ SOFTWARE.
 <div id="dock"><form id="ask" class="bar"><input type="text" id="words" aria-label="Or ask in words" placeholder="Ask in words: roots of x^2 - 4" maxlength="200"><button>Go</button></form><p id="wordsaid" role="status" class="note"></p>
 <div id="pad"><button id="padt" aria-expanded="false" aria-controls="padb">Keypad: ∫ Σ √ π</button><div id="padb" hidden><div id="padg" role="group" aria-label="Kinds of keys"></div><div id="padk" role="group" aria-label="Keys"></div></div></div></div>
 </aside>
-<main><canvas id="gl" hidden></canvas><canvas id="cv" role="img" aria-label="Graph of your equation on the current grid"></canvas>
-<p id="msg" role="status"></p><p id="flash" role="alert" hidden></p><p id="wait" role="status" hidden>Drawing…</p><div id="tip" hidden></div>
+<main><canvas id="gl" hidden></canvas><canvas id="cv" role="img" aria-label="Graph of your equation on the current grid"></canvas><canvas id="hair" aria-hidden="true"></canvas>
+<div id="panels" hidden></div><p id="msg" role="status"></p><p id="flash" role="alert" hidden></p><p id="wait" role="status" hidden>Drawing…</p><div id="tip" hidden></div>
 <div id="ball" hidden></div><div id="playline" hidden></div><div id="boxes" hidden></div>
 <figure id="inset" hidden><canvas id="insetc" width="480" height="480" role="img" aria-label="What the point under the pointer stands for"></canvas><figcaption id="insett"></figcaption></figure>
 <div id="grow" class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Edge of the equations. Arrow keys resize it, Enter hides or shows it" aria-valuemin="230" aria-valuemax="1200" title="Drag to resize. Push it all the way, or click, to hide"><i></i></div>
@@ -83,14 +74,14 @@ SOFTWARE.
 <div class="head"><h2 id="paneh">Ready-made grids</h2><div class="bar"><button id="plainb">Reset</button><button id="hideg">Hide</button></div></div>
 <label for="morph" class="mo">How far to bend it<output id="morphn">100%</output></label><div class="bar"><input type="range" id="morph" min="0" max="100" value="100"><button id="mplay">Play</button></div>
 <div role="tabpanel" id="q1" aria-labelledby="g1"><input type="text" id="prefind" aria-label="Filter the grids" placeholder="Filter, like foci or map" autocomplete="off"><div id="pre"></div><p class="note" id="prenone" hidden>No grid matches that.</p></div>
-<div role="tabpanel" id="q2" aria-labelledby="g2" hidden><p class="note" id="help"></p><div id="sl"></div></div>
+<div role="tabpanel" id="q2" aria-labelledby="g2" hidden><p class="note" id="help"></p><div id="sl"></div><div id="axl"></div></div>
 <div role="tabpanel" id="q5" aria-labelledby="g5" hidden><div id="pts"></div></div>
 <div role="tabpanel" id="q3" aria-labelledby="g3" hidden><div id="rule"></div></div>
 <div role="tabpanel" id="q6" aria-labelledby="g6" hidden><div id="toolsl"></div></div>
 <div role="tabpanel" id="q7" aria-labelledby="g7" hidden><div id="mean"></div></div>
 <div role="tabpanel" id="q8" aria-labelledby="g8" hidden><div id="gridopts"><label class="ck"><input type="checkbox" data-o="right">Keep lines at 90°</label><p class="note" id="square" role="status" hidden></p>
 <label class="ck"><input type="checkbox" id="o5" data-o="orig">Show the plain grid behind</label><label class="ck" id="handl"><input type="checkbox" data-o="hand">Show handles to drag the grid</label></div>
-<label class="mline">Keep this true<select id="hold"></select></label><div id="seeing"><label class="mline">Colour the grid by<select id="see" data-o="see"></select></label><p id="seesaid" class="note" role="status" hidden></p><div id="cuts" hidden><span>Cut through at</span><label>x <input type="text" data-o="kx" placeholder="auto" maxlength="30"></label><label>y <input type="text" data-o="ky" placeholder="auto" maxlength="30"></label><label>z <input type="text" data-o="kz" placeholder="auto" maxlength="30"></label></div></div><div class="flatonly"><label class="mline">Extra families of lines<input type="number" data-o="fam" min="0" max="5" value="0"></label><label class="ck"><input type="checkbox" data-o="tis">Show how small circles stretch</label><label class="ck"><input type="checkbox" data-o="foc">Show where neighbouring lines meet</label><label class="ck"><input type="checkbox" data-o="idx">Mark special points, with their index</label><label class="ck"><input type="checkbox" data-o="vtx">Mark where each line bends most (dot) and least (square)</label><label class="ck"><input type="checkbox" data-o="evo">Show the evolute of each line</label></div>
+<label class="mline">Keep this true<select id="hold"></select></label><div id="seeing"><label class="mline">Colour the grid by<select id="see" data-o="see"></select></label><p id="seesaid" class="note" role="status" hidden></p><div id="cuts" hidden><span>Cut through at</span><label>x <input type="text" data-o="kx" placeholder="auto" maxlength="30"></label><label>y <input type="text" data-o="ky" placeholder="auto" maxlength="30"></label><label>z <input type="text" data-o="kz" placeholder="auto" maxlength="30"></label></div></div><div class="flatonly"><label class="mline">Extra families of lines<input type="number" data-o="fam" min="0" max="24" value="0"></label><label class="ck"><input type="checkbox" data-o="tis">Show how small circles stretch</label><label class="ck"><input type="checkbox" data-o="foc">Show where neighbouring lines meet</label><label class="ck"><input type="checkbox" data-o="idx">Mark special points, with their index</label><label class="ck"><input type="checkbox" data-o="vtx">Mark where each line bends most (dot) and least (square)</label><label class="ck"><input type="checkbox" data-o="evo">Show the evolute of each line</label></div>
 <h3>Colours</h3><p class="note">Click one to change it. For a graph, press the coloured ring beside it.</p><div id="tints" class="tints"></div></div>
 <div role="tabpanel" id="q9" aria-labelledby="g9" hidden><details id="about" open><summary>About this grid</summary><div id="facts"></div></details>
 <details id="out" open><summary>This grid’s formula</summary><div id="res"></div><p id="ghost" hidden>No bent line reaches the grey part, so it shows the plain grid.</p></details><p id="factsnone" class="note" hidden>This is plain paper. Bend it and its facts and formula show up here.</p></div>
@@ -113,9 +104,24 @@ SOFTWARE.
 <script src="js/maths/advanced.js"></script>
 <script src="js/maths/space-commands.js"></script>
 <script src="js/maths/frames.js"></script>
+<script src="js/maths/science-commands.js"></script>
+<script src="js/maths/curve-commands.js"></script>
+<script src="js/maths/more-science.js"></script>
+<script src="js/maths/point-facts.js"></script>
+<script src="js/maths/rulers.js"></script>
+<script src="js/maths/field-commands.js"></script>
+<script src="js/maths/axes.js"></script>
+<script src="js/maths/memory.js"></script>
+<script src="js/maths/music-light.js"></script>
+<script src="js/maths/states.js"></script>
+<script src="js/maths/last-ideas.js"></script>
+<script src="js/maths/pde.js"></script>
 <script src="js/maths/read.js"></script>
 <script src="js/maths/integrals.js"></script>
 <script src="js/maths/extras.js"></script>
+<script src="js/maths/more-slopes.js"></script>
+<script src="js/maths/more-steps.js"></script>
+<script src="js/maths/rare-steps.js"></script>
 <script src="js/maths/equations.js"></script>
 <script src="js/maths/geometry.js"></script>
 <script src="js/maths/sequences.js"></script>
@@ -123,13 +129,16 @@ SOFTWARE.
 <script src="js/maths/line-reader.js"></script>
 <script src="js/maths/systems.js"></script>
 <script src="js/maths/more-systems.js"></script>
+<script src="js/maths/science-systems.js"></script>
 <script src="js/maths/grid.js"></script>
 <script src="js/maths/grid-extra.js"></script>
 <script src="js/maths/measure.js"></script>
 <script src="js/maths/line-facts.js"></script>
+<script src="js/maths/more-measure.js"></script>
 <script src="js/maths/hold.js"></script>
 <script src="js/maths/patches.js"></script>
 <script src="js/maths/points.js"></script>
+<script src="js/maths/point-extras.js"></script>
 <script src="js/maths/made.js"></script>
 <script src="js/maths/fields.js"></script>
 <script src="js/maths/fit.js"></script>
@@ -139,6 +148,10 @@ SOFTWARE.
 <script src="js/maths/sketch.js"></script>
 <script src="js/maths/earth-tables.js"></script>
 <script src="js/maths/earth-sky.js"></script>
+<script src="js/maths/more-earth-sky.js"></script>
+<script src="js/maths/nation-grids.js"></script>
+<script src="js/maths/music-systems.js"></script>
+<script src="js/maths/field-grids.js"></script>
 <script src="js/maths/readings.js"></script>
 <script src="js/maths/link.js"></script>
 
@@ -156,6 +169,13 @@ SOFTWARE.
 <script src="js/page/tools-panel.js"></script>
 <script src="js/page/layers.js"></script>
 <script src="js/page/meaning.js"></script>
+<script src="js/page/more-tools.js"></script>
+<script src="js/page/axis-tools.js"></script>
+<script src="js/page/machine-tools.js"></script>
+<script src="js/page/arm-tool.js"></script>
+<script src="js/page/axis-look.js"></script>
+<script src="js/page/panels.js"></script>
+<script src="js/page/axis-range.js"></script>
 <script src="js/page/tools.js"></script>
 <script src="js/page/algebra-answers.js"></script>
 <script src="js/page/help.js"></script>
@@ -170,4 +190,5 @@ SOFTWARE.
 <script src="js/page/measure-panel.js"></script>
 <script src="js/page/events.js"></script>
 <script src="js/page/find.js"></script>
+<script src="js/page/phone.js"></script>
 </body></html>

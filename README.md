@@ -142,7 +142,7 @@ Under the grid settings, in 2D:
 - **Mark special points** finds each point where the lines have no single direction, with its index.
 - **Extra families of lines** adds diagonals, or up to 5 more directions.
 - **Mark where each line bends most and least**, and **Show the evolute of each line**.
-- More to colour by: the length of one step in x or y, how fast steps change, and what the grid would need to be made of to bend light. Also how lopsided the lines are (aberrancy), which conic they follow (affine curvature), and the two Laplace invariants.
+- More to colour by: the length of one step in x or y, how fast steps change, and what the grid would need to be made of to bend light. Also how lopsided the lines are (aberrancy), which conic they follow (affine curvature), and the two Laplace invariants. And how good the cells are, how much they taper, and how much straight paths turn or speed up (flexion and skewness).
 
 In 3D, **Colour the grid by** paints three sheets that cut through the space: box size, angles, distortion, and the bend, spread and twist of each family. **Cut through at** moves the sheets, and takes a slider's name too.
 
@@ -150,7 +150,9 @@ In 3D, **Colour the grid by** paints three sheets that cut through the space: bo
 
 It also lists facts about whole lines, for every line of an axis: what kind of curve it is, whether it closes, how far it turns in all, its sharpest and flattest spots, its bending energy, and in 3D its twist and writhe. Each fact says if it is the same for all of that axis's lines, or how it changes from one to the next.
 
-**Keep this true** locks right angles, shapes, areas, straight lines, equal-sided cells, Chebyshev, harmonic, slip-lines, circular lines or cell corners on a circle. It switches off every setting that would break the lock.
+It also says which moves of the page leave the grid as it was, such as a quarter turn or turning inside out, and the cross ratio of four lines in a row.
+
+**Keep this true** locks right angles, shapes, areas, straight lines, equal-sided cells, Chebyshev, harmonic, slip-lines, circular lines, cell corners on a circle, or heat and waves that split into x and y (separable). In 3D also flat sides on every box, and Egorov. It switches off every setting that would break the lock.
 
 ### Many grids in one
 
@@ -181,6 +183,8 @@ The **Grid** panel on the right has eight parts:
 | **Show** | Colours, locks and overlays |
 | **Facts** | What is true of this grid, and its formula |
 
+**On a phone**, the graph is on top and the panel below. Drag the bar between them to resize, push it down to hide the panel, or tap the open tab to hide and show it. Two fingers zoom and move the graph. Examples, Help, saving and the look of the graph are behind the menu button.
+
 ## Points with properties
 
 Most famous grids are only a few points on plain paper. Each point has a position and these properties:
@@ -191,6 +195,19 @@ Most famous grids are only a few points on plain paper. Each point has a positio
 | **Strength** | How close the lines are |
 | **Swirl** | How much the lines spiral |
 | **Pull** | Draws nearby lines in, or pushes them out |
+
+Open the headings under a point for everything else it can have:
+
+| Heading | What is in it |
+| --- | --- |
+| **How its effect spreads** | How it fades, a soft middle, its shape (round, square, diamond, star, stretched, turned), which way it looks, and how sharp its edge is |
+| **What it does nearby** | A whole grid of its own inside its reach, turning, stretching, tilting, ripples, a mirror, a hole that lines go round, and extra lines that start there |
+| **What it acts on** | One address or all of them, which point goes first, which one wins where two overlap, and pinning the address at the point |
+| **How it moves** | Speed, spin, orbit, and pulling on the other points. Press **Play** |
+| **Copies and strength** | Copies in a ring, a row or a mirror, and a formula for its strength that can use your sliders |
+| **In space** (3D) | Height, stretching it into a line or a ring, and tipping its axis |
+
+In 3D an index makes a line straight up, a tipped line, or a ring round the z-axis.
 
 One point of index 1 makes the log-polar grid. Two points of index ½ make the elliptic grid, and two of index 1 the bipolar one. Four of index ½ give Jacobi’s elliptic functions, and three give the Weierstrass ℘. A grid can have up to 12 points, and you can drag them.
 
@@ -205,6 +222,7 @@ There are two ways to mix points. **Each keeps its exact index** uses address = 
 | Rules along an axis | Bend, twist, crossing angle and steps that follow a formula |
 | Symmetry | Repeats graphs, axes or a point by turning, mirroring, sliding, resizing or turning inside out. Says if it closes up, and shades one tile |
 | Elliptic functions | sn, cn, dn and ℘, with their periods, zeros and poles |
+| Rings round a curve | Rings that keep the same distance from each other round any oval, egg or rounded shape, with straight lines across them |
 | Fit a shape | A grid that follows the edge of any shape, with up to 3 round holes, or flows round its outside |
 | Polygon from its angles | The Schwarz–Christoffel map |
 | Crowd the lines | More lines where a weight is big |
@@ -243,7 +261,7 @@ Boxes that take a number also take the name of a slider.
 
 ## What an address stands for
 
-An address is two numbers, and they don’t have to mean a spot. In **Meaning**, choose a line, a circle, a triangle, a quantum state, a circle in 4D (Hopf), a plane, a line inside a plane, a set of three axes, a plane in 4D, a bell curve, a doughnut shape (torus), a robot arm, or a line between two rulers (parallel coordinates). Your equations stay the same, only the reading changes: with lines, `y = 3cos(x)` is every line through (3, 0). With two bell curves, it draws the shortest way from one to the other and gives their Fisher distance.
+An address is two numbers, and they don’t have to mean a spot. In **Meaning**, choose a line, a circle, a triangle, a quantum state, a circle in 4D (Hopf), a plane, a line inside a plane, a set of three axes, a plane in 4D, a bell curve, a doughnut shape (torus), a robot arm, a line between two rulers (parallel coordinates), a wobble (the s-plane), a twist in a protein, or a mix of three things. Your equations stay the same, only the reading changes: with lines, `y = 3cos(x)` is every line through (3, 0). With two bell curves, it draws the shortest way from one to the other and gives their Fisher distance.
 
 ## Ready-made grids
 
@@ -273,6 +291,14 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Schwarzschild, Eddington–Finkelstein, Kruskal–Szekeres, Gullstrand–Painlevé, Isotropic, Bondi, Penrose | One black hole, seven ways, on the same page so you can compare them. The horizon and singularity are marked, and light runs at 45° |
 | Action and angle | A swing: where it is in its cycle, and how big the swing is |
 | Robot arm | The two joint angles of an arm. The spot is its hand |
+| Phase and amplitude, Engine cycle (P–V) | Something that beats by itself, and a gas by its temperature and entropy |
+| Hall chart, Nichols chart, Damping (z-plane) | Control loops |
+| Terrain-following (sigma), Hybrid, Pressure and Density levels | How weather and ocean models count height |
+| Tokamak cross-section, Boozer angle, Hamada angle | Magnetic surfaces in a fusion machine |
+| Kepler orbits, Earthquake rays, Pseudorapidity, Beam ellipse | Planets by the clock, waves through rock, and particle beams |
+| Mel, Bark and ERB scales, Eye to brain | How people hear and see |
+| Log odds, Normal scores, Log ratios, Bell curves (natural and averages) | Chances, mixes and bell curves |
+| Astrolabe, Cassini–Soldner, Polyconic, Oblique Mercator | More maps |
 | Log x, Log y, Log both | Log paper. A power such as `y=x^3` is a straight line on Log both |
 | Smith chart | Resistance and reactance, for radio engineers |
 | Two distances | The address is how far you are from two points |
@@ -282,6 +308,9 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Three, four, five and six foci | Ovals where the distances to all the points multiply to the same number |
 | Elliptic sine, Elliptic cosine | Jacobi's functions as grids |
 | Cassini ovals, Inverse Cassini, Inverse elliptic, Cardioid, Rose | Classic curves used as grid lines |
+| Tonnetz, Circle of fifths, Vowel chart | Notes, keys and vowels. In 3D there is also the Pitch spiral |
+| Strike and dip net, Slant range | What geologists draw rock layers on, and the ground as a radar sees it |
+| Weather front, Flow round a post | Geostrophic coordinates, and the lines water flows along |
 | Maxwell | The field at the edge of two charged plates |
 | Logarithmic, Ln tan, Ln cosh | More grids from field theory |
 | Maps of the Earth | 21 projections, with longitude and latitude as the address: Mercator, Mollweide, Hammer, Gall–Peters, globe, cones, the Werner heart and more |
@@ -349,6 +378,39 @@ The full list, with a search box and examples you can click, is in the app under
 
 **Pieces.** The **Pieces** button opens a small form with one row for each piece: the formula, where it starts and where it ends. It tells you about gaps and overlaps. On the graph, a filled dot means the end belongs to that piece, and a hollow dot means it doesn't.
 
+### What kind of point is this?
+
+| Type | For |
+|---|---|
+| `gridpoint(1/2)` | a point of any index: arms, total angle and missing angle |
+| `fromarms(5)` | which index gives a point 5 arms |
+| `foldedpoint(3)` | folded points and mirror corners (orbifold) |
+| `curvepoint(y^2 = x^3, (0,0))` | cusp, node, tacnode or lonely point, with δ and μ |
+| `stillpoint(y, -x-0.3y, (0,0))` | saddle, node, spiral or centre, with its index and growth rates |
+| `zpoint((e^z-1)/z^3, 0)` | zero, pole, wild point or branch point |
+| `circlepower((5,0), (0,0), 3)` | power of a point |
+| `visiblepoint(4, 6)` | can you see this crossing from the middle? |
+| `pointheight(3/4, 5/6)` | height of a point with fractions |
+| `homogeneous([2,4,2])` | address with a scale, and points at infinity |
+| `ellipticorder(0, 1, [2,3])` | how many times until it comes back (torsion order) |
+| `pointdepth((0,0), (4,0), (4,4), (0,4), (2,2))` | how deep a point sits in a crowd (Tukey depth) |
+| `ownspace((0,0), (4,0), (4,3), (0,4), (2,1.5))` | its own area and neighbours (Voronoi cell) |
+| `pointroughness(abs(x-1)^0.6, 1)` | how rough a graph is at one point (Hölder) |
+| `pointdensity(y > abs(x), (0,0))` | how much of a tiny disc is inside |
+| `meetagain(1/4)` | where shortest paths meet again (conjugate point) |
+| `cutpoints([1,2],[2,3],[3,1],[3,4],[4,5])` | ends, forks and points that hold a network together |
+| `sitesymmetry(p4m, 0, 0)` | which moves keep a spot of a pattern still, and its Wyckoff letter |
+| `pointinset(y > x^2, (1,1))` | inside, edge, crowded or alone, and an end or a fork |
+| `numberkind(1+sqrt(2), pi^2, 3/4)` | fraction, algebraic or transcendental, with the equation it solves |
+| `tangentcount(x^2+y^2=z^2, (0,0,0))` | smooth or not, and how many directions touch it |
+| `jet(sin(x), 1, 3)` | height, slope, bend and so on at one point |
+| `localdimension(abs(x)^(-1/2), 0)` | how crowded an amount is at one point |
+| `multifractal(0.3, 1/3)` | which multifractal class a point is in |
+| `localholes(x*y=0, (0,0))` | local holes (homology) at a point |
+| `separable((0,0), (3,4))` | hausdorff: discs that keep two points apart |
+| `pointspace([1], [1,2], [1,3])` | a small space from its open sets: closed and generic points |
+| `genericpoint(y^2 = x^3)` | the generic point of a curve |
+
 ### Algebra and calculus
 
 | Type | For |
@@ -361,6 +423,8 @@ The full list, with a search box and examples you can click, is in the app under
 | `int(x^2,x,0,3)`, `sum(1/n^2,n,1,∞)` | an integral with limits, an endless sum |
 | `limit(sin(x)/x, x, 0)` | a limit |
 | `dsolve(y'=y, y(0)=1)`, `dsolve(y''+y=0)` | a differential equation, solved as a formula |
+| `dsolve(y'''-y=0)`, `dsolve(y=x y'+y'^2)`, `dsolve(y''-x y=0)` | any order up to 6, more kinds, and a power series when there is no formula |
+| `odesystem([[1,2],[2,1]], [1,0])`, `centermanifold(...)`, `legendretransform(...)` | systems, slow and fast parts, a curve told by its slopes |
 | `laplace(sin(t))`, `invlaplace(1/(s^2+1))` | Laplace transforms, both ways |
 | `taylor(sin(x),0,5)`, `fourier(x, 5)` | a series |
 | `domain(sqrt(x))`, `range(x^2)`, `asymptotes(1/x)`, `period(sin(3x))` | facts about a function |
@@ -375,7 +439,7 @@ The full list, with a search box and examples you can click, is in the app under
 | `residue(...)`, `poles(...)`, `laurent(...)`, `fouriertransform(...)` | complex and Fourier analysis |
 | `gradient(x^2 y)`, `divergence(x^2, x y)`, `curl(-y, x)` | vector calculus |
 
-Many solutions, derivatives and simple integrals have a **Show steps** button.
+Most of these have a **Show steps** button, from factoring and partial fractions to differential equations. So do many of the questions about numbers and matrices.
 
 ### Numbers, data and chance
 
@@ -384,7 +448,7 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 - **Charts:** pie, bar, line, step, stem-and-leaf, residual plots
 - **Distributions:** normal, t, chi-squared, F, binomial, Poisson, lognormal, gamma, beta, Weibull, Cauchy, geometric and more, several with their reverse
 - **Chances with a picture:** `chance(normal, 90, 120, 100, 15)` works out the chance between two values and shades it. It knows 18 distributions
-- **Spreadsheet:** cells with formulas such as `=A1*2` and `=SUM(A1:A5)`, which can use your sliders
+- **Spreadsheet:** cells with formulas such as `=A1*2` and `=SUM(A1:A5)`, which can use your sliders. Equations can use the cells too: `y = A1 x + B2`, or `mean(A1:A5)`
 - **Tables:** type or paste data, or open a CSV file, then fit a line, parabola, cubic, exponential, logarithm, power or wave
 - **Lists:** `[1...10]`, `[n^2 for n=[1...5]]`, sorting, running totals, filters
 - **Matrices:** `A B`, `A+B` and `A^2` typed normally, determinant, inverse, multiply, row reduce, eigenvalues, eigenvectors, characteristic polynomial, and `dot` and `cross` for points
@@ -420,6 +484,282 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 | `fock([2,0,1])`, `ladder(4)` | particles in places (Fock states) |
 | `mds(...)`, `tsne(...)` | squeeze a table of distances, or long rows, into a flat picture |
 
+### From the sciences
+
+Everything here is in **Help**, ready to press.
+
+| For | Type |
+|---|---|
+| Sound and signals | `spectrogram`, `scalogram`, `wigner`, `cepstrum`, `mel`, `bark`, `erbrate` |
+| Control loops and motion | `nyquist`, `bode`, `polezero`, `phaseportrait` |
+| Mixes, chances and tables | `clr`, `ilr`, `logit`, `probit`, `pca`, `copula`, `naturalparams`, `dualprices`, `spectrallayout` |
+| Molecules, crystals and stress | `jacobicoords`, `delocalized`, `chainframes`, `ramachandran`, `kpoint`, `brillouinzone`, `foldk`, `scattering`, `mohr`, `screw` |
+| Beams, light and quantum states | `pseudorapidity`, `rapidity`, `twiss`, `photon`, `ramanshift`, `blochmix`, `stateangles`, `cayleyklein` |
+| Codes and curves | `hilbert`, `morton`, `hough`, `bspline`, `nurbs`, `meanvalue`, `ellipticadd`, `padic`, `jinvariant` |
+| Curves up close | `curvenumbers`, `evolute`, `involute`, `parallelcurve`, `pedalcurve`, `ribaucour`, `cesaro`, `whewell`, `supportcurve`, `curvegenus` |
+| Surfaces and families of lines | `surfacecurvature`, `umbilics`, `willmore`, `ruled`, `linking`, `linefamily`, `godbillonvey`, `tetracyclic`, `pentaspherical` |
+| Weights, data and choices | `naturalneighbour`, `harmonicweights`, `isomap`, `umap`, `shapemodes`, `elasticdistance`, `niche`, `stateprices`, `utility` |
+| Rocks, crystals, particles and sites | `taup`, `ballmodes`, `zoneaxis`, `grain`, `guidingcentre`, `polyspherical`, `boneaxes`, `sitegrid`, `panorama`, `edwards` |
+| Music and speech | `tonnetz`, `pitch`, `vowel` |
+| Rocks, radar and weather fronts | `strikedip`, `twoplanes`, `slantrange`, `geostrophic` |
+| Light, spins, scanners and machines | `stokes`, `majorana`, `bethe`, `talbot`, `ppm`, `gradientdir`, `gantry`, `eeg`, `fick`, `helmholtz`, `workoffset`, `toolpoint` |
+| Bodies and scans | `talairach`, `dicomspot`, `jointangles`, `chromosome`, `geotransform` |
+
+### Lists from other fields
+
+**Orbits, the Sun and the universe**
+
+| Type | For |
+|---|---|
+| `orbitvariables(1, 0.1, 10, 20, 30, 40)` | an orbit in Delaunay, Poincaré and equinoctial numbers |
+| `fromequinoctial(0.99, 0.0642788, 0.0766044, 0.0822128, 0.0299230, 101.1)` | and back to ordinary elements |
+| `properelements(0.15, 40, 0.05, 10)` | an asteroid’s own (proper) eccentricity |
+| `hillframe([7000,0,0], [0,7.5,0], [7001,2,0.5], [0,7.499,0])` | one spacecraft seen from another (Hill frame, LVLH) |
+| `clohessy([0,-1,0], [0,0,0], 0.0011, 3000)` | drifting near a space station (Clohessy–Wiltshire) |
+| `sundisk(2026-12-25)` | sunspots: Stonyhurst and Carrington longitude |
+| `sunmagnetic(30, 10, 120, 80)` | a spot on the Sun by its magnetic poles |
+| `magnetosphere(2026-12-25, 12, 5, 2, 1)` | places round the Earth’s magnet: GSE, GSM and SM |
+| `earthecliptic(2026-12-25, 0.5, 0.8, 0.1)` | spacecraft places: HEE and GSE |
+| `cosmology(1)` | redshift to distance and age (comoving, proper, light-travel) |
+| `kustaanheimo([1,2,0,1])` | four numbers that tame crashing orbits (KS, Levi-Civita) |
+
+**Wells, surveys and earthquakes**
+
+| Type | For |
+|---|---|
+| `wellpath([[0,0,0],[500,0,0],[1000,30,45],[1500,30,45]])` | path of a bent well from depth, tilt and direction |
+| `focalmechanism(0, 90, 0)` | an earthquake’s two planes, and squeeze and pull axes |
+| `chainage((0,0), (100,0), (100,50), (80,5))` | how far along a road or tunnel, and how far off it |
+| `fromchainage((0,0), (100,0), (100,50), 120, 5)` | and back |
+| `traverse((0,0), [0,100], [90,50], [180,100], [270,50])` | A survey by directions and distances |
+| `crosstrack(51.5, -0.1, 40.7, -74, 53, -30)` | how far off a flight path (along-track, cross-track) |
+| `affinefit([[0,0],[1,0],[0,1]], [[10,20],[12,20],[10,23]], (2,2))` | fit one grid onto another: photo marks, voxels, seismic lines |
+| `datumframe([0,0,0],[10,0,0],[0,10,0], [0,1,5],[10,1,5], [2,5,5], [4,6,3])` | 3-2-1 datum frame of a part |
+| `photocoords([0,0,1000], [0,0,0], 0.15, [100,50,0])` | A spot on an air photo (collinearity) |
+| `omegak(25, 0.01)` | frequency and wavenumber of a wave (ω–k) |
+| `offsetangle(500, 1000, 2000)` | offset to angle and time in seismic gathers |
+| `watercontent(-100, 0.045, 0.43, 0.145, 2.68)` | how much water soil holds (van Genuchten) |
+| `wavemodes(100, 1500, 50)` | sound trapped in shallow water (normal modes) |
+
+**Cells on the Earth and directions**
+
+| Type | For |
+|---|---|
+| `geohash(57.64911, 10.40744, 11)` | geohash of a place |
+| `fromgeohash(u4pruydqqvj)` | and back |
+| `stwocell(49.703498679, 11.770681595, 30)` | google S2 cell of a place |
+| `healpix(16, 45, 45)` | HEALPix pixel of a spot in the sky |
+| `cubeface([1,0.3,-0.2])` | A direction as cube map, octahedral and round picture |
+| `fisheye([1,0,1], 100)` | where five kinds of lens put a direction |
+| `disparity(800, 0.1, 20)` | distance from two pictures (stereo) |
+| `epipolar([[0,0,0],[0,0,-1],[0,1,0]], (120, 80))` | the line a spot must be on in the second picture |
+| `lightfield((1,2), (3,5), 4, 10)` | A ray by where it crosses two planes |
+
+**Robots, planes and pushes**
+
+| Type | For |
+|---|---|
+| `exponentials([0,0,1,0,0,0,90], [0,0,1,0,-3,0,-90], [5,0,0])` | robot arm as a product of exponentials |
+| `dualquaternion([0,0,1], 90, [1,2,3], [1,0,0])` | A turn and a shift as a dual quaternion |
+| `rodrigues([0.1,0.2,0.3])` | rodrigues vector to a turn |
+| `orientation(35, 45, 10)` | crystal orientation from Bunge angles |
+| `wrench([0,0,10], [2,0,0], [0,5,0], [0,0,1])` | several pushes as one wrench |
+| `stretches([[1.2, 0.5], [0, 0.9]])` | split a stretch from a turn (deformation gradient) |
+| `cracktip(1, 0, 0.1, 30)` | forces next to the tip of a crack |
+| `gridstretch([[4, 1], [1, 2]])` | the cells a mesh metric asks for |
+| `elementspot((0,0), (4,0), (5,3), (0,2), 0.5, 0)` | a spot inside a four-cornered element |
+| `fabric([10, 25, 80, 95, 100, 170])` | which way the grains touch |
+| `chainshape((0,0), (1,0), (1.5,0.9), (2.4,1.3), (3.4,1.2))` | how long, wide and stiff a chain of beads is |
+| `wormchain(100, 50)` | a springy chain: how far apart its ends are |
+| `equivalence(1, 17.2, 17.2)` | too much fuel, or too little? |
+| `scalardissipation(0.0002, 50)` | how fast a mixture evens out |
+| `moistair(25, 60)` | water, dew point and heat in air |
+| `platesneeded(2.5, 0.95, 0.05, 0.5, 2)` | steps of a distilling column (McCabe–Thiele) |
+| `pourbaix(1.229, 4, 4, 7)` | voltage against pH |
+| `corrosion(-0.44, 0.000001, 0.06, 0, 0.0001, 0.12)` | where a rusting metal settles (Evans) |
+| `timeprism((0,0), (3,4), 10, 1)` | everywhere you could have been |
+| `isovist((0,0), [[2,-1,2,1.5],[-3,2,0,3],[-2,-2,-1,-3]], 6)` | what you can see from one spot |
+| `variogram([0,1,2,3,4,5], [1,1.4,2.1,2,2.9,3.5], 1)` | how alike things are, by distance |
+| `lagdistance(3, 4, 30, 2)` | distance when one direction counts more |
+| `spectralangle([0.2,0.5,0.7], [0.4,0.9,1.5])` | how different two colours are, whatever the light |
+| `turnsround((0,0), (2,0), (0,2), (-2,0), (0,-2))` | how many times a loop goes round a spot |
+| `foldcorner([60, 90, 120, 90], 60)` | does this paper corner fold flat? |
+| `treedistance([3, 2], [1, 4], 1)` | how far apart two family trees are |
+| `mergetree([3, 1, 4, 0, 2, 1.5, 5])` | dips that fill and join as water rises |
+| `cusp(-3, 1)` | where a system rests, and when it jumps |
+| `armfreedom(2, 1, 30, 60)` | how freely a robot arm can move |
+| `motionfield((0.2,0.1), 4, [0,0,1], [0,0.1,0])` | how a spot moves when the camera does |
+| `opticalflow([1,0,1,2], [0,1,1,1], [-0.5,0.2,-0.3,-0.8])` | how a patch of picture moves |
+| `ambisonics(90, 0)` | a sound’s direction in four channels |
+| `steering(8, 0.05, 30, 2000)` | point a row of microphones |
+| `waveguide(0.02286, 0.01016, 1, 0, 10000000000)` | what passes through a pipe |
+| `gaussbeam(0.001, 0.000000633, 5)` | how a laser beam widens |
+| `slowness(3000, 0.2, 0.1, 45)` | waves in layered rock |
+| `upward(100, 50)` | gravity ripples from higher up |
+| `wavekind(1, 0, -4)` | is it like waves, heat or a stretched sheet? |
+| `wavecarried(50, 340, 1.4)` | two numbers that ride along with sound |
+| `birkhoff(1, 0, -0.0416667)` | does a bigger swing go faster? |
+| `heisenberg((1,0,0), (0,1,0))` | moves whose order matters |
+| `sidewaysdistance(0, 0, 1)` | the shortest way when only level moves are allowed |
+| `conformalpoint((1,2), (4,6))` | points as five numbers |
+| `gaussmap(x^2-y^2, 0.5, 0.5)` | which way a surface faces |
+| `surfaceframe(x^2+y^2, cos(t), sin(t), 0)` | the axes that ride on a surface path |
+| `offsetarea(12, 14, 2)` | grow a shape outwards |
+| `addressparts(0x1F3A4, 64, 128)` | cut a memory address into parts |
+| `dnaspan(5, 9)` | one stretch of DNA, counted each way |
+| `stepmap(50, 10, 100, [1,2,4])` | turn a range into steps |
+| `onewaydistance(0, 3, 1, 2)` | going back costs more |
+| `clocktwice(2016-11-06 01:30, America/New_York)` | a time that happened twice, or never |
+| `wrapto(200, 0, 180, 1)` | put a number back on the circle |
+| `climb(25, 0, 10, 0, 5)` | go round, and climb each lap |
+| `quasiticks(0.618034, 8)` | ticks picked by a hidden axis |
+| `forkrule([1,1,-2], 1, 2)` | do the slopes at a fork add up? |
+| `liefactor(18, 27.5, 0.6, 5.3)` | does a chart exaggerate? |
+| `middlescale(15, 10, 25)` | the middle scale of a straight-line chart |
+| `bestrange(3.2, 6.96, 1)` | round ends for an axis |
+| `opticsign(1.544, 1.544, 1.553)` | is a crystal positive or negative? |
+| `b=backlash(a, 0.5)` | a loose fit: moves only once the gap is taken up |
+| `b=latch(a, 1, 3)` | turns on at 3, off again at 1 |
+| `b=highest(a)` | the most a has ever been. lowest(a) too |
+| `b=before(a)` | what a was before the last change |
+| `b=lastway(a)` | 1 going up, −1 going down |
+| `y=deadzone(x, 0.125, 0.925)` | a joystick’s dead zone |
+| `envelope(y=t x-t^2, -4, 4)` | the edge a family of curves leans on |
+| `beltrami(x+0.3x, y, 1, 1)` | how far a map squashes circles |
+| `similaritycurvature((e^(0.2t)cos(t), e^(0.2t)sin(t)), 1)` | a bend that ignores size |
+| `cornerexponent(270)` | how lines and flows behave at a corner |
+| `husimi(1, 1, 0)` | a quantum spring, never below 0 |
+| `detectorspot(1.2, -0.5, 3.1)` | a spot in a particle detector |
+| `contourtree(e^(-(x-2)^2-y^2)+0.7e^(-(x+2)^2-y^2), -5, 5)` | every peak, dip and pass, and how they join |
+| `schwarzian(e^(2x), 1)` | how far from a circle-keeping map |
+| `puiseux(y^2 = x^3)` | how a curve leaves a sharp point |
+| `commute((1, 0, 0), (0, 1, x), (0,0,0))` | does the order of two moves matter? |
+| `motionrule((v^2+x^2 w^2)/2+1/x)` | equations of motion from the energy |
+| `stresspath(300, 100, 1.2, 250)` | squeezed soil: does it hold? |
+| `pseudotorsion([0,0,0],[2,3,1],[5,3,3],[6,6,5],[9,6,7])` | two twists of an RNA letter |
+| `vivaldi([0,0,5], [30,40,10], 80)` | how long a message will take |
+| `sky(equatorial to ecliptic, 80, 20, 1850)` | the sky by another year’s axes |
+| `pdesolve(u_t = u_xx, u(0,t) = 0, u(1,t) = 0, u(x,0) = x(1-x))` | a rod that cools at both ends |
+| `pdesolve(u_t = u_xx, u(x,0) = e^(-x^2))` | heat spreading out |
+| `pdesolve(u_tt = 4u_xx, u(x,0) = e^(-x^2))` | a wave that splits in two |
+| `pdesolve(u_tt = u_xx, u(0,t) = 0, u(pi,t) = 0, u(x,0) = sin(x)+sin(3x))` | a plucked string |
+| `pdesolve(u_xx+u_yy = 0, u(x,0) = cos(2x))` | a stretched sheet (Laplace) |
+| `pdesolve(u_t+x u_x = 0, u(x,0) = sin(x))` | something carried along by a flow |
+| `pdesolve(u_t+u u_x = 0, u(x,0) = e^(-x^2))` | a wave that breaks |
+| `pdesolve(u_t+6u u_x+u_xxx = 0)` | a wave that never changes shape |
+| `pdesolve(u_t = u_xx+u_yy, u(x,y,0) = sin(x) sin(2y))` | heat on a sheet |
+| `reebgraph((sqrt(x^2+z^2)-2)^2+y^2=0.5)` | slice a closed surface and count its holes |
+| `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
+| `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
+| `numberworld(modular)` | what an axis of some kind of number looks like |
+| `calendars(2026-12-25)` | one day in 15 calendars |
+| `clockadd(5, 4, 7)` | add and multiply on a clock |
+| `boostaxes(0.6)` | a moving observer’s axes |
+| `screwsteps(4, 1)` | a screw axis, step by step |
+| `movingframe((cos(t), sin(t), t), 1)` | the small axes that ride along a path |
+| `convergence(60, 12, 9)` | how far grid north leans from true north |
+| `radicalaxis((0,0), 2, (3,0), 1)` | the line where two circles look equally far |
+| `forkdistance(1, 3, 2, 2)` | distance on an axis that splits into arms |
+| `wobble(23.44, 25772, 5000)` | an axis that slowly goes round in a cone |
+| `distances((0,0), (3,4), 3)` | one gap by many rulers, any power too |
+| `windtime((0,0), (6,0), 2, (1,0))` | with the wind and against it |
+| `gapround(350, 10)` | gap between angles that wrap round |
+| `joineddistance(1, 10, 6, (1,0), (9,0))` | distance when edges are joined |
+| `bendangle(1, 1.5, 30)` | how a path bends at a border |
+| `conecircle(3, 1, 90)` | once round a point where any number of lines meet, at any angle |
+| `balltriangle(90, 90, 90)` | a triangle on a ball |
+| `curvedtriangle([1,1,1], -1)` | a triangle in space of any curvature |
+| `contactmodes([0,0,0,1], [2,0,0,1])` | how something resting on a wall can start to move |
+| `texture([[0,0,0],[90,0,0],[35,45,0]], 15, [0,0,0])` | which way the crystals in a metal point (ODF) |
+| `graspcheck([1,0,-1,0], [-1,0,1,0], 0.5)` | will a grip hold? (force closure) |
+| `centroidal([2,0,0,0,1,0,0], [1,3,0,0,0,2,0])` | whole-body momentum (centroidal) |
+| `windaxes([100,5,8])` | airspeed, angle of attack and sideslip |
+| `bodyrates(10, 20, [0,0,5])` | what the gyros feel (quasi-velocities) |
+| `gaitphase(62)` | part of a walking step |
+| `effectivepotential(-1/r, 1, 1)` | round orbits in any pull (Routh) |
+
+**Particles, quanta and light rays**
+
+| Type | For |
+|---|---|
+| `fourvector([5,3,0,2])` | mass, pT, η and φ from energy and momentum |
+| `mandelstam([5,0,0,5], [5,0,0,-5], [5,3,0,4])` | s, t and u of a collision |
+| `dalitz(3, 0.5, 0.5, 0.5, 2)` | what a three-way decay allows |
+| `schmidt([[1,0],[0,1]])` | how entangled two systems are |
+| `twistor([1,0,0,1], [1,0], [2,0,0,0])` | A ray of light as a twistor |
+| `nulltetrad(1, 6)` | four light arrows round a black hole (Newman–Penrose) |
+| `jones(1, i)` | jones to Stokes, for polarized light |
+| `polarizer([1,0,0,0], 30)` | light through a polarizer (Mueller) |
+| `waveplate([1,1,0,0], 45, 90)` | light through a wave plate (Mueller) |
+
+**Molecules and DNA**
+
+| Type | For |
+|---|---|
+| `hexindices([1,0,0], [1,0,0])` | four-number Miller–Bravais indices |
+| `rotamer(-65, 175)` | which way a protein’s side chain is twisted |
+| `basestep([[1,0,0],[0,1,0],[0,0,1]], [0,0,0], [[0.809,-0.5878,0],[0.5878,0.809,0],[0,0,1]], [0,0,3.32])` | twist, roll and rise of one DNA step |
+| `vibrations([1,1], [[1,-1],[-1,1]])` | how a molecule shakes (mass-weighted modes) |
+| `delves([1,1,1], [0,0,0], [1,0,0], [0,2,0])` | three bodies in Delves coordinates |
+
+**Brains and scans**
+
+| Type | For |
+|---|---|
+| `stereotaxic([0,0,0], [0,-4.2,0], [1.5,2,-3])` | place in a brain from bregma |
+| `qspace(1000, 40, 20)` | diffusion MRI: b-value to q |
+| `diffusiontensor([[1.7,0,0],[0,0.3,0],[0,0,0.3]])` | fibre direction and FA |
+| `fibrespread([[1,0,0],[0,1,0]])` | fibre directions as waves on a ball |
+| `corticaldepth(1, 1.6, 0.5)` | depth in a folded cortex (equivolume) |
+| `probesite(37, 2, 20, 32)` | where a probe’s channel sits |
+| `homunculus(thumb)` | which part of the brain feels a body part |
+
+**Sound, speech and signals**
+
+| Type | For |
+|---|---|
+| `semitones(440, 220)` | how far apart two pitches sound |
+| `vocaltract([1,1,1,1], 17.5)` | vowel sounds from the shape of a throat |
+| `chordrole(C, G7)` | what job a chord does in a key |
+| `haar([4,6,10,12,8,6,5,5])` | wavelets, level by level |
+| `scalespace([0,0,5,0,0,3,3,0], 1)` | blur a list, and see what lasts |
+| `phasecongruency([0,0,0,0,1,1,1,1])` | edges, where all waves are in step |
+
+**Chances, money and paths**
+
+| Type | For |
+|---|---|
+| `fisherrao([0.5,0.5], [0.9,0.1])` | distance between two sets of chances |
+| `bellgap(0, 1, 1, 2)` | distance between two bell curves |
+| `alphacoords([0.2,0.3,0.5], 0)` | amari’s α-coordinates |
+| `portfolio([8,12], [[0.04,0.01],[0.01,0.09]], 3)` | risk and return of a mix |
+| `bondrisk(100, 5, 4, 10)` | duration and convexity of a bond |
+| `yieldcurve(4, -2, 1, 2)` | yield curve from four numbers |
+| `leastcost([[1,1,9],[9,1,9],[9,1,1]], [1,1], [3,3])` | cheapest path across rough land |
+| `phylotree((A:1,B:2):1,C:3)` | distances on a family tree |
+
+**Algebra as shapes**
+
+| Type | For |
+|---|---|
+| `newtonpolygon(x^3+x*y+y^2+1)` | newton polygon of a curve |
+| `tropicalcurve(x*y+x+y+1)` | tropical curve |
+| `valuation(72, 3)` | how many times a prime divides it |
+| `weightedprojective([2,4,24], [1,2,3])` | points of a weighted projective space |
+| `mutate([[0,1],[-1,0]], [2,3], [1,2,1,2,1])` | cluster mutation |
+| `linemeet((0,0,0), (1,1,1), (1,0,0), (0,1,1))` | do two lines in space meet? (Plücker) |
+| `quaternionline([1,2,0,1], [1,0,1,0])` | quaternions as points of a line |
+| `momentmap([1,2,2])` | projective space squashed onto a triangle (toric) |
+| `liesphere((0,0), 1, (3,0), 2)` | do two circles touch? (Lie spheres) |
+
+**Shaken and pumped systems**
+
+| Type | For |
+|---|---|
+| `floquet([[0,1],[-1-0.5cos(2t),0]], pi)` | does a pumped swing grow? (Floquet) |
+| `returnmap(y, x-x^3-0.25y+0.3cos(t), 2pi, (1,0))` | A photo once in every push (Poincaré section) |
+| `melnikov(0.25, 0.3, 1)` | when chaos starts (Melnikov) |
+
 ### Earth and sky
 
 These take degrees, and latitude comes first.
@@ -434,6 +774,15 @@ These take degrees, and latitude comes first.
 | `geomagnetic(51.5, -0.13)`, `fromgeomagnetic(...)` | measured from the magnetic axis |
 | `sky(equatorial, 266.405, -28.936)`, `sky(equatorial to galactic, 17h45m40s, -29d0m28s)` | equatorial, ecliptic, galactic, supergalactic and horizontal |
 | `siderealtime(2027-01-01, 21.5, -0.13)` | sidereal time |
+| `planet(jupiter, 2020-12-21)`, `orbit(…)`, `orbitelements(…)`, `kepler(1, 0.5)` | planets and orbits, from 1800 to 2050 |
+| `sunangle(…)`, `hourangle(…)`, `precess(…)`, `longestday(51.5)`, `clime(16)` | the Sun and stars from where you are |
+| `enu(…)`, `ups(85, 30)`, `osgrid(51.5078, -0.1281)`, `indiagrid(28.6139, 77.209)`, `heights(…)`, `eci(…)` | local axes, the poles, Britain, India, heights, and axes that don’t turn |
+| `nationalgrid(India zone IIa, 28.6139, 77.209)`, `fromnationalgrid(…)` | the old Survey of India zones, France, Switzerland, the Netherlands, Ireland, Germany, Japan and more |
+| `platemotion(India, 28.6, 77.2, Eurasia)`, `platemotion(India, 28.6, 77.2, -5)` | how fast a plate moves, and where a place was 5 million years ago |
+| `nad(40.7128, -74.006)`, `fromnad(…)` | GPS to the old US maps (NAD27) and back |
+| `mapgrid(proj=tmerc lat_0=0 lon_0=9 …, 52, 9.5)` | any grid in the public register (EPSG), from its PROJ line |
+| `plss(T2N, R3W, 14, NENW)`, `dominion(SW, 14, 2, 3, W4)` | how land is divided in the United States and on the Canadian prairies |
+| `lookangle(…)`, `barycentre(2026-12-25)` | where a satellite is, what it sees, and the balance point of the solar system |
 
 ### Keypad
 
@@ -484,6 +833,7 @@ Switch to **3D** for surfaces, solids and curves in space. Drag to turn the view
 
 ## Answers that admit when there isn't one
 
+- `dsolve(y'=x^2+y^2)` says it found no formula, and gives a power series that ends in “…”.
 - `int(1/x,x,0,1)` says it diverges. It doesn't print a large number.
 - `0/0` and `tan(pi/2)` are undefined.
 - `sum(1/n^2,n,1,∞)` gives `≈ 1.64493, which matches π²/6`. The word "matches" is deliberate: the app found the exact form by comparing digits, not by proof.
@@ -519,7 +869,7 @@ Everything is under **Share**, at the top.
 | --- | --- |
 | `index.html` | the layout, and the list of scripts in the order they load |
 | `css/style.css` | the look, in light and dark, on laptops and phones |
-| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `science-systems` and `science-commands` hold the grids and questions from the sciences, `curve-commands`, `more-science` and `nation-grids` hold curves, surfaces, data and country maps, `music-light` and `music-systems` hold notes, rocks, light, spins and machines, `more-slopes` and `more-steps` solve and explain differential equations, `more-measure` holds more facts about a grid, `point-extras` is what a point does nearby, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
 | `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
 | `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
@@ -559,12 +909,15 @@ You need an internet connection the first time, for the libraries. After that, t
 - `stateplane(...)` without a zone lists every zone whose outer box covers the place, so near a border you may have to pick. It uses NAD 83, which is 1 to 2 metres away from GPS.
 - `geomagnetic(...)` treats the Earth as one bar magnet. The real field is lumpier.
 - `sky(...)` uses the sky of the year 2000. It leaves out the slow wobble of the Earth since then, and the bending of light in the air.
-- UTM and MGRS stop at 80° south and 84° north. The polar squares aren’t in.
+- UTM and MGRS stop at 80° south and 84° north. `ups(...)` covers the poles, but not as MGRS squares.
+- `nationalgrid(...)` for older grids moves between models of the Earth with one fixed shift, so it is good to a few metres, or about 10 for the old Indian zones. `dominion(...)` follows the plan, not the real corner posts.
 - `nextterms` finds a rule that fits. Other rules can fit the same numbers.
 - With both axes bent, or with **Keep lines at 90°** off, most addresses belong to two spots. The repeated half is drawn fainter.
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
 - Retain can't hold a shape on a typed rule that folds the grid over itself.
-- `dsolve` handles first-order equations that are separable, straight in y, exact, built from y/x, or with one extra power of y. For second-order ones it needs fixed numbers in front, or x², x and a number. Anything else gets a clear no, and `ode(...)` can still draw it.
+- `dsolve` looks for a formula in about 20 ways. If none fits, it says so and gives a power series and a drawn curve. A power series is only good near its starting point.
+- `nad(...)` uses one average shift for 48 states, good to about 10 metres. `eeg(...)` treats the head as a perfect ball. `gantry(...)` is for learning, not for treating anyone.
+- `curvegenus` goes up to degree 6 and takes a second or two on hard ones.
 - Dragging the grid with handles works in 2D only. So do points, joined grids, and the tools that aren’t marked 3D.
 - With two or three uneven holes, a few addresses fit two places in a fitted grid.
 - Grids with many points, and shapes held on a fitted grid, can take up to a second to draw.
@@ -592,6 +945,8 @@ Two things come from others and are in this repository: the H3 maths in `earth-s
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Praanjal Panda
+[GNU Affero General Public License, version 3 or later](LICENSE) © 2026 Praanjal Panda
 
-You may use, change and share it, including in paid work, as long as you keep the copyright notice.
+You may use, change and share it, including in paid work. If you share a changed version, or let people use one over the internet, you have to give them its full code under this same licence, keep the copyright notices, and say what you changed.
+
+Versions up to `8b66939` (25 December 2026) were under the MIT licence. Copies of those stay under it.
