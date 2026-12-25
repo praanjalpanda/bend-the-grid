@@ -115,6 +115,9 @@ Work out a fact, such as "how far does this line turn in all?", for every line o
 | Speed, spin, orbit, pull on other points | Points, How it moves |
 | Copies, strength by formula | Points, Copies and strength |
 | Height, line, ring, tipped axis | Points in 3D, In space |
+| Arms, total angle, missing angle, order: one number, shown under each point's index | Points |
+| Which way the seams run, and what all the indexes add up to | Points, All points together |
+| Name, colour, size, how solid, hidden, locked or only one way | Points, How it looks |
 | Where a break or fold runs, and at what angle | Axes, Twist, waves and more |
 
 An index sets how many turns the lines make all the way round, so it can't fade out. Everything else can.

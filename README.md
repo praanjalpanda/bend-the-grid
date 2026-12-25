@@ -378,6 +378,29 @@ The full list, with a search box and examples you can click, is in the app under
 
 **Pieces.** The **Pieces** button opens a small form with one row for each piece: the formula, where it starts and where it ends. It tells you about gaps and overlaps. On the graph, a filled dot means the end belongs to that piece, and a hollow dot means it doesn't.
 
+### What kind of point is this?
+
+| Type | For |
+|---|---|
+| `gridpoint(1/2)` | a point of any index: arms, total angle and missing angle |
+| `fromarms(5)` | which index gives a point 5 arms |
+| `foldedpoint(3)` | folded points and mirror corners (orbifold) |
+| `curvepoint(y^2 = x^3, (0,0))` | cusp, node, tacnode or lonely point, with δ and μ |
+| `stillpoint(y, -x-0.3y, (0,0))` | saddle, node, spiral or centre, with its index and growth rates |
+| `zpoint((e^z-1)/z^3, 0)` | zero, pole, wild point or branch point |
+| `circlepower((5,0), (0,0), 3)` | power of a point |
+| `visiblepoint(4, 6)` | can you see this crossing from the middle? |
+| `pointheight(3/4, 5/6)` | height of a point with fractions |
+| `homogeneous([2,4,2])` | address with a scale, and points at infinity |
+| `ellipticorder(0, 1, [2,3])` | how many times until it comes back (torsion order) |
+| `pointdepth((0,0), (4,0), (4,4), (0,4), (2,2))` | how deep a point sits in a crowd (Tukey depth) |
+| `ownspace((0,0), (4,0), (4,3), (0,4), (2,1.5))` | its own area and neighbours (Voronoi cell) |
+| `pointroughness(abs(x-1)^0.6, 1)` | how rough a graph is at one point (Hölder) |
+| `pointdensity(y > abs(x), (0,0))` | how much of a tiny disc is inside |
+| `meetagain(1/4)` | where shortest paths meet again (conjugate point) |
+| `cutpoints([1,2],[2,3],[3,1],[3,4],[4,5])` | ends, forks and points that hold a network together |
+| `sitesymmetry(p4m, 0, 0)` | which moves keep a spot of a pattern still |
+
 ### Algebra and calculus
 
 | Type | For |
