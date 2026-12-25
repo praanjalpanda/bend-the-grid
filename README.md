@@ -564,6 +564,66 @@ Everything here is in **Help**, ready to press.
 | `rodrigues([0.1,0.2,0.3])` | rodrigues vector to a turn |
 | `orientation(35, 45, 10)` | crystal orientation from Bunge angles |
 | `wrench([0,0,10], [2,0,0], [0,5,0], [0,0,1])` | several pushes as one wrench |
+| `stretches([[1.2, 0.5], [0, 0.9]])` | split a stretch from a turn (deformation gradient) |
+| `cracktip(1, 0, 0.1, 30)` | forces next to the tip of a crack |
+| `gridstretch([[4, 1], [1, 2]])` | the cells a mesh metric asks for |
+| `elementspot((0,0), (4,0), (5,3), (0,2), 0.5, 0)` | a spot inside a four-cornered element |
+| `fabric([10, 25, 80, 95, 100, 170])` | which way the grains touch |
+| `chainshape((0,0), (1,0), (1.5,0.9), (2.4,1.3), (3.4,1.2))` | how long, wide and stiff a chain of beads is |
+| `wormchain(100, 50)` | a springy chain: how far apart its ends are |
+| `equivalence(1, 17.2, 17.2)` | too much fuel, or too little? |
+| `scalardissipation(0.0002, 50)` | how fast a mixture evens out |
+| `moistair(25, 60)` | water, dew point and heat in air |
+| `platesneeded(2.5, 0.95, 0.05, 0.5, 2)` | steps of a distilling column (McCabe–Thiele) |
+| `pourbaix(1.229, 4, 4, 7)` | voltage against pH |
+| `corrosion(-0.44, 0.000001, 0.06, 0, 0.0001, 0.12)` | where a rusting metal settles (Evans) |
+| `timeprism((0,0), (3,4), 10, 1)` | everywhere you could have been |
+| `isovist((0,0), [[2,-1,2,1.5],[-3,2,0,3],[-2,-2,-1,-3]], 6)` | what you can see from one spot |
+| `variogram([0,1,2,3,4,5], [1,1.4,2.1,2,2.9,3.5], 1)` | how alike things are, by distance |
+| `lagdistance(3, 4, 30, 2)` | distance when one direction counts more |
+| `spectralangle([0.2,0.5,0.7], [0.4,0.9,1.5])` | how different two colours are, whatever the light |
+| `turnsround((0,0), (2,0), (0,2), (-2,0), (0,-2))` | how many times a loop goes round a spot |
+| `foldcorner([60, 90, 120, 90], 60)` | does this paper corner fold flat? |
+| `treedistance([3, 2], [1, 4], 1)` | how far apart two family trees are |
+| `mergetree([3, 1, 4, 0, 2, 1.5, 5])` | dips that fill and join as water rises |
+| `cusp(-3, 1)` | where a system rests, and when it jumps |
+| `armfreedom(2, 1, 30, 60)` | how freely a robot arm can move |
+| `motionfield((0.2,0.1), 4, [0,0,1], [0,0.1,0])` | how a spot moves when the camera does |
+| `opticalflow([1,0,1,2], [0,1,1,1], [-0.5,0.2,-0.3,-0.8])` | how a patch of picture moves |
+| `ambisonics(90, 0)` | a sound’s direction in four channels |
+| `steering(8, 0.05, 30, 2000)` | point a row of microphones |
+| `waveguide(0.02286, 0.01016, 1, 0, 10000000000)` | what passes through a pipe |
+| `gaussbeam(0.001, 0.000000633, 5)` | how a laser beam widens |
+| `slowness(3000, 0.2, 0.1, 45)` | waves in layered rock |
+| `upward(100, 50)` | gravity ripples from higher up |
+| `wavekind(1, 0, -4)` | is it like waves, heat or a stretched sheet? |
+| `wavecarried(50, 340, 1.4)` | two numbers that ride along with sound |
+| `birkhoff(1, 0, -0.0416667)` | does a bigger swing go faster? |
+| `heisenberg((1,0,0), (0,1,0))` | moves whose order matters |
+| `sidewaysdistance(0, 0, 1)` | the shortest way when only level moves are allowed |
+| `conformalpoint((1,2), (4,6))` | points as five numbers |
+| `gaussmap(x^2-y^2, 0.5, 0.5)` | which way a surface faces |
+| `surfaceframe(x^2+y^2, cos(t), sin(t), 0)` | the axes that ride on a surface path |
+| `offsetarea(12, 14, 2)` | grow a shape outwards |
+| `addressparts(0x1F3A4, 64, 128)` | cut a memory address into parts |
+| `dnaspan(5, 9)` | one stretch of DNA, counted each way |
+| `stepmap(50, 10, 100, [1,2,4])` | turn a range into steps |
+| `onewaydistance(0, 3, 1, 2)` | going back costs more |
+| `clocktwice(2016-11-06 01:30, America/New_York)` | a time that happened twice, or never |
+| `wrapto(200, 0, 180, 1)` | put a number back on the circle |
+| `climb(25, 0, 10, 0, 5)` | go round, and climb each lap |
+| `quasiticks(0.618034, 8)` | ticks picked by a hidden axis |
+| `forkrule([1,1,-2], 1, 2)` | do the slopes at a fork add up? |
+| `liefactor(18, 27.5, 0.6, 5.3)` | does a chart exaggerate? |
+| `middlescale(15, 10, 25)` | the middle scale of a straight-line chart |
+| `bestrange(3.2, 6.96, 1)` | round ends for an axis |
+| `opticsign(1.544, 1.544, 1.553)` | is a crystal positive or negative? |
+| `b=backlash(a, 0.5)` | a loose fit: moves only once the gap is taken up |
+| `b=latch(a, 1, 3)` | turns on at 3, off again at 1 |
+| `b=highest(a)` | the most a has ever been. lowest(a) too |
+| `b=before(a)` | what a was before the last change |
+| `b=lastway(a)` | 1 going up, −1 going down |
+| `y=deadzone(x, 0.125, 0.925)` | a joystick’s dead zone |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

@@ -50,7 +50,7 @@ SOFTWARE.
 <div id="set"><label>Language<select id="lang"></select></label><label>Colours<select id="theme"><option value="auto">Same as device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label><input type="checkbox" id="o1" data-o="grid">Grid lines</label><label><input type="checkbox" id="o2" data-o="small">Half-step lines</label><label><input type="checkbox" id="o3" data-o="nums">Numbers</label><label><input type="checkbox" id="o4" data-o="marks">Mark crossings, peaks and dips</label><label><input type="checkbox" id="o6" data-o="deg">Angles in degrees</label><label><input type="checkbox" data-o="big">Big lines and numbers, for a projector</label><label><input type="checkbox" data-o="sharp">Strong contrast</label><label><input type="checkbox" data-o="arrows">Arrows on the axes</label><label><input type="checkbox" data-o="clear">See-through surfaces in 3D</label><label><input type="checkbox" data-o="high">Colour 3D surfaces by height</label><label><input type="checkbox" data-o="lock">Lock the view</label><label><input type="checkbox" data-o="exam">Exam mode</label><button id="replay" style="justify-self:start">Replay how it was built</button>
 <label>Name of x-axis<input type="text" id="o7" data-o="nx" maxlength="30"></label><label>Name of y-axis<input type="text" id="o8" data-o="ny" maxlength="30"></label><label>Name of z-axis<input type="text" id="o9" data-o="nz" maxlength="30"></label>
-<label>Numbers on the x-axis, by a rule<input type="text" data-o="rx" maxlength="60" placeholder="x, or 10^x, mod(x,360)"></label><label>Numbers on the y-axis, by a rule<input type="text" data-o="ry" maxlength="60" placeholder="y"></label><label>Numbers on the z-axis, by a rule<input type="text" data-o="rz" maxlength="60" placeholder="z"></label><label>Snap what I drag to every<input type="text" data-o="snap" maxlength="20" placeholder="off, or 0.5"></label><label>Closest zoom (width)<input type="text" data-o="zmin" maxlength="20" placeholder="no limit"></label><label>Farthest zoom (width)<input type="text" data-o="zmax" maxlength="20" placeholder="no limit"></label><label>Second view in the corner<select data-o="mini"><option value="">None</option><option value="plain">The same on plain paper</option><option value="xonly">Plain paper, same x, squashed y</option><option value="wide">From far away</option><option value="near">Close up</option></select></label>
+<label>Numbers on the x-axis, by a rule<input type="text" data-o="rx" maxlength="60" placeholder="x, or 10^x, mod(x,360)"></label><label>Numbers on the y-axis, by a rule<input type="text" data-o="ry" maxlength="60" placeholder="y"></label><label>Numbers on the z-axis, by a rule<input type="text" data-o="rz" maxlength="60" placeholder="z"></label><label>Snap what I drag to every<input type="text" data-o="snap" maxlength="20" placeholder="off, or 0.5"></label><label>Closest zoom (width)<input type="text" data-o="zmin" maxlength="20" placeholder="no limit"></label><label>Farthest zoom (width)<input type="text" data-o="zmax" maxlength="20" placeholder="no limit"></label><div id="panl"></div>
 <label>Lens in 3D, flat to wide<input type="range" data-o="lens" min="0" max="2" step="0.1"></label>
 <label>Step on the x-axis<input type="text" data-o="sx" maxlength="20" placeholder="auto"></label><label>Step on the y-axis<input type="text" data-o="sy" maxlength="20" placeholder="auto, or pi/2"></label><label>Step on the z-axis<input type="text" data-o="sz" maxlength="20" placeholder="auto"></label>
 <label><input type="checkbox" data-o="book">Notebook page: a wide list beside a smaller graph</label><button id="playg" style="justify-self:start">Play as music</button><label><input type="checkbox" id="same" data-o="same">Same scale on both axes</label><button id="fity" style="justify-self:start">Fit height to the graph</button><div id="winx"><label>Left edge of view<input type="text" id="wa" inputmode="decimal"></label><label>Right edge of view<input type="text" id="wb" inputmode="decimal"></label></div><div id="winy"><label>Bottom edge of view<input type="text" id="wc" inputmode="decimal"></label><label>Top edge of view<input type="text" id="wd" inputmode="decimal"></label></div></div></div>
@@ -71,8 +71,8 @@ SOFTWARE.
 <div id="dock"><form id="ask" class="bar"><input type="text" id="words" aria-label="Or ask in words" placeholder="Ask in words: roots of x^2 - 4" maxlength="200"><button>Go</button></form><p id="wordsaid" role="status" class="note"></p>
 <div id="pad"><button id="padt" aria-expanded="false" aria-controls="padb">Keypad: ∫ Σ √ π</button><div id="padb" hidden><div id="padg" role="group" aria-label="Kinds of keys"></div><div id="padk" role="group" aria-label="Keys"></div></div></div></div>
 </aside>
-<main><canvas id="gl" hidden></canvas><canvas id="cv" role="img" aria-label="Graph of your equation on the current grid"></canvas>
-<p id="msg" role="status"></p><p id="flash" role="alert" hidden></p><p id="wait" role="status" hidden>Drawing…</p><div id="tip" hidden></div>
+<main><canvas id="gl" hidden></canvas><canvas id="cv" role="img" aria-label="Graph of your equation on the current grid"></canvas><canvas id="hair" aria-hidden="true"></canvas>
+<div id="panels" hidden></div><p id="msg" role="status"></p><p id="flash" role="alert" hidden></p><p id="wait" role="status" hidden>Drawing…</p><div id="tip" hidden></div>
 <div id="ball" hidden></div><div id="playline" hidden></div><div id="boxes" hidden></div>
 <figure id="inset" hidden><canvas id="insetc" width="480" height="480" role="img" aria-label="What the point under the pointer stands for"></canvas><figcaption id="insett"></figcaption></figure>
 <div id="grow" class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Edge of the equations. Arrow keys resize it, Enter hides or shows it" aria-valuemin="230" aria-valuemax="1200" title="Drag to resize. Push it all the way, or click, to hide"><i></i></div>
@@ -123,7 +123,9 @@ SOFTWARE.
 <script src="js/maths/rulers.js"></script>
 <script src="js/maths/field-commands.js"></script>
 <script src="js/maths/axes.js"></script>
+<script src="js/maths/memory.js"></script>
 <script src="js/maths/music-light.js"></script>
+<script src="js/maths/states.js"></script>
 <script src="js/maths/read.js"></script>
 <script src="js/maths/integrals.js"></script>
 <script src="js/maths/extras.js"></script>
@@ -178,7 +180,11 @@ SOFTWARE.
 <script src="js/page/meaning.js"></script>
 <script src="js/page/more-tools.js"></script>
 <script src="js/page/axis-tools.js"></script>
+<script src="js/page/machine-tools.js"></script>
+<script src="js/page/arm-tool.js"></script>
 <script src="js/page/axis-look.js"></script>
+<script src="js/page/panels.js"></script>
+<script src="js/page/axis-range.js"></script>
 <script src="js/page/tools.js"></script>
 <script src="js/page/algebra-answers.js"></script>
 <script src="js/page/help.js"></script>

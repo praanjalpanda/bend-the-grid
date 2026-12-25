@@ -187,3 +187,75 @@ An index sets how many turns the lines make all the way round, so it can't fade 
 | E1, E2, E5, E7, E8 | Tools, Let the grid move; `wobble(...)`; any slider |
 | E6 axes riding a curve | Tools, Axes that ride a curve; `movingframe(...)` |
 | F1 to F24 | Axes, How each axis is drawn; Settings |
+
+## Axis list, pass 2 (rows 107 to 144)
+
+| Rows | Where they are |
+| --- | --- |
+| 107, 112 to 118, 120 spacing, one multiplier, × 10ⁿ, three levels of marks, end numbers, every nth, touching numbers, break marks | Axes, How each axis is drawn: Marks, Numbers and names, Where it runs |
+| 108 to 111 round ends, zero, soft limits, what counts | the same place, Range that follows the graphs, and `bestrange(...)` |
+| 119 line that stops with the data | Drawn from and to, write `data` |
+| 121 to 123 stripes, lines and bands, pointer lines | Lines, stripes and pointer |
+| 124 pixels for each 1 | Range that follows the graphs |
+| 125 marks that line up | Second row and grid lines |
+| 126 shortest bridge between axes | Tools in 3D, Axes that never meet, A chain of joints |
+| 127, 135 to 139 squareness, errors, tilts, backlash, repeatability | Tools, A machine’s real axes; in 3D, A slide that rolls, pitches and yaws; Scale of each axis, Lands off by |
+| 128, 129, 134 steps, who owns a break, resolution | Scale of each axis, Graphs move in steps, and `stepmap(...)` |
+| 130 a stretch that happens twice | Scale of each axis, Happens twice, and `clocktwice(...)` |
+| 131, 132 doubled number, cells | Where it runs, Doubled numbers; Marks, Each number owns |
+| 133 going back costs more | Scale of each axis, Different going back; Ruler; `onewaydistance(...)` |
+| 140 what an axis moves | Tools, What each axis moves |
+| 141, 142 dead zones | Tools, Joystick dead zone; `deadzone`, `stickx`, `sticky` |
+| 143 goes home when let go | a slider’s settings, When you let go |
+| 144 optic sign | Tools in 3D, A crystal and its light, and `opticsign(...)` |
+| The 8th control, memory | `backlash`, `latch`, `highest`, `lowest`, `before`, `lastway`, each with a letter of its own |
+
+## Axis list, pass 3 (rows 145 to 154)
+
+| Row | Where it is |
+| --- | --- |
+| 145 climb per lap | Scale of each axis, Go round, and climb each time; `climb(...)` |
+| 146 whose axes | Tools, Whose axes? |
+| 147 rule at a fork | Forked axis, Draw a curve on the arms; `forkrule(...)` |
+| 148 read and place marks | Tools, More axes than the page has room for |
+| 149 small and big steps | a slider’s settings, Big step |
+| 150 cell made of pieces | Lines and bands at, like `0..1 every 12 January` |
+| 151 where the cut is | Scale of each axis, start, end and who owns the cut; `wrapto(...)` |
+| 152 forced middle scale | Tools, Straight-line chart; `middlescale(...)` |
+| 153 honesty | Warn me if it exaggerates; `liefactor(...)` |
+| 154 hidden axis | Tools, Hidden axis that picks the ticks; Marks, `cut 0.618`; `quasiticks(...)` |
+
+## Project record 4, sections 22 to 54
+
+Sections 1 to 21 are the catalogue that was added before. These are the later ones. Many names there are another word for something the app already had.
+
+| Section | New | Was already there |
+| --- | --- | --- |
+| 22 materials, beams, shells | `stretches`, `elementspot` | Let it flow (Lagrangian and Eulerian), Wrap round a surface, `movingframe`, Axes that ride a path (Frenet and Bishop), `principalaxes` |
+| 23 sound | `ambisonics`, `steering`, `waveguide` | `ballmodes`, `semitones`, `vocaltract` |
+| 24, 45 gravity and earthquakes | `upward`, `slowness` | `taup`, `geomagnetic`, Earthquake rays |
+| 25 cracks | `cracktip` | Rings round a curve, An axis along any path, Polar |
+| 26 chains | `chainshape`, `wormchain` | `chainframes`, `zmatrix`, `ramachandran` |
+| 27 grains | `fabric` | `voronoi`, `delaunay` |
+| 28 implicit surfaces | `offsetarea`, `gaussmap` | Middle line of a shape, `supportcurve`, Two families of surfaces |
+| 29, 30 flames and charts | `equivalence`, `scalardissipation`, `moistair`, `platesneeded`, `pourbaix`, `corrosion`, Moist air grid | Log x (cooling diagrams), Log both (Ashby), Log y (pressure and enthalpy), Barycentric (three parts) |
+| 31, 39 people, roads, sight | `timeprism`, `isovist` | `leastcost`, `chainage`, `windtime` |
+| 32 memory | `addressparts` | `flatindex`, `morton` |
+| 33 data over places | `variogram`, `lagdistance` | Stretched, Terrain-following, `chainage` |
+| 34 DNA | `dnaspan` | `chromosome` |
+| 35, 47 pictures | `spectralangle`, `motionfield`, `opticalflow` | `epipolar`, `lightfield`, `pca` |
+| 36 atlases | | Cube map, Octahedral map, Ball made of pieces, Join the edges, Check the seams |
+| 37 origami | `foldcorner` | Slide along any curve (folds) |
+| 38, 42 trees and topology | `treedistance`, `mergetree` | `phylotree`, Forked axis, `isomap`, `umap` |
+| 40, 48 fields and phase space | `birkhoff` | Boozer, Hamada, Action and angle, `darboux`, `stokes`, `floquet` |
+| 41 meshes | `gridstretch` | Crowd the lines, Let the grid move, `hilbert`, `morton` |
+| 43 robots | `armfreedom`, `turnsround`, Where an arm can go | Robot arm, `denavit`, A chain of joints |
+| 44, 50 frames and bundles | `surfaceframe` | `frame`, `nulltetrad`, `jet`, `flag` |
+| 46 lines | | `plucker`, `screw`, `dualquaternion`, `ruled`, `linefamily` |
+| 49 equations of change | `wavekind`, `wavecarried`, Spreading heat grid | Light cone |
+| 51 only some moves allowed | `heisenberg`, `sidewaysdistance`, Heisenberg grid | `contactmodes`, Carry an arrow round |
+| 52 cones, orbifolds, blow-ups | | `conecircle`, Join the edges, Bend light (the cloak opens a point into a circle) |
+| 53 geometric algebra | `conformalpoint` | `quaternion`, `dualquaternion`, `homogeneous` |
+| 54 sudden jumps | `cusp` | `discriminant`, `umbilics`, `bifurcation` |
+
+Left out: names that hold measurements and have no formula of their own, such as DRAM banks, activity diaries, contact lists and spectral cubes. Reeb spaces and contour trees of a whole surface are not in either, only the one-line version, `mergetree`.
