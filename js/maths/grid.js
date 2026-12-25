@@ -169,7 +169,7 @@ function inverse(g,env={}){ // real point -> address, in one step. Not for typed
     if(!W.length)B.fam.forEach((f,j)=>{const c=f.c||f.M;if(c&&c[0]>=x0&&c[0]<=x1&&c[1]>=y0&&c[1]<=y1)B.lim[j].forEach(v=>put(v,j))});per.forEach((T,j)=>{if(T&&o[j][1]-o[j][0]>.8*T)o[j]=[-T/2,T/2]});return o.map(([a,b])=>a<=b?[a,b]:[0,0])};
   const front=pair&&((X,Y)=>{let q=[X,Y];for(let i=W.length-1;i>=0;i--)q=W[i].at(q[0],q[1]);return B.front(q[0],q[1])}); // front: is this spot on the origin's side, or the mirrored one?
   return{at,same,box,per,front,two:pair&&B.two,lines:W.length?null:B,system:plain?sys:null}}
-function evenStep(T,step){return T/(12*2**Math.max(0,Math.round(Math.log2(T/12/step))))} // lines on a closed direction meet up evenly all the way round
+function evenStep(T,step){const n=nice(step),k=T/n;if(T<100&&k>=2&&Math.abs(k-Math.round(k))<1e-9)return n;return T/(12*2**Math.max(0,Math.round(Math.log2(T/12/step))))} // lines on a closed direction meet up evenly all the way round
 function gridSteps(I,box,step){const per=I.even||I.per;return box.map(([a,b],j)=>per[j]&&!(I.even&&per[j]<step)?evenStep(per[j],Math.min(step,(b-a)/6||step)):b-a>0&&((b-a)/step<3||a*b>0&&(b-a)/step>60)?nice((b-a)/10):step)}
 const nice=r=>{r/=1.001;const e=10**Math.floor(Math.log10(r)+1e-9),k=r/e;return(k<=1?1:k<=2?2:k<=5?5:10)*e};
 function decades(lo,hi,room){ // round numbers for a log axis: 1, 2, 3 ... 10, 20 ..., fewer when they crowd. room: screen dots for one power of ten

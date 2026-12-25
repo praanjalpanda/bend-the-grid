@@ -25,7 +25,7 @@ function build(){
   $('ex').innerHTML=Object.keys(EX[dim]).map(n=>`<button data-e="${n}">${n}</button>`).join('');
   $('help').textContent='Directions turn clockwise from straight up. ∞ means straight, or parallel. The centre of a grid is at (0, 0), except on named systems that count from somewhere else.'+(dim===3?' Drag the picture to turn it.':'');
   $(dim===3?'d3':'d2').checked=true;applyLook();if(dim===2&&spinning)toggleSpin();glc.hidden=dim===2;drawHelp();$('tools').hidden=$('handl').hidden=dim===3;$('winx').hidden=dim===3;$('morph').value=morph*100;for(const e of document.querySelectorAll('[data-o]')){const k=e.dataset.o;e.type==='checkbox'?e.checked=opt[k]:e.value=opt[k]}
-  setDegrees(opt.deg);useTool('move');drawTools();drawMean();$('prefind').value='';drawRows();changed();drawPad()}
+  setDegrees(opt.deg);useTool('move');drawTools();drawAxl();drawMean();$('prefind').value='';drawRows();changed();drawPad()}
 let gridWas='';let ownBoxes=[];const ownText=i=>madeOf(g)?'':g.own?.[i]??'';
 function setOwn(i,v){const n=[0,1,2].map(j=>j===i?v:ownText(j));const next=n.every(t=>!t.trim())?null:n;
   try{const w=warps({...PLAIN,own:next});const miss=next&&[...letters(['',...w[0].f])].find(v=>!'xyz'.includes(v)&&!(v in A.env));if(miss)throw Error(`Add ${miss} = 1 as an equation first.`);$('ownerr').textContent='';g.own=next;update()}catch(e){$('ownerr').textContent=e.message}}

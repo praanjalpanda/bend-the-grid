@@ -564,6 +564,18 @@ Everything here is in **Help**, ready to press.
 | `rodrigues([0.1,0.2,0.3])` | rodrigues vector to a turn |
 | `orientation(35, 45, 10)` | crystal orientation from Bunge angles |
 | `wrench([0,0,10], [2,0,0], [0,5,0], [0,0,1])` | several pushes as one wrench |
+| `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
+| `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
+| `numberworld(modular)` | what an axis of some kind of number looks like |
+| `calendars(2026-12-25)` | one day in 15 calendars |
+| `clockadd(5, 4, 7)` | add and multiply on a clock |
+| `boostaxes(0.6)` | a moving observer’s axes |
+| `screwsteps(4, 1)` | a screw axis, step by step |
+| `movingframe((cos(t), sin(t), t), 1)` | the small axes that ride along a path |
+| `convergence(60, 12, 9)` | how far grid north leans from true north |
+| `radicalaxis((0,0), 2, (3,0), 1)` | the line where two circles look equally far |
+| `forkdistance(1, 3, 2, 2)` | distance on an axis that splits into arms |
+| `wobble(23.44, 25772, 5000)` | an axis that slowly goes round in a cone |
 | `distances((0,0), (3,4), 3)` | one gap by many rulers, any power too |
 | `windtime((0,0), (6,0), 2, (1,0))` | with the wind and against it |
 | `gapround(350, 10)` | gap between angles that wrap round |

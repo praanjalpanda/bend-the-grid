@@ -161,3 +161,29 @@ An index sets how many turns the lines make all the way round, so it can't fade 
 | Numbers and steps on the x and y axes | On z too, and up to 24 extra families of lines |
 | `solve` with 3 letters, `maximize` and `minimize` with 3, `prove` with 3 | Any number of letters |
 | `conecircle` for squares, `balltriangle` for balls, `windtime` in 2D | Any crossing angle, `curvedtriangle` for any curvature, 3D wind |
+
+## The list of 106 axis properties (25 December, evening)
+
+| Rows | Where they are |
+| --- | --- |
+| A1, A2, A4, A14 heading, bend, twist, squeezed axes | Axes; Tools, Rules along an axis |
+| A3, A5, A7, A8, A10, A20 bend by a rule, even or uneven steps, loops, crossings, corners, rough | Tools, An axis along any path |
+| A6, A11 to A13, A15 length, gaps, place, start, no direction | Axes, How each axis is drawn; Tools, Scale of each axis |
+| A9 fork | Tools, Forked axis, and `forkdistance(...)` |
+| A16 to A19 straightest paths, flips, far points, surfaces | Tools, Ruler and Join the edges; Points, Infinity; `x = 2` in 3D |
+| B1 to B9, B19 to B21 every number rule, ends, skips, reference, zoom | Tools, Scale of each axis |
+| B10 to B13 kinds of number and of scale | `numberworld(...)`, `scaletype(...)`, `clockadd(...)`, whole numbers and clocks on an axis |
+| B14 to B18, B22 units, names, groups, bands, calendars, fuzzy marks | Axes, How each axis is drawn |
+| C1 to C6, C9, C12, C19 | Axes, Settings and Ruler; swap x and y with your own rule |
+| C7, C8 two ways to read, partner axes | Tools, Read a point two ways, and `readings(...)` |
+| C10 extra axes with a rule | Tools, More axes with a rule |
+| C11 axes that miss each other | Tools in 3D, Axes that never meet |
+| C13, E3, E4 light, boosts, acceleration | Ready-made: Moving observer, Rindler; `boostaxes(...)` |
+| C14 leaning and stretching axes | Tools, Scale of each axis |
+| C15, C16 second numbers, second view | Axes; Settings |
+| C17, C18 far points as numbers, small loops that miss | `homogeneous(...)`; Tools, Carry an arrow round |
+| D1 to D5 turns, turns through a point, screws, mirrors, two ends | Tools in 3D, Turn axis; Tools, Symmetry; `screwsteps(...)` |
+| D6 to D13 | `fractional`, `principalaxes`, `screw`, `centroidal`, `mapgrid`, `convergence`, `conicparts`, `radicalaxis`; Tools, Middle line of a shape |
+| E1, E2, E5, E7, E8 | Tools, Let the grid move; `wobble(...)`; any slider |
+| E6 axes riding a curve | Tools, Axes that ride a curve; `movingframe(...)` |
+| F1 to F24 | Axes, How each axis is drawn; Settings |
