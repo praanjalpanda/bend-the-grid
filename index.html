@@ -55,7 +55,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <div role="tablist" aria-label="Panels" class="tabs" id="ptabs"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Equations</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Grid</button></div>
 <aside id="p1" aria-label="Equations">
 <div id="eqs"><ol id="rows"></ol>
-<div id="adds"><button id="add">+ Add equation</button><div class="list"><button id="addt">Table</button><button id="addp" title="A function in pieces">Pieces</button><button id="adds_" title="Spreadsheet">Sheet</button><button id="addn">Note</button><button id="addf">Folder</button><button id="addtext">Text</button><button id="addi">Image</button><button id="csv" title="Open a CSV file or a laser scan (.las) as a table">CSV</button><input type="file" id="csvfile" accept=".csv,.tsv,.txt,text/csv,.las" hidden><input type="file" id="file" accept="image/*" hidden></div></div></div>
+<div id="adds"><button id="add">+ Add equation</button><div class="list"><button id="addt">Table</button><button id="addp" title="A function in pieces">Pieces</button><button id="adds_" title="Spreadsheet">Sheet</button><button id="addn">Note</button><button id="addf">Folder</button><button id="addtext">Text</button><button id="addi">Image</button><button id="csv" title="Open a CSV file or a laser scan (.las, .laz) as a table">CSV</button><input type="file" id="csvfile" accept=".csv,.tsv,.txt,text/csv,.las,.laz" hidden><input type="file" id="file" accept="image/*" hidden></div></div></div>
 <div id="dock"><form id="ask" class="bar"><input type="text" id="words" aria-label="Or ask in words" placeholder="Ask in words: roots of x^2 - 4" maxlength="200"><button>Go</button></form><p id="wordsaid" role="status" class="note"></p>
 <div id="pad"><button id="padt" aria-expanded="false" aria-controls="padb">Keypad: ∫ Σ √ π</button><div id="padb" hidden><div id="padg" role="group" aria-label="Kinds of keys"></div><div id="padk" role="group" aria-label="Keys"></div></div></div></div>
 </aside>
@@ -116,7 +116,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <script src="js/maths/states.js"></script>
 <script src="js/maths/last-ideas.js"></script>
 <script src="js/maths/pde.js"></script>
+<script src="js/maths/flat-families.js"></script>
+<script src="js/maths/surface-radii.js"></script>
+<script src="js/maths/laz.js"></script>
 <script src="js/maths/point-more.js"></script>
+<script src="js/maths/point-third.js"></script>
 <script src="js/maths/read.js"></script>
 <script src="js/maths/integrals.js"></script>
 <script src="js/maths/extras.js"></script>

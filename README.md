@@ -649,7 +649,7 @@ Everything here is in **Help**, ready to press.
 | `pdesolve(u_t+6u u_x+u_xxx = 0)` | a wave that never changes shape |
 | `pdesolve(u_t = u_xx+u_yy, u(x,y,0) = sin(x) sin(2y))` | heat on a sheet |
 | `reebgraph((sqrt(x^2+z^2)-2)^2+y^2=0.5)` | slice a closed surface and count its holes |
-| `criticalpoint(x^3-3x y^2, (0,0))` | Which kind of flat spot: ways down, flat ways, family A, D or E |
+| `criticalpoint(x^3-3x y^2, (0,0))` | Which kind of flat spot: ways down, flat ways, family (A, D, E and on) |
 | `mapkind((x, y^3+x y), (0,0))` | Does a map fold there, or make a cusp? |
 | `surfacepoint((x y, x, y^2), (0,0))` | Smooth, a pinch, or sheets crossing? |
 | `pointlimits(abs(x), 0)` | Both sides, jump, corner, how smooth |
@@ -690,6 +690,28 @@ Everything here is in **Help**, ready to press.
 | `lagrangepoints(0.0121505)` | Five places that keep up with two bodies |
 | `hillsphere(149600000, 0.0167, 1, 332946)` | How far out a planet keeps a moon |
 | `lightorder((0,0), (5,3))` | Could one event cause the other? |
+| `joincheck(x, 2x, 0)` | Do two curves meet smoothly? Gap, corner, spacing, bend |
+| `seamcheck((x, y), (2x, y), (0, 1))` | Do two grids match along a seam? |
+| `errorgrowth(x^2-1, 1.001)` | How much a small slip grows (condition number) |
+| `roundstep(1000, 0.00000001)` | The computer’s smallest step there, and jagged centres |
+| `looptwist(x^2+y^2+z^2=4, (2,0,0), 0.5)` | Carry an arrow round a loop: how far does it turn? |
+| `conecap(270, 0.5)` | Round off a cone’s tip |
+| `delaypath(-w, 1, 1, 20)` | A path that depends on what it was a while ago |
+| `tangentcone(y^2 = x^2+x^3, (0,0))` | What is left when you zoom in for ever |
+| `blowup(y^2 = x^2+x^3, (0,0))` | Swap the point for a line of directions |
+| `turningnumber((sin(t), sin(2t)))` | Full turns made along a curve |
+| `invertpoint((1,0), (0,0), 2)` | Partner of a point through a circle |
+| `curveroom((2cos(t), sin(t)), 0, 2pi, 0)` | How much room a curve has at one point |
+| `solidangle([1,0,0], [0,1,0], [0,0,1])` | How much of the view a 3D corner fills |
+| `farheight((3,1), (1,1))` | How far ahead, seen from infinitely far away |
+| `copiesof(torus, 10, 6, (1,2))` | Every copy of a point on an unrolled page |
+| `pointradii(x^2+y^2+z^2=4, (2,0,0))` | Safe radius on any surface you type |
+| `endsup(y, x-x^3-0.3y, (1,1))` | Where a flow takes a point |
+| `basins(z-(z^3-1)/(3z^2))` | Colour the page by where each spot ends up |
+| `saddleroads(y, x-x^3)` | Where the roads from each pass lead |
+| `flowlines(1, cos(t), (0,0), 6)` | Path line, streak line and streamline |
+| `comesback(mod(x+sqrt(2), 1), 0.2, 0.01)` | Does it come back near its start? |
+| `hopfpoint(a x-y-x(x^2+y^2), x+a y-y(x^2+y^2), (0,0), 0)` | Is a loop born there? (Hopf) |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |
@@ -982,7 +1004,7 @@ These are loaded from public hosts and are not part of this repository. Each has
 
 Weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0, free for non-commercial use), exchange rates from [Frankfurter](https://frankfurter.dev), and summaries from Wikipedia (CC BY-SA).
 
-Two things come from others and are in this repository: the H3 maths in `earth-sky.js` and its tables follow [Uber’s H3](https://github.com/uber/h3) (Apache 2.0, see [`H3-LICENSE.txt`](H3-LICENSE.txt)), and the State Plane numbers come from the [EPSG registry](https://epsg.org), by way of PROJ. The rest of the code here was written for this project. Desmos, GeoGebra and Wolfram Alpha are trademarks of their owners. The app takes inspiration from them, but is not connected to or endorsed by any of them, and uses none of their code, artwork or text.
+Three things come from others and are in this repository: the H3 maths in `earth-sky.js` and its tables follow [Uber’s H3](https://github.com/uber/h3) (Apache 2.0, see [`H3-LICENSE.txt`](H3-LICENSE.txt)), the reader for squeezed laser scans in `laz.js` follows [laz-perf](https://github.com/hobuinc/laz-perf) (© 2007–2014 Martin Isenburg, rapidlasso; © 2014 Uday Verma, Hobu, Inc.; Apache 2.0, the same licence text), and the State Plane numbers come from the [EPSG registry](https://epsg.org), by way of PROJ. The rest of the code here was written for this project. Desmos, GeoGebra and Wolfram Alpha are trademarks of their owners. The app takes inspiration from them, but is not connected to or endorsed by any of them, and uses none of their code, artwork or text.
 
 ## Licence
 

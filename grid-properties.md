@@ -340,4 +340,49 @@ All 56 rows of the second points list, and the ideas it says it didn't reach.
 | Filters, locales, computable and random points, circular points, horizons, anyons, triple point, stratum, homogeneous, accessible | `pointword(...)`, in words |
 | Markers you can tell apart without colour | Points, Marker |
 
-Limits: families are followed up to E₈. `pointradii` knows the shapes listed, not any surface you type. `landingrays` tries angles that repeat within 8 doublings. Type IV points can't be given by one radius, so `berkovich` explains them instead.
+Limits: `landingrays` tries angles that repeat within 8 doublings. Type IV points can't be given by one radius, so `berkovich` explains them instead.
+
+## The three that were still missing (26 December)
+
+| Idea | Where it is |
+| --- | --- |
+| Safe, convex and focus radius on any surface | `pointradii(...)` takes an equation, a height, a surface in two letters, or just how lengths go |
+| Families past E₈ | `criticalpoint(...)` names every kind with one or two hidden dials: J, X, P, T, E₁₂ to E₂₀, Z, W, Q, S and U. It also lists the terms that pull the spot apart (its unfolding) |
+| Squeezed laser scans | The CSV button opens `.laz`, point kinds 0 to 3 and 6 to 8 |
+
+## Points, pass 3 part 1: grid and maths (26 December)
+
+All 42 rows. "In" means it was there before.
+
+| Row | Property | Where it is |
+| --- | --- | --- |
+| 1, 2, 5, 6, 8 | Sides, jump, slopes, smoothness, power series | In: `pointlimits(...)`, `convergenceradius(...)` |
+| 3, 4, 27, 28 | Break type, wobble size, average-faithful and mostly continuous | `pointlimits(...)` says all four now |
+| 7 | Roughness exponent | In: `pointroughness(...)` |
+| 9 | Geometric join order | `joincheck(...)`. The whole seam checklist: `seamcheck(...)` |
+| 10, 12 | Wrap count, link count | In: `windingnumber(...)`, `knot(...)` |
+| 11 | Turn count | `turningnumber(...)` |
+| 13, 14 | Mirror partner in a circle, unmoved points | `invertpoint(...)` |
+| 15 | Loop twist | `looptwist(...)`, on any surface or a cone |
+| 16 | Memory state | In: letters that remember (`backlash`, `latch`) |
+| 17 | Delay history | `delaypath(...)` |
+| 18, 19 | Error amplifier, rounding step | `errorgrowth(...)`, `roundstep(...)` |
+| 20–22 | Singularity strength, term map, branch exponents | In: `criticalpoint(...)`, `newtonpolygon(...)`, `puiseux(...)` |
+| 23 | Rank drop | In: `mapkind(...)`. It now knows a squashed line, like a polar centre |
+| 24, 25 | Lowest-order picture, small-sphere slice | `tangentcone(...)` |
+| 26 | Direction circle | `blowup(...)` |
+| 29, 30 | Compact patch, shrinkable patch | `oddspace(...)` |
+| 31 | Copy set | `copiesof(...)` |
+| 32, 33 | Room to roll, outward fan | `curveroom(...)`. In: `curvereach(...)`, `normalcone(...)` |
+| 34 | Far-ray height | `farheight(...)` |
+| 35, 36, 38 | Spread rate, average turning, change type | In: `lyapunov(...)`, `rotationnumber(...)`, `bifurcationtype(...)`. New: `hopfpoint(...)` |
+| 37 | Returns or not | `comesback(...)` |
+| 39 | Catchment | `basins(...)` colours the page, `endsup(...)` follows one start |
+| 40 | Tag or spot | In: Keep equation and Keep shape |
+| 41, 42 | Life path, passed-through-here set | `flowlines(...)`. In: a point's whole path in time |
+| Rules c, d | No fixed total on an endless page, cones with a smooth cap | `indexbudget(plane, ...)`, `conecap(...)` |
+| Not reached | Unfolding, solid angle and volume density, roads between saddles | `criticalpoint(...)`, `solidangle(...)`, `saddleroads(...)` |
+
+One number in that list looks wrong: a square with sides of 2 has local feature size 1/√2 ≈ 0.707 at the middle of a side, not 1. The diagonals pass that close.
+
+Limits: families stop at two hidden dials, because past that they have no agreed names. `pointradii` looks as far as 30 unless you give a number. Scans with stored wave shapes don't open.
