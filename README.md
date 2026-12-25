@@ -517,6 +517,8 @@ Everything here is in **Help**, ready to press.
 | `hillframe([7000,0,0], [0,7.5,0], [7001,2,0.5], [0,7.499,0])` | one spacecraft seen from another (Hill frame, LVLH) |
 | `clohessy([0,-1,0], [0,0,0], 0.0011, 3000)` | drifting near a space station (Clohessy–Wiltshire) |
 | `sundisk(2026-12-25)` | sunspots: Stonyhurst and Carrington longitude |
+| `sunmagnetic(30, 10, 120, 80)` | a spot on the Sun by its magnetic poles |
+| `magnetosphere(2026-12-25, 12, 5, 2, 1)` | places round the Earth’s magnet: GSE, GSM and SM |
 | `earthecliptic(2026-12-25, 0.5, 0.8, 0.1)` | spacecraft places: HEE and GSE |
 | `cosmology(1)` | redshift to distance and age (comoving, proper, light-travel) |
 | `kustaanheimo([1,2,0,1])` | four numbers that tame crashing orbits (KS, Levi-Civita) |
@@ -562,6 +564,15 @@ Everything here is in **Help**, ready to press.
 | `rodrigues([0.1,0.2,0.3])` | rodrigues vector to a turn |
 | `orientation(35, 45, 10)` | crystal orientation from Bunge angles |
 | `wrench([0,0,10], [2,0,0], [0,5,0], [0,0,1])` | several pushes as one wrench |
+| `distances((0,0), (3,4))` | one gap by four rulers |
+| `windtime((0,0), (6,0), 2, (1,0))` | with the wind and against it |
+| `gapround(350, 10)` | gap between angles that wrap round |
+| `joineddistance(1, 10, 6, (1,0), (9,0))` | distance when edges are joined |
+| `bendangle(1, 1.5, 30)` | how a path bends at a border |
+| `conecircle(3, 1)` | once round a point with 3 arms |
+| `balltriangle(90, 90, 90)` | a triangle on a ball |
+| `contactmodes([0,0,0,1], [2,0,0,1])` | how something resting on a wall can start to move |
+| `texture([[0,0,0],[90,0,0],[35,45,0]], 15, [0,0,0])` | which way the crystals in a metal point (ODF) |
 | `graspcheck([1,0,-1,0], [-1,0,1,0], 0.5)` | will a grip hold? (force closure) |
 | `centroidal([2,0,0,0,1,0,0], [1,3,0,0,0,2,0])` | whole-body momentum (centroidal) |
 | `windaxes([100,5,8])` | airspeed, angle of attack and sideslip |

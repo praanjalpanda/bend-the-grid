@@ -125,3 +125,21 @@ Work out a fact, such as "how far does this line turn in all?", for every line o
 | Where a break or fold runs, and at what angle | Axes, Twist, waves and more |
 
 An index sets how many turns the lines make all the way round, so it can't fade out. Everything else can.
+
+## Distance, edges, seams and time (last on 25 December)
+
+| Property | Where it is |
+| --- | --- |
+| Ruler: straight, city blocks, biggest step, any power, slow places, wind, or your own E, F, G | Tools, Ruler |
+| Distances by hand | `distances(...)`, `windtime(...)`, `gapround(...)`, `joineddistance(...)` |
+| Joined edges: tube, Möbius strip, doughnut, Klein bottle, projective plane | Tools, Join the edges |
+| Seams: smooth, kink, jump, and whether place, direction and step size match | Tools, Check the seams |
+| Seams a path meets: bend, mirror, wall | Tools, Send a path across, and `bendangle(...)` |
+| Cells split in one area, or finer near a point | Tools, Split the cells |
+| Keep length, area or both ends | Tools, Keep something else |
+| Grid that slides, spins and grows with time | Tools, Let the grid move |
+| Twist (torsion): the gap where a loop should close | Tools, Carry an arrow round |
+| Numbers on an axis by any rule: start elsewhere, flipped, wrapped, uneven | Settings, Numbers on the x-axis |
+| Three numbers with a + b + c = 0 | Meaning |
+| Lens: flat to wide | Settings, Lens in 3D |
+| Arms, missing angle, triangle on a ball | `conecircle(...)`, `balltriangle(...)` |

@@ -2,7 +2,7 @@
 let gl,geo={};
 function initGL(){
   gl=glc.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});if(!gl)return;
-  const cam='uniform mat3 V;uniform vec2 s;uniform float L;vec4 eye(vec3 p){vec3 v=V*p;return vec4(v.xy*s,v.z/(8.*L),1.+v.z/(4.*L));}';
+  const cam='uniform mat3 V;uniform vec2 s;uniform float L,Z;vec4 eye(vec3 p){vec3 v=V*p;return vec4(v.xy*s,v.z/(8.*L),1.+Z*v.z/(4.*L));}';
   const prog=(v,f)=>{const p=gl.createProgram();for(const[t,c]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;'+c);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);return p};
   geo.sp=prog(cam+'in vec3 p,n;out vec3 N,q;void main(){gl_Position=eye(p);N=V*n;q=p;}','uniform float L;uniform vec3 col;uniform float al,high;in vec3 N,q;out vec4 o;void main(){vec3 a=abs(q);if(max(a.x,max(a.y,a.z))>1.5*L)discard;float d=abs(dot(normalize(N),normalize(vec3(-.35,.75,-.6))));float t=clamp(q.z/(2.*L)+.5,0.,1.);vec3 c=high>.5?clamp(vec3(1.5)-abs(vec3(4.*t-3.,4.*t-2.,4.*t-1.)),0.,1.):col;o=vec4(c*(.42+.62*d)*al,al);}');
   geo.lp=prog(cam+'uniform vec2 vp;in vec3 p,e;in vec2 k;in vec3 c;out vec3 q,C;void main(){vec4 A=eye(p),B=eye(e);vec2 d=(B.xy/B.w-A.xy/A.w)*vp;d/=max(length(d),1e-6);A.xy+=vec2(-d.y,d.x)*k.x*k.y/vp*A.w;A.z-=.0015*A.w;gl_Position=A;q=p;C=c;}','uniform float L,al;in vec3 q,C;out vec4 o;void main(){vec3 a=abs(q);if(max(a.x,max(a.y,a.z))>1.5*L)discard;o=vec4(C*al,al);}');
@@ -55,9 +55,10 @@ function draw3(){
   size(glc);const G=now(),P=place(G,A.env),view=views[3],L=view.w/3,step=nice(L/4.01),rg=ranges(G,L).map((r,j)=>{if(P.addr)return r;const k=Math.abs(G['xyz'[j]+'k']);return k&&2/k<=1.5*L?ranges(G,4*L)[j]:r}),key=JSON.stringify([G,shown().map(({r,o})=>[(o.parts||[]).map(p=>p.key),o.sets,o.at,r.keep,colour(r),r.al,r.dot,r.ls,r.lw,labelOf(r,''),r.lo,r.hi,r.lo2,r.hi2,r.width,r.label]),A.env,L,opt,css('--x')]);
   if(geo.key!==key){shape3(G,P,L,step,rg);geo.key=key}
   const{sin,cos}=Math,a=view.yaw,b=view.tip,V=[[cos(a),-sin(a),0],[sin(a)*sin(b),cos(a)*sin(b),cos(b)],[sin(a)*cos(b),cos(a)*cos(b),-sin(b)]],k=Math.min(W,H)/view.w*.92,s=[2*k/W,2*k/H];
-  const px=p=>{if(Math.max(...p.slice(0,3).map(Math.abs))>1.5*L)return null;const v=V.map(r=>dot(r,p)),w=1+v[2]/(4*L);return[(v[0]*s[0]/w+1)*W/2,(1-v[1]*s[1]/w)*H/2]};
+  const lens_=Math.max(0,Math.min(2,Number.isFinite(+opt.lens)&&opt.lens!==''?+opt.lens:1)); // 0 is flat, 1 as usual
+  const px=p=>{if(Math.max(...p.slice(0,3).map(Math.abs))>1.5*L)return null;const v=V.map(r=>dot(r,p)),w=1+lens_*v[2]/(4*L);return[(v[0]*s[0]/w+1)*W/2,(1-v[1]*s[1]/w)*H/2]};
   gl.viewport(0,0,glc.width,glc.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  const use=p=>{gl.useProgram(p);const u=n=>gl.getUniformLocation(p,n);gl.uniformMatrix3fv(u('V'),true,V.flat());gl.uniform2fv(u('s'),s);gl.uniform1f(u('L'),L);return u};
+  const use=p=>{gl.useProgram(p);const u=n=>gl.getUniformLocation(p,n);gl.uniformMatrix3fv(u('V'),true,V.flat());gl.uniform2fv(u('s'),s);gl.uniform1f(u('L'),L);gl.uniform1f(u('Z'),lens_);return u};
   let u=use(geo.sp);gl.uniform1f(u('high'),opt.high?1:0);gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(geo.s.a);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.i);for(const glassy of[false,true]){gl.depthMask(!glassy);for(const[from,n,col,al]of geo.runs)if(al<1===glassy){gl.uniform3fv(u('col'),col);gl.uniform1f(u('al'),al);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_INT,from*4)}}gl.depthMask(true);
   u=use(geo.lp);gl.uniform2f(u('vp'),W,H);gl.bindVertexArray(geo.l.a);gl.uniform1f(u('al'),.95);gl.drawArrays(gl.TRIANGLES,0,geo.nl);
   gl.depthMask(false);gl.depthFunc(gl.GREATER);gl.uniform1f(u('al'),.22);gl.drawArrays(gl.TRIANGLES,0,geo.nl); // lines behind the surface show faintly
