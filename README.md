@@ -505,6 +505,152 @@ Everything here is in **Help**, ready to press.
 | Light, spins, scanners and machines | `stokes`, `majorana`, `bethe`, `talbot`, `ppm`, `gradientdir`, `gantry`, `eeg`, `fick`, `helmholtz`, `workoffset`, `toolpoint` |
 | Bodies and scans | `talairach`, `dicomspot`, `jointangles`, `chromosome`, `geotransform` |
 
+### Lists from other fields
+
+**Orbits, the Sun and the universe**
+
+| Type | For |
+|---|---|
+| `orbitvariables(1, 0.1, 10, 20, 30, 40)` | an orbit in Delaunay, Poincaré and equinoctial numbers |
+| `fromequinoctial(0.99, 0.0642788, 0.0766044, 0.0822128, 0.0299230, 101.1)` | and back to ordinary elements |
+| `properelements(0.15, 40, 0.05, 10)` | an asteroid’s own (proper) eccentricity |
+| `hillframe([7000,0,0], [0,7.5,0], [7001,2,0.5], [0,7.499,0])` | one spacecraft seen from another (Hill frame, LVLH) |
+| `clohessy([0,-1,0], [0,0,0], 0.0011, 3000)` | drifting near a space station (Clohessy–Wiltshire) |
+| `sundisk(2026-12-25)` | sunspots: Stonyhurst and Carrington longitude |
+| `earthecliptic(2026-12-25, 0.5, 0.8, 0.1)` | spacecraft places: HEE and GSE |
+| `cosmology(1)` | redshift to distance and age (comoving, proper, light-travel) |
+| `kustaanheimo([1,2,0,1])` | four numbers that tame crashing orbits (KS, Levi-Civita) |
+
+**Wells, surveys and earthquakes**
+
+| Type | For |
+|---|---|
+| `wellpath([[0,0,0],[500,0,0],[1000,30,45],[1500,30,45]])` | path of a bent well from depth, tilt and direction |
+| `focalmechanism(0, 90, 0)` | an earthquake’s two planes, and squeeze and pull axes |
+| `chainage((0,0), (100,0), (100,50), (80,5))` | how far along a road or tunnel, and how far off it |
+| `fromchainage((0,0), (100,0), (100,50), 120, 5)` | and back |
+| `traverse((0,0), [0,100], [90,50], [180,100], [270,50])` | A survey by directions and distances |
+| `crosstrack(51.5, -0.1, 40.7, -74, 53, -30)` | how far off a flight path (along-track, cross-track) |
+| `affinefit([[0,0],[1,0],[0,1]], [[10,20],[12,20],[10,23]], (2,2))` | fit one grid onto another: photo marks, voxels, seismic lines |
+| `datumframe([0,0,0],[10,0,0],[0,10,0], [0,1,5],[10,1,5], [2,5,5], [4,6,3])` | 3-2-1 datum frame of a part |
+| `photocoords([0,0,1000], [0,0,0], 0.15, [100,50,0])` | A spot on an air photo (collinearity) |
+| `omegak(25, 0.01)` | frequency and wavenumber of a wave (ω–k) |
+| `offsetangle(500, 1000, 2000)` | offset to angle and time in seismic gathers |
+| `watercontent(-100, 0.045, 0.43, 0.145, 2.68)` | how much water soil holds (van Genuchten) |
+| `wavemodes(100, 1500, 50)` | sound trapped in shallow water (normal modes) |
+
+**Cells on the Earth and directions**
+
+| Type | For |
+|---|---|
+| `geohash(57.64911, 10.40744, 11)` | geohash of a place |
+| `fromgeohash(u4pruydqqvj)` | and back |
+| `stwocell(49.703498679, 11.770681595, 30)` | google S2 cell of a place |
+| `healpix(16, 45, 45)` | HEALPix pixel of a spot in the sky |
+| `cubeface([1,0.3,-0.2])` | A direction as cube map, octahedral and round picture |
+| `fisheye([1,0,1], 100)` | where five kinds of lens put a direction |
+| `disparity(800, 0.1, 20)` | distance from two pictures (stereo) |
+| `epipolar([[0,0,0],[0,0,-1],[0,1,0]], (120, 80))` | the line a spot must be on in the second picture |
+| `lightfield((1,2), (3,5), 4, 10)` | A ray by where it crosses two planes |
+
+**Robots, planes and pushes**
+
+| Type | For |
+|---|---|
+| `exponentials([0,0,1,0,0,0,90], [0,0,1,0,-3,0,-90], [5,0,0])` | robot arm as a product of exponentials |
+| `dualquaternion([0,0,1], 90, [1,2,3], [1,0,0])` | A turn and a shift as a dual quaternion |
+| `rodrigues([0.1,0.2,0.3])` | rodrigues vector to a turn |
+| `orientation(35, 45, 10)` | crystal orientation from Bunge angles |
+| `wrench([0,0,10], [2,0,0], [0,5,0], [0,0,1])` | several pushes as one wrench |
+| `graspcheck([1,0,-1,0], [-1,0,1,0], 0.5)` | will a grip hold? (force closure) |
+| `centroidal([2,0,0,0,1,0,0], [1,3,0,0,0,2,0])` | whole-body momentum (centroidal) |
+| `windaxes([100,5,8])` | airspeed, angle of attack and sideslip |
+| `bodyrates(10, 20, [0,0,5])` | what the gyros feel (quasi-velocities) |
+| `gaitphase(62)` | part of a walking step |
+| `effectivepotential(-1/r, 1, 1)` | round orbits in any pull (Routh) |
+
+**Particles, quanta and light rays**
+
+| Type | For |
+|---|---|
+| `fourvector([5,3,0,2])` | mass, pT, η and φ from energy and momentum |
+| `mandelstam([5,0,0,5], [5,0,0,-5], [5,3,0,4])` | s, t and u of a collision |
+| `dalitz(3, 0.5, 0.5, 0.5, 2)` | what a three-way decay allows |
+| `schmidt([[1,0],[0,1]])` | how entangled two systems are |
+| `twistor([1,0,0,1], [1,0], [2,0,0,0])` | A ray of light as a twistor |
+| `nulltetrad(1, 6)` | four light arrows round a black hole (Newman–Penrose) |
+| `jones(1, i)` | jones to Stokes, for polarized light |
+| `polarizer([1,0,0,0], 30)` | light through a polarizer (Mueller) |
+| `waveplate([1,1,0,0], 45, 90)` | light through a wave plate (Mueller) |
+
+**Molecules and DNA**
+
+| Type | For |
+|---|---|
+| `hexindices([1,0,0], [1,0,0])` | four-number Miller–Bravais indices |
+| `rotamer(-65, 175)` | which way a protein’s side chain is twisted |
+| `basestep([[1,0,0],[0,1,0],[0,0,1]], [0,0,0], [[0.809,-0.5878,0],[0.5878,0.809,0],[0,0,1]], [0,0,3.32])` | twist, roll and rise of one DNA step |
+| `vibrations([1,1], [[1,-1],[-1,1]])` | how a molecule shakes (mass-weighted modes) |
+| `delves([1,1,1], [0,0,0], [1,0,0], [0,2,0])` | three bodies in Delves coordinates |
+
+**Brains and scans**
+
+| Type | For |
+|---|---|
+| `stereotaxic([0,0,0], [0,-4.2,0], [1.5,2,-3])` | place in a brain from bregma |
+| `qspace(1000, 40, 20)` | diffusion MRI: b-value to q |
+| `diffusiontensor([[1.7,0,0],[0,0.3,0],[0,0,0.3]])` | fibre direction and FA |
+| `fibrespread([[1,0,0],[0,1,0]])` | fibre directions as waves on a ball |
+| `corticaldepth(1, 1.6, 0.5)` | depth in a folded cortex (equivolume) |
+| `probesite(37, 2, 20, 32)` | where a probe’s channel sits |
+| `homunculus(thumb)` | which part of the brain feels a body part |
+
+**Sound, speech and signals**
+
+| Type | For |
+|---|---|
+| `semitones(440, 220)` | how far apart two pitches sound |
+| `vocaltract([1,1,1,1], 17.5)` | vowel sounds from the shape of a throat |
+| `chordrole(C, G7)` | what job a chord does in a key |
+| `haar([4,6,10,12,8,6,5,5])` | wavelets, level by level |
+| `scalespace([0,0,5,0,0,3,3,0], 1)` | blur a list, and see what lasts |
+| `phasecongruency([0,0,0,0,1,1,1,1])` | edges, where all waves are in step |
+
+**Chances, money and paths**
+
+| Type | For |
+|---|---|
+| `fisherrao([0.5,0.5], [0.9,0.1])` | distance between two sets of chances |
+| `bellgap(0, 1, 1, 2)` | distance between two bell curves |
+| `alphacoords([0.2,0.3,0.5], 0)` | amari’s α-coordinates |
+| `portfolio([8,12], [[0.04,0.01],[0.01,0.09]], 3)` | risk and return of a mix |
+| `bondrisk(100, 5, 4, 10)` | duration and convexity of a bond |
+| `yieldcurve(4, -2, 1, 2)` | yield curve from four numbers |
+| `leastcost([[1,1,9],[9,1,9],[9,1,1]], [1,1], [3,3])` | cheapest path across rough land |
+| `phylotree((A:1,B:2):1,C:3)` | distances on a family tree |
+
+**Algebra as shapes**
+
+| Type | For |
+|---|---|
+| `newtonpolygon(x^3+x*y+y^2+1)` | newton polygon of a curve |
+| `tropicalcurve(x*y+x+y+1)` | tropical curve |
+| `valuation(72, 3)` | how many times a prime divides it |
+| `weightedprojective([2,4,24], [1,2,3])` | points of a weighted projective space |
+| `mutate([[0,1],[-1,0]], [2,3], [1,2,1,2,1])` | cluster mutation |
+| `linemeet((0,0,0), (1,1,1), (1,0,0), (0,1,1))` | do two lines in space meet? (Plücker) |
+| `quaternionline([1,2,0,1], [1,0,1,0])` | quaternions as points of a line |
+| `momentmap([1,2,2])` | projective space squashed onto a triangle (toric) |
+| `liesphere((0,0), 1, (3,0), 2)` | do two circles touch? (Lie spheres) |
+
+**Shaken and pumped systems**
+
+| Type | For |
+|---|---|
+| `floquet([[0,1],[-1-0.5cos(2t),0]], pi)` | does a pumped swing grow? (Floquet) |
+| `returnmap(y, x-x^3-0.25y+0.3cos(t), 2pi, (1,0))` | A photo once in every push (Poincaré section) |
+| `melnikov(0.25, 0.3, 1)` | when chaos starts (Melnikov) |
+
 ### Earth and sky
 
 These take degrees, and latitude comes first.

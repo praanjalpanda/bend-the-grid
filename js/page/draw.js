@@ -24,7 +24,7 @@ function traces(p,[a,b],f,n){ // a parametric curve as unbroken runs of real poi
 function trail(f,[a,b],n){ // a grid line, cut exactly where it stops having a first address
   const out=[];let run=[],was=null;const ok=p=>p[4]&&isFinite(p[0]+p[1]+p[2]),end=()=>{if(run.length>1)out.push(run);run=[]};
   const edge=(g,u)=>{let p;for(let k=0;k<14;k++){const m=(g+u)/2,q=f(m);ok(q)?(g=m,p=q):u=m}return p};
-  for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,p=f(t),good=ok(p);if(good){if(was&&!was.good){const e=edge(t,was.t);if(e)run.push(e)}if(run.length&&run.at(-1)[3]!==p[3])end();run.push(p)}else if(was?.good){const e=edge(was.t,t);if(e&&run.at(-1)?.[3]===e[3])run.push(e);end()}was={t,good}}end();return out}
+  for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,p=f(t),good=ok(p);if(good){if(was&&!was.good){const e=edge(t,was.t);if(e)run.push(e)}if(run.length&&run.at(-1)[3]!==p[3]){if(p[3]>=100&&was){let g=was.t,h=t,q=null,r=null;for(let k=0;k<16;k++){const m=(g+h)/2,s=f(m);if(ok(s)&&s[3]===p[3]){h=m;r=s}else{g=m;if(ok(s)&&s[3]===run.at(-1)[3])q=s}}if(q)run.push(q);end();if(r)run.push(r)}else end()}run.push(p)}else if(was?.good){const e=edge(was.t,t);if(e&&run.at(-1)?.[3]===e[3])run.push(e);end()}was={t,good}}end();return out}
 const flatPaths=(ps,f,cut)=>ps.map(l=>{const o=[];l.forEach((p,i)=>{if(i)for(let k=1;k<cut;k++)o.push(f(...l[i-1].map((v,j)=>v+((p[j]??0)-v)*k/cut)));o.push(f(p[0],p[1],p[2]??0))});return o});
 const fine=ps=>Math.max(4,Math.min(200,Math.round(6000/ps.reduce((n,l)=>n+l.length,0)))); // short steps along each edge, fewer when there are many edges
 const DASH={solid:[],dashed:[9,7],dotted:[1,7]},point2=(o,r,m)=>o.parts.flatMap(p=>p.ok()?[p.fn.map(f=>f())]:[]);
