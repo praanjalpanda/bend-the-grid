@@ -27,7 +27,6 @@ Updated 25 December 2026.
 | --- | --- | --- |
 | Worked steps for the rarer questions (about 45 kinds have them now, from factoring to differential equations) | W | L |
 | Differential equations with several variables (partial ones), as formulas. Ordinary ones always get a formula or a power series now | G W | L |
-| `sky(...)` for any year. `precess(...)` already moves a star to another year by itself | W | S |
 
 ## Can't, without a server or money
 

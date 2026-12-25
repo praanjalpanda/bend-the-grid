@@ -258,8 +258,27 @@ Sections 1 to 21 are the catalogue that was added before. These are the later on
 | 53 geometric algebra | `conformalpoint` | `quaternion`, `dualquaternion`, `homogeneous` |
 | 54 sudden jumps | `cusp` | `discriminant`, `umbilics`, `bifurcation` |
 
-Left out: names that hold measurements and have no formula of their own, such as DRAM banks, activity diaries, contact lists and spectral cubes. Reeb spaces and contour trees of a whole surface are not in either, only the one-line version, `mergetree`.
+Left out: names that hold measurements and have no formula of their own, such as DRAM banks, activity diaries, contact lists and spectral cubes. `mergetree` is the one-line version of `contourtree`.
 
 ## After reading every file again (25 December, night)
 
 Every note, report and list in the folder was read once more and each named idea was looked for in the app. These had no home yet: `envelope(...)`, `beltrami(...)`, `similaritycurvature(...)`, `cornerexponent(...)`, `husimi(...)`, `detectorspot(...)`, strain (now part of `stretches(...)`), and a scale that crowds lines at the walls. `inf` now means ∞.
+
+## The files that had been skipped (25 December, late)
+
+The second transcript, the research report from 04:48 and the older catalogues were read in full too, and the last gaps filled.
+
+| Idea | Where it is |
+| --- | --- |
+| Contour tree of a whole surface (also its Reeb graph, on a flat square) | `contourtree(...)` |
+| Schwarzian: which grids are made from one exponential | `schwarzian(...)` |
+| Puiseux: how a curve leaves a sharp point | `puiseux(...)` |
+| Hamel, quasi-coordinates: moves that don’t commute | `commute(...)` |
+| Kane, Appell: equations of motion | `motionrule(...)` |
+| Stress paths and Cam-Clay | `stresspath(...)` |
+| RNA pseudotorsions | `pseudotorsion(...)` |
+| Vivaldi network places | `vivaldi(...)` |
+| The sky by the axes of any year | `sky(..., year)` |
+| What each grid’s numbers mean, which it takes, and which come round again | About this grid |
+
+Still out: Reeb graphs of closed surfaces with holes, because they need the surface as a mesh.

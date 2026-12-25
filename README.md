@@ -630,6 +630,15 @@ Everything here is in **Help**, ready to press.
 | `cornerexponent(270)` | how lines and flows behave at a corner |
 | `husimi(1, 1, 0)` | a quantum spring, never below 0 |
 | `detectorspot(1.2, -0.5, 3.1)` | a spot in a particle detector |
+| `contourtree(e^(-(x-2)^2-y^2)+0.7e^(-(x+2)^2-y^2), -5, 5)` | every peak, dip and pass, and how they join |
+| `schwarzian(e^(2x), 1)` | how far from a circle-keeping map |
+| `puiseux(y^2 = x^3)` | how a curve leaves a sharp point |
+| `commute((1, 0, 0), (0, 1, x), (0,0,0))` | does the order of two moves matter? |
+| `motionrule((v^2+x^2 w^2)/2+1/x)` | equations of motion from the energy |
+| `stresspath(300, 100, 1.2, 250)` | squeezed soil: does it hold? |
+| `pseudotorsion([0,0,0],[2,3,1],[5,3,3],[6,6,5],[9,6,7])` | two twists of an RNA letter |
+| `vivaldi([0,0,5], [30,40,10], 80)` | how long a message will take |
+| `sky(equatorial to ecliptic, 80, 20, 1850)` | the sky by another year’s axes |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |
