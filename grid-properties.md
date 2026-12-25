@@ -85,3 +85,17 @@ Work out a fact, such as "how far does this line turn in all?", for every line o
 - **Blaschke curvature of the diagonals** is always 0. For your own third family, the app now says if the three fit together.
 - **Killing tensors.** They say if a grid is separable, which the app already checks directly.
 - **Full light and fluid simulations.** The app shows the rays, the material and the grid's motion, but doesn't solve the wave or flow equations.
+
+## Points, breaks and folds (later on 25 December)
+
+| Property | Where it is |
+| --- | --- |
+| How a point's effect fades, its soft middle, shape, direction, width and edge | Points, How its effect spreads |
+| A grid of its own, turn, stretch, tilt, ripples, mirror, hole, extra lines | Points, What it does nearby |
+| Which address, order, weight, pinned address | Points, What it acts on |
+| Speed, spin, orbit, pull on other points | Points, How it moves |
+| Copies, strength by formula | Points, Copies and strength |
+| Height, line, ring, tipped axis | Points in 3D, In space |
+| Where a break or fold runs, and at what angle | Axes, Twist, waves and more |
+
+An index sets how many turns the lines make all the way round, so it can't fade out. Everything else can.

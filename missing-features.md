@@ -16,6 +16,7 @@ Updated 25 December 2026.
 - Everything that was on the "could run on GitHub" list, apart from the short list below.
 - Layers, boxes on the graph, a spreadsheet, shaded chances for 18 distributions, best fit for plain lists, moving points from the keyboard, a notebook page, Greek letters and more differential equations.
 - Any number of joined grids, cyclide grids, ovals with up to six foci, 3D heat maps, and side columns you can drag.
+- Points that turn, stretch, ripple, mirror, make holes, carry a grid of their own, move, copy themselves and work in 3D. Breaks and folds anywhere. Grids and commands for sound, control, weather, fusion, orbits, earthquakes, brains, genomes, crystals and more. What stays out: local ways of dividing land that have no formula, project axes that everyone sets for themselves, and data axes with no fixed scale.
 - Points with an index, strength, swirl and pull that make a grid. Tools for symmetry, flows, bending light, fitting shapes, stress lines, meshes, gauge fields and Berry phase. Addresses that stand for lines, triangles or quantum states. One search box for everything.
 - The coordinate systems that were missing: triangles, perspective, space and time, seven views of a black hole, a turning one in 3D, robot arms, crystals, molecules, cameras, map references (UTM, MGRS, H3, State Plane) and the sky.
 - Finite groups, knots, lattices, theorems, some chemistry, weather, exchange rates and Wikipedia summaries.

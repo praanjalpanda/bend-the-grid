@@ -256,7 +256,7 @@ Boxes that take a number also take the name of a slider.
 
 ## What an address stands for
 
-An address is two numbers, and they don’t have to mean a spot. In **Meaning**, choose a line, a circle, a triangle, a quantum state, a circle in 4D (Hopf), a plane, a line inside a plane, a set of three axes, a plane in 4D, a bell curve, a doughnut shape (torus), a robot arm, or a line between two rulers (parallel coordinates). Your equations stay the same, only the reading changes: with lines, `y = 3cos(x)` is every line through (3, 0). With two bell curves, it draws the shortest way from one to the other and gives their Fisher distance.
+An address is two numbers, and they don’t have to mean a spot. In **Meaning**, choose a line, a circle, a triangle, a quantum state, a circle in 4D (Hopf), a plane, a line inside a plane, a set of three axes, a plane in 4D, a bell curve, a doughnut shape (torus), a robot arm, a line between two rulers (parallel coordinates), a wobble (the s-plane), a twist in a protein, or a mix of three things. Your equations stay the same, only the reading changes: with lines, `y = 3cos(x)` is every line through (3, 0). With two bell curves, it draws the shortest way from one to the other and gives their Fisher distance.
 
 ## Ready-made grids
 
@@ -286,6 +286,14 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Schwarzschild, Eddington–Finkelstein, Kruskal–Szekeres, Gullstrand–Painlevé, Isotropic, Bondi, Penrose | One black hole, seven ways, on the same page so you can compare them. The horizon and singularity are marked, and light runs at 45° |
 | Action and angle | A swing: where it is in its cycle, and how big the swing is |
 | Robot arm | The two joint angles of an arm. The spot is its hand |
+| Phase and amplitude, Engine cycle (P–V) | Something that beats by itself, and a gas by its temperature and entropy |
+| Hall chart, Nichols chart, Damping (z-plane) | Control loops |
+| Terrain-following (sigma), Hybrid, Pressure and Density levels | How weather and ocean models count height |
+| Tokamak cross-section, Boozer angle, Hamada angle | Magnetic surfaces in a fusion machine |
+| Kepler orbits, Earthquake rays, Pseudorapidity, Beam ellipse | Planets by the clock, waves through rock, and particle beams |
+| Mel, Bark and ERB scales, Eye to brain | How people hear and see |
+| Log odds, Normal scores, Log ratios, Bell curves (natural and averages) | Chances, mixes and bell curves |
+| Astrolabe, Cassini–Soldner, Polyconic, Oblique Mercator | More maps |
 | Log x, Log y, Log both | Log paper. A power such as `y=x^3` is a straight line on Log both |
 | Smith chart | Resistance and reactance, for radio engineers |
 | Two distances | The address is how far you are from two points |
@@ -433,6 +441,20 @@ Many solutions, derivatives and simple integrals have a **Show steps** button.
 | `fock([2,0,1])`, `ladder(4)` | particles in places (Fock states) |
 | `mds(...)`, `tsne(...)` | squeeze a table of distances, or long rows, into a flat picture |
 
+### From the sciences
+
+Everything here is in **Help**, ready to press.
+
+| For | Type |
+|---|---|
+| Sound and signals | `spectrogram`, `scalogram`, `wigner`, `cepstrum`, `mel`, `bark`, `erbrate` |
+| Control loops and motion | `nyquist`, `bode`, `polezero`, `phaseportrait` |
+| Mixes, chances and tables | `clr`, `ilr`, `logit`, `probit`, `pca`, `copula`, `naturalparams`, `dualprices`, `spectrallayout` |
+| Molecules, crystals and stress | `jacobicoords`, `delocalized`, `chainframes`, `ramachandran`, `kpoint`, `brillouinzone`, `foldk`, `scattering`, `mohr`, `screw` |
+| Beams, light and quantum states | `pseudorapidity`, `rapidity`, `twiss`, `photon`, `ramanshift`, `blochmix`, `stateangles`, `cayleyklein` |
+| Codes and curves | `hilbert`, `morton`, `hough`, `bspline`, `nurbs`, `meanvalue`, `ellipticadd`, `padic`, `jinvariant` |
+| Bodies and scans | `talairach`, `dicomspot`, `jointangles`, `chromosome`, `geotransform` |
+
 ### Earth and sky
 
 These take degrees, and latitude comes first.
@@ -447,6 +469,9 @@ These take degrees, and latitude comes first.
 | `geomagnetic(51.5, -0.13)`, `fromgeomagnetic(...)` | measured from the magnetic axis |
 | `sky(equatorial, 266.405, -28.936)`, `sky(equatorial to galactic, 17h45m40s, -29d0m28s)` | equatorial, ecliptic, galactic, supergalactic and horizontal |
 | `siderealtime(2027-01-01, 21.5, -0.13)` | sidereal time |
+| `planet(jupiter, 2020-12-21)`, `orbit(…)`, `orbitelements(…)`, `kepler(1, 0.5)` | planets and orbits, from 1800 to 2050 |
+| `sunangle(…)`, `hourangle(…)`, `precess(…)`, `longestday(51.5)`, `clime(16)` | the Sun and stars from where you are |
+| `enu(…)`, `ups(85, 30)`, `osgrid(51.5078, -0.1281)`, `indiagrid(28.6139, 77.209)`, `heights(…)`, `eci(…)` | local axes, the poles, Britain, India, heights, and axes that don’t turn |
 
 ### Keypad
 
@@ -532,7 +557,7 @@ Everything is under **Share**, at the top.
 | --- | --- |
 | `index.html` | the layout, and the list of scripts in the order they load |
 | `css/style.css` | the look, in light and dark, on laptops and phones |
-| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `science-systems` and `science-commands` hold the grids and questions from the sciences, `point-extras` is what a point does nearby, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
 | `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
 | `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
