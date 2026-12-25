@@ -192,6 +192,19 @@ Most famous grids are only a few points on plain paper. Each point has a positio
 | **Swirl** | How much the lines spiral |
 | **Pull** | Draws nearby lines in, or pushes them out |
 
+Open the headings under a point for everything else it can have:
+
+| Heading | What is in it |
+| --- | --- |
+| **How its effect spreads** | How it fades, a soft middle, its shape (round, square, diamond, star, stretched, turned), which way it looks, and how sharp its edge is |
+| **What it does nearby** | A whole grid of its own inside its reach, turning, stretching, tilting, ripples, a mirror, a hole that lines go round, and extra lines that start there |
+| **What it acts on** | One address or all of them, which point goes first, which one wins where two overlap, and pinning the address at the point |
+| **How it moves** | Speed, spin, orbit, and pulling on the other points. Press **Play** |
+| **Copies and strength** | Copies in a ring, a row or a mirror, and a formula for its strength that can use your sliders |
+| **In space** (3D) | Height, stretching it into a line or a ring, and tipping its axis |
+
+In 3D an index makes a line straight up, a tipped line, or a ring round the z-axis.
+
 One point of index 1 makes the log-polar grid. Two points of index ½ make the elliptic grid, and two of index 1 the bipolar one. Four of index ½ give Jacobi’s elliptic functions, and three give the Weierstrass ℘. A grid can have up to 12 points, and you can drag them.
 
 There are two ways to mix points. **Each keeps its exact index** uses address = C ∫ dz / ((z − a)^m (z − b)^n …). **They add up, like charges** gives each point a term of its own. A dashed line marks where the lines can’t match up all the way round.

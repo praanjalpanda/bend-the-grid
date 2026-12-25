@@ -42,5 +42,5 @@ const RESCALE=['xs','ys','xu','yu','xe','ye','xh','yh'],KEEPS={right:['Right ang
 const FLAT_LOCKS=['sides','harmonic','net','slip','circles']; // these are only about flat grids
 const SOLIDS_ONLY={shape:['ix','iy','iz'],straight:null,right:null,area:null}; // in 3D only turning inside out keeps shapes (Liouville)
 // the five that do nothing by themselves never break a lock
-const mayChange=(hold,k,d3)=>!hold||!KEEPS[hold]||['wl','qc','xa','ya','za'].includes(k)||(d3&&SOLIDS_ONLY[hold]||KEEPS[hold][1]).includes(k);
+const mayChange=(hold,k,d3)=>!hold||!KEEPS[hold]||['wl','qc','faw','cow','xa','ya','za'].includes(k)||(d3&&SOLIDS_ONLY[hold]||KEEPS[hold][1]).includes(k);
 const locked=(hold,g,d3)=>({...g,own:hold&&KEEPS[hold]?null:g.own,...Object.fromEntries(Object.keys(PLAIN).filter(k=>!mayChange(hold,k,d3)).map(k=>[k,PLAIN[k]]))});
