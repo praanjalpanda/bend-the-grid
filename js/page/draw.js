@@ -1,4 +1,5 @@
 // ---------- drawing, shared ----------
+const uiFont=()=>getComputedStyle(document.body).fontFamily;
 const css=n=>{cv.style.color=n[0]==='-'?`var(${n})`:n;const c=getComputedStyle(cv).color;cv.style.color='';return c};
 let W,H,dpr,crisp=1,drawnSteps=[1,1];
 function size(c){const r=cv.getBoundingClientRect();dpr=(devicePixelRatio||1)*crisp;W=r.width;H=r.height;if(!W||!H)return;const a=Math.round(W*dpr),b=Math.round(H*dpr);if(c.width!==a||c.height!==b){c.width=a;c.height=b}return true}

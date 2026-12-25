@@ -100,7 +100,7 @@ Work out a fact, such as "how far does this line turn in all?", for every line o
 ## Left out, and why
 
 - **Colouring the grid by projective curvature.** It needs so many slopes of slopes that rounding swamps the answer. For one curve at a time it works, as `curvenumbers(...)`.
-- **Local land customs and body maps on the brain.** They have no formula or shared standard.
+- **Local land customs, indigenous wayfinding and body maps on the brain.** They have no formula or shared standard.
 - **Blaschke curvature of the diagonals** is always 0. For your own third family, the app now says if the three fit together.
 - **Killing tensors.** They say if a grid is separable, which the app already checks directly.
 - **Full light and fluid simulations.** The app shows the rays, the material and the grid's motion, but doesn't solve the wave or flow equations.

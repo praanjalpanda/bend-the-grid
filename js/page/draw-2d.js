@@ -73,7 +73,7 @@ function draw2(){
   if(P.seams&&opt.grid)for(const s of P.seams(steps)){const[x,y,u,v]=s.pts?[]:s;stroke([s.pts?s.pts.map(p=>px(p)):[px([x,y]),px([x+u*far*3,y+v*far*3])]],1.4,.55,DASH.dashed)}
   for(const[x,y,r]of P.holes||[]){const[X,Y]=px([x,y]);ctx.strokeStyle=css('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.arc(X,Y,Math.abs(px([x+r,y])[0]-X),0,7);ctx.stroke()}
   measuresOver(P,I,px,steps,rg,view4);layersOver(P,I,px,back,steps,rg,view4,S);meaningOver(P,I,px);
-  labels(P,px,steps,rg,['x','y'],[...marks,...namesOf(P,G)],[0,1].map(j=>(I?.per?.[j]&&!P.system?.map)||(I?.even?.[j]&&Math.abs(I.even[j]/Math.PI*12-Math.round(I.even[j]/Math.PI*12))<1e-6)||P.system?.turns||own_[j]&&/pi/.test(toText([opt.sx,opt.sy][j]))));
+  labels(P,px,steps,rg,['x','y'],[...marks,...namesOf(P,G)],[0,1].map(j=>(I?.per?.[j]&&!P.system?.map&&!P.system?.count)||(I?.even?.[j]&&Math.abs(I.even[j]/Math.PI*12-Math.round(I.even[j]/Math.PI*12))<1e-6)||P.system?.turns||own_[j]&&/pi/.test(toText([opt.sx,opt.sy][j]))));
   for(const h of grips()){const[X,Y]=px(h.p);ctx.lineWidth=2.5;ctx.strokeStyle=css(h.col);ctx.fillStyle=css('--bg');ctx.beginPath();h.round?ctx.arc(X,Y,7,0,7):ctx.rect(X-6,Y-6,12,12);ctx.fill();ctx.stroke()}
   settled=false;dots=[];if(rows[2].some(r=>r.study))clearTimeout(facts_),facts_=setTimeout(extras,300);clearTimeout(calm);calm=setTimeout(()=>{ // finer shading and marked points once things stop moving
     if(fast){fast=false;later();return}settled=true;go_(gridFacts);if(rows_.some(({r,o})=>o.kind==='heat'&&!(r.keep&&!flat_))&&heatKey!==heatNow()){heatKey=heatNow();later();return} // colour maps get a second, sharper pass

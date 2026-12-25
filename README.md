@@ -308,6 +308,9 @@ In the formulas below, `z = x + iy` is the address and `w = X + iY` is where it 
 | Three, four, five and six foci | Ovals where the distances to all the points multiply to the same number |
 | Elliptic sine, Elliptic cosine | Jacobi's functions as grids |
 | Cassini ovals, Inverse Cassini, Inverse elliptic, Cardioid, Rose | Classic curves used as grid lines |
+| Tonnetz, Circle of fifths, Vowel chart | Notes, keys and vowels. In 3D there is also the Pitch spiral |
+| Strike and dip net, Slant range | What geologists draw rock layers on, and the ground as a radar sees it |
+| Weather front, Flow round a post | Geostrophic coordinates, and the lines water flows along |
 | Maxwell | The field at the edge of two charged plates |
 | Logarithmic, Ln tan, Ln cosh | More grids from field theory |
 | Maps of the Earth | 21 projections, with longitude and latitude as the address: Mercator, Mollweide, Hammer, Gall–Peters, globe, cones, the Werner heart and more |
@@ -464,6 +467,9 @@ Everything here is in **Help**, ready to press.
 | Surfaces and families of lines | `surfacecurvature`, `umbilics`, `willmore`, `ruled`, `linking`, `linefamily`, `godbillonvey`, `tetracyclic`, `pentaspherical` |
 | Weights, data and choices | `naturalneighbour`, `harmonicweights`, `isomap`, `umap`, `shapemodes`, `elasticdistance`, `niche`, `stateprices`, `utility` |
 | Rocks, crystals, particles and sites | `taup`, `ballmodes`, `zoneaxis`, `grain`, `guidingcentre`, `polyspherical`, `boneaxes`, `sitegrid`, `panorama`, `edwards` |
+| Music and speech | `tonnetz`, `pitch`, `vowel` |
+| Rocks, radar and weather fronts | `strikedip`, `twoplanes`, `slantrange`, `geostrophic` |
+| Light, spins, scanners and machines | `stokes`, `majorana`, `bethe`, `talbot`, `ppm`, `gradientdir`, `gantry`, `eeg`, `fick`, `helmholtz`, `workoffset`, `toolpoint` |
 | Bodies and scans | `talairach`, `dicomspot`, `jointangles`, `chromosome`, `geotransform` |
 
 ### Earth and sky
@@ -484,6 +490,8 @@ These take degrees, and latitude comes first.
 | `sunangle(…)`, `hourangle(…)`, `precess(…)`, `longestday(51.5)`, `clime(16)` | the Sun and stars from where you are |
 | `enu(…)`, `ups(85, 30)`, `osgrid(51.5078, -0.1281)`, `indiagrid(28.6139, 77.209)`, `heights(…)`, `eci(…)` | local axes, the poles, Britain, India, heights, and axes that don’t turn |
 | `nationalgrid(India zone IIa, 28.6139, 77.209)`, `fromnationalgrid(…)` | the old Survey of India zones, France, Switzerland, the Netherlands, Ireland, Germany, Japan and more |
+| `platemotion(India, 28.6, 77.2, Eurasia)`, `platemotion(India, 28.6, 77.2, -5)` | how fast a plate moves, and where a place was 5 million years ago |
+| `nad(40.7128, -74.006)`, `fromnad(…)` | GPS to the old US maps (NAD27) and back |
 | `mapgrid(proj=tmerc lat_0=0 lon_0=9 …, 52, 9.5)` | any grid in the public register (EPSG), from its PROJ line |
 | `plss(T2N, R3W, 14, NENW)`, `dominion(SW, 14, 2, 3, W4)` | how land is divided in the United States and on the Canadian prairies |
 | `lookangle(…)`, `barycentre(2026-12-25)` | where a satellite is, what it sees, and the balance point of the solar system |
@@ -573,7 +581,7 @@ Everything is under **Share**, at the top.
 | --- | --- |
 | `index.html` | the layout, and the list of scripts in the order they load |
 | `css/style.css` | the look, in light and dark, on laptops and phones |
-| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `science-systems` and `science-commands` hold the grids and questions from the sciences, `curve-commands`, `more-science` and `nation-grids` hold curves, surfaces, data and country maps, `more-slopes` and `more-steps` solve and explain differential equations, `more-measure` holds more facts about a grid, `point-extras` is what a point does nearby, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
+| `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `science-systems` and `science-commands` hold the grids and questions from the sciences, `curve-commands`, `more-science` and `nation-grids` hold curves, surfaces, data and country maps, `music-light` and `music-systems` hold notes, rocks, light, spins and machines, `more-slopes` and `more-steps` solve and explain differential equations, `more-measure` holds more facts about a grid, `point-extras` is what a point does nearby, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
 | `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
 | `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
@@ -620,6 +628,7 @@ You need an internet connection the first time, for the libraries. After that, t
 - A bent axis that also has a meeting point of its own uses an older drawing method, where the loops don't share one centre.
 - Retain can't hold a shape on a typed rule that folds the grid over itself.
 - `dsolve` looks for a formula in about 20 ways. If none fits, it says so and gives a power series and a drawn curve. A power series is only good near its starting point.
+- `nad(...)` uses one average shift for 48 states, good to about 10 metres. `eeg(...)` treats the head as a perfect ball. `gantry(...)` is for learning, not for treating anyone.
 - `curvegenus` goes up to degree 6 and takes a second or two on hard ones.
 - Dragging the grid with handles works in 2D only. So do points, joined grids, and the tools that aren’t marked 3D.
 - With two or three uneven holes, a few addresses fit two places in a fitted grid.
