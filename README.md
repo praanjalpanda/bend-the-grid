@@ -885,6 +885,34 @@ Everything here is in **Help**, ready to press.
 | `scalecentre((0,0), 1, (4,0), 2)` | Where one circle grows into another |
 | `brocard((0,0), (6,0), (1,4))` | The two Brocard points |
 | `contactorder(sin(x), x, 0)` | How closely two curves touch |
+| `webfacts(x, y, x+y+x y/4, (1,1))` | Do three sets of lines fit together? |
+| `webfacts(x, y, x/y, (1-y)/(1-x), x(1-y)/(y(1-x)))` | How linked five sets of lines are |
+| `surfacenet((x, y, x^2-y^2), (0.3, 0.2))` | What kind of net this is on a surface |
+| `rulerfacts(1, 0, x^2, (1, 0))` | What page a ruler belongs to, and how it can slide |
+| `leafkinds(0.3sin(2pi y))` | Do lines on a doughnut close up? |
+| `gridclass([[2,1],[1,1]])` | Can this grid be moved back to the plain one? |
+| `crosspoints([[-2,0,1/4],[2,0,-1/4]], 4)` | Lines that cut a grid into patches |
+| `hopfrings(8)` | Rings that are all linked, in 3D |
+| `pagekind(torus)` | What the page’s shape forces on a grid |
+| `moire(0.4, 8)` | Two grids on top of each other |
+| `tilingfacts(4.8.8)` | Everything about a regular tiling |
+| `tiling(3.3.4.3.4)` | Squares that lean both ways |
+| `netfacts([1,2],[2,3],[3,4],[4,1],[1,5],[2,6],[3,7],[4,8],[5,6],[6,7],[7,8],[8,5])` | Loops, width, cuts and crossings of a network |
+| `gridsteps(knight, 4)` | How far these moves get you |
+| `percolate(0.6, 40)` | Does a random grid let you through? |
+| `walkreturn(3)` | Will a lost walker come back? |
+| `barframe(10, 10)` | How floppy a frame of bars is |
+| `fractaldimension([1/3, 1/3, 1/3, 1/3])` | Size of a shape made of copies of itself |
+| `pagecolumns(1200, 12, 24, 48)` | Columns for a page layout |
+| `mapscore(winkel)` | What a flat map gets wrong, in five numbers |
+| `cellsperlevel(H3, 8)` | Cells on the whole Earth, level by level |
+| `meshquality([[0,0],[4,0],[4,2],[0,2],[2,1]], [1,2,5], [2,3,5], [3,4,5], [4,1,5])` | Is this mesh any good? |
+| `gridwaves(8)` | Waves drift on a grid: five layouts |
+| `timestep(0.1, 340, 2)` | Longest safe time step |
+| `slopeorder([-1,0,1], 1)` | Weights for a slope, and how exact it is |
+| `sweptcells((x(1+t), y(1+t/2)), (0, 0), 0.5)` | Does a moving grid lose any space? |
+| `wholesteps([3.4, 2.7, 6.4], [1, 1, -1])` | Whole steps that join up across seams |
+| `cubecheck((x-z)(y-w)=a-b)` | Does a rule for cells fit on a cube? |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

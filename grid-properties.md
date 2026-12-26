@@ -615,3 +615,83 @@ It holds. Every row number is in exactly one group or in the list of 29 repeats:
 | `fingerprint` | One spot of a formula | Matching over whole photos |
 | `gamebalance` | Two players, up to 7 choices each | A search that doesn’t try every mix |
 | `wallprices` | Up to 5 letters | The same |
+
+## Whole-grid properties, 118 rows (26 December)
+
+The count holds: 118 new rows, 55 repeats, 15 known, and 31 with no source.
+
+| Rows | What | In the app | |
+|---|---|---|---|
+| 1 | Line families | Show, extra lines, and `webfacts` | in already. The count is new |
+| 2, 9, 10, 8 | Lines per family, holonomy, fair measure, leaf shape | `leafkinds`, Facts (Closes up) | new |
+| 3 | Straight lines | Facts, True everywhere | in already |
+| 4, 11 | Web curvature, closure | `webfacts` | new. For lines on a page the two closure tests are the same |
+| 5, 6, 7 | Can be straight, rank, from a curve | `webfacts` | new |
+| 12 | Direction spread | **Facts, About this grid** | new |
+| 13, 14 | Crossing angle, even spacing | **Facts, About this grid** | range over the whole view is new |
+| 15 | Woven cloth | Facts, `surfacenet` | in already on the page, new on surfaces |
+| 16, 17 | Conjugate, asymptotic | `surfacenet`, Tools, Lines on a surface | the test is new |
+| 18 | Liouville | **Facts, About this grid**, `rulerfacts` | new |
+| 19 | Shared foci | Ready-made, Elliptic | in already |
+| 20, 21 | Page covered, addresses per point | **Facts, About this grid** | new |
+| 22 | Charts needed | `pagekind` | new |
+| 23 | Break points | Show, Mark special points, and Facts | the total is new |
+| 24 | Real coordinates | Tools, Carry an arrow round | in already |
+| 25, 29, 30 | Same ruler, free directions, handedness | **Facts, About this grid**, `rulerfacts` | new |
+| 26, 27, 28 | Page curvature, harmonic, normal | `rulerfacts`, Tools, Ruler; Ready-made, Riemann normal | curvature and harmonic of any ruler are new |
+| 31, 32, 42 to 45 | Repeat steps, turns, cell area, wave grid, shortest steps, packing | `lattice`, `reciprocallattice`, Facts | turns, covering and wave arrows are new |
+| 33 | Kind of order | `penrose`, `quasiticks`, `socolar`, Facts (moves) | in already |
+| 34 to 41 | Colour pattern, cells, corners, matching sides, dual, Euler | `tilingfacts`, `meshquality`, `pagekind` | new. `tiling` now draws all eleven |
+| 46, 47 | Roundness, centre point | **Facts, About this grid** | new |
+| 49, 50 | Structured, blocks | Tools, Split the cells, Join the edges; `facelist` | in already |
+| 51, 52 | Size change, stretch | **Facts, About this grid**, `meshquality` | new |
+| 53 | Line spacing | Axes | in already |
+| 54 | Accuracy order | `slopeorder` | new |
+| 55, 59 | Where values sit, wave error | Tools, Where the numbers sit; `gridwaves` | the error is new |
+| 56, 66, 67 | Refinement, numbering, rings | `cellsperlevel`, `morton`, `hthree` | new |
+| 57, 58 | Circle tests, matrix width | `meshquality`, `netfacts` | new |
+| 60 | Time step cap | `timestep` | new |
+| 61, 68, 118 | Tilt, Earth model, standard code | `convergence`, `framegap`, `mapgrid` | in already |
+| 62 to 65 | Distortion, bending, lopsidedness, cuts | `mapscore`, Facts, Show | whole-map scores are new |
+| 69 to 76 | Degree, loop, width, cuts, colours, crossings, handles, growth | `netfacts`, `tilingfacts`, `gridsteps`, `pagekind` | new |
+| 77, 78, 80 | Amenable, spectral gap, walk return | `tilingfacts`, `netfacts`, `walkreturn` | new |
+| 79 | Leak threshold | `percolate`, `tilingfacts` | new |
+| 81, 82 | Neighbours, grid distance | `gridsteps` | new |
+| 83 to 86, 89 | Field order, budget, seams, turns, motorcycle graph | `crosspoints`, `indexbudget` | new |
+| 87, 88 | Whole steps, edge fit | `wholesteps`; Tools, Fit a shape | the first is new |
+| 90, 91 | Moiré, floppiness | `moire`, `barframe` | new |
+| 92, 93, 95 | Defects, Poisson ratio, band gap | Points, `honeycomb`, `bandgap` | in already |
+| 94 | Sampling | `lattice` | new |
+| 96 to 98 | Flat, circular, conical cells | Facts in 3D | in already |
+| 99 | Fits on a cube | `cubecheck` | new |
+| 100 | Circle pattern | `circlepacking` | in already |
+| 101 to 103 | Surface families, three right angles, linked | `lamenet`, `linking`, `hopfrings` | the rings are new |
+| 104 to 106 | Moving grid | Tools, Let the grid move, Let it flow | in already |
+| 107, 108 | Volume bookkeeping, class | `sweptcells`, `gridclass` | new |
+| 109, 110 | Ruler type, fractal dimension | Tools, Ruler, `indicatrix`, `heisenberg`; `fractaldimension` | the dimension is new |
+| 111 to 117 | On and off, paper, small lines, zoom, look, snapping, screen reader | Axes, View, Settings, Colours | in already |
+
+From its open list: `pagecolumns` for page layouts. `tonnetz` and `colourspot` were in.
+
+### Checked against known numbers
+
+| What | App | Known |
+|---|---|---|
+| Walker in 3D comes back | 0.340537 | 0.3405373 |
+| Rank of Bol’s five families | 6, and not straight | 6, and not straight |
+| Frame of 10 by 10 joints | 17 ways to move | 17 |
+| Moiré at 5° | 11.46 | 11.46 |
+| Hexagon sampling | 0.866 | 0.866 |
+| Kavrayskiy VII, flexion and skewness | 0.70 and 0.44 | 0.69 and 0.41 |
+| Special points of polar, elliptic, bipolar | 1, 1, 2 | the list’s own table |
+
+### Where these stop
+
+| What | How far it goes | What is missing for more |
+|---|---|---|
+| Side midpoints (48) | Not checked | The middles of neighbouring cells, compared with the side between them |
+| `webfacts`, three families that don’t fit | Doesn’t say if they can be made straight | The test for three families, which is much longer than for four |
+| `tilingfacts` | The eleven with one kind of corner | The patterns with 2 to 6 kinds |
+| `mapscore` | Skewness comes out about 0.03 above the published one | Knowing exactly how they averaged |
+| `netfacts` | 60 dots | A quicker way to find cuts |
+| `cubecheck` | Tries 40 sets of numbers | A proof by algebra |
