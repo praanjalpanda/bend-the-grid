@@ -66,7 +66,7 @@ function cliHelp(n){
   if(Object.hasOwn(INPUTS,n)){const[t,e]=PROP_TITLE(n);return[[n,t],...INPUTS[n].forms.flatMap((f,i)=>[...i?[['','or, another way to fill it:']]:[],...f.filter(b=>b.k).map(b=>['  '+b.k,`${b.d}${b.opt?' (may be left out)':''}${b.more?' (as many as you like)':''}`])]),...(ex.length?ex.map(([c,t])=>[c,t]):[[e,'an example']])]}
   if(ex.length)return ex;const near=cliList('commands',n).slice(0,12);if(near.length)return near;throw Error(`I know nothing called “${n}”. Look for a word with: btg list commands ${n}`)}
 return{
-  build:cliBuild,answer:cliAnswer,grid:cliGrid,list:cliList,help:cliHelp,CASLIB,HOME:HOMEPAGE,
+  build:cliBuild,answer:cliAnswer,grid:cliGrid,list:cliList,help:cliHelp,CASLIB,CASSUM,quickSlope,HOME:HOMEPAGE,
   code:()=>pack(brief()),open:unpack,
   algebra:job=>{const{out}=answerFor(job);return out},
   words:t=>{try{const l=oneWord(t)||words(t);if(l?.length)return l}catch{}throw Error('I didn’t get that. Try “roots of x^2-4” or “derivative of sin x”.')},

@@ -7,6 +7,7 @@
   "license": "AGPL-3.0-or-later",
   "private": true,
   "bin": { "btg": "cli/btg.mjs" },
+  "scripts": { "test": "node test.mjs" },
   "files": ["cli", "js", "css", "index.html", "icon.svg", "manifest.json", "H3-LICENSE.txt"],
   "engines": { "node": ">=22" }
 }

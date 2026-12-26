@@ -15,8 +15,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <meta name="claude:search" content="An interactive graphing calculator in 2D and 3D where the grid itself bends. Type equations, inequalities, functions, integrals, matrices, complex numbers or tables, ask in plain words, solve and factor with algebra, or draw points, lines and circles. Set each axis on its own, or use elliptic, parabolic, bipolar and spiral grids or your own rule. Each equation keeps either its formula or its shape. Graphs can be saved and shared by link.">
 <meta name="description" content="A graphing calculator where the grid itself bends. Keep the equation and watch the shape change, or keep the shape and watch the equation change.">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.css" integrity="sha384-HE6mLTh5BORvU8h5XUAu/rs2s1+04dQTYoMsAAQd7wK5DtzQVFjtQdEtaPXtoeh3" crossorigin="anonymous">
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml"></head><body>
@@ -26,7 +26,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 <span class="gap"></span>
 <button id="seekb" title="Ctrl + K"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Find anything</span></button><button popovertarget="exs">Examples</button><div popover id="exs"><h2>Examples</h2><p class="note" style="margin-bottom:10px">Picking one replaces your equations. Undo brings them back.</p><div id="ex"></div></div>
-<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" id="legal" style="margin-bottom:8px">Bend the grid © 2026 Praanjal Panda. Free software under the <a href="LICENSE" target="_blank" rel="noopener">GNU AGPL</a>, with no warranty.</p><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free to use under the MIT License.</p></div>
+<button popovertarget="cmds">Help</button><div popover id="cmds"><h2>Everything you can type</h2><p class="note" id="legal" style="margin-bottom:8px">Bend the grid © 2026 Praanjal Panda. Free software under the <a href="LICENSE" target="_blank" rel="noopener">GNU AGPL</a>, with no warranty.</p><p class="note" style="margin-bottom:8px">Click one to add it.</p><button popovertarget="practise" style="margin-bottom:8px">Practice questions</button><input type="text" id="find" aria-label="Search" placeholder="Search, like integral or circle"><div id="cmdl"></div><p class="note" style="margin-top:16px">© 2026 Praanjal Panda. Free software under the GNU AGPL.</p></div>
 <button popovertarget="cols" id="colb"><i class="hue_"></i>Colours</button><div popover id="cols"><h2>Colours</h2><p class="note" style="margin-bottom:8px">Click anything to change its colour.</p><h3>Your graphs</h3><div id="colg" class="tints"></div><h3>Axes, grid lines and background</h3><div id="tintc" class="tints"></div></div>
 <button popovertarget="shares">Share</button><div popover id="shares"><h2>Save and share</h2><div id="share">
 <div class="bar"><button id="link">Copy link</button><button id="codeb">Copy code</button><button id="pic" hidden>Save picture</button></div>
@@ -96,8 +96,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 </div>
 </aside>
 <script>addEventListener('error',e=>{const f=e.target?.tagName==='SCRIPT'&&e.target.getAttribute('src');if(!f||!f.startsWith('js/')||document.getElementById('lost')||window.again_)return;try{if(!sessionStorage.getItem('again')){sessionStorage.setItem('again','1');window.again_=true;location.reload();return}}catch{}const p=document.createElement('p');p.id='lost';p.setAttribute('role','alert');p.textContent='Part of the page didn’t load ('+f+'). Reload it. If that doesn’t help, an ad blocker may be stopping it, so allow this site there.';document.body.prepend(p)},true);addEventListener('load',()=>{try{if(!window.again_&&!document.getElementById('lost'))sessionStorage.removeItem('again')}catch{}})</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.js" integrity="sha384-/RBk1jltzHKz5l1cUO7JrI/xiKAtaZjvvBvu1/wSkohgWoJ2toB+6IRzMvemWy+f" crossorigin="anonymous"></script>
 
 <!-- the maths, in this order; js/worker.js and test.mjs read this list -->
 <script src="js/maths/functions.js"></script>

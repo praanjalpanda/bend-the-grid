@@ -1,6 +1,6 @@
 // ---------- typed questions from the sciences: signals, control, mixes and data, crystals, molecules, materials, codes for places, curves over numbers ----------
 const pathText=l=>`polyline(${l.map(p=>`(${p.slice(0,2).map(v=>+(+v).toFixed(5)+0).join(',')})`).join(',')})`,wholeN=(v,lo,hi,what)=>{if(!Number.isInteger(v)||v<lo||v>hi)throw Error(`${what} has to be a whole number from ${lo} to ${hi}.`);return v},r6=v=>String(+(+v).toFixed(6)+0),row6=l=>l.map(r6);
-const oneLetter=(a,who)=>{const L=[...letters(a)].filter(v=>v!=='i'&&v!=='e');if(L.length>1)throw Error(`${who} works with one letter. Set the others first.`);return L[0]||'x'},shiftBy=(a,v,t)=>swap(a,{[v]:plus(['v','x'],t)}),term_=(a,b)=>T_(times(a,b));
+const oneLetter=(a,who)=>{const L=[...letters(a)].filter(v=>v!=='i'&&v!=='e');if(L.length>1)throw Error(`${who} works with one letter. Set the others first.`);return L[0]||'x'},shiftBy=(a,v,t)=>swap(a,{[v]:plus(['v','x'],t)});
 // signals. Each picture is a sum over a sliding window, written out so it can be edited
 const windowSum=(f,h,N,wave,out)=>`heat(${out(`sum((${f})*${wave('cos')},n,-${N},${N})`,`sum((${f})*${wave('sin')},n,-${N},${N})`)})`;
 const fftOf=l=>{const n=l.length;return l.map((_,k)=>l.reduce((s,v,j)=>{const w=-2*Math.PI*k*j/n,c=Math.cos(w),d=Math.sin(w);return[s[0]+v[0]*c-v[1]*d,s[1]+v[0]*d+v[1]*c]},[0,0]))};

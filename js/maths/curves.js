@@ -1,22 +1,28 @@
 // ---------- 4. Find curves, areas and surfaces ----------
 function root(f,a,b){ // f changes sign between 0 and 1: home in on where. Where f jumps, like 1/x at 0, there is no real crossing
   if(!isFinite(a-b))return null;const gap=Math.abs(a-b);let lo=0,hi=1,m;
+  {let p=0,q=1,u=a,w=b,side=0;for(let i=0;i<6;i++){const t=q-w*(q-p)/(w-u);if(!(t>p&&t<q))break;const v=f(t);if(!isFinite(v))return null; // straight-line guesses first. They only count where f really passes through 0, so a jump goes on to the halving below
+    if(Math.abs(v)<=1e-5*gap){const h=1/512,k=f(t>.5?t-h:t+h);if(isFinite(k)&&Math.abs(k-v)<=gap*.05&&(k>=0)===((t>.5?a:b)>=0))return t;break}
+    if(v>=0===u>=0){p=t;u=v;if(side===1)w/=2;side=1}else{q=t;w=v;if(side===2)u/=2;side=2}}}
   for(let i=0;i<14;i++){m=(lo+hi)/2;const v=f(m);if(!isFinite(v))return null;if(v>=0===a>=0){lo=m;a=v}else{hi=m;b=v}}
   return Math.abs(a-b)<=gap*.1?lo+(hi-lo)*(a===b?.5:a/(a-b)):null}
 function contour(F,x0,x1,y0,y1,N=300){
   const dx=(x1-x0)/N,dy=(y1-y0)/N,W=N+1,v=new Float64Array(W*W),out=[];
   const at_=(i,j)=>v[j*W+i]=F(x0+i*dx,y0+j*dy);
-  if(N%2||N<150)for(let j=0;j<W;j++)for(let i=0;i<W;i++)at_(i,j);
-  else{ // every second spot first. The rest only where the value could reach 0: next to a change of sign, near a hole, or where it is small beside how fast it changes
-    const M=N/2,on=new Uint8Array(M*M);for(let j=0;j<W;j+=2)for(let i=0;i<W;i+=2)at_(i,j);
+  let known=null;if(N%2||N<150)for(let j=0;j<W;j++){hurry();for(let i=0;i<W;i++)at_(i,j)}
+  else{known=new Uint8Array(W*W); // every second spot first. The rest only where the value could reach 0: next to a change of sign, near a hole, or where it is small beside how fast it changes
+    const M=N/2,on=new Uint8Array(M*M);for(let j=0;j<W;j+=2){hurry();for(let i=0;i<W;i+=2){at_(i,j);known[j*W+i]=1}}
     for(let j=0;j<M;j++)for(let i=0;i<M;i++){const a=v[2*j*W+2*i],b=v[2*j*W+2*i+2],c=v[(2*j+2)*W+2*i],d=v[(2*j+2)*W+2*i+2],lo=Math.min(a,b,c,d),hi=Math.max(a,b,c,d);if(!(lo>0||hi<0)||!isFinite(hi-lo)||Math.min(Math.abs(lo),Math.abs(hi))<=2*(hi-lo))for(let q=Math.max(0,j-1);q<=Math.min(M-1,j+1);q++)for(let p=Math.max(0,i-1);p<=Math.min(M-1,i+1);p++)on[q*M+p]=1}
-    for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){if(!(i%2||j%2))continue;const a=Math.min(M-1,i>>1),b=Math.min(M-1,j>>1),p=i%2?a:Math.max(0,(i>>1)-1),q=j%2?b:Math.max(0,(j>>1)-1);if(on[b*M+a]||on[q*M+p]||on[b*M+p]||on[q*M+a])at_(i,j);else v[j*W+i]=v[(j-j%2)*W+i-i%2]}}
-  const cut=(i,j,k,l)=>{const a=v[j*W+i],b=v[l*W+k];if(!(a>=0&&b<0||a<0&&b>=0))return;
-    const at=t=>[x0+(i+(k-i)*t)*dx,y0+(j+(l-j)*t)*dy],t=root(t=>F(...at(t)),a,b);if(t!==null)return at(t)};
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
-    const p=[cut(i,j,i+1,j),cut(i+1,j,i+1,j+1),cut(i,j+1,i+1,j+1),cut(i,j,i,j+1)].filter(Boolean);
-    if(p.length>=2)out.push(p[0],p[1]);if(p.length===4)out.push(p[2],p[3])}
-  return out}
+    for(let j=0;j<=N;j++){hurry();for(let i=0;i<=N;i++){if(!(i%2||j%2))continue;const a=Math.min(M-1,i>>1),b=Math.min(M-1,j>>1),p=i%2?a:Math.max(0,(i>>1)-1),q=j%2?b:Math.max(0,(j>>1)-1);if(on[b*M+a]||on[q*M+p]||on[b*M+p]||on[q*M+a]){at_(i,j);known[j*W+i]=1}else v[j*W+i]=v[(j-j%2)*W+i-i%2]}}}
+  const same=new Map(),cut=(i,j,k,l)=>{const a=v[j*W+i],b=v[l*W+k];if(!(a>=0&&b<0||a<0&&b>=0))return;
+    const X=x0+i*dx,Y=y0+j*dy,p=(k-i)*dx,q=(l-j)*dy,g=.02*Math.abs(a-b),least=Math.min(Math.abs(a),Math.abs(b))/2;
+    let c=0,d=1,u=a,w=b,side=0;for(let n=0;n<4;n++){const t=(c*w-d*u)/(w-u),s=F(X+p*t,Y+q*t);if(!s||!isFinite(s))break; // straight-line guesses. Next to a jump or a pole the value never gets small beside both ends, so those go on to the careful way
+      const m=Math.abs(s);if(m<=g&&m<=least){const r=s>=0===a>=0?t+s/(s-w)*(d-t):c+(t-c)*u/(u-s);return[X+p*r,Y+q*r]}
+      if(s>=0===a>=0){c=t;u=s;if(side===1)w/=2;side=1}else{d=t;w=s;if(side===2)u/=2;side=2}}
+    const t=root(t=>F(X+p*t,Y+q*t),a,b);if(t===null)return;if(t&&t!==1)return[X+p*t,Y+q*t];const n=t?l*W+k:j*W+i;if(!same.has(n))same.set(n,[X+p*t,Y+q*t]);return same.get(n)}; // a crossing right on a corner is one spot for all four sides
+  let top=[];for(let j=0;j<N;j++){hurry();const low=[];let left=cut(0,j,0,j+1);for(let i=0;i<N;i++){const up=j?top[i]:cut(i,j,i+1,j),right=cut(i+1,j,i+1,j+1),down=low[i]=cut(i,j+1,i+1,j+1),p=[up,right,down,left].filter(Boolean);left=right;
+    if(p.length>=2)out.push(p[0],p[1]);if(p.length===4)out.push(p[2],p[3])}top=low}
+  out.seen={v,known,N};return out}
 // ---------- filling the view with grid lines (2D) ----------
 const turnOf=(P,x,y,h=1e-4)=>{const a=P(x-h,y),b=P(x+h,y),c=P(x,y-h),d=P(x,y+h);return(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0])}; // its sign flips where the grid folds back over itself
 function gridLines(P,px,box,step,M,{small=true,deep=3,view=[0,0,1,1],plain=false,fold=false,own=false,loops=[false,false],far_side=true,extra=[0,0],near=null}={}){if(near)box=near; // lines for both families. Finer ones appear only where cells are big on screen, and crowded ones are dropped
@@ -37,15 +43,15 @@ function gridLines(P,px,box,step,M,{small=true,deep=3,view=[0,0,1,1],plain=false
   return out}
 function covers(P,g,rg){ // do the lines reach everywhere? With one looped axis they do when the other axis's lines all start from inside the loop
   if(g.xk&&g.yk)return false;const j=g.xk?0:1,m=P.axes.meet.find(q=>q[0]===(j?'x':'y'))?.[1];if(!m)return false;const[a,b]=rg[j];let sum=0,was=null;for(let i=0;i<=240;i++){const t=a+(b-a)*i/240,p=j?P.axes(0,t):P.axes(t,0),u=[p[0]-m[0],p[1]-m[1]];if(was)sum+=Math.atan2(was[0]*u[1]-was[1]*u[0],was[0]*u[0]+was[1]*u[1]);was=u}return Math.abs(sum)>6}
-function touches(F,x0,x1,y0,y1,N=300){ const lowest=(p,q,r,s)=>{let x=p,y=q,h=r,k=s,m=Math.abs(F(x,y));for(let i=0;i<90&&m;i++){let hit=false;for(const[a,b]of[[h,0],[-h,0],[0,k],[0,-k]]){const v=Math.abs(F(x+a,y+b));if(v<m){m=v;x+=a;y+=b;hit=true}}if(!hit){h/=2;k/=2}}return[x,y,m]}; // places where F reaches zero without crossing it, like (x-y)^2 = 0
-  const dx=(x1-x0)/N,dy=(y1-y0)/N,W=N+1,v=new Float64Array(W*W),out=[];for(let j=0;j<W;j++)for(let i=0;i<W;i++)v[j*W+i]=F(x0+i*dx,y0+j*dy);
-  for(let j=1;j<N;j++)for(let i=1;i<N;i++)for(const[a,b]of[[1,0],[0,1]]){const c=v[j*W+i],l=v[(j-b)*W+i-a],r=v[(j+b)*W+i+a],m=Math.abs(c);if(!(m<=Math.abs(l)&&m<=Math.abs(r))||c>0&&(l<0||r<0)||c<0&&(l>0||r>0))continue;
+function touches(F,x0,x1,y0,y1,N=300,seen=null){ if(seen)N=seen.N;const lowest=(p,q,r,s)=>{let x=p,y=q,h=r,k=s,m=Math.abs(F(x,y));for(let i=0;i<90&&m;i++){let hit=false;for(const[a,b]of[[h,0],[-h,0],[0,k],[0,-k]]){const v=Math.abs(F(x+a,y+b));if(v<m){m=v;x+=a;y+=b;hit=true}}if(!hit){h/=2;k/=2}}return[x,y,m]}; // places where F reaches zero without crossing it, like (x-y)^2 = 0
+  const dx=(x1-x0)/N,dy=(y1-y0)/N,W=N+1,v=seen?.v||new Float64Array(W*W),K=seen?.known,out=[];if(!seen)for(let j=0;j<W;j++)for(let i=0;i<W;i++)v[j*W+i]=F(x0+i*dx,y0+j*dy); // the tracer has already looked at every spot that matters
+  for(let j=1;j<N;j++){hurry();for(let i=1;i<N;i++)for(const[a,b]of[[1,0],[0,1]]){if(K&&!(K[j*W+i]&&K[(j-b)*W+i-a]&&K[(j+b)*W+i+a]))continue;const c=v[j*W+i],l=v[(j-b)*W+i-a],r=v[(j+b)*W+i+a],m=Math.abs(c);if(!(m<=Math.abs(l)&&m<=Math.abs(r))||c>0&&(l<0||r<0)||c<0&&(l>0||r>0))continue;
     const s=Math.abs(l)+Math.abs(r);if(!(s>0)||!isFinite(s))continue;const bend=Math.abs(l)+Math.abs(r)-2*m,low=bend>0?m-(Math.abs(r)-Math.abs(l))**2/8/bend:m;if(low>.3*s)continue;
-    let p=-1,q=1;const at=t=>[x0+(i+a*t)*dx,y0+(j+b*t)*dy],f=t=>Math.abs(F(...at(t)));for(let k=0;k<44;k++){const u=p+(q-p)*.382,w=p+(q-p)*.618;f(u)<f(w)?q=w:p=u}
-    if(f((p+q)/2)<1e-7*s)out.push(at((p+q)/2));else if(a){const up=Math.abs(v[(j-1)*W+i]),dn=Math.abs(v[(j+1)*W+i]);if(m<=up&&m<=dn){const z=lowest(...at(0),dx,dy);if(z[2]<1e-9*(s+up+dn))out.push([z[0],z[1]])}}}
+    let p=-1,q=1;const at=t=>[x0+(i+a*t)*dx,y0+(j+b*t)*dy],f=t=>Math.abs(F(...at(t)));for(let k=0;k<44;k++){const u=p+(q-p)*.382,w=p+(q-p)*.618,g=f(u),h=f(w);if(k>5&&Math.min(g,h)>8*s*(q-p)){p=NaN;break}g<h?q=w:p=u}
+    if(p===p&&f((p+q)/2)<1e-7*s)out.push(at((p+q)/2));else if(a){const up=Math.abs(v[(j-1)*W+i]),dn=Math.abs(v[(j+1)*W+i]);if(m<=up&&m<=dn){const z=lowest(...at(0),dx,dy);if(z[2]<1e-9*(s+up+dn))out.push([z[0],z[1]])}}}}
   return out}
 function chain(seg){ // loose pieces -> long lines
-  const at=new Map(),used=new Uint8Array(seg.length/2),out=[],key=p=>p[0]+','+p[1];
+  const at=new Map(),used=new Uint8Array(seg.length/2),out=[],key=seg.seen?p=>p:p=>p[0]+','+p[1]; // the tracer hands the same spot to both squares, so there is no need to compare numbers
   seg.forEach((p,i)=>{const k=key(p);at.has(k)?at.get(k).push(i):at.set(k,[i])});
   const next=p=>{for(const i of at.get(key(p)))if(!used[i>>1]){used[i>>1]=1;return seg[i^1]}};
   for(let s=0;s<used.length;s++){if(used[s])continue;used[s]=1;const l=[seg[2*s],seg[2*s+1]];let p;while(p=next(l.at(-1)))l.push(p);const b=[];while(p=next(b.at(-1)||l[0]))b.push(p);out.push(b.reverse().concat(l))}
@@ -80,13 +86,13 @@ function address(P,to,box){ // real point -> grid address: nearest sample, then 
 function mesh(F,[[x0,x1],[y0,y1],[z0,z1]],N=44){
   const W=N+1,d=[(x1-x0)/N,(y1-y0)/N,(z1-z0)/N],val=new Float64Array(W**3),v=[],t=[],seen=new Map();
   const pos=n=>[x0+n%W*d[0],y0+(Math.floor(n/W)%W)*d[1],z0+Math.floor(n/W/W)*d[2]];
-  for(let n=0;n<val.length;n++)val[n]=F(...pos(n));
+  for(let n=0;n<val.length;n++){if(!(n%W))hurry();val[n]=F(...pos(n))}
   const cut=(p,q)=>{if(p>q)[p,q]=[q,p];const key=p*val.length+q;if(seen.has(key))return seen.get(key);
     const A=pos(p),B=pos(q),at=s=>A.map((c,i)=>c+(B[i]-c)*s),s=root(s=>F(...at(s)),val[p],val[q]);let id=-1;
     if(s!==null){id=v.length/3;v.push(...at(s))}seen.set(key,id);return id};
   const off=[0,1,2,3,4,5,6,7].map(b=>(b&1)+(b>>1&1)*W+(b>>2)*W*W),T=[[0,1,3,7],[0,1,5,7],[0,2,3,7],[0,2,6,7],[0,4,5,7],[0,4,6,7]];
   const P3=i=>[v[3*i],v[3*i+1],v[3*i+2]],sub=(a,b)=>a.map((c,i)=>c-b[i]);
-  for(let k=0;k<N;k++)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=i+j*W+k*W*W;let c=0;for(const q of off)if(val[o+q]>=0)c++;if(!c||c===8)continue;
+  for(let k=0;k<N;k++)for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(!i)hurry();const o=i+j*W+k*W*W;let c=0;for(const q of off)if(val[o+q]>=0)c++;if(!c||c===8)continue;
     for(const tet of T){const hi=[],lo=[];for(const q of tet)(val[o+off[q]]>=0?hi:lo).push(o+off[q]);if(!hi.length||!lo.length)continue;
       const e=hi.length===2?[cut(hi[0],lo[0]),cut(hi[0],lo[1]),cut(hi[1],lo[1]),cut(hi[1],lo[0])]:hi.length===1?lo.map(q=>cut(hi[0],q)):hi.map(q=>cut(q,lo[0]));
       const up=sub(pos(hi[0]),pos(lo[0]));for(const[a,b,c]of e.length===4?[[0,1,2],[0,2,3]]:[[0,1,2]]){const f=[e[a],e[b],e[c]];if(f.includes(-1))continue;

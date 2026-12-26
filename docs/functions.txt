@@ -218,8 +218,8 @@ dicesum|dice=how many;total=what they make|Chance of that total
 birthday|people=how many|Chance of a shared birthday
 #Everyday functions
 sin|x=an angle|Sine. cos, tan, sec, csc and cot too
-asin|x=−1 to 1|The angle. acos and atan too
-sinh|x=a number|Hyperbolic sine. cosh, tanh, sech, csch, coth, asinh, acosh and atanh too
+asin|x=−1 to 1|The angle. acos, atan, asec, acsc and acot too
+sinh|x=a number|Hyperbolic sine. cosh, tanh, sech, csch, coth, asinh, acosh, atanh, asech, acsch and acoth too
 atan2|y=up;x=across|The angle of the point (x, y)
 sqrt|x=a number|Square root
 cbrt|x=a number|Cube root

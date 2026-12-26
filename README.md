@@ -1241,6 +1241,10 @@ Switch to **3D** for surfaces, solids and curves in space. Drag to turn the view
 - `0/0` and `tan(pi/2)` are undefined.
 - `sum(1/n^2,n,1,∞)` gives `≈ 1.64493, which matches π²/6`. The word "matches" is deliberate: the app found the exact form by comparing digits, not by proof.
 - Algebra answers are checked with numbers before they are shown.
+- Whole numbers keep every digit: `fib(100)`, `2^61-1` and `sum(n,n,1,10^10)` are exact. `isprime` is certain up to 3.3 × 10^24, and says so when it can only be almost sure.
+- `newton(x^2+1,1)` says it never settles.
+- A sum that takes too long stops and says so. The heaviest graphs can still hold the page for a second or two at a time, with “Drawing…” on show.
+- When something is left out, such as rows of a very long file or curves after the first 200, it tells you.
 
 ## Saving and sharing
 
@@ -1276,12 +1280,12 @@ Everything is under **Share**, at the top.
 | `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
 | `cli/`, `package.json` | the `btg` command: `btg` reads what you typed, `page` runs the page without a browser, `inside` turns its answers into text and data, `browser` makes the pictures |
-| `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
-| `test.mjs` | checks the maths; run it with `node test.mjs`. `test-places.json` holds answers from pyproj, mgrs, h3 and astropy to compare with |
+| `sw.js`, `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png` | let the page open with no internet after one visit, and be installed like an app |
+| `test.mjs` | checks the maths; run it with `npm test`. GitHub runs it on every push too. Without the internet it skips the algebra part. `test-places.json` holds answers from pyproj, mgrs, h3 and astropy to compare with |
 
 **Asking each spot for its address.** For most grids the app has an exact formula both ways: from an address to a real spot, and from a real spot back to its address. To draw an equation on a bent grid, it asks the visible spots for their addresses and tests the equation there. So the work depends on the size of the screen, not on how far you have moved from the origin.
 
-**Drawing equations.** The app samples the equation across the view, finds where the two sides cross, and sharpens each crossing before joining them up. In 3D it does the same with small tetrahedra and draws the result with WebGL 2.
+**Drawing equations.** The app samples the equation across the view, finds where the two sides cross, and sharpens each crossing before joining them up. A graph that takes longer than 0.4 seconds shows roughly first, with “Drawing…” over it, and then in full. In 3D it does the same with small tetrahedra and draws the result with WebGL 2.
 
 **Grid lines.** Lines are drawn at round numbers. Finer lines appear where there is room and drop out where they would crowd together, so every zoom level shows both families.
 
@@ -1293,7 +1297,9 @@ Everything is under **Share**, at the top.
 
 **Seams.** On some grids a spot has several addresses. An angle can always go round one more time, for example. The app follows the neighbouring addresses too, so closed curves stay closed.
 
-**Algebra.** Solving and factoring run in the background, so a hard question can't freeze the page. They stop after 12 seconds. If you open `index.html` straight from a folder, browsers don't allow that, so algebra runs on the page itself with no time limit.
+**Opening.** After the first visit the page opens from a saved copy, so it is quick on any connection. When there is a new version, the browser fetches all of it in the background and shows it from the next visit. `node docs/make.mjs` writes a new version number into `sw.js` whenever a file changes, so run it before you publish. The tests fail if you forget.
+
+**Algebra.** Solving and factoring run in the background, so a hard question can't freeze the page. They stop after 12 seconds, or 4 for a slope, which is then shown as it comes. If you open `index.html` straight from a folder, browsers don't allow that, so algebra runs on the page itself with no time limit.
 
 ## Running it yourself
 
@@ -1305,7 +1311,7 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-You need an internet connection the first time, for the libraries. After that, the website also opens with no internet. A folder opened from disk still needs it. You also need a recent browser: Chrome or Edge 123, Firefox 125, Safari 17.5, or newer. The 3D view needs WebGL 2.
+You need an internet connection the first time, for the libraries. After one visit the website also opens with no internet, algebra included. A folder opened from disk still needs it. You also need a recent browser: Chrome or Edge 123, Firefox 125, Safari 17.5, or newer. The 3D view needs WebGL 2.
 
 ## On the command line
 
@@ -1360,6 +1366,10 @@ btg                                              type line after line
 - Retain can't hold a shape on a typed rule that folds the grid over itself.
 - `dsolve` looks for a formula in about 20 ways. If none fits, it says so and gives a power series and a drawn curve. A power series is only good near its starting point.
 - `nad(...)` uses one average shift for 48 states, good to about 10 metres. `eeg(...)` treats the head as a perfect ball. `gantry(...)` is for learning, not for treating anyone.
+- A list holds up to 100,000 items. Longer sums have `sum(...)`, which has no such limit.
+- A CSV file can bring 10,000 rows and 40 columns.
+- `penrose`, `wallpaper` and `tiling` fill a patch round the centre, so they don't reach the edges when you zoom far out.
+- A few areas that swing for ever only come out as “About …”, like `sum(sin(n)/n,n,1,∞)`.
 - `curvegenus` goes up to degree 6 and takes a second or two on hard ones.
 - Dragging the grid with handles works in 2D only. So do points, joined grids, and the tools that aren’t marked 3D.
 - With two or three uneven holes, a few addresses fit two places in a fitted grid.

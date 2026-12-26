@@ -57,12 +57,12 @@ const split=t=>(t.match(/"[^"]*"|'[^']*'|[^\s"']+=(?:"[^"]*"|'[^']*')|[^\s]+/g)|
 
 let X;const page=()=>X??=loadPage(fs.readFileSync(new URL('inside.js',import.meta.url),'utf8'));
 // The algebra library is the one the website loads. It is fetched once, checked against this fingerprint, and kept.
-const CAS_SUM='ba3b3a42762018b727f59c0c919517802fc0284839cc35ec5d6ef79848d68091';let algebra;
-async function readyAlgebra(){if(algebra)return algebra;const url=page().CASLIB,file=path.join(CACHE,'algebra.js'),good=t=>crypto.createHash('sha256').update(t).digest('hex')===CAS_SUM;let t;
+let algebra;
+async function readyAlgebra(){if(algebra)return algebra;const url=page().CASLIB,file=path.join(CACHE,'algebra.js'),good=t=>crypto.createHash('sha256').update(t).digest('hex')===page().CASSUM;let t;
   try{t=fs.readFileSync(file);if(!good(t))t=null}catch{}
   if(!t){try{const r=await fetch(url,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw 0;t=Buffer.from(await r.arrayBuffer())}catch{throw Error('The algebra part didn’t load. It is fetched once, so check your connection and try again.')}if(!good(t))throw Error('The algebra part arrived changed or damaged, so I didn’t use it.');try{fs.mkdirSync(CACHE,{recursive:true});fs.writeFileSync(file,t)}catch{}}
   const box={};box.window=box.self=box;vm.createContext(box);vm.runInContext(t.toString(),box);globalThis.nerdamer=box.nerdamer;
-  return algebra=job=>{box.job=()=>page().algebra(job);try{return vm.runInContext('job()',box,{timeout:12000})}catch(e){if(e.code==='ERR_SCRIPT_EXECUTION_TIMEOUT')return{error:'That took too long, so I stopped.'};throw e}}}
+  return algebra=job=>{box.job=()=>page().algebra(job);try{return vm.runInContext('job()',box,{timeout:12000})}catch(e){if(e.code==='ERR_SCRIPT_EXECUTION_TIMEOUT')return page().quickSlope(job)||{error:'That took too long, so I stopped.'};throw e}}}
 async function answers(o){const l=page().answer(o.facts);for(const r of l)if(r.cas){const job=r.cas;delete r.cas;let a;try{a=(await readyAlgebra())(job)}catch(e){a={error:e.message}}if(a.error){r.error=a.error;continue}r.text=a.lines||(a.text?[a.text]:[]);if(a.note)r.note=a.note;if(a.graph)r.graph=a.graph;if(a.steps)r.steps=a.steps.map(([w,t])=>t?`${w}: ${t}`:w)}return l.filter(r=>r.kind!=='empty')}
 
 const out=t=>process.stdout.write(t+'\n'),wide=s=>[...s].length;

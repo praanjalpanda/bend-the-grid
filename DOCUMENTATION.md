@@ -8952,8 +8952,8 @@ These work inside any formula, or on a line of their own. Boxes in [ ] may be le
 | Type | What goes in it | What you get |
 |---|---|---|
 | `sin(x)` | x: an angle | Sine. cos, tan, sec, csc and cot too |
-| `asin(x)` | x: −1 to 1 | The angle. acos and atan too |
-| `sinh(x)` | x: a number | Hyperbolic sine. cosh, tanh, sech, csch, coth, asinh, acosh and atanh too |
+| `asin(x)` | x: −1 to 1 | The angle. acos, atan, asec, acsc and acot too |
+| `sinh(x)` | x: a number | Hyperbolic sine. cosh, tanh, sech, csch, coth, asinh, acosh, atanh, asech, acsch and acoth too |
 | `atan2(y, x)` | y: up<br>x: across | The angle of the point (x, y) |
 | `sqrt(x)` | x: a number | Square root |
 | `cbrt(x)` | x: a number | Cube root |

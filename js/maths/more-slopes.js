@@ -1,5 +1,5 @@
 // ---------- the rest of the differential equations: any order, more kinds, and a power series when there is no formula ----------
-const ODE_NAMES=['A','B','C','D','G','H'],ODE_TOP=6,sizeOne=[.37,.81,1.23,1.9,2.6];
+const ODE_NAMES=['A','B','C','D','G','H'],sizeOne=[.37,.81,1.23,1.9,2.6];
 const seriesWith=(a,vars,n)=>{const sub=(b)=>b[0]==='v'&&vars[b[1]]?['ser',vars[b[1]]]:Array.isArray(b)?b.map((c,i)=>i&&Array.isArray(c)?sub(c):c):b;return serOf(sub(a),n)};
 function serOf(a,n){ // the same short power series as for curves, with a whole series standing in for some letters
   const M=SERIES,num=v=>[v,...Array(n).fill(0)],has=b=>b[0]==='ser'||b.some((c,i)=>i&&Array.isArray(c)&&has(c)),go=b=>{if(b[0]==='ser')return b[1];if(!has(b))return num(comp(b)());if(b[0]==='+')return M.add(go(b[1]),go(b[2]));if(b[0]==='*')return M.mul(go(b[1]),go(b[2]));

@@ -1,14 +1,16 @@
 // ---------- algebra, worked out on the side so a hard question can't freeze the page ----------
-const CASLIB='https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js',answers=new Map();let helper=null,job=null,late=0;
+const CASLIB='https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js',CASSUM='ba3b3a42762018b727f59c0c919517802fc0284839cc35ec5d6ef79848d68091', // the algebra library, and the fingerprint it must have
+  answers=new Map();let helper=null,job=null,late=0;
 const wanted=()=>A.lines.find(o=>o?.kind==='cas'&&!answers.has(o.key));
 const settle=(key,out)=>{clearTimeout(late);if(key){if(answers.size>200)answers.clear();answers.set(key,out)}job=null;extras();ask()};
 // Browsers allow no worker when index.html is opened straight from a folder, so the same questions run on the page there, without the time limit.
-const inPage=()=>{const h={terminate(){},postMessage(m){if(!m.files)return void setTimeout(()=>h.onmessage({data:answerFor(m)}));const s=document.createElement('script');s.src=CASLIB;s.onload=s.onerror=()=>h.onmessage({data:{ready:typeof nerdamer!=='undefined'}});document.head.append(s)}};return h};
-function ask(){if(job)return;const o=wanted();if(!o)return;job=o;const fail=t=>{helper?.terminate();helper=null;settle(o.key,{error:t})};
+const inPage=()=>{const h={terminate(){},postMessage(m){if(!m.files)return void setTimeout(()=>h.onmessage({data:answerFor(m)}));const s=document.createElement('script');s.src=CASLIB;s.crossOrigin='anonymous';s.integrity='sha256-'+btoa(CASSUM.match(/../g).map(h=>String.fromCharCode(parseInt(h,16))).join(''));s.onload=s.onerror=()=>h.onmessage({data:{ready:typeof nerdamer!=='undefined'}});document.head.append(s)}};return h};
+const NOLOAD="The algebra part didn't load. Check your connection.";
+function ask(){if(job)return;const o=wanted();if(!o)return;job=o;const fail=t=>{helper?.terminate();helper=null;settle(o.key,{error:t});if(t===NOLOAD)setTimeout(()=>answers.delete(o.key),3000)};/* a failed load isn't an answer, so the next change tries again */
   try{if(!helper){helper=location.protocol==='file:'?inPage():new Worker('js/worker.js');
-      helper.onmessage=e=>{if('ready'in e.data){if(!e.data.ready)return fail("The algebra part didn't load. Check your connection.");helper.on=true;send()}else if(job?.key===e.data.key)settle(e.data.key,e.data.out)};helper.onerror=()=>fail("The algebra part didn't load. Check your connection.");helper.postMessage({files:[...[...document.querySelectorAll('script[src^="js/maths/"]')].map(s=>s.src),CASLIB]})}
-    const send=()=>{clearTimeout(late);late=setTimeout(()=>fail('That took too long, so I stopped.'),12000);const l=job;helper.postMessage({key:l.key,cmd:l.cmd,args:l.args,env:Object.fromEntries(Object.entries(A.env).filter(([,v])=>typeof v==='number'))})};
-    late=setTimeout(()=>fail("The algebra part didn't load. Check your connection."),30000);if(helper.on)send()}catch{fail("The algebra part can't run in this browser.")}}
+      helper.onmessage=e=>{if('ready'in e.data){if(!e.data.ready)return fail(NOLOAD);helper.on=true;send()}else if(job?.key===e.data.key)settle(e.data.key,e.data.out)};helper.onerror=()=>fail(NOLOAD);helper.postMessage({files:[...[...document.querySelectorAll('script[src^="js/maths/"]')].map(s=>s.src)],lib:CASLIB,sum:CASSUM})}
+    const send=()=>{clearTimeout(late);late=setTimeout(()=>{const q=quickSlope(o);q?(helper?.terminate(),helper=null,settle(o.key,q)):fail('That took too long, so I stopped.')},o.cmd==='derivative'?4000:12000);const l=job;helper.postMessage({key:l.key,cmd:l.cmd,args:l.args,env:Object.fromEntries(Object.entries(A.env).filter(([,v])=>typeof v==='number'))})};
+    late=setTimeout(()=>fail(NOLOAD),30000);if(helper.on)send()}catch{fail("The algebra part can't run in this browser.")}}
 const mathsy=t=>/[a-z]{3,}/i.test(t.replace(/sqrt|abs|sin|cos|tan|exp|erf|ln|log|a(sin|cos|tan)/g,''))?esc(t).replace(/(^|[ (])-(?=\d)/g,'$1−'):pretty(t),onlyX=t=>{try{const L=letters(tree(tokens(t)));return L.size===1&&L.has('x')}catch{return false}};
 const step=t=>/^slope of /.test(t)?'slope of '+pretty(t.slice(9)):pretty(t),tell=t=>esc(t).replace(/\^2/g,'²').replace(/sqrt/g,'√');
 const stepsHtml=(l,r)=>`<button data-steps="1" aria-expanded="${!!r.steps}">${r.steps?'Hide steps':'Show steps'}</button>`+(r.steps?`<ol class="steps">${l.map(([w,t])=>`<li>${tell(w)}${t?`<div class="m">${step(t)}</div>`:''}</li>`).join('')}</ol>`:'');
