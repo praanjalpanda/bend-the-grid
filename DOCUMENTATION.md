@@ -2,7 +2,7 @@
 
 This is made from the app itself by `docs/make.mjs`, so it always matches it. For a first look, read the [README](README.md) instead.
 
-It covers 825 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
+It covers 852 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
 
 ## Contents
 
@@ -15,6 +15,8 @@ It covers 825 properties that are also commands, 333 functions and drawing words
 - [Letters and rules you can type](#letters-and-rules-you-can-type)
 - [What you can do with each line](#what-you-can-do-with-each-line)
 - [Grid properties](#grid-properties)
+- [Page properties](#page-properties)
+- [Ruler properties](#ruler-properties)
 - [Axis properties](#axis-properties)
 - [Point properties](#point-properties)
 - [Curve properties](#curve-properties)
@@ -1257,7 +1259,7 @@ Choose what distance means. It draws “circles” round A and the shortest way 
 
 | Box | What goes in it | Usually |
 |---|---|---|
-| Ruler | one of: Straight line, City blocks, Biggest step, Any power between and past them, Some places are slow to cross, With the wind, or against it, Your own: E dx² + 2F dx dy + G dy², Any rule for a small step | City blocks |
+| Ruler | one of: Straight line, City blocks, Biggest step, Any power between and past them, Some places are slow to cross, With the wind, or against it, Your own: E dx² + 2F dx dy + G dy², Up and down is stretched by a rule in x, Cheap where there are many spots, A new ruler from the straight one, Any rule for a small step | City blocks |
 | Length of a small step (u, v) at (x, y) | a rule | `abs(u)+abs(v)+abs(u-v)` |
 | Power (1 city, 2 straight) | a number | `3` |
 | How slow it is at (x, y) | a rule | `1+6e^(-x^2-y^2)` |
@@ -1267,6 +1269,14 @@ Choose what distance means. It draws “circles” round A and the shortest way 
 | E, stretch along x | a rule | `1/y^2` |
 | F, slant | a rule | `0` |
 | G, stretch along y | a rule | `1/y^2` |
+| Stretch up and down, f(x) | a rule | `cosh(x/2)` |
+| The spots | text | `(-2,1), (-1,2), (0,2.3), (1,2.2), (2,1.6)` |
+| How far each spot reaches | a number | `0.6` |
+| New length, from the old one d | a rule | `d/(1+d/4)` |
+| Every length times | a number | `1` |
+| Name of the unit, like cm | text | empty |
+| Smallest length it can tell (0: any) | a number | `0` |
+| Digits shown | a number | `6` |
 | Measure | one of: On the page, By the numbers of the grid | On the page |
 | A, x | a number | `-3` |
 | A, y | a number | `-1` |
@@ -1793,16 +1803,6 @@ Example: `sparsegrid(4)`
 
 Example: `windtime((0,0), (6,0), 2, (1,0))`
 
-**`joineddistance(kind, width, height, a, b)`** Distance when the edges are joined (tube, doughnut, Klein bottle)
-
-- `kind` 1 tube, 2 Möbius strip, 3 doughnut, 4 Klein bottle, 5 projective plane
-- `width` of the sheet
-- `height` of the sheet
-- `a` first spot
-- `b` second spot
-
-Example: `joineddistance(1, 10, 6, (1,0), (9,0))`
-
 **`bendangle(here, there, angle)`** How a path bends at a border (Snell)
 
 - `here` how slow this side is
@@ -1967,13 +1967,6 @@ Example: `latinsquare(5)`
 - `pattern` square, hex, shaken, apart, random, or your own list of spots
 
 Example: `evenness(shaken)`
-
-**`finiteplane(prime, [slope])`** A page with only so many spots
-
-- `prime` how many numbers there are
-- `slope` *(may be left out)* slope of the line to draw (1)
-
-Example: `finiteplane(7, 2)`
 
 **`skewfamily(across, up)`** Straight lines that all miss each other
 
@@ -2218,15 +2211,6 @@ Example: `webfacts(x, y, x/y, (1-y)/(1-x), x(1-y)/(y(1-x)))`, `webfacts(x, y, x+
 
 Example: `surfacenet((x, y, x^2-y^2), (0.3, 0.2))`
 
-**`rulerfacts(E, F, G, [spot])`** What page a ruler belongs to, and how it can slide
-
-- `E` in front of dx²
-- `F` half of what is in front of dx dy
-- `G` in front of dy²
-- `spot` *(may be left out)* where
-
-Example: `rulerfacts(1, 0, x^2, (1, 0))`
-
 **`leafkinds(slope)`** Do lines on a doughnut close up?
 
 - `slope` a number, or a formula in y that repeats every 1
@@ -2253,12 +2237,6 @@ Example: `moire(0.4, 8)`
 - `arms` *(may be left out)* how many a cross has (4)
 
 Example: `crosspoints([[-2,0,1/4],[2,0,-1/4]], 4)`
-
-**`pagekind(page)`** What the page’s shape forces on a grid
-
-- `page` plane, ball, torus, tube, mobius, klein, projective, or a number of handles
-
-Example: `pagekind(torus)`
 
 **`turnmatch(grid, [sigma])`** Turns where a copy of the grid lands on itself (Σ)
 
@@ -2925,6 +2903,270 @@ Example: `offsetangle(500, 1000, 2000)`
 
 Example: `saddleroads(y, x-x^3)`
 
+## Page properties
+
+What the paper itself is. Choose a page and read its facts under **Properties**, **The page**. Add any of these there, or type it.
+
+### Page properties: Distance, edges and seams
+
+**`joineddistance(kind, width, height, a, b)`** Distance when the edges are joined (tube, doughnut, Klein bottle)
+
+- `kind` 1 tube, 2 Möbius strip, 3 doughnut, 4 Klein bottle, 5 projective plane
+- `width` of the sheet
+- `height` of the sheet
+- `a` first spot
+- `b` second spot
+
+Example: `joineddistance(1, 10, 6, (1,0), (9,0))`
+
+### Page properties: Folds, trees and hills
+
+**`foldcorner(angles, [open])`** Does this paper corner fold flat?
+
+- `angles` between the creases, in degrees
+- `open` *(may be left out)* how far one crease is folded, in degrees
+
+Example: `foldcorner([60, 90, 120, 90], 60)`
+
+### Page properties: Grids: evenness, waves and other pages
+
+**`finiteplane(prime, [slope])`** A page with only so many spots
+
+- `prime` how many numbers there are
+- `slope` *(may be left out)* slope of the line to draw (1)
+
+Example: `finiteplane(7, 2)`
+
+### Page properties: Grids: webs, rulers and lines
+
+**`pagekind(page)`** What the page’s shape forces on a grid
+
+- `page` plane, ball, torus, tube, mobius, klein, projective, or a number of handles
+
+Example: `pagekind(torus)`
+
+### Page properties: Holes, flows and nets
+
+**`sheets(curve)`** How answers swap when x walks round
+
+- `curve` a polynomial in x and y, set to 0
+
+Example: `sheets(y^3 - 3y - x)`
+
+### Page properties: Seams, joins and rounding
+
+**`conecap(angle, area)`** Round off a cone’s tip
+
+- `angle` round the tip, in degrees
+- `area` of the cap
+
+Example: `conecap(270, 0.5)`
+
+### Page properties: The page
+
+**`pagefacts(page, [edges], [ends], [cones])`** What a page is: handles, sides, edges, loops, and what they force
+
+- `page` plane, sphere, torus, tube, klein, projective, mobius, disc, ring, pants, cone, hyperbolic, a number of handles, or minus a number of one-sided patches
+- `edges` *(may be left out)* how many (as it is)
+- `ends` *(may be left out)* ways to run off for ever (as it is)
+- `cones` *(may be left out)* a list of cone points, like [2,3,7]
+
+Example: `pagefacts(torus)`, `pagefacts(sphere, 0, 0, [2,3,7])`
+
+**`gluingword(sides)`** Glue the sides of a shape and see what page it makes
+
+- `sides` the sides in order, like abAB. A big letter is that side the other way
+
+Example: `gluingword(abAB)`
+
+**`toruspage(width, height, [slide])`** A doughnut from a flat sheet, and its shape number τ
+
+- `width` of the sheet
+- `height` of the sheet
+- `slide` *(may be left out)* how far the top slides along (0)
+
+Example: `toruspage(4, 3, 1)`
+
+**`conepage(angle)`** A page with a wedge cut out
+
+- `angle` round the tip, in degrees
+
+Example: `conepage(270)`
+
+**`pagecircle(curvature, [radius])`** A circle on a ball or a saddle page
+
+- `curvature` above 0 a ball, below 0 a saddle
+- `radius` *(may be left out)* of the circle (1)
+
+Example: `pagecircle(1, 1)`
+
+**`screenfacts(across, up, diagonal, [eyes], [curve])`** Your screen as a page
+
+- `across` dots across
+- `up` dots up
+- `diagonal` in inches
+- `eyes` *(may be left out)* how far away, in cm (60)
+- `curve` *(may be left out)* radius of a curved screen, in mm (flat)
+
+Example: `screenfacts(1920, 1080, 15.6, 60)`
+
+**`thicksheet(thickness, folds, [strip])`** Folding real paper, which is thick
+
+- `thickness` of the sheet
+- `folds` how many times
+- `strip` *(may be left out)* length of the strip
+
+Example: `thicksheet(0.1, 7)`
+
+**`fractalpage(copies, smaller)`** A page made of smaller copies of itself
+
+- `copies` how many copies it is made of
+- `smaller` how many times smaller each is
+
+Example: `fractalpage(8, 3)`
+
+## Ruler properties
+
+What distance means on the page. Choose a ruler and read its facts under **Properties**, **The ruler**. Add any of these there, or type it.
+
+### Ruler properties: Distance, edges and seams
+
+**`distances(a, b, [power])`** One gap by many rulers: straight, city blocks, biggest step, any power, light cone
+
+- `a` first spot
+- `b` second spot
+- `power` *(may be left out)* any power, 1 or more
+
+Example: `distances((0,0), (3,4), 3)`
+
+### Ruler properties: Grids: evenness, waves and other pages
+
+**`ultrametric(prime, numbers)`** Distance like a family tree
+
+- `prime` a prime
+- `numbers` whole numbers
+
+Or `ultrametric(table)`
+
+- `table` your own table of distances
+
+Example: `ultrametric(5, [1, 6, 26, 3])`
+
+### Ruler properties: Grids: webs, rulers and lines
+
+**`rulerfacts(E, F, G, [spot])`** What page a ruler belongs to, and how it can slide
+
+- `E` in front of dx²
+- `F` half of what is in front of dx dy
+- `G` in front of dy²
+- `spot` *(may be left out)* where
+
+Example: `rulerfacts(1, 0, x^2, (1, 0))`
+
+### Ruler properties: Holes, flows and nets
+
+**`cutlocus(surface, start)`** Where straight stops being shortest (3D)
+
+- `surface` three formulas in u and v
+- `start` where to start from
+
+Example: `cutlocus((cos(u)(3+cos(v)), sin(u)(3+cos(v)), sin(v)), (0,0))`
+
+### Ruler properties: Steps, laps and honest axes
+
+**`onewaydistance(from, to, up, down)`** Going back costs more
+
+- `from` where you start
+- `to` where you go
+- `up` cost of 1 forward
+- `down` cost of 1 back
+
+Example: `onewaydistance(0, 3, 1, 2)`
+
+### Ruler properties: The ruler
+
+**`rulercheck(rule, [spot])`** What a ruler makes of the page: its circle, its π, its areas
+
+- `rule` line, city, step, hexagon, wind, a power, or a rule in u and v, with x and y for the place
+- `spot` *(may be left out)* where ((0, 0))
+
+Example: `rulercheck(city)`
+
+**`rulersign(E, F, G)`** A ruler with a minus sign, as for space and time
+
+- `E` in front of dx²
+- `F` half of what is in front of dx dy
+- `G` in front of dy²
+
+Example: `rulersign(1, 0, -1)`
+
+**`distancetable(table)`** Is this table of distances a proper ruler?
+
+- `table` one row for each spot, inf for out of reach
+
+Example: `distancetable([[0,3,4],[3,0,5],[4,5,0]])`
+
+**`newruler(rule)`** A new ruler from an old one
+
+- `rule` the new length, from the old one d
+
+Example: `newruler(d/(1+d))`
+
+**`measuringstep(curve, [a], [b])`** A length that depends on the ruler (coastline effect)
+
+- `curve` a graph, an equation or a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `measuringstep((t, sin(t)+sin(3t)/2+sin(9t)/4+sin(27t)/8+sin(81t)/16), 0, 6)`
+
+**`datadistance(kind, first, second, [data])`** Distances for words and data
+
+- `kind` mahalanobis, cosine, jaccard, hamming, edit or hyperbolic
+- `first` a list, or a word
+- `second` another
+- `data` *(may be left out)* for mahalanobis: rows of data
+
+Example: `datadistance(edit, kitten, sitting)`, `datadistance(mahalanobis, [1,1], [0,0], [[0,0],[1,1],[2,1],[1,3]])`
+
+**`densitydistance(spots, [from], [to], [power])`** The way that keeps to crowded places
+
+- `spots` a list of spots
+- `from` *(may be left out)* which one (1)
+- `to` *(may be left out)* which one (the last)
+- `power` *(may be left out)* of each hop (2)
+
+Example: `densitydistance([[0,0],[1,0.8],[2,1],[3,0.8],[4,0]], 1, 5, 3)`
+
+**`warpedruler(rule, [at])`** A page from a rule for going round
+
+- `rule` how much going round is stretched, at distance r
+- `at` *(may be left out)* where to look (1)
+
+Example: `warpedruler(sin(r))`
+
+**`arrowcarry(turn, [grow], [path])`** Your own rule for carrying arrows: twist and drift
+
+- `turn` how much an arrow turns for a step across and up
+- `grow` *(may be left out)* how much it grows ((0, 0))
+- `path` *(may be left out)* a path in t (a circle)
+
+Example: `arrowcarry((0, 0.2x), (0.1, 0), (cos(t), sin(t)))`
+
+**`roundabout(across, along, up)`** When you may not go straight up
+
+- `across` how far across
+- `along` how far along
+- `up` how far up
+
+Example: `roundabout(0, 0, 1)`
+
+**`scaleeffect(times)`** What changes when every length is doubled
+
+- `times` what each length is multiplied by
+
+Example: `scaleeffect(2)`
+
 ## Axis properties
 
 What an axis is, and what its numbers do. Add any of them under **Properties**, **The axes**, or type it.
@@ -3087,19 +3329,6 @@ Example: `gridnodes(lobatto, 6)`
 
 Example: `gapround(350, 10)`
 
-### Axis properties: Grids: evenness, waves and other pages
-
-**`ultrametric(prime, numbers)`** Distance like a family tree
-
-- `prime` a prime
-- `numbers` whole numbers
-
-Or `ultrametric(table)`
-
-- `table` your own table of distances
-
-Example: `ultrametric(5, [1, 6, 26, 3])`
-
 ### Axis properties: Light, spins, scanners and machines
 
 **`gantry(gantry, [collimator], [couch], [distance])`** Radiotherapy angles: gantry, collimator, couch (IEC 61217)
@@ -3257,15 +3486,6 @@ Example: `vocaltract([1,1,1,1], 17.5)`
 - `owner` *(may be left out)* 1 if a break belongs to the step below
 
 Example: `stepmap(50, 10, 100, [1,2,4])`
-
-**`onewaydistance(from, to, up, down)`** Going back costs more
-
-- `from` where you start
-- `to` where you go
-- `up` cost of 1 forward
-- `down` cost of 1 back
-
-Example: `onewaydistance(0, 3, 1, 2)`
 
 **`opticsign(x, y, [z])`** Is a crystal positive or negative?
 
@@ -4091,14 +4311,6 @@ Example: `pedalcurve(x^2, (0, 0))`
 
 ### Point properties: Distance, edges and seams
 
-**`distances(a, b, [power])`** One gap by many rulers: straight, city blocks, biggest step, any power, light cone
-
-- `a` first spot
-- `b` second spot
-- `power` *(may be left out)* any power, 1 or more
-
-Example: `distances((0,0), (3,4), 3)`
-
 **`conecircle(arms, radius, angle)`** Once round a point where any number of lines meet, at any angle
 
 - `arms` how many lines meet
@@ -4263,13 +4475,6 @@ Example: `sky(equatorial to galactic, 266.405, -28.936)`, `sky(equatorial to ecl
 
 ### Point properties: Folds, trees and hills
 
-**`foldcorner(angles, [open])`** Does this paper corner fold flat?
-
-- `angles` between the creases, in degrees
-- `open` *(may be left out)* how far one crease is folded, in degrees
-
-Example: `foldcorner([60, 90, 120, 90], 60)`
-
 **`treedistance(a, b, same)`** How far apart two family trees are
 
 - `a` inner branch lengths of the first tree
@@ -4302,13 +4507,6 @@ Example: `cornercone((1,0,0.3), (0,1,0.3), (-1,0,0.3), (0,-1,0.3))`
 - `spot` the spot to mirror
 
 Example: `mirrorthrough(x^2+y^2=4, (1,0.5))`
-
-**`cutlocus(surface, start)`** Where straight stops being shortest (3D)
-
-- `surface` three formulas in u and v
-- `start` where to start from
-
-Example: `cutlocus((cos(u)(3+cos(v)), sin(u)(3+cos(v)), sin(v)), (0,0))`
 
 ### Point properties: Light, spins, scanners and machines
 
@@ -5867,13 +6065,6 @@ Example: `errorgrowth(x^2-1, 1.001)`
 
 Example: `roundstep(1000, 0.00000001)`
 
-**`conecap(angle, area)`** Round off a cone’s tip
-
-- `angle` round the tip, in degrees
-- `area` of the cap
-
-Example: `conecap(270, 0.5)`
-
 **`looptwist(surface, spot, out)`** Carry an arrow round a loop: how far does it turn?
 
 - `surface` an equation in x, y and z
@@ -7062,6 +7253,72 @@ Example: `fitgap([[0,0.1],[1,0.9],[2,2.2],[3,2.8]], x)`
 
 Example: `knotof((sin(t)+2sin(2t), cos(t)-2cos(2t), -sin(3t)))`
 
+**`wholecurve(curve)`** A curve from end to end, both ends for ever
+
+- `curve` a formula in x, an equation or a path in t
+
+Example: `wholecurve(y=x^2)`
+
+**`sightdistance(road, [clear], [speed], [a], [b])`** How far a driver sees round a bend
+
+- `road` the middle of the lane, in metres
+- `clear` *(may be left out)* clear space beside it (5)
+- `speed` *(may be left out)* metres each second (25)
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `sightdistance(x^2+y^2=90000, 6, 25)`
+
+**`slidetime(curve, [a], [b], [gravity])`** Time to slide down a curve, from each start
+
+- `curve` the slide, with y as height
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+- `gravity` *(may be left out)* (9.81)
+
+Example: `slidetime((t-sin(t), cos(t)-1), 0, pi)`
+
+**`hangforce(curve, [a], [b], [weight])`** The pull in a chain of that shape
+
+- `curve` the shape of the chain
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+- `weight` *(may be left out)* for each step of length (1)
+
+Example: `hangforce(y=2cosh(x/2), -3, 3, 5)`
+
+**`stiffnesslength(curve, [a], [b])`** How far a thread keeps its way (persistence length)
+
+- `curve` the thread
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `stiffnesslength((t, 0.4sin(3t)+0.3sin(5.3t)+0.2cos(8.1t)), 0, 60)`
+
+**`projectivelength(f, [a], [b])`** A length that every camera angle agrees on
+
+- `f` a graph, like y = x^4
+- `a` *(may be left out)* from x (1)
+- `b` *(may be left out)* to x (2)
+
+Example: `projectivelength(y=x^4, 1, 2)`
+
+**`surfacefacts(surface, [reach])`** Everything about a surface: area, space inside, holes, bend
+
+- `surface` an equation in x, y and z, or three rules in u and v
+- `reach` *(may be left out)* how far out to look
+
+Example: `surfacefacts(x^2+y^2+z^2=1)`
+
+**`keepspace(shape, grid, [what], [rule])`** Bend a curve or surface in space but keep one thing
+
+- `shape` a curve in t, a surface in u and v, or an equation in x, y and z
+- `grid` three rules, like (x+y/2, y, z)
+- `what` *(may be left out)* length, area, volume and more (length or area)
+- `rule` *(may be left out)* for total a rule, for flow a field
+
+Example: `keepspace(x^2+y^2+z^2=1, (x+y/2, y, 2z), volume)`
+
 **`colourblind(colour, …)`** Can everyone tell these colours apart?
 
 - `colour` *(as many as you like)* colours like #ff5a9d
@@ -7417,12 +7674,6 @@ Example: `group(D4)`, `group(Z2xZ4)`
 Example: `groupsoforder(12)`
 
 ### Everything else you can ask: Holes, flows and nets
-
-**`sheets(curve)`** How answers swap when x walks round
-
-- `curve` a polynomial in x and y, set to 0
-
-Example: `sheets(y^3 - 3y - x)`
 
 **`roundflow(radius, dimension)`** When a ball shrinks away, by each flow
 

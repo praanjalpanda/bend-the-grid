@@ -1,5 +1,5 @@
 // ---------- what goes in each box of every command, in plain words. The Properties panel and the documentation are both made from this ----------
-// name | G the grid, A an axis, P a point, C a curve, - something else | box=what it is; box?=may be left out (what is used then); box...=as many as you like. Two ways to fill it: a || between them
+// name | G the grid, A an axis, P a point, C a curve, S the page, R the ruler, - something else | box=what it is; box?=may be left out (what is used then); box...=as many as you like. Two ways to fill it: a || between them
 // @ at the end says where it comes from by itself: @x @y @p the point, @z the point as x + iy, @o all your points, @i its index, @f the graph as a formula, @F as an equation, @H as a height, @C as a path, @R as an area, @u @v as a flow, @K as whatever kind of curve it is, @a @b the part of it that is drawn
 const INPUTS_TEXT=`domain|C|f=a formula in x@f
 range|C|f=a formula in x@f
@@ -188,10 +188,10 @@ supportcurve|C|h=distance from the middle to the tangent facing t
 curvegenus|C|curve=an equation in x and y@F
 shapemodes|-|shape...=three or more shapes, each a list of corners
 elasticdistance|C|first=a path in t;second=another path;a?=t from (0);b?=t to (1)
-distances|P|a=first spot;b=second spot@p;power?=any power, 1 or more
+distances|R|a=first spot;b=second spot@p;power?=any power, 1 or more
 windtime|G|from=first place;to=second place;speed=your own speed;wind=the wind, as an arrow
 gapround|A|a=first number;b=second number;turn?=size of a full turn (360)
-joineddistance|G|kind=1 tube, 2 Möbius strip, 3 doughnut, 4 Klein bottle, 5 projective plane;width=of the sheet;height=of the sheet;a=first spot;b=second spot
+joineddistance|S|kind=1 tube, 2 Möbius strip, 3 doughnut, 4 Klein bottle, 5 projective plane;width=of the sheet;height=of the sheet;a=first spot;b=second spot
 bendangle|G|here=how slow this side is;there=how slow the other side is;angle=from the line straight across, in degrees
 conecircle|P|arms=how many lines meet;radius=of the circle;angle=between two lines, in degrees
 balltriangle|G|a=first side, in degrees;b=second side;c=third side;radius?=of the ball (1)
@@ -232,18 +232,18 @@ puiseux|P|curve=an equation in x and y@F;spot?=where ((0, 0))@p
 reebgraph|G|surface=an equation in x, y and z@F;direction?=which way to slice ((0, 0, 1))
 sky|P|systems=like equatorial to galactic, or just one of them;along=right ascension, longitude or azimuth;up=declination, latitude or altitude;more?...=a year, or your latitude and the sidereal time
 pdesolve|-|equation=like u_t = u_xx;condition?...=like u(0,t) = 0 or u(x,0) = sin(x)
-foldcorner|P|angles=between the creases, in degrees;open?=how far one crease is folded, in degrees
+foldcorner|S|angles=between the creases, in degrees;open?=how far one crease is folded, in degrees
 treedistance|P|a=inner branch lengths of the first tree;b=of the second;same=1 if both branch the same way, else 0
 mergetree|G|heights=a row of heights
 cusp|P|a=in front of x²/2;b=in front of x
 axisblur|G|theta=how much x and y differ when swapped;width?=how well x is known
-ultrametric|A|prime=a prime;numbers=whole numbers||table=your own table of distances
+ultrametric|R|prime=a prime;numbers=whole numbers||table=your own table of distances
 bottleneck|G|sides=sides of each cell;corner=cells at each corner||link...=links by their two ends
 wavefit|G|spacing=in wavelengths;angle?=where the beam points, in degrees (0)
 lacunarity|G|table=a table of numbers from 0 up
 latinsquare|G|size=2 to 15
 evenness|G|pattern=square, hex, shaken, apart, random, or your own list of spots
-finiteplane|G|prime=how many numbers there are;slope?=slope of the line to draw (1)
+finiteplane|S|prime=how many numbers there are;slope?=slope of the line to draw (1)
 skewfamily|G|across=how far a line moves in x for each step in z;up=how far it moves in y
 codestrength|G|layout=rotated, planar or toric;size?=cells across (3)
 cellreuse|G|channels=how many sets of channels;loss?=how fast the signal fades, a power (4)
@@ -272,12 +272,12 @@ discrepancy|G|spots=halton, hammersley, grid, random, golden, or a list of spots
 rodgap|G|radius?=of a rod, in steps, up to 0.5 (0.2);inside?=ε of the rod (8.9);outside?=ε round it (1);grid?=square or triangle (square)
 webfacts|G|family...=a formula that stays the same along each line. A spot at the end says where to look
 surfacenet|G|surface=three formulas in two letters;spot=where@p
-rulerfacts|G|E=in front of dx²;F=half of what is in front of dx dy;G=in front of dy²;spot?=where@p
+rulerfacts|R|E=in front of dx²;F=half of what is in front of dx dy;G=in front of dy²;spot?=where@p
 leafkinds|G|slope=a number, or a formula in y that repeats every 1
 gridclass|G|table=where one step along x and one along y end up
 moire|G|spacing=of the first grid;turn=of the second, in degrees;spacing2?=of the second (same)
 crosspoints|G|points=rows of [x, y, index];arms?=how many a cross has (4)
-pagekind|G|page=plane, ball, torus, tube, mobius, klein, projective, or a number of handles
+pagekind|S|page=plane, ball, torus, tube, mobius, klein, projective, or a number of handles
 group|-|name=like Z6, D4, S4, A5, Q8, Dic3, F21 or Z2xZ4
 groupsoforder|-|size=how many elements
 penrose|G|steps?=how many times to cut the tiles
@@ -286,13 +286,13 @@ meshholes|G|face...=each face by its corners, in order
 lamenet|G|rules=where (u, v, w) goes, three formulas;spot=which address
 quadnet|G|a=first corner;b=second;c=third;d=fourth
 cornercone|P|a=first edge leaving the corner [x, y, z];b=second;c=third;d=fourth
-sheets|-|curve=a polynomial in x and y, set to 0
+sheets|S|curve=a polynomial in x and y, set to 0
 roundflow|-|radius=of the ball;dimension=1 for a circle, 2 for a ball’s surface
 kinkpair|-|a=first number, not 0;b=second number;time?=when (0)
 mirrorthrough|P|curve=an equation in x and y@F;spot=the spot to mirror@p
 curveflow|C|shape=the corners of a closed shape;how?=shorten, keep area, spread, elastic or grain (shorten);time?=how long (0.5);grain?=for grain: how many directions (2)
 persistence|G|spots=2 to 36 spots
-cutlocus|P|surface=three formulas in u and v;start=where to start from
+cutlocus|R|surface=three formulas in u and v;start=where to start from
 meshedit|G|change=collapse, split, flip, fuse, spike or open, with the corners;face...=each face by its corners
 knot|-|name=like trefoil or 5_2||p=turns one way;q=turns the other way||braid=a list like [1,-2,1,-2]
 lattice|G|a=first arrow;b=second arrow;c?=third arrow||name=square, hexagonal, cubic, bcc, fcc, D4, E8 or Leech
@@ -591,7 +591,7 @@ seamcheck|G|left=rule of the first grid (X, Y);right=rule of the second;address=
 delaypath|P|rule=x′, where x is now and w is a while ago;before=what x was before the start;delay=how long ago;time?=how long to run (10 delays)
 errorgrowth|P|f=a formula in x@f;x=where@x
 roundstep|P|number=how far from 0@x;close?=how close to a centre there (0)
-conecap|P|angle=round the tip, in degrees;area=of the cap
+conecap|S|angle=round the tip, in degrees;area=of the cap
 looptwist|P|surface=an equation in x, y and z@F;spot=where@p;out=how far out to walk||cone=the word cone;angle=the angle round its tip, in degrees
 nextterms|-|number...=the start of a sequence
 floquet|-|table=formulas in t;time=how long until it repeats
@@ -645,7 +645,7 @@ lagrangepoints|G|share=the lighter one's share of the whole mass, up to 0.5
 hillsphere|P|orbit=size of the orbit;stretched=0 to 1;small=mass of the planet;big=mass of its sun
 lightorder|P|a=an event (time, place);b=another
 stepmap|A|value=the number;from=start of the range;to=its end;steps=what each step gives;owner?=1 if a break belongs to the step below
-onewaydistance|A|from=where you start;to=where you go;up=cost of 1 forward;down=cost of 1 back
+onewaydistance|R|from=where you start;to=where you go;up=cost of 1 forward;down=cost of 1 back
 opticsign|A|x=slowing along x;y=along y;z?=along z
 wrapto|A|value=the number;from=where the circle is cut;to=one full turn on;owner?=1 to write the cut as the top end
 climb|A|value=the number;from=start of a lap;to=its end;low=value at the start;high=value at the end;rise?=climb for each lap (high − low)
@@ -824,6 +824,33 @@ crosscurves|C|family=a formula in x and y that stays the same along each curve@H
 isogonal|C|angle=to the x-lines, in degrees;grid?=tilted, polar, logpolar, or a rule (polar);start?=the address to start at ((1, 0));far?=how far to go (6)
 fitgap|C|points=spots like [[0,1],[1,3],[2,5]];f?=the curve, a formula in x (x)@f;free?=how many numbers were fitted (2)
 knotof|C|path=a closed path in space@C;a?=from@a;b?=to@b
+wholecurve|C|curve=a formula in x, an equation or a path in t@K
+sightdistance|C|road=the middle of the lane, in metres@K;clear?=clear space beside it (5);speed?=metres each second (25);a?=from@a;b?=to@b
+slidetime|C|curve=the slide, with y as height@K;a?=from@a;b?=to@b;gravity?=(9.81)
+hangforce|C|curve=the shape of the chain@K;a?=from@a;b?=to@b;weight?=for each step of length (1)
+stiffnesslength|C|curve=the thread@K;a?=from@a;b?=to@b
+projectivelength|C|f=a graph, like y = x^4@f;a?=from x (1);b?=to x (2)
+surfacefacts|C|surface=an equation in x, y and z, or three rules in u and v;reach?=how far out to look
+keepspace|C|shape=a curve in t, a surface in u and v, or an equation in x, y and z;grid=three rules, like (x+y/2, y, z);what?=length, area, volume and more (length or area);rule?=for total a rule, for flow a field
+pagefacts|S|page=plane, sphere, torus, tube, klein, projective, mobius, disc, ring, pants, cone, hyperbolic, a number of handles, or minus a number of one-sided patches;edges?=how many (as it is);ends?=ways to run off for ever (as it is);cones?=a list of cone points, like [2,3,7]
+gluingword|S|sides=the sides in order, like abAB. A big letter is that side the other way
+toruspage|S|width=of the sheet;height=of the sheet;slide?=how far the top slides along (0)
+conepage|S|angle=round the tip, in degrees
+pagecircle|S|curvature=above 0 a ball, below 0 a saddle;radius?=of the circle (1)
+screenfacts|S|across=dots across;up=dots up;diagonal=in inches;eyes?=how far away, in cm (60);curve?=radius of a curved screen, in mm (flat)
+thicksheet|S|thickness=of the sheet;folds=how many times;strip?=length of the strip
+fractalpage|S|copies=how many copies it is made of;smaller=how many times smaller each is
+rulercheck|R|rule=line, city, step, hexagon, wind, a power, or a rule in u and v, with x and y for the place;spot?=where ((0, 0))
+rulersign|R|E=in front of dx²;F=half of what is in front of dx dy;G=in front of dy²
+distancetable|R|table=one row for each spot, inf for out of reach
+newruler|R|rule=the new length, from the old one d
+measuringstep|R|curve=a graph, an equation or a path in t@K;a?=from@a;b?=to@b
+datadistance|R|kind=mahalanobis, cosine, jaccard, hamming, edit or hyperbolic;first=a list, or a word;second=another;data?=for mahalanobis: rows of data
+densitydistance|R|spots=a list of spots;from?=which one (1);to?=which one (the last);power?=of each hop (2)
+warpedruler|R|rule=how much going round is stretched, at distance r;at?=where to look (1)
+arrowcarry|R|turn=how much an arrow turns for a step across and up;grow?=how much it grows ((0, 0));path?=a path in t (a circle)
+roundabout|R|across=how far across;along=how far along;up=how far up
+scaleeffect|R|times=what each length is multiplied by
 colourblind|C|colour...=colours like #ff5a9d
 tobase|A|number=a whole number;base=2 to 36`;
 const INPUTS=Object.fromEntries(INPUTS_TEXT.split('\n').map(l=>{const[n,own,...r]=l.split('|');return[n,{own,forms:r.join('|').split('||').map(f=>f.split(';').map(s=>{const i=s.indexOf('='),m=/^(\w+)(\?)?(\.\.\.)?$/.exec(s.slice(0,i)),c=/^(.*)@([a-zA-Z])$/.exec(s.slice(i+1));return{k:m[1],opt:!!m[2],more:!!m[3],d:c?c[1]:s.slice(i+1),from:c?.[2]||''}}))}]}));

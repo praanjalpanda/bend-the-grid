@@ -6,7 +6,8 @@ Ordinary graphing tools fix the grid and let you change the equation. Here you c
 
 - **Keep equation:** the formula stays, and its shape changes with the grid.
 - **Keep shape:** the shape stays, and its formula is rewritten live for the new grid.
-- **And also keep:** with a graph chosen, pick one more thing to give back after the bend, like its length, area, symmetry or its angle to the grid lines. The bent graph stays as a faint line. **Properties → A curve** compares Keep equation and Keep shape side by side.
+- **And also keep:** with a graph chosen, pick one more thing to give back after the bend, like its length, area, symmetry or its angle to the grid lines. The bent graph stays as a faint line. **Properties → A curve** compares Keep equation and Keep shape side by side. It works for lines, areas, polygons, and curves and surfaces in 3D.
+- **The page and the ruler:** under **Properties** you can also choose the page (a tube, a doughnut, a Klein bottle) and what distance means on it, and read what each choice forces.
 
 **Try it: https://praanjalpanda.github.io/bend-the-grid/**
 
@@ -690,6 +691,35 @@ Everything here is in **Help**, ready to press.
 | `isogonal(45, polar, (1,0), 3)` | A path at one angle to the grid lines |
 | `fitgap([[0,0.1],[1,0.9],[2,2.2],[3,2.8]], x)` | How well a curve fits spots, with its band |
 | `knotof((sin(t)+2sin(2t), cos(t)-2cos(2t), -sin(3t)))` | Which knot a path in space makes |
+| `pagefacts(torus)` | What a page is: handles, sides, edges, loops, and what they force |
+| `pagefacts(sphere, 0, 0, [2,3,7])` | A page with cone points |
+| `gluingword(abAB)` | Glue the sides of a shape and see what page it makes |
+| `toruspage(4, 3, 1)` | A doughnut from a flat sheet, and its shape number τ |
+| `conepage(270)` | A page with a wedge cut out |
+| `pagecircle(1, 1)` | A circle on a ball or a saddle page |
+| `screenfacts(1920, 1080, 15.6, 60)` | Your screen as a page |
+| `thicksheet(0.1, 7)` | Folding real paper, which is thick |
+| `fractalpage(8, 3)` | A page made of smaller copies of itself |
+| `rulercheck(city)` | What a ruler makes of the page: its circle, its π, its areas |
+| `rulersign(1, 0, -1)` | A ruler with a minus sign, as for space and time |
+| `distancetable([[0,3,4],[3,0,5],[4,5,0]])` | Is this table of distances a proper ruler? |
+| `newruler(d/(1+d))` | A new ruler from an old one |
+| `measuringstep((t, sin(t)+sin(3t)/2+sin(9t)/4+sin(27t)/8+sin(81t)/16), 0, 6)` | A length that depends on the ruler (coastline effect) |
+| `datadistance(edit, kitten, sitting)` | Distances for words and data |
+| `datadistance(mahalanobis, [1,1], [0,0], [[0,0],[1,1],[2,1],[1,3]])` | Distance counted in usual spreads |
+| `densitydistance([[0,0],[1,0.8],[2,1],[3,0.8],[4,0]], 1, 5, 3)` | The way that keeps to crowded places |
+| `warpedruler(sin(r))` | A page from a rule for going round |
+| `arrowcarry((0, 0.2x), (0.1, 0), (cos(t), sin(t)))` | Your own rule for carrying arrows: twist and drift |
+| `roundabout(0, 0, 1)` | When you may not go straight up |
+| `scaleeffect(2)` | What changes when every length is doubled |
+| `wholecurve(y=x^2)` | A curve from end to end, both ends for ever |
+| `surfacefacts(x^2+y^2+z^2=1)` | Everything about a surface: area, space inside, holes, bend |
+| `keepspace(x^2+y^2+z^2=1, (x+y/2, y, 2z), volume)` | Bend a curve or surface in space but keep one thing |
+| `sightdistance(x^2+y^2=90000, 6, 25)` | How far a driver sees round a bend |
+| `slidetime((t-sin(t), cos(t)-1), 0, pi)` | Time to slide down a curve, from each start |
+| `hangforce(y=2cosh(x/2), -3, 3, 5)` | The pull in a chain of that shape |
+| `stiffnesslength((t, 0.4sin(3t)+0.3sin(5.3t)+0.2cos(8.1t)), 0, 60)` | How far a thread keeps its way (persistence length) |
+| `projectivelength(y=x^4, 1, 2)` | A length that every camera angle agrees on |
 | `colourblind(#ff5a9d, #ff9a3c, #33c2a8)` | Can everyone tell these colours apart? |
 | `windingnumber((3cos(t)+cos(3t), 2sin(2t)), (2,0))` | How often a curve goes round a point |
 | `normalcone((0,0),(4,0),(5,3),(1,4), 2)` | Every way that points straight out of a corner |

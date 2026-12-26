@@ -904,3 +904,98 @@ Everything about one graph is under **Properties → A curve**. It fills itself 
 | y = x² on log-polar, Keep equation | **2.7290** | 2.7288 |
 
 The four in bold were worked out again with 200,000 steps, which gave the app’s numbers. The file rounded them from a few steps by hand.
+
+### Added after that: what was not covered
+
+| What | Where | Command |
+|---|---|---|
+| Locks for shaded areas and polygons | And also keep, under the graph | `keepcurve` takes `polygon(…)` too |
+| Locks for curves and surfaces in 3D: 20 for a curve, 14 for a surface | And also keep, in 3D | `keepspace` |
+| Facts about a surface: area, space inside, holes, bend, symmetry | Properties, A curve, in 3D | `surfacefacts` |
+| Numbers for the whole of a graph that never ends | Properties, A curve | `wholecurve` |
+| Sight distance | Add a property | `sightdistance` |
+| Tautochrone, isochrone, brachistochrone | Add a property | `slidetime` |
+| Tension | Add a property | `hangforce` |
+| Persistence length | Add a property | `stiffnesslength` |
+| Projective invariant length | own card, for a graph | `projectivelength` |
+| Stroke count | own card, for a path in t | `curvemotion` |
+
+### Sources for the rows Pass 2 left without one
+
+These come from search results, not from reading each page in full.
+
+| Row | Source |
+|---|---|
+| Description length | [Grünwald, minimum description length](https://arxiv.org/pdf/math/0406077), [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity) |
+| Asymptotes | [Asymptotes and perfect curves](https://arxiv.org/pdf/1307.6153), [arXiv 2503.03390](https://arxiv.org/pdf/2503.03390) |
+| Space filling | [Space-filling curve](https://en.wikipedia.org/wiki/Space-filling_curve), [arXiv 2501.04705](https://arxiv.org/pdf/2501.04705) |
+| Catenary, and tension | [Hanging cables and spider threads](https://arxiv.org/pdf/2302.09054), [Cables and the catenary shape, UBC](https://civil-terje.sites.olt.ubc.ca/files/2024/03/Cables-and-the-Catenary-Shape.pdf) |
+| Brachistochrone, tautochrone | [MacTutor](https://mathshistory.st-andrews.ac.uk/HistTopics/Brachistochrone/), [Tautochrone curve](https://en.wikipedia.org/wiki/Tautochrone_curve) |
+| Roulette | [MathWorld](https://mathworld.wolfram.com/Roulette.html) |
+| Tolerance | [lyon, flattening tolerance](https://docs.rs/crate/lyon_bezier/^0.8.5), [arXiv 2405.00127](https://arxiv.org/pdf/2405.00127) |
+| Fit error, noise level | [NIST handbook, residual standard deviation](https://itl.nist.gov/div898/handbook/pri/section5/pri599.htm), [and lack of fit](https://itl.nist.gov/div898/handbook/pmd/section4/pmd446.htm) |
+| Label | [W3C, SVG accessibility](https://www.w3.org/wiki/SVG_Accessibility/Authoring) |
+| Aliasing | [W3C, non-text contrast](https://w3.org/WAI/WCAG22/Understanding/non-text-contrast), which covers anti-aliased thin lines |
+| Colour-blind safety | [W3C, use of colour](https://w3.org/WAI/WCAG22/Understanding/use-of-color.html) |
+| Is a coordinate line, seam and pole | [Curvilinear coordinates](https://en.wikipedia.org/wiki/Curvilinear_coordinates), [MathWorld](https://mathworld.wolfram.com/CurvilinearCoordinates.html) |
+| Shared symmetry with the grid | [Square lattice](https://en.wikipedia.org/wiki/Square_lattice), [dihedral group of order 8](https://en.wikipedia.org/wiki/Dihedral_group_of_order_8) |
+| Holonomy | [nLab, parallel transport](https://ncatlab.org/nlab/show/parallel+transport) |
+| Action | [Stationary-action principle](https://en.wikipedia.org/wiki/Action_principles) |
+| Convex or concave | [OpenStax Calculus 1, section 4.5](https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph) |
+| Sight distance | [NCHRP report 910](https://nap.nationalacademies.org/read/25537/chapter/3) |
+| Stroke count | [Teulings, handwriting strokes](https://www.ai.rug.nl/~lambert/papers/iwfhr1-montreal.pdf) |
+| Persistence length on a flat page | [arXiv 1608.01347](https://arxiv.org/pdf/1608.01347) |
+| Projective length | [arXiv 1810.06675](https://arxiv.org/pdf/1810.06675) |
+
+Still without a source: foci of a curve that is not a conic, dense curves, tangencies with grid lines, branches per address, number of terms, and the count of roots.
+
+## The page and the ruler (Run 7): 48 and 42 rows
+
+**Properties → The page** and **Properties → The ruler**. Choosing one there changes the picture too.
+
+### The page
+
+| Rows | Where | Command |
+|---|---|---|
+| 1 to 11 pieces, handles, sides, Euler number, closed, edges, ends, loops, holes by size, unrolled page, wraps | The page, Its shape | `pagefacts` |
+| 12 corners, 13 cuts | Tools, Cuts, and Fit a shape | `gluingword`, `sheets` |
+| 14 to 16 gluing, copies, basic tile | The page (choose one), Tools, Join the edges | `gluingword`, `toruspage` |
+| 17, 18 cone points and the corrected Euler number | Add a property | `pagefacts(sphere, 0, 0, [2,3,7])`, `conepage` |
+| 19 layers | Add a property | `sheets` |
+| 20 to 23 dimension, sheet-like, points told apart, smooth | The page, Its shape | `pagefacts`, `gluingword(aaa)` shows one that is not a sheet |
+| 24 to 26 model, angle shape τ, kind of angles | The page, Its shape and Its size | `toruspage`, `pagefacts` |
+| 27 to 30 network, fractal, pixel, finite page | Add a property | `netfacts`, `fractalpage`, `gridsteps`, `finiteplane` |
+| 31 to 33 in space, keeping lengths, bent | The page, Its shape | `pagefacts` |
+| 34, 35 creases, thickness | Add a property | `foldcorner`, `foldtiling`, `thicksheet` |
+| 36, 37 ready-made pages, ways to draw one | The page, Ready-made grids, the ball or saddle slider | `pagefacts`, `pagecircle` |
+| 38 to 41, 46, 47 screen, shape, dots, curve, eyes | The page, Your screen | `screenfacts` |
+| 42 to 45, 48 window, zoom, squareness, detail, background | The page, What you see of it | |
+
+### The ruler
+
+| Rows | Where | Command |
+|---|---|---|
+| 1 to 7 rules a distance has to keep | The ruler, A small step | `rulercheck`, `distancetable` |
+| 8 to 17 curvature, complete, moves, size, area, cut points, safe radius | The ruler, Bending, and The whole page | `rulerfacts`, `pagecircle`, `toruspage`, `cutlocus` |
+| 18 to 20, 23 unit circle, both ways, one way only, π | The ruler, A small step | `rulercheck` |
+| 21, 22 wind, changes from place to place | The ruler (choose it) | `rulercheck(wind)` |
+| 24 signs | Add a property | `rulersign` |
+| 25 only some ways allowed | Add a property | `roundabout` |
+| 26 to 29, 31 carrying arrows, twist, drift, holonomy, straightest | The ruler, The whole page, and Tools, Carry an arrow round | `arrowcarry` |
+| 30 area rules | The ruler, A small step | `rulercheck` |
+| 32, 33, 36 place weight, crowded places, warped | The ruler (choose it) | `densitydistance`, `warpedruler` |
+| 34, 35 mesh, data | Add a property | `netfacts`, `datadistance` |
+| 37 to 39, 41 smallest length, unit, scale, digits | Tools, Ruler, and The ruler | `scaleeffect` |
+| 40 measuring step | Add a property | `measuringstep` |
+| 42 a ruler from a ruler | The ruler (choose it) | `newruler` |
+
+### Checked against the file
+
+| What | App | File |
+|---|---|---|
+| Circle of radius 1 on a ball, a saddle and a 270° cone | 5.2871, 7.384, 4.7124 | 5.287, 7.384, 4.712 |
+| π for city blocks, biggest step, ellipse, hexagon | 4, 4, 3.1416, 3 | the same |
+| (0, 0) to (3, 4): city, step, ellipse | 7, 4, 4.272 | the same |
+| Wind 0.5: how much worse the other way | 3 | 3 |
+| Octant of a ball, its angles | 270° | 270° |
+| Handles 2 | Euler number −2 | −2 |
