@@ -36,7 +36,7 @@ let done=0,long=0;
 for(const[eqs,sets,d3]of[[e2,[...s2,...Array.from({length:12},()=>flatOnly(wild()))],false],[e3,[...s3,...Array.from({length:4},wild)],true]])for(const o of sets){const g=G(o),P=place(g);let S;
   try{S=symGrid(g,x,y,d3?z:undefined)}catch(e){assert.equal(e.message,'long');long+=eqs.length;continue}
   const f=S.map(p=>comp(parse(show(p,12))));for(let i=0;i<10;i++){const a=[rnd(-1,1),rnd(-1,1),d3?rnd(-1,1):0];nearP(f.map(h=>h(...a)),P(...a),'X, Y, Z rules')}
-  for(const s of eqs){let t;try{t=rewrite(one(s,d3),S,12)}catch(e){assert.equal(e.message,'long',s+': '+e.stack);long++;continue}
+  for(const s of eqs){let t;try{t=rewrite(one(s,d3),S,15)}catch(e){assert.equal(e.message,'long',s+': '+e.stack);long++;continue}
     const A=side(t,1.7,d3),B0=side(s,1.7,d3),B=(...a)=>B0(...P(...a)),pt=()=>[rnd(-1.4,1.4),rnd(-1.4,1.4),d3?rnd(-1.4,1.4):0];
     for(let i=0;i<60;i++){let p=pt(),q=pt();if(!(B(...p)*B(...q)<0)||P(...p)[3]!==7||P(...q)[3]!==7)continue; // find a point on the shape, then it must solve the new equation
       const mid=(k)=>p.map((v,j)=>v+(q[j]-v)*k);let lo=0,hi=1;for(let n=0;n<60;n++){const m=(lo+hi)/2;B(...p)*B(...mid(m))>0?lo=m:hi=m}
