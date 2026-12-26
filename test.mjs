@@ -451,6 +451,12 @@ for(const n of names){const e=(X.ASK[n]||X.EXPLORE[n])[0],b=e.slice(e.indexOf('(
 assert.equal(bad.join('\n'),'')});
 when('docs',()=>{ // DOCUMENTATION.md is made from the app, so it has to match it
 execFileSync(process.execPath,['docs/make.mjs','check'],{stdio:'pipe'})});
+when('quick',()=>{ // formulas turned into code give exactly what walking the tree gives, and a point grid's searches find every spot
+const X=new Function(src+';return{comp,slowComp,compAll,codeOf,tree,tokens,toText,letters,plainField,contour,HOT}')(),A=t=>X.tree(X.tokens(X.toText(t))),env={a:1.7,b:-.4};
+for(const t of['x^2+y^2-4','sin(x)cos(y)+e^(x-y)','(x+1)^(1/3)-x^(2/3)','x^-1+y^-2','a x^b+b','{x<0: -x, x>2: x^3, y}','max(x,y)-min(x,2)','mod(x,3)+abs(y)','sum(x^n/n, n, 1, 5)','int(t^2, t, 0, x)','normalcdf(x)','2^x-y^x','(x+y)^2+(x+y)^3+sin(x+y)','x y/(x^2+y^2)']){const a=A(t),slow=X.slowComp(a,env),f=X.comp(a,env);assert(typeof X.codeOf([a],env,{x:0,y:1,z:2},false)==='function','no code for '+t);for(let i=0;i<X.HOT+60;i++){const p=[(i*.37)%7-3.2,(i*.61)%5-2.4,1];assert(Object.is(f(...p),slow(...p)),`${t} at ${p}`)}}
+const two=X.compAll([A('x+y'),A('x y')]);for(let i=0;i<X.HOT+9;i++)assert.deepEqual(two(i,2),[i+2,2*i]);
+const F=(x,y)=>(x-.3)**2+(y+.2)**2-.0004,c=X.contour(F,-6,6,-6,6,360);assert(c.length>=4,'a very small ring is still found');
+const J={how:'mul',s:1,w:0,bg:0,cut:null,l:[[2,2,-.5,1,0,0,2],[-2,-1,1.5,1,0,0,2],[0,3,1/3,1,0,0,2]]},f=X.plainField(J);for(let i=0;i<40;i++){const p=[(i*1.37)%9-4.4,(i*2.11)%8-3.9],l=f.all(...f.at(...p));assert(l.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1e-6),'the spot itself is among those with its address: '+p)}});
 when('families',()=>{ // Arnold's list of flat spots, each one as it stands and after bending the letters
 const X=new Function(src+';return{FLAT}')();const poly=(str,n,N)=>{const T=X.FLAT.tab(n,N),c=new Float64Array(T.L);for(const t of str.replace(/ /g,'').replace(/-/g,'+-').split('+').filter(Boolean)){const m=/^(-?[\d.]*)(.*)$/.exec(t),e=[0,0,0].slice(0,n);for(const q of m[2].matchAll(/([xyz])(?:\^(\d+))?/g))e['xyz'.indexOf(q[1])]+=+(q[2]||1);c[T.at(e)]+=m[1]===''?1:m[1]==='-'?-1:+m[1]}return[T,c]};
 const bend=(T,c)=>{const n=T.n,L=X.FLAT.line(T,n===2?[.8,.6]:[.8,.6,.1]),M=X.FLAT.line(T,n===2?[-.5,.9]:[-.5,.9,.2]),K=n===3?X.FLAT.line(T,[.1,-.3,1.1]):null,q=(l,a,b)=>{l[T.at(n===2?[a,b]:[a,b,0])]+=.3;return l};return X.FLAT.into(T,c,T,[q(L,1,1),q(M,2,0),...K?[q(K,0,2)]:[]])};

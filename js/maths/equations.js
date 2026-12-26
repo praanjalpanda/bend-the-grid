@@ -1,9 +1,30 @@
 function oddRoot(e){ // powers like 1/3 and 2/3 have a real answer below zero. Gives its sign, or 0 where there is none
   if(Number.isInteger(e))return 0;for(let q=3;q<100;q+=2){const p=Math.round(e*q);if(Math.abs(e*q-p)<1e-12*q)return p%2?-1:1}return 0}
-function comp(a,env={},slot={x:0,y:1,z:2}){ // syntax tree -> fast function of up to 3 numbers
-  const c=b=>comp(b,env,slot);
+// ---------- a formula that is asked for often becomes real code ----------
+// Walking the tree costs a call for every sign in it. After HOT calls it is written out as one function, and parts that turn up twice are worked out once.
+// Only names made here (p, q, r, k0, t0 ...) go into that code, never typed text. The numbers sit outside it, so a slider that moves uses the same code again.
+const HOT=400,madeCode=new Map(),rootPow=(b,e,s)=>b<0?s*(-b)**e:b**e,square_=b=>b*b;let noCode=false,seenVars=null;
+function codeOf(list,env,slot,many){
+  if(noCode)return null;const K=[],at=new Map(),memo=new Map(),out=[];let size=0;
+  const k=v=>{let i=at.get(v);if(i===undefined){i=K.length;K.push(v);at.set(v,i)}return'k'+i},num=v=>Number.isInteger(v)&&Math.abs(v)<20&&!Object.is(v,-0)?v<0?`(${v})`:String(v):k(v),
+    put=(s,inside)=>{if((size+=s.length)>60000)throw Error('too long');let m=memo.get(s);if(m)return m;if(inside)return`(${s})`;m='t'+memo.size;memo.set(s,m);out.push(`const ${m}=${s};`);return m};
+  const go=(a,i)=>{const w=a[0],c=b=>go(b,i);if(w==='n')return num(a[1]);
+    if(w==='v'){const s=slot[a[1]],v=env[a[1]];return s===0?'p':s===1?'q':s===2?'r':v?.cell?`${k(v)}.val`:k(v)}
+    if(w==='f')return put(`${k(FN[a[1]])}(${c(a[2])})`,i);if(w==='f2')return put(`${k(FN2[a[1]])}(${c(a[2])},${c(a[3])})`,i);if(w==='fn')return put(`${k(FNN[a[1]][2])}(${a.slice(2).map(c)})`,i);
+    if(w==='pw')return put(a.slice(2).map(([t,e])=>`${t[1].slice(1).map((o,n)=>`${k(TEST[o])}(${go(t[2+n],true)},${go(t[3+n],true)})`).join('&&')||'true'}?${go(e,true)}:`).join('')+go(a[1],true),i); // only the piece that is needed gets worked out
+    if(w==='^'&&![...letters(a[2])].some(n=>n in slot||env[n]?.cell)){const e=slowComp(a[2],env,slot)(),s=oddRoot(e),b=c(a[1]);if(s)return put(`${k(rootPow)}(${b},${num(e)},${s})`,i);if(e===2)return put(/^\w+$/.test(b)?`${b}*${b}`:`${k(square_)}(${b})`,i);if(e===-1)return put(`1/${b}`,i)}
+    if(w==='+'||w==='*'||w==='^')return put(`${c(a[1])}${w==='^'?'**':w}${c(a[2])}`,i);
+    return put(`${k(slowComp(a,env,slot))}(p,q,r)`,i)};
+  try{const l=list.map(a=>go(a,false)),body=`${out.join('')}return ${many?`[${l}]`:l[0]}`,key=K.length+'|'+body;let f=madeCode.get(key);if(!f){if(madeCode.size>400)madeCode.clear();f=new Function('K',`${K.map((_,i)=>`const k${i}=K[${i}];`).join('')}return(p,q,r)=>{${body}}`);madeCode.set(key,f)}return f(K)}
+  catch(e){if(e instanceof EvalError)noCode=true;return null}} // a page that allows no made-up code keeps walking the tree
+function soonFast(list,env,slot,many){const was=seenVars,seen=seenVars=[];let l;try{l=list.map(a=>slowComp(a,env,slot))}finally{seenVars=was;if(was)was.push(...seen)}
+  if(!many&&(list[0][0]==='n'||list[0][0]==='v'))return l[0];const slow=many?(p,q,r)=>l.map(f=>f(p,q,r)):l[0];let n=0,f=slow;
+  return(p,q,r)=>{if(f===slow&&++n>HOT){f=seen.every(([k,v])=>Object.is(env[k],v))&&codeOf(list,env,slot,many)||slow;if(f===slow)n=-Infinity}return f(p,q,r)}}
+const XYZ_={x:0,y:1,z:2},comp=(a,env={},slot=XYZ_)=>soonFast([a],env,slot,false),compAll=(l,env={},slot=XYZ_)=>soonFast(l,env,slot,true); // compAll: several formulas at once, as a list
+function slowComp(a,env={},slot={x:0,y:1,z:2}){ // syntax tree -> function of up to 3 numbers
+  const c=b=>slowComp(b,env,slot);
   if(a[0]==='n')return()=>a[1];
-  if(a[0]==='v'){const s=slot[a[1]],v=env[a[1]];if(s===undefined&&Array.isArray(v))throw Error('A list can only make several curves.');return s===0?p=>p:s===1?(p,q)=>q:s===2?(p,q,r)=>r:v?.cell?()=>v.val:()=>v}
+  if(a[0]==='v'){const s=slot[a[1]],v=env[a[1]];if(s===undefined)seenVars?.push([a[1],v]);if(s===undefined&&Array.isArray(v))throw Error('A list can only make several curves.');return s===0?p=>p:s===1?(p,q)=>q:s===2?(p,q,r)=>r:v?.cell?()=>v.val:()=>v}
   if(a[0]==='f'){const f=FN[a[1]],u=c(a[2]);return(p,q,r)=>f(u(p,q,r))}
   if(a[0]==='f2'){const f=FN2[a[1]],u=c(a[2]),v=c(a[3]);return(p,q,r)=>f(u(p,q,r),v(p,q,r))}
   if(a[0]==='int'||a[0]==='sum'||a[0]==='prod'){const cell={cell:true,val:0},s2={...slot};delete s2[a[1]];const f=comp(a[2],{...env,[a[1]]:cell},s2),lo=c(a[3]),hi=c(a[4]);

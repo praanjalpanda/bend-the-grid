@@ -1,6 +1,7 @@
 // ---------- drawing, shared ----------
 const uiFont=()=>getComputedStyle(document.body).fontFamily;
-const css=n=>{cv.style.color=n[0]==='-'?`var(${n})`:n;const c=getComputedStyle(cv).color;cv.style.color='';return c};
+let cssNow=null;const css=n=>{if(!cssNow){cssNow=new Map();queueMicrotask(()=>cssNow=null)}let c=cssNow.get(n);if(!c)cssNow.set(n,c=css_(n));return c}; // asked for hundreds of times in one picture
+const css_=n=>{cv.style.color=n[0]==='-'?`var(${n})`:n;const c=getComputedStyle(cv).color;cv.style.color='';return c};
 let W,H,dpr,crisp=1,drawnSteps=[1,1];
 function size(c){const r=cv.getBoundingClientRect();dpr=(devicePixelRatio||1)*crisp;W=r.width;H=r.height;if(!W||!H)return;const a=Math.round(W*dpr),b=Math.round(H*dpr);if(c.width!==a||c.height!==b){c.width=a;c.height=b}return true}
 const word=(v,turn,rough)=>(rough&&!turn?String(+v.toPrecision(3)):turn?(t=>/pi|^-?\d+$/.test(t)?t.replace('pi','π'):String(+v.toPrecision(3)))(numeric(v)):Math.abs(v)>=1e7?String(+v.toPrecision(6)):String(+v.toPrecision(12))).replace(/^-/,'−').replace(/e\+/,'e');

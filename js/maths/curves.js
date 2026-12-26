@@ -5,7 +5,12 @@ function root(f,a,b){ // f changes sign between 0 and 1: home in on where. Where
   return Math.abs(a-b)<=gap*.1?lo+(hi-lo)*(a===b?.5:a/(a-b)):null}
 function contour(F,x0,x1,y0,y1,N=300){
   const dx=(x1-x0)/N,dy=(y1-y0)/N,W=N+1,v=new Float64Array(W*W),out=[];
-  for(let j=0;j<W;j++)for(let i=0;i<W;i++)v[j*W+i]=F(x0+i*dx,y0+j*dy);
+  const at_=(i,j)=>v[j*W+i]=F(x0+i*dx,y0+j*dy);
+  if(N%2||N<150)for(let j=0;j<W;j++)for(let i=0;i<W;i++)at_(i,j);
+  else{ // every second spot first. The rest only where the value could reach 0: next to a change of sign, near a hole, or where it is small beside how fast it changes
+    const M=N/2,on=new Uint8Array(M*M);for(let j=0;j<W;j+=2)for(let i=0;i<W;i+=2)at_(i,j);
+    for(let j=0;j<M;j++)for(let i=0;i<M;i++){const a=v[2*j*W+2*i],b=v[2*j*W+2*i+2],c=v[(2*j+2)*W+2*i],d=v[(2*j+2)*W+2*i+2],lo=Math.min(a,b,c,d),hi=Math.max(a,b,c,d);if(!(lo>0||hi<0)||!isFinite(hi-lo)||Math.min(Math.abs(lo),Math.abs(hi))<=2*(hi-lo))for(let q=Math.max(0,j-1);q<=Math.min(M-1,j+1);q++)for(let p=Math.max(0,i-1);p<=Math.min(M-1,i+1);p++)on[q*M+p]=1}
+    for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){if(!(i%2||j%2))continue;const a=Math.min(M-1,i>>1),b=Math.min(M-1,j>>1),p=i%2?a:Math.max(0,(i>>1)-1),q=j%2?b:Math.max(0,(j>>1)-1);if(on[b*M+a]||on[q*M+p]||on[b*M+p]||on[q*M+a])at_(i,j);else v[j*W+i]=v[(j-j%2)*W+i-i%2]}}
   const cut=(i,j,k,l)=>{const a=v[j*W+i],b=v[l*W+k];if(!(a>=0&&b<0||a<0&&b>=0))return;
     const at=t=>[x0+(i+(k-i)*t)*dx,y0+(j+(l-j)*t)*dy],t=root(t=>F(...at(t)),a,b);if(t!==null)return at(t)};
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){
