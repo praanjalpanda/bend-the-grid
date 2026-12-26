@@ -1340,6 +1340,8 @@ btg                                              type line after line
 
 `btg help` lists every option. Put quotes round each line, so the terminal leaves it alone.
 
+**On Windows:** it works in PowerShell 7 and in the command prompt. The older Windows PowerShell may say that running scripts is disabled. `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` turns that on. Don’t call `btg.cmd` from PowerShell instead, because Windows then drops every `^`.
+
 **For other programs:** add `--json` and the answer comes back as data: the value, points, paths, table, steps and text. If something goes wrong, the message goes to the error stream and the exit code is 1. `btg run - --json` reads questions from another program, one a line, and answers each on a line of its own.
 
 **What it uses:** answers come from the same files as the website, so every command and property is there. Pictures come from the real page in a hidden Edge, Chrome, Chromium or Brave, so you need one of those for `.png`, `.svg` and `.stl`. If yours is in an unusual place, put its path in `BTG_BROWSER`. The algebra library and the font are fetched the first time they are needed and kept in your cache folder. After that, none of it needs the internet. Weather, money and encyclopedia look-ups are only on the website for now.
