@@ -2,7 +2,7 @@
 
 This is made from the app itself by `docs/make.mjs`, so it always matches it. For a first look, read the [README](README.md) instead.
 
-It covers 895 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
+It covers 907 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
 
 ## Contents
 
@@ -1971,6 +1971,58 @@ Example: `commute((1, 0, 0), (0, 1, x), (0,0,0))`
 
 Example: `reebgraph((sqrt(x^2+z^2)-2)^2+y^2=0.5)`
 
+### Grid properties: Grids: distance, bend and best fit
+
+**`howbent(grid, [x0], [x1], [y0], [y1])`** How bent a grid is, from 0 to 100
+
+- `grid` a name from Ready-made, or two rules like (x+y/2, y)
+- `x0` *(may be left out)* x from. Left empty, I pick a part that fits (-1)
+- `x1` *(may be left out)* x to (1)
+- `y0` *(may be left out)* y from (0)
+- `y1` *(may be left out)* y to (2)
+
+Example: `howbent(Polar)`, `howbent((x+y/2, y))`
+
+**`gridgap(first, second, [x0], [x1], [y0], [y1])`** How different two grids are
+
+- `first` a name, or two rules like (x+y/2, y)
+- `second` the other grid
+- `x0` *(may be left out)* x from. Left empty, I pick a part that fits (-1)
+- `x1` *(may be left out)* x to (1)
+- `y0` *(may be left out)* y from (0)
+- `y1` *(may be left out)* y to (2)
+
+Example: `gridgap(Polar, Elliptic)`
+
+**`gridwalk(grid, from, to)`** Distance between two addresses, from the grid’s own steps
+
+- `grid` a name, or two rules like (x+y/2, y)
+- `from` the first address, like (0,1)
+- `to` the second address
+
+Example: `gridwalk(Polar, (0,1), (pi/2,2))`
+
+**`bestgrid(curve)`** The grid on which a curve is a straight line
+
+- `curve` a formula in x, or a path like (2cos(t), sin(t))
+
+Example: `bestgrid(x^2)`, `bestgrid((2cos(t), sin(t)))`
+
+**`roughgrid(smooth, [height])`** A grid whose lines are fractal
+
+- `smooth` how smooth the lines are, between 0 and 1
+- `height` *(may be left out)* how high the first wave is (0.35)
+
+Example: `roughgrid(0.5)`
+
+**`randomgrid(shake, reach, [gap])`** Paper whose spots are shaken at random
+
+- `shake` how far spots are shaken
+- `reach` how far one shake reaches
+- `gap` *(may be left out)* how far apart two spots are (1)
+
+Example: `randomgrid(0.3, 1, 2)`
+
 ### Grid properties: Folds, trees and hills
 
 **`mergetree(heights)`** Dips that fill and join as water rises
@@ -3082,6 +3134,18 @@ What distance means on the page. Choose a ruler and read its facts under **Prope
 - `power` *(may be left out)* any power, 1 or more
 
 Example: `distances((0,0), (3,4), 3)`
+
+### Ruler properties: Grids: distance, bend and best fit
+
+**`breakdistance(from, to, slide, [direction], [where])`** Distance across a break, with some or all of the gap
+
+- `from` one spot
+- `to` the other
+- `slide` how far one side slid
+- `direction` *(may be left out)* which way the break runs, in degrees. 0 is up (0)
+- `where` *(may be left out)* how far the break is from the middle (0)
+
+Example: `breakdistance((-1,0), (2,1), 1.5, 0, 0.5)`
 
 ### Ruler properties: Grids: evenness, waves and other pages
 
@@ -4844,6 +4908,49 @@ Example: `puiseux(y^2 = x^3)`
 - `more` *(may be left out)* *(as many as you like)* a year, or your latitude and the sidereal time
 
 Example: `sky(equatorial to galactic, 266.405, -28.936)`, `sky(equatorial to ecliptic, 80, 20, 1850)`, `sky(equatorial, 266.405, -28.936)`, `sky(equatorial to galactic, 17h45m40s, -29d0m28s)`
+
+### Point properties: Points: distance, landmarks and motion
+
+**`indexdistance(index, from, to, [strength])`** Distance between two addresses round one point
+
+- `index` the point’s index
+- `from` the first address
+- `to` the second address
+- `strength` *(may be left out)* the point’s strength (1)
+
+Example: `indexdistance(1/2, (0,1), (1,2))`
+
+**`pointruler(points, spot, [strength])`** What each point does to the size of a step
+
+- `points` each as [x, y, index], in a list
+- `spot` where
+- `strength` *(may be left out)* strength of the whole grid (1)
+
+Example: `pointruler([[-1,0,1/2],[1,0,1/2]], (0,1))`
+
+**`landmarks(from, to, spot)`** Lay one map on another by its landmarks
+
+- `from` landmarks as (x, y), in a list
+- `to` where each one goes
+- `spot` what else to move
+
+Example: `landmarks([(0,0),(4,0),(0,4),(4,4)], [(0,0),(5,1),(0,4),(5,6)], (2,2))`
+
+**`foldaddress(share, code)`** An address of 0s and 1s on a fractal
+
+- `share` what is left after each squeeze, between 0 and 0.5
+- `code` 0s and 1s with a dot, like 1011.0110
+
+Example: `foldaddress(0.3, 1011.0110)`
+
+**`threebody(masses, places, speeds, [time])`** Three bodies on a figure of eight
+
+- `masses` 2 to 5 masses, in a list
+- `places` where each starts
+- `speeds` how each moves
+- `time` *(may be left out)* how long (10)
+
+Example: `threebody([1,1,1], [(-0.97000436,0.24308753),(0,0),(0.97000436,-0.24308753)], [(0.466203685,0.43236573),(-0.93240737,-0.86473146),(0.466203685,0.43236573)], 6.32591398)`, `threebody([10,1,0.1], [(0,0),(4,0),(4.5,0)], [(0,-0.15),(0,1.5),(0,2.9)], 12)`
 
 ### Point properties: Folds, trees and hills
 

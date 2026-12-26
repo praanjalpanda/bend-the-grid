@@ -229,6 +229,18 @@ stresspath|P|top=squeeze from above;side=squeeze from the sides;slope?=M of the 
 pseudotorsion|P|a=C4′;b=P;c=C4′;d=P;e=C4′
 vivaldi|P|a=first computer [x, y, height];b=second computer;delay?=a measured delay
 puiseux|P|curve=an equation in x and y@F;spot?=where ((0, 0))@p
+howbent|G|grid=a name from Ready-made, or two rules like (x+y/2, y);x0?=x from. Left empty, I pick a part that fits (-1);x1?=x to (1);y0?=y from (0);y1?=y to (2)
+gridgap|G|first=a name, or two rules like (x+y/2, y);second=the other grid;x0?=x from. Left empty, I pick a part that fits (-1);x1?=x to (1);y0?=y from (0);y1?=y to (2)
+gridwalk|G|grid=a name, or two rules like (x+y/2, y);from=the first address, like (0,1);to=the second address
+breakdistance|R|from=one spot;to=the other;slide=how far one side slid;direction?=which way the break runs, in degrees. 0 is up (0);where?=how far the break is from the middle (0)
+bestgrid|G|curve=a formula in x, or a path like (2cos(t), sin(t))@f
+roughgrid|G|smooth=how smooth the lines are, between 0 and 1;height?=how high the first wave is (0.35)
+randomgrid|G|shake=how far spots are shaken;reach=how far one shake reaches;gap?=how far apart two spots are (1)
+indexdistance|P|index=the point’s index;from=the first address;to=the second address;strength?=the point’s strength (1)
+pointruler|P|points=each as [x, y, index], in a list;spot=where@p;strength?=strength of the whole grid (1)
+landmarks|P|from=landmarks as (x, y), in a list;to=where each one goes;spot=what else to move@p
+foldaddress|P|share=what is left after each squeeze, between 0 and 0.5;code=0s and 1s with a dot, like 1011.0110
+threebody|P|masses=2 to 5 masses, in a list;places=where each starts;speeds=how each moves;time?=how long (10)
 reebgraph|G|surface=an equation in x, y and z@F;direction?=which way to slice ((0, 0, 1))
 sky|P|systems=like equatorial to galactic, or just one of them;along=right ascension, longitude or azimuth;up=declination, latitude or altitude;more?...=a year, or your latitude and the sidereal time
 pdesolve|-|equation=like u_t = u_xx;condition?...=like u(0,t) = 0 or u(x,0) = sin(x)

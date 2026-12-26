@@ -1002,6 +1002,18 @@ Everything here is in **Help**, ready to press.
 | `webfacts(x, y, x/y, (1-y)/(1-x), x(1-y)/(y(1-x)))` | How linked five sets of lines are |
 | `surfacenet((x, y, x^2-y^2), (0.3, 0.2))` | What kind of net this is on a surface |
 | `rulerfacts(1, 0, x^2, (1, 0))` | What page a ruler belongs to, and how it can slide |
+| `howbent(Polar)` | How bent a grid is, from 0 to 100, and why |
+| `gridgap(Polar, Elliptic)` | How different two grids are |
+| `gridwalk(Polar, (0,1), (pi/2,2))` | Distance between two addresses, from the grid’s own steps |
+| `breakdistance((-1,0), (2,1), 1.5, 0, 0.5)` | Distance across a break, with some or all of the gap |
+| `bestgrid(x^2)` | The grid on which a curve is a straight line. Press **Use this grid** to get it |
+| `roughgrid(0.5)` | A grid whose lines are fractal |
+| `randomgrid(0.3, 1, 2)` | Paper whose spots are shaken at random |
+| `indexdistance(1/2, (0,1), (1,2))` | Distance between two addresses round one point |
+| `pointruler([[-1,0,1/2],[1,0,1/2]], (0,1))` | What each point does to the size of a step |
+| `landmarks([(0,0),(4,0),(0,4),(4,4)], [(0,0),(5,1),(0,4),(5,6)], (2,2))` | Lay one map on another by its landmarks |
+| `foldaddress(0.3, 1011.0110)` | An address of 0s and 1s on a fractal |
+| `threebody([10,1,0.1], [(0,0),(4,0),(4.5,0)], [(0,-0.15),(0,1.5),(0,2.9)], 12)` | Where 2 to 5 bodies go when they pull on each other |
 | `leafkinds(0.3sin(2pi y))` | Do lines on a doughnut close up? |
 | `gridclass([[2,1],[1,1]])` | Can this grid be moved back to the plain one? |
 | `crosspoints([[-2,0,1/4],[2,0,-1/4]], 4)` | Lines that cut a grid into patches |
