@@ -236,6 +236,7 @@ breakdistance|R|from=one spot;to=the other;slide=how far one side slid;direction
 bestgrid|G|curve=a formula in x, or a path like (2cos(t), sin(t))@f
 roughgrid|G|smooth=how smooth the lines are, between 0 and 1;height?=how high the first wave is (0.35)
 randomgrid|G|shake=how far spots are shaken;reach=how far one shake reaches;gap?=how far apart two spots are (1)
+foldchance|G|grid=a name, or two rules like (x+y/2, y);shake=how far spots are shaken;reach=how far one shake reaches, in steps of the grid;x0?=x from. Left empty, I pick a part that fits (-1);x1?=x to (1);y0?=y from (0);y1?=y to (2)
 indexdistance|P|index=the point’s index;from=the first address;to=the second address;strength?=the point’s strength (1)
 pointruler|P|points=each as [x, y, index], in a list;spot=where@p;strength?=strength of the whole grid (1)
 landmarks|P|from=landmarks as (x, y), in a list;to=where each one goes;spot=what else to move@p

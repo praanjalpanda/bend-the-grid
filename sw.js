@@ -1,5 +1,5 @@
 // Opens the page from a saved copy, so it is quick and works with no internet from the first visit on. A new version is fetched whole, in the background, and shows from the next visit.
-const VERSION='86769d802e0f'; // docs/make.mjs writes this from the files themselves. A change here is what tells browsers there is something new
+const VERSION='1fb86a52831a'; // docs/make.mjs writes this from the files themselves. A change here is what tells browsers there is something new
 const KEEP='bend-the-grid ',BOX=KEEP+VERSION,at=self.registration.scope,home=new URL('./',at).href;
 const put=async(box,u,ours)=>{const r=await fetch(u,ours?{cache:'no-cache'}:{mode:'cors'});if(!r.ok)throw Error(u);await box.put(u,r.clone());return r};
 self.addEventListener('install',e=>e.waitUntil((async()=>{ // every file the page names. If one of ours fails, nothing changes and the old copy stays

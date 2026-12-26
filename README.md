@@ -1009,6 +1009,7 @@ Everything here is in **Help**, ready to press.
 | `bestgrid(x^2)` | The grid on which a curve is a straight line. Press **Use this grid** to get it |
 | `roughgrid(0.5)` | A grid whose lines are fractal |
 | `randomgrid(0.3, 1, 2)` | Paper whose spots are shaken at random |
+| `foldchance(Polar, 0.3, 1)` | How likely a shaken grid folds over itself |
 | `indexdistance(1/2, (0,1), (1,2))` | Distance between two addresses round one point |
 | `pointruler([[-1,0,1/2],[1,0,1/2]], (0,1))` | What each point does to the size of a step |
 | `landmarks([(0,0),(4,0),(0,4),(4,4)], [(0,0),(5,1),(0,4),(5,6)], (2,2))` | Lay one map on another by its landmarks |

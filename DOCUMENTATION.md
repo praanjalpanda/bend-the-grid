@@ -2,7 +2,7 @@
 
 This is made from the app itself by `docs/make.mjs`, so it always matches it. For a first look, read the [README](README.md) instead.
 
-It covers 907 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
+It covers 908 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
 
 ## Contents
 
@@ -2022,6 +2022,18 @@ Example: `roughgrid(0.5)`
 - `gap` *(may be left out)* how far apart two spots are (1)
 
 Example: `randomgrid(0.3, 1, 2)`
+
+**`foldchance(grid, shake, reach, [x0], [x1], [y0], [y1])`** How likely a shaken grid folds over itself
+
+- `grid` a name, or two rules like (x+y/2, y)
+- `shake` how far spots are shaken
+- `reach` how far one shake reaches, in steps of the grid
+- `x0` *(may be left out)* x from. Left empty, I pick a part that fits (-1)
+- `x1` *(may be left out)* x to (1)
+- `y0` *(may be left out)* y from (0)
+- `y1` *(may be left out)* y to (2)
+
+Example: `foldchance(Polar, 0.3, 1)`
 
 ### Grid properties: Folds, trees and hills
 
