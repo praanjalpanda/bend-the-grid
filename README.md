@@ -913,6 +913,20 @@ Everything here is in **Help**, ready to press.
 | `sweptcells((x(1+t), y(1+t/2)), (0, 0), 0.5)` | Does a moving grid lose any space? |
 | `wholesteps([3.4, 2.7, 6.4], [1, 1, -1])` | Whole steps that join up across seams |
 | `cubecheck((x-z)(y-w)=a-b)` | Does a rule for cells fit on a cube? |
+| `evenness(shaken)` | Is a pattern even on a big scale? |
+| `lacunarity([[1,0,0,0],[0,0,0,0],[0,0,1,1],[0,0,1,1]])` | How gappy a pattern is |
+| `axisblur(0.5, 1)` | A page where x and y can’t both be exact |
+| `finiteplane(7, 2)` | A page with only 49 spots |
+| `ultrametric(5, [1, 6, 26, 3])` | Distance like a family tree |
+| `skewfamily(-y, x)` | Straight lines that all miss each other |
+| `bottleneck(7, 3)` | How big a border every region has |
+| `bottleneck([1,2],[2,3],[3,1],[3,4],[4,5],[5,6],[6,4])` | The narrow neck of a network |
+| `wavefit(0.7, 30)` | Is an aerial’s spacing fine enough? |
+| `codestrength(rotated, 5)` | How many mistakes a grid of bits can mend |
+| `cellreuse(7)` | Phone masts that share channels |
+| `latinsquare(5)` | A fair plan for a test |
+| `weave(2, 2)` | Cloth from over and under |
+| `hopfrings(4, 2, 3)` | Rings that wind, linked 6 times (3D) |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

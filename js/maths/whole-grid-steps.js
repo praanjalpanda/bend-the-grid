@@ -18,3 +18,12 @@ Object.assign(ASK_STEPS,{
   fractaldimension:k=>[['Find the power d where all the sizes to the power d add up to 1',k.l(0).map(v=>`${wellSaid(v)}^d`).join(' + ')+' = 1'],['d',cellOf('fractaldimension',k,'Dimension')]],
   pagecolumns:k=>[['Take the edges and the gaps off the width, then share out the rest'],['Each column',rowsSaid('pagecolumns',k,1,1)]]
 });
+// pass 2
+Object.assign(ASK_STEPS,{
+  axisblur:k=>[['The two errors multiplied are at least θ ÷ 2',cellOf('axisblur',k,'The two')||'0'],['So the one fixes the other',cellOf('axisblur',k,'Then')||'nothing']],
+  ultrametric:k=>[['For numbers: how often does p divide the difference? The distance is 1 ÷ p to that power'],['Look at every three. Are the two longest sides equal?',ASK.ultrametric[1](k).said[0]]],
+  bottleneck:k=>k.args[0]?.[0]==='list'?[['Take every piece with up to half the dots and count the links that leave it'],['Divide by its dots and keep the smallest',cellOf('bottleneck',k,'Links')]]:[['With p sides and q cells at a corner, (q − 2) √(1 − 4 ÷ ((p − 2)(q − 2)))',`p = ${wellSaid(k.n(0))}, q = ${wellSaid(k.n(1))}`],['Border ÷ size',cellOf('bottleneck',k,'Border')]],
+  wavefit:k=>[['Waves also add up where sin of the angle is sin of the beam + m ÷ spacing'],['Those within −1 to 1 are real beams',cellOf('wavefit',k,'Extra')],['No extra beam while the spacing is under 1 ÷ (1 + sin of the angle)',cellOf('wavefit',k,'Can turn')]],
+  lacunarity:k=>[['For each box size, add up what is inside at every place'],['Average of the squares ÷ square of the average',rowsSaid('lacunarity',k,1,9)]],
+  latinsquare:k=>[['Letter: row + column, going round',rowsSaid('latinsquare',k,1,15)],[k.n(0)%2?'Number: row + 2 × column, going round':'With an even size that second rule repeats, so there are only letters',k.n(0)%2?'every pair once':'one square']]
+});

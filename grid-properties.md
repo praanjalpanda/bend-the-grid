@@ -643,6 +643,7 @@ The count holds: 118 new rows, 55 repeats, 15 known, and 31 with no source.
 | 33 | Kind of order | `penrose`, `quasiticks`, `socolar`, Facts (moves) | in already |
 | 34 to 41 | Colour pattern, cells, corners, matching sides, dual, Euler | `tilingfacts`, `meshquality`, `pagekind` | new. `tiling` now draws all eleven |
 | 46, 47 | Roundness, centre point | **Facts, About this grid** | new |
+| 48 | Side midpoints | **Facts, About this grid** | new, added with pass 2 |
 | 49, 50 | Structured, blocks | Tools, Split the cells, Join the edges; `facelist` | in already |
 | 51, 52 | Size change, stretch | **Facts, About this grid**, `meshquality` | new |
 | 53 | Line spacing | Axes | in already |
@@ -689,9 +690,61 @@ From its open list: `pagecolumns` for page layouts. `tonnetz` and `colourspot` w
 
 | What | How far it goes | What is missing for more |
 |---|---|---|
-| Side midpoints (48) | Not checked | The middles of neighbouring cells, compared with the side between them |
 | `webfacts`, three families that don’t fit | Doesn’t say if they can be made straight | The test for three families, which is much longer than for four |
 | `tilingfacts` | The eleven with one kind of corner | The patterns with 2 to 6 kinds |
 | `mapscore` | Skewness comes out about 0.03 above the published one | Knowing exactly how they averaged |
 | `netfacts` | 60 dots | A quicker way to find cuts |
 | `cubecheck` | Tries 40 sets of numbers | A proof by algebra |
+
+## Whole-grid properties, pass 2 (26 December)
+
+| Row | What | In the app | |
+|---|---|---|---|
+| 1 | Unit circle shape | Tools, Ruler; `indicatrix` | in already |
+| 2 | Big-scale evenness | `evenness` | new |
+| 3 | Cell size spread | **Facts, About this grid**; `evenness` | new |
+| 4 | Axis blur | `axisblur` | new |
+| 5 | Number system of addresses | `finiteplane`; `numberworld`, `padic` | the finite page is new |
+| 6 | Isosceles distance | `ultrametric` | new |
+| 7 | Linked lines | `linking`, `hopfrings` | in already. Rings that wind (Seifert) are new |
+| 8 | Skew family | `skewfamily` | new |
+| 9 | Spare coordinate | Meaning, three numbers that add to 0; `hexspot` | in already |
+| 10 | Bottleneck number | `bottleneck` | new |
+| 11, 12 | Open fraction, ghost dots | Tools, Gaps between cells | new, on any bent grid |
+| 13 | Squash response | `honeycomb` | in already |
+| 14 | Wave fit | `wavefit` | new |
+| 15 | Code strength | `codestrength` | new |
+
+The tilted grid’s own numbers (1, 0.5, 1 and an area of 0.866) now show live under Facts. From the list’s “not reached”: `lacunarity`, `latinsquare`, `weave` and `cellreuse`.
+
+### Its count of 144 is 140
+
+The list couldn’t name six rows from pass 1. They are the ones below, found by comparing the two lists. Four are in it twice.
+
+| Row it couldn’t name | |
+|---|---|
+| Amenable, spectral gap | The list itself calls both repeats of the bottleneck number |
+| Poisson ratio | The same as squash response |
+| Linked families | The same as linked lines |
+| Band gap, deformation class | Rows of their own |
+
+### Checked against known numbers
+
+| What | App | Known |
+|---|---|---|
+| Spread of cell sizes, random dots | 0.51 on 900 cells | 0.529 |
+| Extra beams start at, for squares and triangles | 0.5 and 0.577 waves, 13.4% fewer | the same |
+| Surface code, size 5 | [[25, 1, 5]] | [[25, 1, 5]] |
+| Border of the {7, 3} pattern | 0.4472 | 1/√5 |
+
+The list gives the flat code as [[2L(L−1), 1, L]]. The app counts the checks and gets 2L(L−1) + 1 bits.
+
+### Where these stop
+
+| What | How far it goes | What is missing for more |
+|---|---|---|
+| `evenness` | Measured on about 2300 dots, so the power is good to about 0.2 | Bigger patterns |
+| `finiteplane` | Draws primes up to 31. For 4, 8, 9… it only counts | Adding and multiplying in those fields |
+| `skewfamily` | Tries 169 lines, every pair | A proof by algebra |
+| Ghost dots | A rule of thumb from contrast, thickness and straightness | Nobody has a formula for it |
+| `bottleneck` | Networks up to 18 dots, exact | A quicker way for big ones |
