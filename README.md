@@ -857,6 +857,34 @@ Everything here is in **Help**, ready to press.
 | `hybridmix(109.47)` | sp, sp² or sp³ from an angle |
 | `handcentre([0,0,1], [1,0,-0.3], [-0.5,-0.9,-0.3], [-0.5,0.9,-0.3])` | Left- or right-handed (R or S) |
 | `densitypoint(e^(-(x-1)^2-y^2-z^2)+e^(-(x+1)^2-y^2-z^2), (0,0,0))` | Atom, bond, ring or cage |
+| `wallprices(3x+2y, x+y<=4, x+3y<=6, x>=0, y>=0)` | Best spot, and what each limit costs you |
+| `paretofront([[1,5],[2,4],[2,2],[4,3],[5,1],[3,1]])` | Which can’t be beaten on every goal |
+| `gamebalance([[3,0],[5,1]], [[3,5],[0,1]])` | Where neither player gains by changing |
+| `slopeaspect(4-x^2/4-y^2, (1,0.5))` | How steep, and which way water runs |
+| `peaks(e^(-(x-2)^2-y^2)+0.7e^(-(x+2)^2-y^2))` | Prominence and isolation of every peak |
+| `routemeasure([[0,0],[3,0],[3,4],[8,4]], [0,nan,14,24], 5)` | A spot by its distance along a route |
+| `framegap(51.5, -0.13, 1)` | How far off is an old map’s frame? |
+| `hotspots([[1,1,2,1],[1,8,9,2],[2,9,7,1],[1,1,2,1]])` | Hot and cold spots on a map |
+| `cornerscore([[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,9,9,9,9],[0,0,9,9,9,9],[0,0,9,9,9,9],[0,0,9,9,9,9]])` | Corners and edges in a picture (Harris) |
+| `blobsize(e^(-(x^2+y^2)/4.5), (0,0))` | How big is this blob? |
+| `fingerprint(sin(2x)+cos(3y)+x y/4, (0.5,0.3), 0.4)` | 128 numbers that describe a spot |
+| `foundagain([[0,0],[2,1],[5,5]], [[0.1,0],[2,1.2],[9,9],[4,0]], 0.3)` | Which spots turn up again? |
+| `colourspot([255, 99, 71])` | A colour as a point, and which text to use |
+| `colourgap([214, 39, 40], [44, 160, 44])` | Can everyone tell these colours apart? |
+| `orderfacts([1,2],[1,3],[2,4],[3,4],[4,5])` | Levels, smallest, biggest, and what can’t be compared |
+| `comparepoints((1,2), (2,1))` | Is one point below the other? |
+| `hubness([[0,0],[1,0],[-1,0],[0,1],[0,-1],[5,5]], 2)` | Which points are everyone’s neighbour |
+| `supportpoints([[0,0],[1,0],[0,1]], [[3,3],[4,3],[3,4]])` | The points that hold up a dividing line |
+| `likelihoodat([4,5,5,6,7,5,4,6], 9)` | How well a bell curve explains one point |
+| `layouttrust([[0,0,0],[1,0,0],[0,1,0],[5,5,5],[6,5,5]], [[0,0],[1,0],[0,1],[5,5],[6,5]], 2)` | Did a flat layout keep friends together? |
+| `linkcolours([1,2],[2,3],[3,1],[3,4],[4,5],[5,1])` | Fewest colours so linked dots differ |
+| `pagerank([1,2],[2,3],[3,1],[4,3])` | Where a random clicker ends up |
+| `spotset([[0,0],[2,0],[2,2],[0,2],[1,1]])` | Three on a line, four on a circle, outline layers |
+| `polarline(x^2/9+y^2/4=1, (4,3))` | The line that belongs to a point |
+| `harmonicpartner((0,0), (4,0), (3,0))` | Partner across two points |
+| `scalecentre((0,0), 1, (4,0), 2)` | Where one circle grows into another |
+| `brocard((0,0), (6,0), (1,4))` | The two Brocard points |
+| `contactorder(sin(x), x, 0)` | How closely two curves touch |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

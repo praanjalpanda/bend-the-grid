@@ -531,3 +531,87 @@ The 24 rows the list calls old were checked too. These had no command of their o
 | `bondsum` | 17 pairs with oxygen, any other with its length typed in | A bigger table |
 | `oxidation` | The school rules | Which atom pulls harder, for odd cases |
 | `digitcheck` | Counts digits | A proof for π. Nobody has one |
+
+## Point properties, part 6 and the clean-up (26 December)
+
+The list has 32 new rows, 49 it calls old under a new name, and a clean-up of everything before it. All 32 were checked against the app.
+
+| Row | What | In the app | |
+|---|---|---|---|
+| N1 | Allowed, and which walls it touches | `wallprices` | new |
+| N2 | Price of a wall | `wallprices` | new |
+| N3 | Can’t be beaten on every goal | `paretofront` | new |
+| N4 | Uphill steepness and direction | `slopeaspect`, `gradient` | slope angle and compass direction are new |
+| N5 | How much a peak stands out | `peaks` | new |
+| N6 | Distance to higher ground | `peaks` | new |
+| N7 | How much water passes through | `drainage` | in already |
+| N8 | Blob size | `blobsize` | new |
+| N9 | Local fingerprint | `fingerprint` | new |
+| N10 | Corner score | `cornerscore` | new |
+| N11 | Found again in new views | `foundagain` | new |
+| N12 | Nothing below, nothing above | `orderfacts`, `hasse` | new for any order |
+| N13 | Level | `orderfacts` | new |
+| N14 | Can’t be built from two others | `orderfacts` | new |
+| N15 | Can two points be compared | `comparepoints`, `orderfacts` | new |
+| N16, N17, N18, N19 | Farthest reach, nearness, well linked, core | `nodescores` | in already. `pagerank` is new |
+| N20 | Paired line | `polarline` | new |
+| N21 | How often a near neighbour | `hubness` | new |
+| N22 | Holds up the boundary | `supportpoints` | new |
+| N23 | Missing value | `nan` in `routemeasure` | new |
+| N24 | Measure | `routemeasure` | new |
+| N25 | Which map frame | `framegap`, `nationalgrid` | the size of the mistake is new |
+| N26 | Seen, hidden or not labelled | Points, "Seen?" | new |
+| N27 | Age and lifespan | Points, "Fades away as it gets older", and `age` and `life` in its rules | the fading is new |
+| N28 | Animation speed | Points, "Its own clock" | new for each point |
+| N29 | Who may move it | Points, "Dragging" | locking is in. "Who" isn’t, see below |
+| N30 | Colour class | `linkcolours` | new |
+| N31 | Convex or general position | `spotset` | new |
+| N32 | How well a model explains it | `likelihoodat` | new |
+
+These were among the 49 "old" ones, but had no command of their own:
+
+| What | In the app |
+|---|---|
+| Game saddle, Nash balance | `gamebalance` |
+| Brocard points | `brocard` |
+| Homothety centre | `scalecentre` |
+| Harmonic conjugate | `harmonicpartner` |
+| Order of contact | `contactorder` |
+| Embedding distortion | `layouttrust` |
+| Markers for colour-blind eyes | `colourgap` |
+
+The list never got to its open search. From that:
+
+| Field | In the app |
+|---|---|
+| Colour space | `colourspot`, new |
+| Disease maps | `hotspots`, new |
+| Embeddings | `layouttrust`, new. `pca`, `mds`, `tsne`, `umap` were in |
+| Music | `tonnetz`, `pitch`, `pitchclass`, in already |
+| Robots | `armfreedom`, `denavit`, `toolpoint`, in already |
+| Game maps | `isovist`, `life`, in already |
+
+### Its count of 257
+
+It holds. Every row number is in exactly one group or in the list of 29 repeats: 25 + 38 + 118 + 40 + 36 = 257, and 257 + 29 = 286. Which group a row goes in is still a choice.
+
+### Checked against known numbers
+
+| What | App | Known |
+|---|---|---|
+| Old Tokyo maps against GPS | 463 m to the north-west | about 450 m to the north-west |
+| Black against white | 21 : 1 | 21 : 1 |
+| Blob made with spread 1.5 | 1.5001 | 1.5 |
+| Brocard angle of an equal-sided triangle | 30° | 30° |
+| Prices for 3x+2y with x+y ≤ 4 | 3 and 1 | 3 and 1 |
+
+### Where these stop
+
+| What | How far it goes | What is missing for more |
+|---|---|---|
+| Who may move a point | One lock for everyone | Accounts, so a server |
+| `peaks` with a formula | A net of 121 by 121 spots | A finer net round each pass |
+| `framegap` | Seven old frames, good to a few metres | Each country’s own correction table |
+| `fingerprint` | One spot of a formula | Matching over whole photos |
+| `gamebalance` | Two players, up to 7 choices each | A search that doesn’t try every mix |
+| `wallprices` | Up to 5 letters | The same |
