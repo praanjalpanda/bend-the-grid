@@ -790,3 +790,22 @@ for(const h of['0.6cos(2t)','0.25cos(3t)','0.5sin(t)+0.3cos(2t)']){const P=X.pla
   const s3=Array.from({length:40},(_,i)=>[.618,.755,.57].map(k=>-1.1+2.2*((i+.5)*k%1)));for(const k of['flat','egorov'])for(let i=0;i<14;i++){const o={...X.PLAIN,own:null};for(const id of X.KEEPS[k][1])if(Math.random()<.4)o[id]=/^[yz][dl]$/.test(id)?X.PLAIN[id]+RND(-20,20):id==='xd'?RND(-20,20):RND(.05,.25);const e=X.everywhere3(X.place(o,{}),s3);assert(!e||e[k],k+' lock '+JSON.stringify(X.KEEPS[k][1].filter(q=>o[q]!==X.PLAIN[q])))}
   const M=o=>{const P=pl(o);return X.movesOf(P,sp(P)).join()};assert(/any turn/.test(M({xk:1,ym:-1}))&&!/slide/.test(M({xk:1,ym:-1}))&&/a quarter turn/.test(M({}))&&/slide sideways/.test(M({}))&&!/quarter/.test(M({fe:.5})),'moves that change nothing');near(X.crossRatio(pl({}),0,[.3,.4]),4/3,'cross ratio');for(const o of[{fe:.5},{fp:.5},{sa:.15,sb:.3}]){const f=X.flexAt(pl(o),[.7,.9]);near(f.flex,f.skew,'flexion is skewness where shapes are kept',1e-3)}const V=X.place({...X.PLAIN,own:X.SYSTEMS.Perspective.own,mid:1},{});near(X.crossRatio(V,1,[.3,.4]),4/3,'perspective keeps it',1e-6)}
 });
+when('audit',()=>{ // everything the full check of 26 December 2026 found
+  const X=new Function(src+';return{FN,FN2,FNN,evalText,explore,sideLimit,slopesLimit,ast,easy,diff,comp,topOverBottom,ofExp,ofRoot,place,made,PLAIN,plainError,clearAnswer}')(),near=(a,b,m,t=1e-9)=>assert(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${m}: ${a}, not ${b}`),one=(...l)=>analyse(l.map(toTex)).lines.at(-1);
+  // the same numbers as mpmath and SciPy
+  for(const[q,v]of[['besselj(0,40)',.00736689058423729],['besselj(5,40)',.12257346597711778],['fresnels(30)',.4893896744421938],['fresnelc(30)',.4999962473706099],['gamma(2.5,1.7)',.8488767894583207],['gammaregularized(2.5,1.7)',.3614300768962],['bernoulli(12)',-.2531135531135531],['bernoulli(30)',601580873.9006424],['prod(1+1/n^2,n,1,inf)',3.676077910374978],['int(1/sqrt(x),x,0,1)',2],['sum(1/n^2,n,1,inf)',Math.PI**2/6]])near(X.evalText(q,{}),v,q,1e-7);
+  assert(Number.isNaN(X.evalText('prod(1+1/n,n,1,inf)',{})),'a product that grows for ever');near(X.evalText('prod(1-1/n,n,2,inf)',{}),0,'a product that fades away');
+  // a graph copes with an end where the inside shoots up
+  near(X.comp(X.ast('int(1/sqrt(u),u,0,x)'),{},{x:0})(4),4,'in a graph',1e-6);
+  // slopes of whole powers at 0, and 0/0
+  {let p=X.ast('x^2/2');for(let i=0;i<4;i++)p=X.diff(p,'x');assert.equal(X.comp(p,{},{x:0})(0),0)}for(const[t,v]of[['(e^x-1-x)/x^2',.5],['(x-sin(x))/x^3',1/6],['(cos(x)-1+x^2/2)/x^4',1/24]])near(X.slopesLimit(X.ast(X.easy(t)),'x',0),v,t);assert.equal(X.slopesLimit(X.ast('1/x'),'x',0),null);
+  // formulas for integrals, checked by taking the slope again
+  for(const[t,f]of[['1/(x^2+2x+5)','topOverBottom'],['(x+1)/(x^2+3x+2)','topOverBottom'],['1/(e^x+1)','ofExp'],['e^(2x)/(1+e^x)','ofExp'],['sqrt(4-x^2)','ofRoot'],['3/sqrt(x^2+4)','ofRoot'],['1/sqrt(2x-x^2)','ofRoot'],['2sqrt(x^2+1)','ofRoot']]){const a=X.ast(t),F=X.comp(X.diff(X[f](a,'x'),'x'),{},{x:0}),g=X.comp(a,{},{x:0});for(const x of[.3,.9,1.4])near(F(x),g(x),t,1e-7)}
+  // typing
+  for(const[t,v]of[['½',.5],['2½',2.5],['1¾+¼',2],['2⁻¹',.5],['2¹⁰',1024],['6÷2',3]])near(one(t).value,v,t);near(one('dot([1,2,3],[4,5,6])').value,32,'arrows in square brackets');assert(/two ends/.test(one('int(x^2,x)').error)&&/two ends/.test(one('int(x^2)').error));
+  assert(!one('w=1+2i').error&&/1 \+ 2i/.test(one('w=1+2i').text||''),'a complex number, in 3D too');for(const t of['(1+2i)(3-i)','e^(i pi)'])assert(!analyse([toTex(t)],true).lines[0].error,t);assert(/flat curve/.test(analyse([toTex('r=3cos(4θ)')],true).lines[0].error));
+  // nothing technical reaches the page, whatever is typed
+  for(const t of['powerdiagram()','gridcrossings((0,0))','chromosome()','gridsteps([])','stats(abc)','linearfit(0,0,0)','finiteplane(7,(1,1))','mapscore((0,0))','decimals(x^2+y^2=4)']){const l=one(t);assert(l.error&&!/undefined|NaN|Cannot|not a function/.test(l.error),t+': '+l.error)}
+  assert.equal(X.clearAnswer({said:['It is Infinity'],lines:[],table:[['a','b'],['1','2'],['3','4'],['5','NaN'],['7','8']]},'x').table[3][1],'–');assert.equal(X.clearAnswer({said:['It is Infinity']},'x').said[0],'It is ∞');assert.throws(()=>X.clearAnswer({said:['y = NaNx']},'like(1)'),/like\(1\)/);
+  {const t=performance.now();one('endsup(-3, x-x^3-0.3y, (1,1))');assert(performance.now()-t<1500,'a runaway start is noticed quickly')}
+});

@@ -28,8 +28,8 @@ function slowComp(a,env={},slot={x:0,y:1,z:2}){ // syntax tree -> function of up
   if(a[0]==='f'){const f=FN[a[1]],u=c(a[2]);return(p,q,r)=>f(u(p,q,r))}
   if(a[0]==='f2'){const f=FN2[a[1]],u=c(a[2]),v=c(a[3]);return(p,q,r)=>f(u(p,q,r),v(p,q,r))}
   if(a[0]==='int'||a[0]==='sum'||a[0]==='prod'){const cell={cell:true,val:0},s2={...slot};delete s2[a[1]];const f=comp(a[2],{...env,[a[1]]:cell},s2),lo=c(a[3]),hi=c(a[4]);
-    if(a[0]==='int')return(p,q,r)=>(CAREFUL?careful:integrate)(v=>{cell.val=v;return f(p,q,r)},lo(p,q,r),hi(p,q,r));
-    return(p,q,r)=>{let s=a[0]==='sum'?0:1;const A=Math.round(lo(p,q,r)),B0=Math.round(hi(p,q,r)),B=Math.min(B0,A+(CAREFUL?2e6:5000));if(!isFinite(A)||Number.isNaN(B))return NaN;if(CAREFUL&&a[0]==='sum'&&B0===Infinity)return endless(k=>{cell.val=k;return f(p,q,r)},A);if(CAREFUL&&B<B0)TROUBLE||='unsure';for(let k=A;k<=B;k++){cell.val=k;const v=f(p,q,r);s=a[0]==='sum'?s+v:s*v}return s}}
+    if(a[0]==='int')return(p,q,r)=>{const g=v=>{cell.val=v;return f(p,q,r)},A=lo(p,q,r),B=hi(p,q,r);if(CAREFUL)return careful(g,A,B);if(A===B)return 0;return isFinite(A)&&isFinite(B)&&!(isFinite(g(A))&&isFinite(g(B)))?tanhSinh(g,A,B)[0]:integrate(g,A,B)}; // an end where it shoots up needs the slower rule, also in a graph
+    return(p,q,r)=>{let s=a[0]==='sum'?0:1;const A=Math.round(lo(p,q,r)),B0=Math.round(hi(p,q,r)),B=Math.min(B0,A+(CAREFUL?2e6:5000));if(!isFinite(A)||Number.isNaN(B))return NaN;if(CAREFUL&&a[0]==='sum'&&B0===Infinity)return endless(k=>{cell.val=k;return f(p,q,r)},A);if(CAREFUL&&a[0]==='prod'&&B0===Infinity){const g=k=>{cell.val=k;return f(p,q,r)};let first=1,k0=A;for(;k0<A+60;k0++)first*=g(k0);if(!first)return 0;if([0,1,9,99,999].every(d=>g(k0+d)>0)){const was=TROUBLE;TROUBLE='';const t=endless(k=>Math.log(g(k)),k0);if(!TROUBLE&&isFinite(t)){TROUBLE=was;return first*Math.exp(t)}if(TROUBLE==='diverges'){if(g(k0+999)>1)return NaN;TROUBLE=was;return 0}TROUBLE=was}}if(CAREFUL&&B<B0)TROUBLE||='unsure';for(let k=A;k<=B;k++){cell.val=k;const v=f(p,q,r);s=a[0]==='sum'?s+v:s*v}return s}}
   if(a[0]==='pw'){const other=c(a[1]),ps=a.slice(2).map(([k,e])=>[holds({ops:k[1].slice(1),sides:k.slice(2)},env,slot),c(e)]);return(p,q,r)=>{for(const[k,e]of ps)if(k(p,q,r))return e(p,q,r);return other(p,q,r)}}
   if(a[0]==='fn'){const f=FNN[a[1]][2],u=a.slice(2).map(c);return u.length===1?(p,q,r)=>f(u[0](p,q,r)):u.length===2?(p,q,r)=>f(u[0](p,q,r),u[1](p,q,r)):(p,q,r)=>f(...u.map(k=>k(p,q,r)))}
   if(a[0]==='rec'){const R=a[3].ready(env),u=c(a[2]);return(p,q,r)=>R.at(u(p,q,r))}
@@ -92,7 +92,7 @@ function line(t,fns,d3){
   if(!d3&&c.ops.length&&(L.has('θ')||lone==='r')){const at=f1('sqrt',['+',['^',['v','x'],N(2)],['^',['v','y'],N(2)]]),an=['f2','atan2',['v','y'],['v','x']];c.sides=c.sides.map(s=>swap(s,{r:at,θ:DEG?times(an,N(180/Math.PI)):an}));L=letters(['',...c.sides])}
   const has=space.some(s=>L.has(s));
   if(!c.ops.length){if(!has&&!L.has('θ'))return{kind:'value',sides:c.sides,conds};if(L.has(axis))throw Error(`Add an = sign, like ${d3?'x^2+y^2+z^2=4':'x^2+y^2=4'}.`);return{kind:'eq',sides:[['v',axis],c.sides[0]],ops:['='],conds}}
-  if(!has)throw Error(L.has('θ')?'Use θ like r = cos(3θ).':`Use ${d3?'x, y or z':'x or y'} in the equation.`);
+  if(!has)throw Error(L.has('θ')?d3&&lone==='r'?'r = … draws a flat curve. Switch to 2D to see it, or type a path like ((3cos(4t))cos(t), (3cos(4t))sin(t), 0).':'Use θ like r = cos(3θ).':`Use ${d3?'x, y or z':'x or y'} in the equation.`);
   if(c.ops.length>1&&c.ops.includes('='))throw Error('Use only one = sign.');
   if(c.ops[0]==='='&&isN(c.sides[1],0)){const s=c.sides[0];if(s[0]==='^'&&s[2][0]==='n'&&s[2][1]>0&&s[2][1]%2===0)c.sides[0]=s[1];else if(s[0]==='f'&&s[1]==='abs')c.sides[0]=s[2]} // (…)^2 = 0 only touches zero, … = 0 crosses it
   return{kind:c.ops[0]==='='?'eq':'ineq',...c,conds,strict:c.ops.some(o=>o==='<'||o==='>')}}

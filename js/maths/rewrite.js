@@ -84,5 +84,4 @@ function rewrite(part,S,d=4,vals={},extra){ // put the grid into an equation, co
 const near0=(a,b)=>Math.abs(a-b)<1e-9;
 const same=(g,skip)=>!g.own&&Object.keys(PLAIN).every(k=>skip.includes(k)||near0(g[k],PLAIN[k]));
 const isBall=g=>g.xk>0&&near0(g.ym,-g.xk)&&near0(g.zk,g.xk)&&near0(g.yn,-g.xk)&&same(g,['xk','ym','zk','yn']);
-const isPolar=g=>isBall(g)||g.xk>0&&near0(g.ym,-g.xk)&&same(g,['xk','ym']);
 const polar=(part,g,d3,d,vals)=>rewrite(part,symGrid(g,scale(letter('θ'),1/g.xk),add(letter('r'),num(-1/g.xk)),d3?isBall(g)?scale(letter('φ'),1/g.xk):letter('z'):num(0)),d,vals);

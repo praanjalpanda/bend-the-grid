@@ -20,7 +20,7 @@ also(FN,{
   bell:table((n,m)=>n?Array.from({length:n},(_,k)=>FN2.ncr(n-1,k)*m[k]).reduce((a,b)=>a+b,0):1,150),
   partitions:table((n,m)=>{if(!n)return 1;let s=0;for(let k=1;k*(3*k-1)/2<=n;k++){const g=k%2?1:-1;s+=g*m[n-k*(3*k-1)/2];if(n>=k*(3*k+1)/2)s+=g*m[n-k*(3*k+1)/2]}return s},400),
   subfactorial:table((n,m)=>n<2?1-n:(n-1)*(m[n-1]+m[n-2]),170),lucas:table((n,m)=>n<2?2-n:m[n-1]+m[n-2],1400),
-  bernoulli:table((n,m)=>{if(!n)return 1;if(n>1&&n%2)return 0;let s=0;for(let k=0;k<n;k++)s+=FN2.ncr(n+1,k)*m[k];return-s/(n+1)},28),
+  bernoulli:table((n,m)=>{if(!n)return 1;if(n>1&&n%2)return 0;if(n>14){let z=1;for(let k=2;k<9;k++)z+=k**-n;return(n%4?2:-2)*z*fact(n)/(2*Math.PI)**n}let s=0;for(let k=0;k<n;k++)s+=FN2.ncr(n+1,k)*m[k];return-s/(n+1)},170),
   harmonic:n=>nat(n)?n<1e4?Array.from({length:n},(_,k)=>1/(n-k)).reduce((a,b)=>a+b,0):Math.log(n)+EULER+1/2/n-1/12/n/n:NaN,
   digitsum:n=>Number.isSafeInteger(n)?[...String(Math.abs(n))].reduce((s,c)=>s+ +c,0):NaN,collatz:n=>{if(!whole(n)||n<1||n>1e12)return NaN;let k=0;while(n>1&&k<5000){n=n%2?3*n+1:n/2;k++}return k},
   doublefact:n=>{if(!whole(n)||n<-1)return NaN;let r=1;for(let i=n;i>1;i-=2)r*=i;return r},birthday:n=>{if(!nat(n))return NaN;let p=1;for(let i=0;i<n;i++)p*=Math.max(0,1-i/365);return 1-p}
@@ -38,13 +38,14 @@ const airy=(x,second)=>{const a=.3550280538878172,b=.2588194037928068,z=2/3*Math
   const c=[1];for(let k=1;k<12;k++)c.push(c[k-1]*(6*k-5)*(6*k-3)*(6*k-1)/216/k/(2*k-1));const q=Math.sqrt(Math.PI)*Math.abs(x)**.25;if(x>0)return second?Math.exp(z)/q*c.reduce((s,v,k)=>s+v/z**k,0):Math.exp(-z)/2/q*c.reduce((s,v,k)=>s+v*(-1)**k/z**k,0);
   let p=0,o=0;c.forEach((v,k)=>{const w=v/z**k*(-1)**(k>>1);k%2?o+=w:p+=w});const w=z-Math.PI/4;return second?(-Math.sin(w)*p+Math.cos(w)*o)/q:(Math.cos(w)*p+Math.sin(w)*o)/q};
 const agm=(a,b)=>{for(let i=0;i<40&&Math.abs(a-b)>1e-16*a;i++)[a,b]=[(a+b)/2,Math.sqrt(a*b)];return a};
+const fresnelFar=a=>{const w=a*a%4*Math.PI/2,p=Math.PI*a*a,f=(1-3/p/p)/Math.PI/a,g=(1-15/p/p)/p/Math.PI/a;return[.5-f*Math.cos(w)-g*Math.sin(w),.5+f*Math.sin(w)-g*Math.cos(w)]};
 also(FN,{
   erfc:x=>x>2?erfcBig(x):1-erf(x),erfinv:p=>p>-1&&p<1?FNN.normalinv[2]((p+1)/2,0,1)/Math.SQRT2:Math.abs(p)===1?p*Infinity:NaN,
   digamma:x=>{if(x<=0)return Number.isInteger(x)?NaN:FN.digamma(1-x)-Math.PI/Math.tan(Math.PI*x);let s=0;while(x<10){s-=1/x;x++}const y=1/x/x;return s+Math.log(x)-1/2/x-y*(1/12-y*(1/120-y*(1/252-y*(1/240-y/132))))},
   zeta:s=>{if(s===1)return NaN;if(s<0)return Number.isInteger(s/2)?0:2**s*Math.PI**(s-1)*Math.sin(Math.PI*s/2)*gamma(1-s)*FN.zeta(1-s);if(s===0)return-.5;return hurwitz(s,1)},
   sinintegral:x=>{const a=Math.abs(x),v=a>400?Math.PI/2-Math.cos(a)/a*(1-2/a/a)-Math.sin(a)/a/a:adding(t=>t?Math.sin(t)/t:1,0,a);return x<0?-v:v},cosintegral:x=>x>0?x>400?Math.sin(x)/x*(1-2/x/x)-Math.cos(x)/x/x:EULER+Math.log(x)+adding(t=>t?(Math.cos(t)-1)/t:0,0,x):NaN,
   expintegral:x=>{if(!x)return-Infinity;if(x<0)return-E1(-x);if(x>40){let s=1,t=1;for(let k=1;k<x&&k<60;k++){t*=k/x;s+=t}return Math.exp(x)/x*s}let s=EULER+Math.log(x),t=1;for(let k=1;k<200;k++){t*=x/k;s+=t/k}return s},
-  fresnels:x=>{const a=Math.abs(x),v=a>25?.5-Math.cos(Math.PI*a*a/2)/Math.PI/a:adding(t=>Math.sin(Math.PI*t*t/2),0,a,.4/(1+a/4));return x<0?-v:v},fresnelc:x=>{const a=Math.abs(x),v=a>25?.5+Math.sin(Math.PI*a*a/2)/Math.PI/a:adding(t=>Math.cos(Math.PI*t*t/2),0,a,.4/(1+a/4));return x<0?-v:v},
+  fresnels:x=>{const a=Math.abs(x),v=a>25?fresnelFar(a)[0]:adding(t=>Math.sin(Math.PI*t*t/2),0,a,.4/(1+a/4));return x<0?-v:v},fresnelc:x=>{const a=Math.abs(x),v=a>25?fresnelFar(a)[1]:adding(t=>Math.cos(Math.PI*t*t/2),0,a,.4/(1+a/4));return x<0?-v:v},
   airyai:x=>airy(x),airybi:x=>airy(x,true),ellipk:m=>m<1?Math.PI/2/agm(1,Math.sqrt(1-m)):m===1?Infinity:NaN,ellipe:m=>m<=1?adding(t=>Math.sqrt(Math.max(0,1-m*Math.sin(t)**2)),0,Math.PI/2,.1):NaN,
   lambertwlow:x=>{if(!(x>=-1/Math.E&&x<0))return NaN;let a=-750,b=-1;for(let i=0;i<200;i++){const m=(a+b)/2;m*Math.exp(m)<x?b=m:a=m}return(a+b)/2},hav:x=>Math.sin(x/2)**2,mollweide:v=>{let t=v;for(let i=0;i<60;i++){const d=(2*t+Math.sin(2*t)-Math.PI*Math.sin(v))/(2+2*Math.cos(2*t));if(!isFinite(d))break;t-=d;if(Math.abs(d)<1e-14)break}return Math.max(-Math.PI/2,Math.min(Math.PI/2,t))},versin:x=>1-Math.cos(x),sigmoid:x=>1/(1+Math.exp(-x))
 });
@@ -91,3 +92,7 @@ const pickFrom=(l,n=1,seed=1)=>LISTF.random([n],[seed]).map(v=>l[Math.floor(v*l.
 // a planet's clock (E - e sin(E) = M), how sounds and chances are spaced, and distances along a chromosome
 also(FNN,{kepler:[2,[],(M,e)=>{if(!(Math.abs(e)<1))return NaN;const k=(2*Math.PI)*Math.round(M/(2*Math.PI)),m=M-k;let E=m+e*Math.sin(m);for(let i=0;i<60;i++){const d=(E-e*Math.sin(E)-m)/(1-e*Math.cos(E));E-=Math.max(-1,Math.min(1,d));if(Math.abs(d)<1e-15)break}return E+k}]});
 also(FN,{mel:f=>f>=0?2595*Math.log10(1+f/700):NaN,frommel:m=>m>=0?700*(10**(m/2595)-1):NaN,bark:f=>f>=0?26.81*f/(1960+f)-.53:NaN,frombark:z=>z>-.53&&z<26.28?1960*(z+.53)/(26.28-z):NaN,erbrate:f=>f>=0?21.4*Math.log10(1+.00437*f):NaN,fromerb:e=>e>=0?(10**(e/21.4)-1)/.00437:NaN,logit:p=>p>0&&p<1?Math.log(p/(1-p)):NaN,expit:x=>1/(1+Math.exp(-x)),probit:p=>p>0&&p<1?Math.SQRT2*FN.erfinv(2*p-1):NaN,haldane:r=>r>=0&&r<.5?-50*Math.log(1-2*r):NaN,kosambi:r=>r>=0&&r<.5?25*Math.log((1+2*r)/(1-2*r)):NaN});
+// the slow ones remember their last answers: a surface asks for the same few numbers tens of thousands of times
+FNN.besselj[2]=(n,x)=>{n=Math.round(n);return adding(t=>Math.cos(n*t-x*Math.sin(t)),0,Math.PI,Math.min(.5,6/(1+Math.abs(n)+Math.abs(x))))/Math.PI};
+{const f=FNN.besselj[2],was=new Map();FNN.besselj[2]=(n,x)=>{const k=n+','+x;let v=was.get(k);if(v===undefined){if(was.size>9000)was.clear();was.set(k,v=f(n,x))}return v}}
+for(const[S,n]of[[FN,'fresnels'],[FN,'fresnelc'],[FN2,'bessely']]){const f=S[n],was=new Map();S[n]=(a,b)=>{const k=b===undefined?a:a+','+b;let v=was.get(k);if(v===undefined){if(was.size>9000)was.clear();was.set(k,v=f(a,b))}return v}}

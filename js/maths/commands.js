@@ -2,7 +2,6 @@
 // Each one is [an example, a function]. The function gets its arguments and gives { lines, note, table, graph }.
 // k.e(i): formula i. k.f(i): the same as a fast function of x (or of the letters given). k.n(i): a number. k.l(i): a list of numbers. k.p(i): a point. k.q(i): an equation.
 const T_=(a,most=220)=>{const t=tidy(a);if(t&&t.length<most)return t;throw Error('That gets too long to write out.')},say_=v=>nice_(near_(v)),short_=v=>numeric(near_(v));
-const HALF=[1e-3,1e-5,1e-7];
 
 function edgesOf(a,v='x'){ // spots where a formula may start, stop or jump
   const lo=-50,hi=50,cut=new Set(),add=u=>{let f;try{f=comp(u,{},{[v]:0})}catch{return}for(const x of zeros(f,lo,hi,8000))cut.add(near_(x))},shift=(u,c)=>plus(u,N(c));
@@ -116,7 +115,7 @@ const ASK={
   bisection:['bisection(x^2-2, 0, 2)',k=>{const f=k.f(0);let[a,b]=[k.n(1),k.n(2)];if(!(f(a)*f(b)<=0))throw Error('The curve must be on opposite sides of zero at the two ends.');const o=[];for(let i=0;i<20;i++){const m=(a+b)/2;o.push([a,b,m]);if(!f(m))break;f(a)*f(m)<=0?b=m:a=m}return{...steps_(['from','to','middle'],o),said:[`Closing in on ${+((a+b)/2).toPrecision(6)}`]}}],
   continuedfraction:['continuedfraction(sqrt(2))',k=>{let x=k.n(0);const o=[],d=form_(x);if(d&&d[1]<1e5){let[p,q]=d;while(q&&o.length<40){const a=Math.floor(p/q);o.push(a);[p,q]=[q,p-a*q]}return{lines:[`[${o[0]}${o.length>1?'; '+o.slice(1).join(', '):''}]`],note:'It ends, because this is a fraction.'}}for(let i=0;i<13;i++){const a=Math.floor(x+1e-9);o.push(a);x=1/(x-a);if(!isFinite(x)||x>1e7)break}return{lines:[`[${o[0]}; ${o.slice(1).join(', ')}, …]`]}}],
   tobase:['tobase(255, 16)',k=>({lines:[baseText(k.n(0),k.n(1))]})],roman:['roman(2026)',k=>({lines:[romanOf(k.n(0))],plain:true})],
-  repeating:['repeating(1/7)',k=>{const f=form_(k.n(0));if(!f)throw Error('That is not a fraction I can find.');const[t,n]=repeatText(...f);return{said:[t,n]}}],decimals:['decimals(pi, 50)',k=>{const n=Math.max(1,Math.min(1000,Math.round(k.args.length>1?k.n(1):50)));let v;try{v=manyDigits(k.fold(k.raw(0)),n+15)}catch(e){throw Error(e.message||'I can only do that for sums, powers, roots, logs, pi and e.')}const s=v<0n?'-':'',t=(v<0n?-v:v).toString().padStart(n+16,'0'),i=t.slice(0,-(n+15)),f=t.slice(-(n+15)).slice(0,n);return{said:[`${s}${i}.${f}…`]}}],
+  repeating:['repeating(1/7)',k=>{const f=form_(k.n(0));if(!f)throw Error('That is not a fraction I can find.');const[t,n]=repeatText(...f);return{said:[t,n]}}],decimals:['decimals(pi, 50)',k=>{const n=Math.max(1,Math.min(1000,Math.round(k.args.length>1?k.n(1):50)));let v;try{v=manyDigits(k.fold(k.raw(0)),n+15)}catch(e){throw Error(e.constructor===Error&&e.message||'I can only do that for sums, powers, roots, logs, pi and e.')}const s=v<0n?'-':'',t=(v<0n?-v:v).toString().padStart(n+16,'0'),i=t.slice(0,-(n+15)),f=t.slice(-(n+15)).slice(0,n);return{said:[`${s}${i}.${f}…`]}}],
   truthtable:['truthtable(p and (q or not r))',k=>truths(k.toks)],
   independent:['independent((1,2), (2,4))',k=>{const p=k.points();const r=MAT.rank(p);return{said:[r===p.length?'Yes. None of them can be made from the others.':'No. At least one can be made from the others.']}}],
   // statistics
@@ -147,7 +146,7 @@ function answerTo(cmd,args,toks,H){ // H.fold: numbers put in for sliders, lists
     m:i=>{const a=plain(i);if(a[0]!=='list'||a[1]?.[0]!=='list')throw Error('Use a table like [[10,20],[30,40]].');return a.slice(1).map(r=>r.slice(1).map(c=>comp(H.fold(c))()))},curve:i=>{const a=need(i);if(a[0]==='tup')return a.slice(1).map(H.fold);return[['v','t'],swap(k.e(i),{[k.v(i)]:['v','t']})]},
     sum:(f,a,b,note='',by=1)=>{const was=CAREFUL;CAREFUL=true;TROUBLE='';try{const v=careful(f,a,b)*by;if(TROUBLE==='diverges')return{said:['This has no finite value. It diverges.']};if(!Number.isFinite(v))return{said:['Part of that range has no value.']};return{lines:[say_(v)],note:TROUBLE?'I couldn’t pin it down exactly.':note}}finally{CAREFUL=was}},
     side:s=>{const f=comp(k.e(0),{},{[k.v(0)]:0}),x=k.n(args.length-1),l=oneSide(f,x,s);return l===null?{said:['It does not settle on one value.']}:{lines:[numeric(near_(l))]}}};
-  const o=ASK[cmd][1](k),w=Object.hasOwn(ASK_STEPS,cmd)&&tryStep(()=>ASK_STEPS[cmd](k));if(w?.length)o.steps=w;return o}
+  const o=clearAnswer(ASK[cmd][1](k),ASK[cmd][0]),w=Object.hasOwn(ASK_STEPS,cmd)&&tryStep(()=>ASK_STEPS[cmd](k));if(w?.length)o.steps=w;return o}
 
 // ---------- short questions in plain words that need no brackets: 255 to hex, 10 days from 2026-01-01 ----------
 const CONSTANTS={'speed of light':['299792458','m/s'],'gravity':['9.80665','m/s²'],'gravitational constant':['6.6743e-11','m³/(kg s²)'],'planck constant':['6.62607015e-34','J s'],'avogadro number':['6.02214076e23','per mole'],'boltzmann constant':['1.380649e-23','J/K'],'gas constant':['8.314462618','J/(mol K)'],'elementary charge':['1.602176634e-19','C'],'electron mass':['9.1093837e-31','kg'],'proton mass':['1.67262192e-27','kg'],'golden ratio':['1.618033988749895',''],'speed of sound':['343','m/s, in air at 20 °C'],'earth radius':['6371','km'],'absolute zero':['-273.15','°C']},CONST_KEY=new Map(Object.keys(CONSTANTS).map(k=>[k.replace(/ /g,''),k]));

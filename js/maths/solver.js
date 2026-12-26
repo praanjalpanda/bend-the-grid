@@ -55,6 +55,9 @@ function solveMany(eqs,vs){ // several polynomial equations, exactly: none, endl
     if(vs.every((_,i)=>lead.some(l=>l[i]&&l.every((k,j)=>j===i||!k))))return null;return{lines:G.map(p=>{const k=p.get(vs.map(()=>0).join())||[0n,1n],q=new Map(p);q.delete(vs.map(()=>0).join());return`${polyShow(q,vs)} = ${polyShow(new Map([[vs.map(()=>0).join(),[-k[0],k[1]]]].filter(()=>k[0])),vs)}`}),note:'Every point that fits this works, so there are endless answers.'}}catch{return null}}
 
 // where f heads from one side: a number, ±Infinity, null if it never settles, or undefined if there is nothing on that side
+function slopesLimit(e,v,a){ // 0/0: take the slope of the top and of the bottom until the bottom isn't 0
+  let p=N(1),q=N(1);const go=b=>{if(b[0]==='*'){go(b[1]);go(b[2])}else if(b[0]==='^'&&b[2][0]==='n'&&b[2][1]<0)q=times(q,b[2][1]===-1?b[1]:['^',b[1],N(-b[2][1])]);else p=times(p,b)};go(e);const at=b=>comp(b,{},{[v]:0})(a);
+  for(let i=0;i<7;i++){const m=at(p),n=at(q);if(!isFinite(m)||!isFinite(n))return null;if(Math.abs(n)>1e-9)return m/n;if(Math.abs(m)>1e-9)return null;p=diff(p,v);q=diff(q,v)}return null}
 function sideLimit(g){ // g(h), as h shrinks to 0
   const at=Array.from({length:46},(_,k)=>g(2**-(k+1))),fine=at.filter(Number.isFinite);if(!at.some(v=>!Number.isNaN(v)))return undefined;if(fine.length<8)return at.slice(-20).every(v=>v===Infinity)?Infinity:at.slice(-20).every(v=>v===-Infinity)?-Infinity:fine.length?null:undefined;
   const big=[1e-1,1e-2,1e-3,1e-4,1e-5,1e-6,1e-7].map(g);for(const s of[1,-1]){const u=big.map(v=>v*s);if(u.slice(2).every(v=>v===Infinity))return s*Infinity;if(!u.every(v=>v>0||v===Infinity)&&!u.slice(1).every(v=>v>0))continue;const d=u.slice(1).map((v,i)=>v-u[i]),k=d.filter(Number.isFinite);if(k.length>2&&k.every(v=>v>.05)&&k.at(-1)>=.6*k[0])return s*Infinity;if(u.some(v=>v===Infinity)&&k.every(v=>v>0))return s*Infinity}
