@@ -8,6 +8,8 @@ Ordinary graphing tools fix the grid and let you change the equation. Here you c
 - **Keep shape:** the shape stays, and its formula is rewritten live for the new grid.
 - **And also keep:** with a graph chosen, pick one more thing to give back after the bend, like its length, area, symmetry or its angle to the grid lines. The bent graph stays as a faint line. **Properties → A curve** compares Keep equation and Keep shape side by side. It works for lines, areas, polygons, and curves and surfaces in 3D.
 - **The page and the ruler:** under **Properties** you can also choose the page (a tube, a doughnut, a Klein bottle) and what distance means on it, and read what each choice forces.
+- **Time:** under **Properties** set how the bend plays: length, speed on the way, stops, repeats, ghosts, blur, or a strip of pictures.
+- **3D space:** cut the box open, look from any side, wear red and cyan glasses, choose the light, and read what a 3D grid does at any address.
 
 **Try it: https://praanjalpanda.github.io/bend-the-grid/**
 
@@ -691,6 +693,51 @@ Everything here is in **Help**, ready to press.
 | `isogonal(45, polar, (1,0), 3)` | A path at one angle to the grid lines |
 | `fitgap([[0,0.1],[1,0.9],[2,2.2],[3,2.8]], x)` | How well a curve fits spots, with its band |
 | `knotof((sin(t)+2sin(2t), cos(t)-2cos(2t), -sin(3t)))` | Which knot a path in space makes |
+| `twopins(x^2/4+y^2/3=1, (-1, 0), (1, 0))` | A curve by its distances from two pins (bipolar equation) |
+| `circlemirror((x^2+y^2)^2-2(x^2-y^2)+1=0.6561)` | Circles that mirror a curve into itself |
+| `shapefingerprint(x^2/4+y^2=1)` | A fingerprint that every moved copy shares |
+| `clearstrip(1150, 425)` | Clear strip a driver needs beside a bend |
+| `morphfacts((x+y/2, y*sqrt(3)/2), 0.5)` | Half way from flat to bent, three ways |
+| `labeltwist(x^2-c)` | Do the labels come back after a loop? |
+| `easingfacts(3t^2-2t^3)` | How a run speeds up and slows down |
+| `easingfacts(spring, 0.3)` | A run that springs past the end |
+| `wagonwheel(8, 2.9, 24)` | Why wheels seem to turn backwards on film |
+| `flickerfuse(100)` | When flicker looks steady |
+| `intervalfit([1, 3], [2, 5], 4)` | How two spans of time sit (13 ways) |
+| `eventorder(ab, bc, ad, de)` | Order without a clock (Lamport) |
+| `timelogic([1,1,0,1], [0,0,1,0])` | Next, always, some day, until |
+| `clockdrift(20, 0.5, 2, 30)` | A clock that runs a little wrong |
+| `timescales(2026-12-26)` | Atomic, GPS and Unix time, and leap seconds |
+| `timeunits(1000000)` | Seconds in other units |
+| `movingview(0.6, 0, 0, 0, 1)` | Same time for you, not for someone moving |
+| `pitchshift(440, 30)` | Ticks from something that moves (Doppler) |
+| `lawfacts(-x-0.4v, 2)` | What a law of change does: rest, swing, chaos |
+| `lawfacts(-x, 2, 0.3)` | A law shaken by chance |
+| `delaylaw(1, 1.2)` | A law that knows things late |
+| `predictlimit(0.9, 0.000001, 1)` | How long chaos can be foretold |
+| `seriesfacts([3,5,8,6,4,6,9,7,5,7,10,8,6,8,11,9])` | Trend, season and memory of a list |
+| `spiraltime([1,2,3,2,1,2,3,2,1,2,3,2], 4)` | Time wound into a spiral |
+| `boxvolume([1,0,0], [1,2,0], [1,1,3])` | Cross product, triple product and hand |
+| `turnorder(x 90, y 90)` | Turns in space: the order matters |
+| `gimballock(30, 85, 10)` | When three turning angles lock |
+| `gridinspace((x*y*cos(z), x*y*sin(z), (y^2-x^2)/2), (1, 1.5, 0.7), 0, 2, 0, 2, 0, 2pi)` | Everything that follows from a 3D grid |
+| `spacebend(1, sin(x)^2, sin(x)^2 sin(y)^2, (1, 1, 1))` | How space bends under your own ruler |
+| `modelspace(nil)` | The 8 kinds of space |
+| `closedspace(dicosm)` | The 10 ways to close flat space |
+| `spacegroup(225)` | The 230 patterns that fill space |
+| `solidholes(x^2+y^2+z^2 < 4)` | Pieces, tunnels and hollows of a solid |
+| `solidfacts(dodecahedron)` | A solid with flat faces |
+| `regularsolids(4)` | Perfect solids in any dimension |
+| `ballpacking(3)` | How well balls pack, and how many touch |
+| `foamcell(kelvin)` | Cells with the least wall |
+| `cellquality([[0,0,0],[1,0,0],[0,1,0],[0,0,1]])` | How good a 3D mesh cell is |
+| `cutcurve(x^2+y^2+z^2=4, z=x/2)` | Where two surfaces cut each other |
+| `flowinspace((-y, x, 1), (1, 0, 0))` | A flow in space: spin, corkscrew, still spots |
+| `fourslice(tesseract, 0.3, 20, 50)` | A slice of a 4D shape |
+| `fourshadow(tesseract, 20, 50)` | The shadow of a 4D shape |
+| `orbitsin(3)` | Orbits in other dimensions |
+| `pulsesin(3)` | Does a clap leave a tail? |
+| `mirrortest(spin)` | What a mirror does to it |
 | `pagefacts(torus)` | What a page is: handles, sides, edges, loops, and what they force |
 | `pagefacts(sphere, 0, 0, [2,3,7])` | A page with cone points |
 | `gluingword(abAB)` | Glue the sides of a shape and see what page it makes |

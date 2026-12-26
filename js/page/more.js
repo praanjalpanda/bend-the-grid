@@ -29,9 +29,9 @@ function fillIn(r,d){const u=ui.get(r.id);for(let i=0;i<+d.had;i++)u.key('k:Back
 
 // ---------- how the page looks, printing, pictures, other files ----------
 function applyLook(){document.body.classList.toggle('book',opt.book);document.documentElement.toggleAttribute('data-contrast',opt.sharp);$('cams').hidden=dim===2;applyTints();applyExam();$('winy').hidden=dim===3}
-function camera(k){const v=views[3];({front:()=>{v.yaw=0;v.tip=0},side:()=>{v.yaw=-Math.PI/2;v.tip=0},top:()=>{v.yaw=0;v.tip=1.57},corner:()=>{v.yaw=HOME[3].yaw;v.tip=HOME[3].tip}})[k]?.();later();remember()}
-let spinning=0;const spin=()=>{if(dim!==3||!spinning)return;views[3].yaw-=.008;later();spinning=requestAnimationFrame(spin)};
-function toggleSpin(){if(spinning){cancelAnimationFrame(spinning);spinning=0}else spinning=requestAnimationFrame(spin);$('spin').setAttribute('aria-pressed',!!spinning);$('spin').textContent=spinning?'Stop':'Spin'}
+function camera(k){const v=views[3];v.roll=0;({front:()=>{v.yaw=0;v.tip=0},side:()=>{v.yaw=-Math.PI/2;v.tip=0},top:()=>{v.yaw=0;v.tip=1.57},corner:()=>{v.yaw=HOME[3].yaw;v.tip=HOME[3].tip}})[k]?.();later();remember()}
+let spinning=0;const spin=()=>{if(dim!==3||!spinning)return;const n=performance.now(),d=Math.min(.1,(n-(spin.t||n))/1000);spin.t=n;views[3].yaw-=TIME.num(view3().spin,27)*Math.PI/180*d;later();spinning=requestAnimationFrame(spin)};
+function toggleSpin(){if(spinning){cancelAnimationFrame(spinning);spinning=0;spin.t=0}else spinning=requestAnimationFrame(spin);$('spin').setAttribute('aria-pressed',!!spinning);$('spin').textContent=spinning?'Stop':'Spin'}
 $('cams').onclick=e=>{const k=e.target.dataset.cam;if(k)camera(k);else if(e.target.id==='spin')toggleSpin()};
 function printGraph(){const el=document.documentElement,was=el.dataset.theme;el.dataset.theme='light';fast=false;draw();const done=()=>{if(was)el.dataset.theme=was;else delete el.dataset.theme;later()};addEventListener('afterprint',done,{once:true});setTimeout(()=>print(),dim===2?450:150)}
 $('print').onclick=()=>{$('shares').hidePopover();printGraph()};

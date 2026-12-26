@@ -2,7 +2,7 @@
 
 This is made from the app itself by `docs/make.mjs`, so it always matches it. For a first look, read the [README](README.md) instead.
 
-It covers 852 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
+It covers 895 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
 
 ## Contents
 
@@ -17,6 +17,8 @@ It covers 852 properties that are also commands, 333 functions and drawing words
 - [Grid properties](#grid-properties)
 - [Page properties](#page-properties)
 - [Ruler properties](#ruler-properties)
+- [Time properties](#time-properties)
+- [3D space properties](#3d-space-properties)
 - [Axis properties](#axis-properties)
 - [Point properties](#point-properties)
 - [Curve properties](#curve-properties)
@@ -169,6 +171,60 @@ Under **Ready-made**. Each is a set of the settings on this page, or a rule of i
 - **One side only:** Möbius band
 - **Only level moves:** Heisenberg (level moves only)
 - **Flat grids pulled into tubes:** Elliptic tube, Parabolic tube, Bipolar tube, Tangent circles tube, Hyperbolas tube, Cassini ovals tube, Three foci tube, Elliptic sine tube, Inverse Cassini tube, Inverse elliptic tube, Cardioid tube, Rose tube, Logarithmic tube, Ln cosh tube, Maxwell tube
+
+### Time
+
+Under **Properties**, **Time**. **Play** uses them.
+
+| Setting | What it does |
+|---|---|
+| One run lasts | Seconds from flat to bent, or back |
+| Speed on the way | Steady, slow start or end, a spring that goes past, jumps, a bounce, or your own rule in t |
+| How many jumps, Damping, Time for 63% | Show up with the speed they belong to. Less damping swings longer |
+| Direction | There and back, flat to bent, or bent to flat |
+| How many times | A number, or inf for a loop that never ends |
+| Stops on the way | How far it is bent at each stop, like 0, 0.6, 0.3, 1. 0 is flat, 1 is bent |
+| Between the stops | A straight run, a smooth curve, or a jump |
+| Clock speed | 2 plays twice as fast, −1 plays backwards |
+| Wait before it starts | Seconds |
+| Way to get there | Each axis turns and bends steadily, or every spot runs in a straight line. Both start and end the same. In between they differ |
+| Later start further out | 0 moves everything at once. 1 lets the far spots start one run later, so a wave runs through. It uses straight lines |
+| Which starts first | The middle, or the left side |
+| Show it | Played, or as a strip of 6 pictures. Click one to go there |
+| Ghosts of where it was | How many faint older pictures stay behind it |
+| Blur, shutter angle | How long the shutter stays open in each picture. 180 is usual in films, 360 is all the time |
+| Pictures a second | Empty is as many as your screen can show |
+| Shake of each tick | Milliseconds each picture can be early or late, by chance |
+| Movement | Calm mode shows only the stops. It can follow the setting of your device |
+| Flash guard | Slows a run that would flash more than 3 times a second |
+| Count in | Seconds, frames, beats, or 0 to 1 |
+| Starts counting from | What the clock says when you press Play |
+
+### 3D space
+
+Under **Properties**, **3D space**, when you are in 3D.
+
+| Setting | What it does |
+|---|---|
+| Turned round, From above, Head tilted | Where you look from, in degrees |
+| Width of view | How wide you see, in degrees. 0 is a flat view, where lines stay parallel |
+| Dragging turns it like | A turntable keeps up on top. A trackball turns any way |
+| Spin | Degrees a second for the Spin button |
+| Axis that points up | x, y or z |
+| Hand | Left-handed mirrors the picture |
+| Sides of the box | Three numbers that stretch the picture along x, y and z. The numbers on the axes stay true |
+| Cut it open, Cut at | Hides everything past a flat cut across x, y or z, or facing you |
+| Hide what is nearer than, further than | Distances from your eye |
+| Slanted view (oblique) | Draws depth as a slide to the side, as in old technical drawings |
+| Light | Soft, shiny, or none |
+| See-through | Makes all surfaces glassy at once |
+| Far things fade | Mixes far parts with the background |
+| Lines behind a surface | Faint, dashed, as clear as the rest, or hidden |
+| Show names and numbers | Always, or not when a surface is in front of them |
+| Draw the outline | A line where a surface turns away from you |
+| Height lines on surfaces | A line at every so much of z |
+| For two eyes | Red and cyan glasses, or two pictures side by side. The angle between the eyes sets how deep it looks |
+| Address | Where the facts about the grid are worked out |
 
 ### Show
 
@@ -2095,12 +2151,6 @@ Or `barframe(across, [up])`
 
 Example: `barframe([[0,0],[1,0],[1,1],[0,1]], [[1,2],[2,3],[3,4],[4,1]])`, `barframe(10, 10)`
 
-**`walkreturn(dimensions)`** Will a lost walker come back?
-
-- `dimensions` 1 to 12
-
-Example: `walkreturn(3)`
-
 **`fractaldimension(sizes)`** Size of a shape made of copies of itself
 
 - `sizes` the size of each copy, between 0 and 1
@@ -2579,12 +2629,6 @@ Example: `rauzy(1500)`
 - `shift` *(may be left out)* slide the strip (0)
 
 Example: `cutproject((sqrt(5)-1)/2, 1, 0)`
-
-**`crystalcell(name)`** Neighbours and packing of sc, bcc, fcc, hcp, diamond
-
-- `name` sc, bcc, fcc, hcp or diamond
-
-Example: `crystalcell(fcc)`
 
 ### Grid properties: Places, roads and time
 
@@ -3167,6 +3211,385 @@ Example: `roundabout(0, 0, 1)`
 
 Example: `scaleeffect(2)`
 
+## Time properties
+
+How the bend plays is set under **Properties**, **Time**: length, speed on the way, stops, repeats, direction, ghosts, blur, clock and calm mode. Add any of these there, or type it.
+
+### Time properties: Axes and their numbers
+
+**`clockadd(a, b, size)`** Add and multiply on a clock
+
+- `a` a whole number
+- `b` another one
+- `size` how many dots the clock has
+
+Example: `clockadd(5, 4, 7)`
+
+**`calendars(date)`** One day in 15 calendars
+
+- `date` a day, like 2026-12-25
+
+Example: `calendars(2026-12-25)`
+
+### Time properties: Steps, laps and honest axes
+
+**`clocktwice(time, place)`** A time that happened twice, or never
+
+- `time` like 2016-11-06 01:30
+- `place` like America/New_York
+
+Example: `clocktwice(2016-11-06 01:30, America/New_York)`
+
+### Time properties: The sky
+
+**`siderealtime(date, hour, [lon])`** Sidereal time
+
+- `date` a day
+- `hour` UTC
+- `lon` *(may be left out)* your longitude (0)
+
+Example: `siderealtime(2027-01-01, 21.5, -0.13)`
+
+### Time properties: Time
+
+**`morphfacts(grid, [share], [spot])`** Half way from flat to bent, three ways
+
+- `grid` two rules, like (x+y/2, y)
+- `share` *(may be left out)* how far along, 0 to 1 (0.5)
+- `spot` *(may be left out)* where ((0, 0))
+
+Example: `morphfacts((x+y/2, y*sqrt(3)/2), 0.5)`
+
+**`labeltwist(equation, [middle], [radius])`** Do the labels come back after a loop?
+
+- `equation` in x and c, like x^2 = c
+- `middle` *(may be left out)* of the circle that c runs round (0)
+- `radius` *(may be left out)* of that circle (1)
+
+Example: `labeltwist(x^2-c)`
+
+**`easingfacts(rule, [amount])`** How a run speeds up and slows down
+
+- `rule` in t from 0 to 1, or a name: linear, smooth, in, out, settle, spring, steps, bounce
+- `amount` *(may be left out)* jumps, damping or time constant, for a name
+
+Example: `easingfacts(3t^2-2t^3)`, `easingfacts(spring, 0.3)`
+
+**`wagonwheel(spokes, turns, [frames])`** Why wheels seem to turn backwards on film
+
+- `spokes` how many
+- `turns` each second
+- `frames` *(may be left out)* each second (60)
+
+Example: `wagonwheel(8, 2.9, 24)`
+
+**`flickerfuse(brightness, [slope], [start])`** When flicker looks steady
+
+- `brightness` in cd/m²
+- `slope` *(may be left out)* more a second for 10 times brighter (12.5)
+- `start` *(may be left out)* at brightness 1 (37)
+
+Example: `flickerfuse(100)`
+
+**`intervalfit(first, second, [now])`** How two spans of time sit (13 ways)
+
+- `first` its start and end, like [1, 3]
+- `second` its start and end
+- `now` *(may be left out)* the time now
+
+Example: `intervalfit([1, 3], [2, 5], 4)`
+
+**`eventorder(pair, …)`** Order without a clock (Lamport)
+
+- `pair` *(as many as you like)* what comes before what, like ab for “a before b”
+
+Example: `eventorder(ab, bc, ad, de)`
+
+**`timelogic(first, [second])`** Next, always, some day, until
+
+- `first` a list of 1 (true) and 0 (false)
+- `second` *(may be left out)* another list, for “until”
+
+Example: `timelogic([1,1,0,1], [0,0,1,0])`
+
+**`clockdrift(drift, [shift], [shake], [days], [limit])`** A clock that runs a little wrong
+
+- `drift` parts per million
+- `shift` *(may be left out)* in seconds (0)
+- `shake` *(may be left out)* of each tick, in ms (0)
+- `days` *(may be left out)* how long (1)
+- `limit` *(may be left out)* how far off is allowed, in seconds (1)
+
+Example: `clockdrift(20, 0.5, 2, 30)`
+
+**`timescales(day, [hour])`** Atomic, GPS and Unix time, and leap seconds
+
+- `day` like 2026-12-26
+- `hour` *(may be left out)* in UTC (0)
+
+Example: `timescales(2026-12-26)`
+
+**`timeunits(seconds)`** Seconds in other units
+
+- `seconds` how many
+
+Example: `timeunits(1000000)`
+
+**`movingview(speed, [t1], [x1], [t2], [x2])`** Same time for you, not for someone moving
+
+- `speed` share of the speed of light
+- `t1` *(may be left out)* time of the first (0)
+- `x1` *(may be left out)* its place (0)
+- `t2` *(may be left out)* time of the second (0)
+- `x2` *(may be left out)* its place (1)
+
+Example: `movingview(0.6, 0, 0, 0, 1)`
+
+**`pitchshift(rate, speed, [wave])`** Ticks from something that moves (Doppler)
+
+- `rate` ticks or waves each second
+- `speed` of what moves
+- `wave` *(may be left out)* speed of the wave (343)
+
+Example: `pitchshift(440, 30)`
+
+**`lawfacts(rule, [start], [chance])`** What a law of change does: rest, swing, chaos
+
+- `rule` in x, v and t, like −x − 0.4v
+- `start` *(may be left out)* where x begins (1)
+- `chance` *(may be left out)* how strongly it is shaken (0)
+
+Example: `lawfacts(-x-0.4v, 2)`, `lawfacts(-x, 2, 0.3)`
+
+**`delaylaw(rate, delay)`** A law that knows things late
+
+- `rate` how strongly it corrects itself
+- `delay` how late it knows
+
+Example: `delaylaw(1, 1.2)`
+
+**`predictlimit(growth, error, [allowed])`** How long chaos can be foretold
+
+- `growth` Lyapunov exponent
+- `error` at the start
+- `allowed` *(may be left out)* the biggest error you accept (1)
+
+Example: `predictlimit(0.9, 0.000001, 1)`
+
+**`seriesfacts(list, [season])`** Trend, season and memory of a list
+
+- `list` numbers at equal steps of time
+- `season` *(may be left out)* steps in one season (found by itself)
+
+Example: `seriesfacts([3,5,8,6,4,6,9,7,5,7,10,8,6,8,11,9])`
+
+**`spiraltime(list, [turn])`** Time wound into a spiral
+
+- `list` numbers at equal steps of time
+- `turn` *(may be left out)* steps in one turn (12)
+
+Example: `spiraltime([1,2,3,2,1,2,3,2,1,2,3,2], 4)`
+
+## 3D space properties
+
+How you look into 3D is set under **Properties**, **3D space**: where you look from, the box, cuts, light, depth and two-eye pictures. Add any of these there, or type it.
+
+### 3D space properties: Grids: patterns and networks
+
+**`walkreturn(dimensions)`** Will a lost walker come back?
+
+- `dimensions` 1 to 12
+
+Example: `walkreturn(3)`
+
+### 3D space properties: Patterns, crystals and exact numbers
+
+**`crystalcell(name)`** Neighbours and packing of sc, bcc, fcc, hcp, diamond
+
+- `name` sc, bcc, fcc, hcp or diamond
+
+Example: `crystalcell(fcc)`
+
+### 3D space properties: Turning, robots and cameras
+
+**`rotation(turn)`** What turn is this table?
+
+- `turn` a 3 by 3 table, or a quaternion [w, x, y, z]
+
+Example: `rotation([[0,-1,0],[1,0,0],[0,0,1]])`, `rotation([1,0,0,1])`
+
+**`eulerangles(a, b, c, [order])`** Euler angles to a table, an axis and a quaternion
+
+- `a` first angle
+- `b` second
+- `c` third
+- `order` *(may be left out)* like zyx or zxz (zyx)
+
+Example: `eulerangles(pi/2, 0, pi/6, zyx)`
+
+**`screw(axis, point, angle, slide)`** Turn about a line and slide along it
+
+- `axis` to turn about
+- `point` on that axis
+- `angle` how far to turn
+- `slide` along the axis
+
+Example: `screw([0,0,1],[1,0,0],pi/2,2)`
+
+**`fromscrew(table)`** Find that line
+
+- `table` 4 by 4
+
+Example: `fromscrew([[0,-1,0,1],[1,0,0,-1],[0,0,1,2],[0,0,0,1]])`
+
+### 3D space properties: 3D space
+
+**`boxvolume(a, b, c)`** Cross product, triple product and hand
+
+- `a` first arrow, like [1, 0, 0]
+- `b` second arrow
+- `c` third arrow
+
+Example: `boxvolume([1,0,0], [1,2,0], [1,1,3])`
+
+**`turnorder(turn, …)`** Turns in space: the order matters
+
+- `turn` *(as many as you like)* an axis and degrees, like x 90. Two or more
+
+Example: `turnorder(x 90, y 90)`
+
+**`gimballock(first, middle, last, [order])`** When three turning angles lock
+
+- `first` angle, in degrees
+- `middle` angle
+- `last` angle
+- `order` *(may be left out)* like zyx or zxz (zyx)
+
+Example: `gimballock(30, 85, 10)`
+
+**`gridinspace(grid, [spot], [range, …])`** Everything that follows from a 3D grid
+
+- `grid` three rules in x, y and z
+- `spot` *(may be left out)* an address ((1, 1, 1))
+- `range` *(may be left out)* *(as many as you like)* from and to for x, then y, then z (−2, 2)
+
+Example: `gridinspace((x*y*cos(z), x*y*sin(z), (y^2-x^2)/2), (1, 1.5, 0.7), 0, 2, 0, 2, 0, 2pi)`
+
+**`spacebend(a, b, c, [more, …])`** How space bends under your own ruler
+
+- `a` in front of dx²
+- `b` in front of dy²
+- `c` in front of dz²
+- `more` *(may be left out)* *(as many as you like)* in front of dx dy, dx dz and dy dz, then a spot ((1, 1, 1))
+
+Example: `spacebend(1, sin(x)^2, sin(x)^2 sin(y)^2, (1, 1, 1))`
+
+**`modelspace(name)`** The 8 kinds of space
+
+- `name` E3, S3, H3, S2xR, H2xR, Nil, Sol or SL2
+
+Example: `modelspace(nil)`
+
+**`closedspace(name)`** The 10 ways to close flat space
+
+- `name` torocosm, dicosm, tricosm, tetracosm, hexacosm, didicosm, first amphicosm and so on, or 1 to 10
+
+Example: `closedspace(dicosm)`
+
+**`spacegroup(number)`** The 230 patterns that fill space
+
+- `number` 1 to 230, or a sign like Fm-3m
+
+Example: `spacegroup(225)`
+
+**`solidholes(solid, [reach])`** Pieces, tunnels and hollows of a solid
+
+- `solid` a rule, like x^2+y^2+z^2 < 4
+- `reach` *(may be left out)* how far out to look (3)
+
+Example: `solidholes(x^2+y^2+z^2 < 4)`
+
+**`solidfacts(solid)`** A solid with flat faces
+
+- `solid` tetrahedron, cube, octahedron, dodecahedron, icosahedron, cuboctahedron, truncatedoctahedron, rhombicdodecahedron, hexagonalprism, or a list of corners
+
+Example: `solidfacts(dodecahedron)`
+
+**`regularsolids(dimensions)`** Perfect solids in any dimension
+
+- `dimensions` 2 to 30
+
+Example: `regularsolids(4)`
+
+**`ballpacking(dimensions)`** How well balls pack, and how many touch
+
+- `dimensions` 1 to 8, or 24
+
+Example: `ballpacking(3)`
+
+**`foamcell(cell)`** Cells with the least wall
+
+- `cell` cube, prism, rhombic, kelvin, kelvincurved or weairephelan
+
+Example: `foamcell(kelvin)`
+
+**`cellquality(corners)`** How good a 3D mesh cell is
+
+- `corners` a list of 4, 5, 6 or 8 corners, the bottom first
+
+Example: `cellquality([[0,0,0],[1,0,0],[0,1,0],[0,0,1]])`
+
+**`cutcurve(first, second, [reach])`** Where two surfaces cut each other
+
+- `first` a surface
+- `second` another, as an equation
+- `reach` *(may be left out)* how far out to look
+
+Example: `cutcurve(x^2+y^2+z^2=4, z=x/2)`
+
+**`flowinspace(flow, [spot])`** A flow in space: spin, corkscrew, still spots
+
+- `flow` three rules in x, y and z
+- `spot` *(may be left out)* where ((0, 0, 0))
+
+Example: `flowinspace((-y, x, 1), (1, 0, 0))`
+
+**`fourslice(shape, [cut], [turn1], [turn2])`** A slice of a 4D shape
+
+- `shape` 5-cell, tesseract, 16-cell, 24-cell, 120-cell or 600-cell
+- `cut` *(may be left out)* where, along the 4th direction (0)
+- `turn1` *(may be left out)* in x-y, in degrees (20)
+- `turn2` *(may be left out)* between z and the 4th, in degrees (50)
+
+Example: `fourslice(tesseract, 0.3, 20, 50)`
+
+**`fourshadow(shape, [turn1], [turn2], [lamp])`** The shadow of a 4D shape
+
+- `shape` 5-cell, tesseract, 16-cell, 24-cell, 120-cell or 600-cell
+- `turn1` *(may be left out)* in x-y, in degrees (0)
+- `turn2` *(may be left out)* between z and the 4th, in degrees (0)
+- `lamp` *(may be left out)* how far away, above 1 (2.5)
+
+Example: `fourshadow(tesseract, 20, 50)`
+
+**`orbitsin(dimensions)`** Orbits in other dimensions
+
+- `dimensions` 2 to 12
+
+Example: `orbitsin(3)`
+
+**`pulsesin(dimensions)`** Does a clap leave a tail?
+
+- `dimensions` 1 to 30
+
+Example: `pulsesin(3)`
+
+**`mirrortest(what)`** What a mirror does to it
+
+- `what` spin, push, magnetic field, mass, helicity and so on
+
+Example: `mirrortest(spin)`
+
 ## Axis properties
 
 What an axis is, and what its numbers do. Add any of them under **Properties**, **The axes**, or type it.
@@ -3211,14 +3634,6 @@ Example: `gaussbeam(0.001, 0.000000633, 5)`
 
 ### Axis properties: Axes and their numbers
 
-**`clockadd(a, b, size)`** Add and multiply on a clock
-
-- `a` a whole number
-- `b` another one
-- `size` how many dots the clock has
-
-Example: `clockadd(5, 4, 7)`
-
 **`screwsteps(n, slide)`** A screw axis, step by step
 
 - `n` steps in a full turn, 1 to 24
@@ -3260,12 +3675,6 @@ Example: `scaletype(interval)`
 - `kind` real, whole, rational, complex, modular, padic, dual, finitefield, hyperreal, surreal, tree, longline or twoorigins
 
 Example: `numberworld(modular)`
-
-**`calendars(date)`** One day in 15 calendars
-
-- `date` a day, like 2026-12-25
-
-Example: `calendars(2026-12-25)`
 
 ### Axis properties: Brains and scans
 
@@ -3556,29 +3965,7 @@ Example: `middlescale(15, 10, 25)`
 
 Example: `bestrange(3.2, 6.96, 1)`
 
-**`clocktwice(time, place)`** A time that happened twice, or never
-
-- `time` like 2016-11-06 01:30
-- `place` like America/New_York
-
-Example: `clocktwice(2016-11-06 01:30, America/New_York)`
-
 ### Axis properties: Turning, robots and cameras
-
-**`rotation(turn)`** What turn is this table?
-
-- `turn` a 3 by 3 table, or a quaternion [w, x, y, z]
-
-Example: `rotation([[0,-1,0],[1,0,0],[0,0,1]])`, `rotation([1,0,0,1])`
-
-**`eulerangles(a, b, c, [order])`** Euler angles to a table, an axis and a quaternion
-
-- `a` first angle
-- `b` second
-- `c` third
-- `order` *(may be left out)* like zyx or zxz (zyx)
-
-Example: `eulerangles(pi/2, 0, pi/6, zyx)`
 
 **`axisangle(axis, angle)`** Turn about an axis
 
@@ -3617,21 +4004,6 @@ Example: `cayleyklein([1,1,1,1])`
 - `table` the second bone's axes, as columns
 
 Example: `jointangles([[1,0,0],[0,0.8660254,-0.5],[0,0.5,0.8660254]])`
-
-**`screw(axis, point, angle, slide)`** Turn about a line and slide along it
-
-- `axis` to turn about
-- `point` on that axis
-- `angle` how far to turn
-- `slide` along the axis
-
-Example: `screw([0,0,1],[1,0,0],pi/2,2)`
-
-**`fromscrew(table)`** Find that line
-
-- `table` 4 by 4
-
-Example: `fromscrew([[0,-1,0,1],[1,0,0,-1],[0,0,1,2],[0,0,0,1]])`
 
 ### Axis properties: Wells, surveys and earthquakes
 
@@ -6189,16 +6561,6 @@ Example: `tetracyclic(2, 1)`
 
 Example: `pentaspherical(1, 2, 0)`
 
-### Point properties: The sky
-
-**`siderealtime(date, hour, [lon])`** Sidereal time
-
-- `date` a day
-- `hour` UTC
-- `lon` *(may be left out)* your longitude (0)
-
-Example: `siderealtime(2027-01-01, 21.5, -0.13)`
-
 ### Point properties: Turning, robots and cameras
 
 **`hyperspherical(numbers)`** Distance and angles in any dimension
@@ -7318,6 +7680,44 @@ Example: `surfacefacts(x^2+y^2+z^2=1)`
 - `rule` *(may be left out)* for total a rule, for flow a field
 
 Example: `keepspace(x^2+y^2+z^2=1, (x+y/2, y, 2z), volume)`
+
+**`twopins(curve, [pin1], [pin2], [a], [b])`** A curve by its distances from two pins (bipolar equation)
+
+- `curve` a graph, an equation or a path in t
+- `pin1` *(may be left out)* ((−1, 0))
+- `pin2` *(may be left out)* ((1, 0))
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `twopins(x^2/4+y^2/3=1, (-1, 0), (1, 0))`
+
+**`circlemirror(curve, [a], [b])`** Circles that mirror a curve into itself
+
+- `curve` a graph, an equation or a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `circlemirror((x^2+y^2)^2-2(x^2-y^2)+1=0.6561)`
+
+**`shapefingerprint(curve, [a], [b])`** A fingerprint that every moved copy shares
+
+- `curve` a graph, an equation or a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Or `shapefingerprint(first, second)`
+
+- `first` a curve
+- `second` another, to compare
+
+Example: `shapefingerprint(x^2/4+y^2=1)`
+
+**`clearstrip(radius, ahead)`** Clear strip a driver needs beside a bend
+
+- `radius` of the bend
+- `ahead` how far the driver has to see
+
+Example: `clearstrip(1150, 425)`
 
 **`colourblind(colour, …)`** Can everyone tell these colours apart?
 

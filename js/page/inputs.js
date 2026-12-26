@@ -1,5 +1,5 @@
 // ---------- what goes in each box of every command, in plain words. The Properties panel and the documentation are both made from this ----------
-// name | G the grid, A an axis, P a point, C a curve, S the page, R the ruler, - something else | box=what it is; box?=may be left out (what is used then); box...=as many as you like. Two ways to fill it: a || between them
+// name | G the grid, A an axis, P a point, C a curve, S the page, R the ruler, T time, D 3D space, - something else | box=what it is; box?=may be left out (what is used then); box...=as many as you like. Two ways to fill it: a || between them
 // @ at the end says where it comes from by itself: @x @y @p the point, @z the point as x + iy, @o all your points, @i its index, @f the graph as a formula, @F as an equation, @H as a height, @C as a path, @R as an area, @u @v as a flow, @K as whatever kind of curve it is, @a @b the part of it that is drawn
 const INPUTS_TEXT=`domain|C|f=a formula in x@f
 range|C|f=a formula in x@f
@@ -34,7 +34,7 @@ upward|G|length=length of one ripple;height=how much higher up you measure
 husimi|P|level=which level of the spring, from 0;x=place;p=momentum
 detectorspot|P|x=towards the middle of the ring;y=up;z=along the beam
 readings|P|point=the point to read@p;axis...=the direction of each axis, as many as the point has numbers
-clockadd|A|a=a whole number;b=another one;size=how many dots the clock has
+clockadd|T|a=a whole number;b=another one;size=how many dots the clock has
 radicalaxis|P|c1=middle of the first circle;r1=its radius;c2=middle of the second;r2=its radius
 screwsteps|A|n=steps in a full turn, 1 to 24;slide=how many nths of a cell each step rises
 movingframe|P|path=a path in t, like (cos(t), sin(t), t)@C;t=where on the path
@@ -44,7 +44,7 @@ boostaxes|A|speed=the other observer’s speed, between −1 and 1 of light
 wobble|A|tip=how far the axis is tipped, in degrees;turn=how long one trip round takes;time=when
 scaletype|A|kind=nominal, ordinal, interval, ratio, logratio, absolute or cyclic
 numberworld|A|kind=real, whole, rational, complex, modular, padic, dual, finitefield, hyperreal, surreal, tree, longline or twoorigins
-calendars|A|date=a day, like 2026-12-25
+calendars|T|date=a day, like 2026-12-25
 stereotaxic|P|bregma=where the front skull mark is [x, y, z];lambda=where the back skull mark is;place=the spot to measure
 qspace|G|b=the b-value, in s/mm²;big=Δ, time between the pushes, in ms;small=δ, how long each push lasts, in ms
 diffusiontensor|P|table=a 3 by 3 table of how water spreads
@@ -259,7 +259,7 @@ cellsperlevel|G|name=HEALPix, S2, H3, ISEA3H, ISEA4H, HTM, webmap or Geohash;lev
 mapscore|G|map=equirectangular, mercator, gallpeters, sinusoidal, mollweide, hammer, kavrayskiy, winkel, equalearth, lambert, equidistant, stereographic, or your own (x, y)
 netfacts|G|link...=links by their two ends
 barframe|G|joints=a list of spots;bars=pairs of joint numbers||across=joints across, 2 to 10;up?=joints up (same)
-walkreturn|G|dimensions=1 to 12
+walkreturn|D|dimensions=1 to 12
 fractaldimension|G|sizes=the size of each copy, between 0 and 1
 pagecolumns|G|width=of the page;columns=how many, 1 to 48;gap?=between them (0);edge?=on each side (0)
 tiling|G|name=cells round a corner, like 4.8.8, or just 3, 4, 5 or 6
@@ -435,7 +435,7 @@ foldtiling|G|fold=5 to 14;lines?=lines each way (3);shift?=slide them (0)
 pinwheel|G|steps?=0 to 5 (3)
 rauzy|G|points?=10 to 3000 (1500)
 cutproject|G|slope?=of the line (0.618);width?=of the strip (1);shift?=slide the strip (0)
-crystalcell|G|name=sc, bcc, fcc, hcp or diamond
+crystalcell|D|name=sc, bcc, fcc, hcp or diamond
 utm|P|lat=latitude;lon=longitude
 fromutm|P|zone=like 31 N;east=metres east;north=metres north
 mgrs|P|lat=latitude;lon=longitude;digits?=0 to 5 (5)||code=a whole reference
@@ -654,7 +654,7 @@ forkrule|A|slopes=going out along each arm;value?=at the fork (0);pull?=strength
 liefactor|A|a=first number;b=second number;drawn1=size it is drawn;drawn2=size of the second
 middlescale|A|m1=size of 1 on the first scale;m2=on the last;gap=how far apart they are
 bestrange|A|low=smallest number;high=biggest;zero?=1 if 0 has to show
-clocktwice|A|time=like 2016-11-06 01:30;place=like America/New_York
+clocktwice|T|time=like 2016-11-06 01:30;place=like America/New_York
 linking|G|a=a closed path in t;b=another
 surfacecurvature|P|f=a surface z = f(x, y)@H;x=where@x;y=and@y
 willmore|-|surface=three formulas in u and v;end?=u and v go from 0 to (2π)
@@ -674,12 +674,12 @@ tinterval|-|list=numbers;sure?=0 to 1 (0.95)
 zinterval|-|list=numbers;spread=known spread;sure?=0 to 1 (0.95)
 propinterval|-|yes=how many;all=out of how many;sure?=0 to 1 (0.95)
 samplesize|-|within=how close it has to be;sure?=0 to 1 (0.95);share?=your best guess (0.5)
-siderealtime|P|date=a day;hour=UTC;lon?=your longitude (0)
+siderealtime|T|date=a day;hour=UTC;lon?=your longitude (0)
 theorem|-|name=a name, or one word to search
 hyperspherical|P|numbers=2 to 50 numbers
 fromhyperspherical|P|numbers=the distance, then the angles
-rotation|A|turn=a 3 by 3 table, or a quaternion [w, x, y, z]
-eulerangles|A|a=first angle;b=second;c=third;order?=like zyx or zxz (zyx)
+rotation|D|turn=a 3 by 3 table, or a quaternion [w, x, y, z]
+eulerangles|D|a=first angle;b=second;c=third;order?=like zyx or zxz (zyx)
 axisangle|A|axis=[x, y, z];angle=how far to turn
 inertia|A|places=one row for each weight;masses?=one for each (1)
 principalaxes|A|table=3 by 3, the same across its diagonal
@@ -692,8 +692,8 @@ topixel|G|numbers=left edge, pixel width, slant, top edge, slant, pixel height;p
 dicomspot|P|corner=of the picture [x, y, z];row=the way a row runs;column=the way a column runs;size=of a pixel;pixel=[row, column]
 jointangles|A|table=the second bone's axes, as columns
 mohr|P|x=pull along x;y=pull along y;shear=between them
-screw|A|axis=to turn about;point=on that axis;angle=how far to turn;slide=along the axis
-fromscrew|A|table=4 by 4
+screw|D|axis=to turn about;point=on that axis;angle=how far to turn;slide=along the axis
+fromscrew|D|table=4 by 4
 pinhole|P|spot=[right, down, ahead];focal=focal length, in pixels;middle=of the picture, in pixels
 hopfcoordinates|P|numbers=four numbers
 shocktube|P|left=[density, speed, pressure];right=the same;gamma?=γ of the gas (1.4)
@@ -851,6 +851,49 @@ warpedruler|R|rule=how much going round is stretched, at distance r;at?=where to
 arrowcarry|R|turn=how much an arrow turns for a step across and up;grow?=how much it grows ((0, 0));path?=a path in t (a circle)
 roundabout|R|across=how far across;along=how far along;up=how far up
 scaleeffect|R|times=what each length is multiplied by
+twopins|C|curve=a graph, an equation or a path in t@K;pin1?=((−1, 0));pin2?=((1, 0));a?=from@a;b?=to@b
+circlemirror|C|curve=a graph, an equation or a path in t@K;a?=from@a;b?=to@b
+shapefingerprint|C|curve=a graph, an equation or a path in t@K;a?=from@a;b?=to@b||first=a curve;second=another, to compare
+clearstrip|C|radius=of the bend;ahead=how far the driver has to see
+morphfacts|T|grid=two rules, like (x+y/2, y);share?=how far along, 0 to 1 (0.5);spot?=where ((0, 0))
+labeltwist|T|equation=in x and c, like x^2 = c;middle?=of the circle that c runs round (0);radius?=of that circle (1)
+easingfacts|T|rule=in t from 0 to 1, or a name: linear, smooth, in, out, settle, spring, steps, bounce;amount?=jumps, damping or time constant, for a name
+wagonwheel|T|spokes=how many;turns=each second;frames?=each second (60)
+flickerfuse|T|brightness=in cd/m²;slope?=more a second for 10 times brighter (12.5);start?=at brightness 1 (37)
+intervalfit|T|first=its start and end, like [1, 3];second=its start and end;now?=the time now
+eventorder|T|pair...=what comes before what, like ab for “a before b”
+timelogic|T|first=a list of 1 (true) and 0 (false);second?=another list, for “until”
+clockdrift|T|drift=parts per million;shift?=in seconds (0);shake?=of each tick, in ms (0);days?=how long (1);limit?=how far off is allowed, in seconds (1)
+timescales|T|day=like 2026-12-26;hour?=in UTC (0)
+timeunits|T|seconds=how many
+movingview|T|speed=share of the speed of light;t1?=time of the first (0);x1?=its place (0);t2?=time of the second (0);x2?=its place (1)
+pitchshift|T|rate=ticks or waves each second;speed=of what moves;wave?=speed of the wave (343)
+lawfacts|T|rule=in x, v and t, like −x − 0.4v;start?=where x begins (1);chance?=how strongly it is shaken (0)
+delaylaw|T|rate=how strongly it corrects itself;delay=how late it knows
+predictlimit|T|growth=Lyapunov exponent;error=at the start;allowed?=the biggest error you accept (1)
+seriesfacts|T|list=numbers at equal steps of time;season?=steps in one season (found by itself)
+spiraltime|T|list=numbers at equal steps of time;turn?=steps in one turn (12)
+boxvolume|D|a=first arrow, like [1, 0, 0];b=second arrow;c=third arrow
+turnorder|D|turn...=an axis and degrees, like x 90. Two or more
+gimballock|D|first=angle, in degrees;middle=angle;last=angle;order?=like zyx or zxz (zyx)
+gridinspace|D|grid=three rules in x, y and z;spot?=an address ((1, 1, 1));range?...=from and to for x, then y, then z (−2, 2)
+spacebend|D|a=in front of dx²;b=in front of dy²;c=in front of dz²;more?...=in front of dx dy, dx dz and dy dz, then a spot ((1, 1, 1))
+modelspace|D|name=E3, S3, H3, S2xR, H2xR, Nil, Sol or SL2
+closedspace|D|name=torocosm, dicosm, tricosm, tetracosm, hexacosm, didicosm, first amphicosm and so on, or 1 to 10
+spacegroup|D|number=1 to 230, or a sign like Fm-3m
+solidholes|D|solid=a rule, like x^2+y^2+z^2 < 4;reach?=how far out to look (3)
+solidfacts|D|solid=tetrahedron, cube, octahedron, dodecahedron, icosahedron, cuboctahedron, truncatedoctahedron, rhombicdodecahedron, hexagonalprism, or a list of corners
+regularsolids|D|dimensions=2 to 30
+ballpacking|D|dimensions=1 to 8, or 24
+foamcell|D|cell=cube, prism, rhombic, kelvin, kelvincurved or weairephelan
+cellquality|D|corners=a list of 4, 5, 6 or 8 corners, the bottom first
+cutcurve|D|first=a surface;second=another, as an equation;reach?=how far out to look
+flowinspace|D|flow=three rules in x, y and z;spot?=where ((0, 0, 0))
+fourslice|D|shape=5-cell, tesseract, 16-cell, 24-cell, 120-cell or 600-cell;cut?=where, along the 4th direction (0);turn1?=in x-y, in degrees (20);turn2?=between z and the 4th, in degrees (50)
+fourshadow|D|shape=5-cell, tesseract, 16-cell, 24-cell, 120-cell or 600-cell;turn1?=in x-y, in degrees (0);turn2?=between z and the 4th, in degrees (0);lamp?=how far away, above 1 (2.5)
+orbitsin|D|dimensions=2 to 12
+pulsesin|D|dimensions=1 to 30
+mirrortest|D|what=spin, push, magnetic field, mass, helicity and so on
 colourblind|C|colour...=colours like #ff5a9d
 tobase|A|number=a whole number;base=2 to 36`;
 const INPUTS=Object.fromEntries(INPUTS_TEXT.split('\n').map(l=>{const[n,own,...r]=l.split('|');return[n,{own,forms:r.join('|').split('||').map(f=>f.split(';').map(s=>{const i=s.indexOf('='),m=/^(\w+)(\?)?(\.\.\.)?$/.exec(s.slice(0,i)),c=/^(.*)@([a-zA-Z])$/.exec(s.slice(i+1));return{k:m[1],opt:!!m[2],more:!!m[3],d:c?c[1]:s.slice(i+1),from:c?.[2]||''}}))}]}));

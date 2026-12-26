@@ -72,7 +72,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <div role="tablist" aria-label="Ways to set the grid" aria-orientation="vertical" id="rail"><button role="tab" id="g1" aria-controls="q1" aria-selected="true"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg><span>Ready-made</span></button><button role="tab" id="g2" aria-controls="q2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 20C6 10 12 6 20 4M4 20h16M4 20V4"/></svg><span>Axes</span></button><button role="tab" id="g5" aria-controls="q5" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Points</span></button><button role="tab" id="g3" aria-controls="q3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 4C6 4 7 11 4 12c3 1 2 8 5 8M15 4c3 0 2 7 5 8-3 1-2 8-5 8"/></svg><span>Your rule</span></button><button role="tab" id="g6" aria-controls="q6" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/></svg><span>Tools</span></button><button role="tab" id="g7" aria-controls="q7" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 18 18 4"/><circle cx="7" cy="7" r="3"/><path d="m14 20 3-6 4 6z"/></svg><span>Meaning</span></button><button role="tab" id="g8" aria-controls="q8" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Show</span></button><button role="tab" id="g9" aria-controls="q9" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Properties</span></button></div>
 <div id="pane">
 <div class="head"><h2 id="paneh">Ready-made grids</h2><div class="bar"><button id="plainb">Reset</button><button id="hideg">Hide</button></div></div>
-<label for="morph" class="mo">How far to bend it<output id="morphn">100%</output></label><div class="bar"><input type="range" id="morph" min="0" max="100" value="100"><button id="mplay">Play</button></div>
+<label for="morph" class="mo">How far to bend it<output id="morphn">100%</output></label><div class="bar"><input type="range" id="morph" min="0" max="100" value="100"><button id="mplay">Play</button></div><output id="clock" class="note" hidden></output>
 <div role="tabpanel" id="q1" aria-labelledby="g1"><input type="text" id="prefind" aria-label="Filter the grids" placeholder="Filter, like foci or map" autocomplete="off"><div id="pre"></div><p class="note" id="prenone" hidden>No grid matches that.</p></div>
 <div role="tabpanel" id="q2" aria-labelledby="g2" hidden><p class="note" id="help"></p><div id="sl"></div><div id="axl"></div></div>
 <div role="tabpanel" id="q5" aria-labelledby="g5" hidden><div id="pts"></div></div>
@@ -86,6 +86,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <div role="tabpanel" id="q9" aria-labelledby="g9" hidden><details id="about" open><summary>The grid</summary><div id="facts"></div><div id="addedG"></div><label class="padd">Add a property to the grid<input type="text" id="paddG" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistG" class="plist" hidden></div></details>
 <details id="onpage" open><summary>The page</summary><label class="mline">Page<select id="pagesel"></select></label><div id="pgfacts"></div><div id="addedS"></div><label class="padd">Add a property to the page<input type="text" id="paddS" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistS" class="plist" hidden></div></details>
 <details id="onruler" open><summary>The ruler</summary><label class="mline">Ruler<select id="rulersel"></select></label><div id="rlfacts"></div><div id="addedR"></div><label class="padd">Add a property to the ruler<input type="text" id="paddR" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistR" class="plist" hidden></div></details>
+<details id="ontime" open><summary>Time</summary><div id="tmfacts"></div><div id="addedT"></div><label class="padd">Add a property of time<input type="text" id="paddT" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistT" class="plist" hidden></div></details>
+<details id="onspace" open><summary>3D space</summary><div id="spfacts"></div><div id="addedD"></div><label class="padd">Add a property of space<input type="text" id="paddD" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistD" class="plist" hidden></div></details>
 <details id="onaxes" open><summary>The axes</summary><div id="axfacts"></div><div id="addedA"></div><label class="padd">Add a property to an axis<input type="text" id="paddA" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistA" class="plist" hidden></div></details>
 <details id="onpoint" open><summary>A point</summary><label class="mline">Which one<select id="ptwho"></select></label><p class="note">Or click a spot on the picture. It uses the graph you have chosen in the list.</p><div id="ptfacts"></div><div id="addedP"></div><label class="padd">Add a property to this point<input type="text" id="paddP" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistP" class="plist" hidden></div></details>
 <details id="oncurve" open><summary>A curve</summary><label class="mline">Which one<select id="cvwho"></select></label><div id="cvfacts"></div><div id="addedC"></div><label class="padd">Add a property to this curve<input type="text" id="paddC" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistC" class="plist" hidden></div></details>
@@ -144,6 +146,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <script src="js/maths/space-holds.js"></script>
 <script src="js/maths/curve-ends.js"></script>
 <script src="js/maths/pages.js"></script>
+<script src="js/maths/time.js"></script>
+<script src="js/maths/space-three.js"></script>
+<script src="js/maths/curve-last.js"></script>
 <script src="js/maths/read.js"></script>
 <script src="js/maths/integrals.js"></script>
 <script src="js/maths/extras.js"></script>
@@ -191,6 +196,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <!-- the page -->
 <script src="js/page/state.js"></script>
+<script src="js/page/motion.js"></script>
 <script src="js/page/grid-panel.js"></script>
 <script src="js/page/equation-list.js"></script>
 <script src="js/page/tables.js"></script>

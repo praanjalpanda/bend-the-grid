@@ -947,7 +947,7 @@ These come from search results, not from reading each page in full.
 | Persistence length on a flat page | [arXiv 1608.01347](https://arxiv.org/pdf/1608.01347) |
 | Projective length | [arXiv 1810.06675](https://arxiv.org/pdf/1810.06675) |
 
-Still without a source: foci of a curve that is not a conic, dense curves, tangencies with grid lines, branches per address, number of terms, and the count of roots.
+The six that were still open got one from Pass 3: see below.
 
 ## The page and the ruler (Run 7): 48 and 42 rows
 
@@ -999,3 +999,85 @@ Still without a source: foci of a curve that is not a conic, dense curves, tange
 | Wind 0.5: how much worse the other way | 3 | 3 |
 | Octant of a ball, its angles | 270° | 270° |
 | Handles 2 | Euler number −2 | −2 |
+
+## Curves, Pass 3: 9 new rows
+
+| Row | Where | Command |
+|---|---|---|
+| N1 two-pin (bipolar) equation | A curve, own card | `twopins` |
+| N2 circle-mirror symmetry | A curve, own card | `circlemirror` |
+| N3 length and bend that survive perspective | A curve, own card | `projectivelength` |
+| N4 fingerprint (signature curve) | A curve, own card | `shapefingerprint` |
+| N5 pull along a cable | Add a property | `hangforce` |
+| N6 persistence length | Add a property | `stiffnesslength` |
+| N7 sight-line offset | Add a property | `clearstrip`, and `sightdistance` the other way |
+| N8 corner count | Both locks, and under a pen drawing | `curvefacts` |
+| N9 stroke count | Under a pen drawing, and own card for a path in t | `curvemotion` |
+
+Conic type is now “kind within its degree”: `algebrafacts` names the kind of a cubic too. Sources for the six rows that had none, as given in Pass 3: [conic foci](https://mathworld.wolfram.com/ConicSection.html), [dense curves](https://www.parabola.unsw.edu.au/sites/default/files/2024-02/vol58_no3_3.pdf), [tangents along the grid](https://sites.und.edu/timothy.prescott/apex/web/apex.Ch10.S3.html), [branches](https://nucinkis-lab.cc.ic.ac.uk/HELM/workbooks/workbook_2/2_6_circle.pdf), [terms](https://en.wikipedia.org/wiki/Descartes%27_rule_of_signs), [roots](https://faculty.sites.iastate.edu/jia/files/inline-files/polyroots.pdf). I took these from the file and did not open them.
+
+## Time (64 rows)
+
+| Rows | Where | Command |
+|---|---|---|
+| T1 to T6 shape, grain, extent, frame, order, arrow | Time, What follows. Repeats, jumps, later start and direction change them | `eventorder` |
+| T7 to T9 now, events, how two spans sit | Add a property | `intervalfit` |
+| T10 always, until | Add a property | `timelogic` |
+| T11 to T15 unit, zero, speed, tick, shake | Time, Its clock, How it plays, How it looks | `timeunits`, `clockdrift` |
+| T16 to T20 drift, offset, leap steps, scales, sync | Add a property | `clockdrift`, `timescales` |
+| T21, T58, T59 same time, moving frame, pitch shift | Add a property | `movingview`, `pitchshift` |
+| T22 order counter | Add a property | `eventorder` |
+| T23 to T26, T29 to T34 laws of change | Add a property | `lawfacts`, `seriesfacts` |
+| T27 delay | Add a property | `delaylaw` |
+| T28, T36, T37, T39 retrace, joinable, no folds, distortion | Time, On the way | `morphfacts` |
+| T38 labels after a loop | Add a property | `labeltwist` |
+| T35 how far ahead | Add a property | `predictlimit` |
+| T40, T42 to T48 length, speed, stops, wait, repeats, direction, stagger | Time, How it plays | `easingfacts` |
+| T41, T50, T51, T54, T55 pictures a second, ghosts, blur, calm, flash guard | Time, How it looks | |
+| T49 drag time | the slider How far to bend it | |
+| T52, T56 wheels turning backwards, flicker | Add a property | `wagonwheel`, `flickerfuse` |
+| T53 lines stay themselves | always on: every line keeps its colour and number | |
+| T57 played or drawn | Time, How it looks, Show it | |
+| T60 to T63 trend, season, lag, calendar | Add a property | `seriesfacts`, `calendars`, `timeunits` |
+| T64 spiral | Add a property | `spiraltime` |
+
+## 3D space (83 rows)
+
+| Rows | Where | Command |
+|---|---|---|
+| D1 hand | 3D space, The box | `boxvolume` |
+| D2, D3, D4 kinds of space, how it bends, closed ones | The space itself | `modelspace`, `spacebend`, `closedspace` |
+| D5 to D8 knots, loops, tunnels, hollows | The space itself | `knotof`, `solidholes` |
+| D9 the 230 patterns | Add a property | `spacegroup` |
+| D10 to D17 turning, lock, four numbers, screw | Add a property | `rotation`, `turnorder`, `eulerangles`, `gimballock`, `screw` |
+| D18, D19 grid families | Ready-made grids in 3D | |
+| D20 to D25 stretch, room, sheets, angles, where it breaks | This grid at an address | `gridinspace` |
+| D26 arrow equations | The space itself | |
+| D27 to D32, D34, D38 to D40 surfaces | Properties, A curve, in 3D | `surfacefacts`, `surfaceframe`, `ruled`, `willmore` |
+| D33, D35 level sheets, sheets in u and v | type them as graphs | |
+| D36, D41 height lines, outline | 3D space, Light and depth | |
+| D37 where two sheets cut | Add a property | `cutcurve` |
+| D42, D43 Euler count, perfect solids | Add a property | `solidfacts`, `regularsolids` |
+| D44 to D46 foam, packing, touching | Add a property | `foamcell`, `ballpacking` |
+| D47 to D49 cells, quality, neighbours | Add a property | `cellquality`, `solidholes` |
+| D50, D53 cross and triple product | Add a property | `boxvolume` |
+| D51, D52, D55, D56 spin, corkscrew, vortex lines, still spots | Add a property | `flowinspace` |
+| D54, D57 flow through, stress | Add a property | `meshflux`, `stresspoint` |
+| D58 mirror test | Add a property | `mirrortest` |
+| D59 to D61, D70 to D73 eye, width, projection, flip, turning, up | 3D space, Where you look from, and The box | |
+| D62, D64, D65, D75 near and far, box, slice, ratios | 3D space, The box | |
+| D63, D66 to D69, D74 depth, light, glass, two eyes, names | 3D space, Light and depth | |
+| D76, D77 keys and speech, print | arrow keys, Read places aloud, and Share, STL | |
+| D78 to D80 four dimensions | Add a property | `fourshadow`, `fourslice` |
+| D81 to D83 walks, orbits, pulses | Add a property | `walkreturn`, `orbitsin`, `pulsesin` |
+
+### Checked against the two files
+
+| What | App | File |
+|---|---|---|
+| Tilt 90° to 60°, half way: angle, and area both ways | 75°, 0.9659, 0.9330 | the same |
+| Slanted cube: room, sheets | 0.70711, 70.529° | 0.7071, 70.53° |
+| Cylinder, ball and parabolic grids: stretch, sheets, where they break | all agree | |
+| Chance to come home, 3D and 4D | 0.340537, 0.1932 | the same |
+| Space groups | 230, of which 92 with an inversion and 65 with only turns | 230 |
+| Clear strip, R = 1150, S = 425 | 19.577 | 19.6 |

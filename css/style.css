@@ -166,3 +166,4 @@ main{--ph:0px}#cv,#gl,#hair{height:calc(100% - var(--ph))}#hair{pointer-events:n
 .pfact{border-top:1px solid var(--line);font-size:13px}.pfact summary{padding:7px 0;cursor:pointer;line-height:1.35}.pfact summary b{font-weight:600}.pfact summary span{color:var(--soft)}#ptfacts h3,#axfacts h3{margin:14px 0 4px;font-size:14px}#q9>details>summary{font-weight:700;font-size:16px;padding:10px 0}
 .pans .scroll{max-height:none}.pans [data-steps],.pans [data-s=steps]{display:none}
 #facts.old{opacity:.55}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.strip[hidden]{display:none}.strip button{padding:4px;display:grid;gap:2px;height:auto}.strip button{position:relative}.strip canvas{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:4px;pointer-events:none}.strip span{font-size:12px;color:var(--soft)}
