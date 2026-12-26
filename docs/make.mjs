@@ -1,13 +1,9 @@
 // Writes DOCUMENTATION.md from the app itself, so the two can't drift apart. Run: node docs/make.mjs
 // test.mjs runs it as "node docs/make.mjs check", which writes nothing and fails if the file is out of date or anything has no words.
-import fs from 'node:fs';
-const root=new URL('../',import.meta.url),read=f=>fs.readFileSync(new URL(f,root),'utf8').replace(/\r/g,'');let src=[...read('index.html').matchAll(/<script src="(js\/[^"]+)">/g)].map(m=>read(m[1])).join('\n');
-// the app is run without a page: whatever it asks of the page gets a stand-in that does nothing
-const blank=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:k==='length'?0:k==='then'?undefined:k==='ready'?{then(){}}:k==='hot'||k==='claude'?undefined:blank(),set:()=>true,apply:()=>blank(),construct:()=>blank()}),none=()=>{},once=()=>0,watch=class{observe(){}unobserve(){}disconnect(){}};
-src=src.replace(/^hot\?\.snapshot.*$/m,'');
-const page={document:blank(),window:blank(),navigator:blank(),localStorage:{getItem:()=>null,setItem:none},sessionStorage:blank(),location:{hash:'',search:'',href:''},history:blank(),matchMedia:()=>({matches:false,addEventListener:none}),addEventListener:none,removeEventListener:none,requestAnimationFrame:once,cancelAnimationFrame:none,setTimeout:once,clearTimeout:none,setInterval:once,getComputedStyle:blank,IntersectionObserver:watch,ResizeObserver:watch,MutationObserver:watch,Worker:class{postMessage(){}},devicePixelRatio:1,innerWidth:1200,innerHeight:800,fetch:()=>new Promise(none),alert:none,screen:blank(),visualViewport:null};
+import fs from 'node:fs';import{loadPage}from'../cli/page.mjs';
+const root=new URL('../',import.meta.url),read=f=>fs.readFileSync(new URL(f,root),'utf8').replace(/\r/g,'');
 const names=['HELP','HELP3','INPUTS','PROP_TITLE','boxSay','TOOLBOX','PT_PROPS','PT_MORE','PT_SPACE','PT_ALL','PT_TEXT','PT0','AX_SETS','MEANS','SEE','SEE3','TOOLS','STEPS','GROUPS','GROUP2','WHOLE_ROWS','WHOLE','DEEP','KIND','FITS','KEEPS','ASK','EXPLORE','CURVE','PRE2','PRE3','WORDS','PLAIN'];
-const X=new Function(...Object.keys(page),`${src}\nconst o_={${names.join(',')}};dim=2;o_.ax2=axisRows('x');dim=3;o_.ax3=axisRows('x');return o_`)(...Object.values(page));
+const X=loadPage(`const o_={${names.join(',')}};dim=2;o_.ax2=axisRows('x');dim=3;o_.ax3=axisRows('x');return o_`);
 const out=[],put=(...l)=>out.push(...l),cell=s=>String(s??'').replace(/\|/g,'\\|').replace(/\n/g,' ').trim(),code=s=>s===''||s===undefined?'empty':'`'+String(s).replace(/`/g,"'")+'`',table=(head,rows)=>{put('',`| ${head.join(' | ')} |`,`|${head.map(()=>'---').join('|')}|`,...rows.map(r=>`| ${r.map(cell).join(' | ')} |`),'')},cap=s=>s?s[0].toUpperCase()+s.slice(1):s,missing=[],need=(what,s)=>{if(!String(s??'').trim())missing.push(what);return s};
 const picks=o=>Object.entries(Array.isArray(o)?Object.fromEntries(o):o).map(([,v])=>v).join(', ');
 const slug=s=>s.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,'').trim().replace(/\s/g,'-');

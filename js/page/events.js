@@ -73,5 +73,5 @@ const mo=new MutationObserver(()=>{sketches();later()});mo.observe(document.docu
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{sketches();later()});document.fonts?.ready.then(later);
 addEventListener('hashchange',()=>{if(/^#[gsd]-/.test(location.hash))receive(location.hash)});
 
-const hot=window.claude?.hot,start=d=>{const linked=/^#[gsd]-/.test(location.hash)&&!d?.g,old=mine_()||local_.get(KEY);if(linked&&old)keepAs('Before opening a link or code',old);try{load(d?.g?d:old)}catch{}active=rows[dim][0].id;drawSaved();build();buttons();if(linked)receive(location.hash,true)};
+const hot=window.claude?.hot,start=d=>{const linked=/^#[gsd]-/.test(location.hash)&&!d?.g,old=mine_()||local_.get(KEY);if(linked&&old)keepAs('Before opening a link or code',old);try{load(d?.g?d:old)}catch{}active=rows[dim][0].id;drawSaved();build();buttons();if(linked){const open=()=>receive(location.hash,true);document.readyState==='loading'?addEventListener('DOMContentLoaded',open,{once:true}):open()}}; // a short link is read so fast that it could get here before the last scripts
 hot?.snapshot?.(state);hot?.ready?hot.ready(start):start(hot?.data)

@@ -13,7 +13,7 @@ Ordinary graphing tools fix the grid and let you change the equation. Here you c
 
 **Try it: https://praanjalpanda.github.io/bend-the-grid/**
 
-Nothing to install, and no account needed.
+Nothing to install, and no account needed. It also works [in a terminal](#on-the-command-line).
 
 **Every command, tool and setting, with what each box does: [DOCUMENTATION.md](DOCUMENTATION.md)**
 
@@ -39,6 +39,7 @@ Nothing to install, and no account needed.
 - [Saving and sharing](#saving-and-sharing)
 - [How it works](#how-it-works)
 - [Running it yourself](#running-it-yourself)
+- [On the command line](#on-the-command-line)
 - [Known limits](#known-limits)
 - [Libraries](#libraries)
 - [Licence](#licence)
@@ -1274,6 +1275,7 @@ Everything is under **Share**, at the top.
 | `js/maths/` | the maths, with no page code: `read` and `equations` turn typing into formulas, `grid` bends the grid, `systems` and `more-systems` list the named grids, `science-systems` and `science-commands` hold the grids and questions from the sciences, `curve-commands`, `more-science` and `nation-grids` hold curves, surfaces, data and country maps, `music-light` and `music-systems` hold notes, rocks, light, spins and machines, `more-slopes` and `more-steps` solve and explain differential equations, `more-measure` holds more facts about a grid, `point-extras` is what a point does nearby, `frames` does turning, crystals, robots and cameras, `earth-sky` does places on the Earth and in the sky, `hold` and `rewrite` keep shapes, `curves` finds what to draw, `algebra` solves, `commands` answers questions like `domain(...)`, `sketch` finds the equation of a drawing, `points` and `made` build grids from points and tools, `fit` fits a grid in a shape, `fields` does symmetry, meshes, quantum states and shapes |
 | `js/page/` | the page: `equation-list`, `grid-panel`, `points-panel`, `tools-panel`, `layers` (what the tools draw), `meaning`, `find` (the search box), `keypad`, `draw-2d`, `draw-3d`, `pen`, `save` and so on |
 | `js/worker.js` | runs algebra in the background |
+| `cli/`, `package.json` | the `btg` command: `btg` reads what you typed, `page` runs the page without a browser, `inside` turns its answers into text and data, `browser` makes the pictures |
 | `sw.js`, `manifest.json`, `icon.svg` | let the page open with no internet, and be installed like an app |
 | `test.mjs` | checks the maths; run it with `node test.mjs`. `test-places.json` holds answers from pyproj, mgrs, h3 and astropy to compare with |
 
@@ -1304,6 +1306,43 @@ python -m http.server 8000
 Then open `http://localhost:8000`.
 
 You need an internet connection the first time, for the libraries. After that, the website also opens with no internet. A folder opened from disk still needs it. You also need a recent browser: Chrome or Edge 123, Firefox 125, Safari 17.5, or newer. The 3D view needs WebGL 2.
+
+## On the command line
+
+The whole calculator also works in a terminal, without opening a page. It needs [Node](https://nodejs.org) 22 or newer.
+
+```
+npm install -g github:praanjalpanda/bend-the-grid
+```
+
+Or, from a downloaded copy of this folder, type `node cli/btg.mjs` wherever this page says `btg`.
+
+```
+btg "int(x^2, x, 0, 3)"                          an answer
+btg "a=3" "a^2+1"                                several lines, which can use each other
+btg "solve(x^2=4)" --steps                       with the steps
+btg "y=x^2-4" --facts                            roots, peaks, range and so on
+btg "x^2+y^2=4" --grid Polar --keep shape        the same circle, written for a polar grid: y^2 = 4
+btg ask "roots of x^2-4"                         plain words
+
+btg draw "y=sin(x)" --grid Polar -o sine.png     a picture
+btg draw "y=x^2" --x -5,5 --y -1,9 -o curve.svg
+btg draw "z=x*y" --3d -o saddle.stl              a file for a 3D printer
+btg draw "x^2+y^2=4" --tool flow --box vx=-y --box vy=x
+
+btg link "y=x^2" --grid Polar                    a link that opens it on the website
+btg open "<a link, a code or a .json file>"      reads it, or draws it if you add -o
+btg run list.txt                                 one line at a time from a file
+btg list grids map                               every grid with “map” in its words
+btg help curvature                               what goes in each box
+btg                                              type line after line
+```
+
+`btg help` lists every option. Put quotes round each line, so the terminal leaves it alone.
+
+**For other programs:** add `--json` and the answer comes back as data: the value, points, paths, table, steps and text. If something goes wrong, the message goes to the error stream and the exit code is 1. `btg run - --json` reads questions from another program, one a line, and answers each on a line of its own.
+
+**What it uses:** answers come from the same files as the website, so every command and property is there. Pictures come from the real page in a hidden Edge, Chrome, Chromium or Brave, so you need one of those for `.png`, `.svg` and `.stl`. If yours is in an unusual place, put its path in `BTG_BROWSER`. The algebra library and the font are fetched the first time they are needed and kept in your cache folder. After that, none of it needs the internet. Weather, money and encyclopedia look-ups are only on the website for now.
 
 ## Known limits
 

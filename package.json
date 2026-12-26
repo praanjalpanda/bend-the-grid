@@ -1,0 +1,12 @@
+{
+  "name": "bend-the-grid",
+  "version": "1.0.0",
+  "description": "A graphing calculator where the grid itself bends, on the command line",
+  "homepage": "https://praanjalpanda.github.io/bend-the-grid/",
+  "repository": "github:praanjalpanda/bend-the-grid",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "bin": { "btg": "cli/btg.mjs" },
+  "files": ["cli", "js", "css", "index.html", "icon.svg", "manifest.json", "H3-LICENSE.txt"],
+  "engines": { "node": ">=22" }
+}

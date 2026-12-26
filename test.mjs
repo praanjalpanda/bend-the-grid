@@ -1,4 +1,4 @@
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';import {loadPage} from './cli/page.mjs';
 // Run: node test.mjs [axes|equations|reading|drawing|more|maths|honest|view|retain|centre|algebra|commands|sketch|systems|spacetime|frames|places|readings|explore|points|pointextras|science|lastlists|extras]   With no name it runs every part.  Checks the grid maths, and that every rewritten equation still describes the same shape.
 import fs from 'node:fs';import assert from 'node:assert/strict';
 const file=f=>{try{return fs.readFileSync(new URL(f,import.meta.url),'utf8')}catch{}};
@@ -808,4 +808,14 @@ when('audit',()=>{ // everything the full check of 26 December 2026 found
   for(const t of['powerdiagram()','gridcrossings((0,0))','chromosome()','gridsteps([])','stats(abc)','linearfit(0,0,0)','finiteplane(7,(1,1))','mapscore((0,0))','decimals(x^2+y^2=4)']){const l=one(t);assert(l.error&&!/undefined|NaN|Cannot|not a function/.test(l.error),t+': '+l.error)}
   assert.equal(X.clearAnswer({said:['It is Infinity'],lines:[],table:[['a','b'],['1','2'],['3','4'],['5','NaN'],['7','8']]},'x').table[3][1],'–');assert.equal(X.clearAnswer({said:['It is Infinity']},'x').said[0],'It is ∞');assert.throws(()=>X.clearAnswer({said:['y = NaNx']},'like(1)'),/like\(1\)/);
   {const t=performance.now();one('endsup(-3, x-x^3-0.3y, (1,1))');assert(performance.now()-t<1500,'a runaway start is noticed quickly')}
+});
+when('cli',()=>{ // the btg command: everything but the pictures, which need a browser
+  const run=(a,input='')=>{const r=spawnSync(process.execPath,['cli/btg.mjs',...a],{encoding:'utf8',input});return[r.stdout.trim(),r.status,r.stderr.trim()]},ok=(a,want,input)=>{const[o,c,e]=run(a,input);assert.equal(c,0,a+': '+e);want instanceof RegExp?assert.match(o,want,a.join(' ')):assert.equal(o,want,a.join(' '))},no=(a,want)=>{const[,c,e]=run(a);assert.equal(c,1,a.join(' '));assert.match(e,want);assert(!/\n\s+at |undefined|NaN/.test(e),e)};
+  ok(['int(x^2, x, 0, 3)'],'= 9');ok(['a=3; a^2+1'],'= 10');ok(['a=3','a^2+1','--set','a=2'],'= 5');ok(['a^2','--set','a=4'],'= 16');ok(['-3+1'],'= -2');ok(['sin(30)','--deg'],/0\.5/);ok(['x^2+y^2=4','--grid','polar','--keep','shape'],/^y\^2 = 4\n/);ok(['5 miles to km'],'= 8.04672 km');ok(['run','-'],/^a = 2\n= 5\nThis is a graph.*\n= 6$/,'a=2\n# a remark\na^2+1\nf(x)=a x\nf(3)');
+  const J=JSON.parse(run(['roots(x^2-4)','--json'])[0]);assert.deepEqual(J[0].points,[[-2,0],[2,0]]);ok(['help','curvature'],/a formula in x/);ok(['list','grids','mercator'],/Mercator/);ok(['--version'],/^\d+\.\d+\.\d+$/);
+  const L=run(['link','y=x^2','--grid','Polar'])[0];assert.match(L,/#[ds]-[\w-]+$/);const back=JSON.parse(run(['open',L,'--json'])[0]);assert.equal(back.lines[0].input,'y=x^2');assert.match(back.grid.join(),/sin\(x\)/);
+  no(['foo('],/don't know foo/);no(['y=a x'],/--set a=1/);no(['y=x','--grid','Polr'],/no grid called/);no(['y=x','--grid','Spherical'],/3D/);no(['y=x','--tool','flow','--box','q=1'],/It has: vx/);no(['y=x','--bend','xk=abc'],/a number/);no(['y=x','--opt','mean=zz'],/one of/);no(['--nope'],/no option/);no(['open','nothing.json'],/no file/);no(['draw','z=x*y','--3d','-o','a.svg'],/flat graphs/);no(['draw','y=x','-o','a.gif'],/\.png/);no(['draw','y=a x','-o','a.png'],/--set a=1/);
+  // every ready-made thing can be asked for by name, and a hostile file is cleaned like a shared link
+  const X=loadPage(file('./cli/inside.js')),all=X.all();for(const d of[2,3]){const d3=d===3;for(const grid of all.grids[d]){X.build(['x=1'],{grid,d3});assert(!X.answer()[0].error,grid)}for(const example of all.examples[d])assert(X.build([],{example,d3}).rows[d].length,example);for(const t of all.tools)if(d3?!t.flat:!t.deep)for(const s of t.sets)X.build(['x=1'],{d3,tool:[{name:t.id,box:[['preset',s]]}]})}
+  assert(!JSON.stringify(X.build([],{file:{rows:{2:[{tex:'y=x',evil:'<img>',width:1e9}]},opt:{see:'constructor'}}})).match(/evil|constructor|1000000000/));
 });
