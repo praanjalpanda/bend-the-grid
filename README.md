@@ -11,6 +11,8 @@ Ordinary graphing tools fix the grid and let you change the equation. Here you c
 
 Nothing to install, and no account needed.
 
+**Every command, tool and setting, with what each box does: [DOCUMENTATION.md](DOCUMENTATION.md)**
+
 ---
 
 ## Contents
@@ -181,7 +183,7 @@ The **Grid** panel on the right has eight parts:
 | **Tools** | Everything in [Tools](#tools) |
 | **Meaning** | Choose what an address stands for |
 | **Show** | Colours, locks and overlays |
-| **Facts** | What is true of this grid, and its formula |
+| **Properties** | Everything that is true of the grid, of each axis and of any point, and the grid’s formula. **Add a property** puts any other one there, with a box for each number. All of them are commands too |
 
 **On a phone**, the graph is on top and the panel below. Drag the bar between them to resize, push it down to hide the panel, or tap the open tab to hide and show it. Two fingers zoom and move the graph. Examples, Help, saving and the look of the graph are behind the menu button.
 
@@ -931,6 +933,14 @@ Everything here is in **Help**, ready to press.
 | `arraystrength([[0,0,0],[0,1,1],[1,0,1],[1,1,0]])` | Is this plan of tests fair from every side? |
 | `rodgap(0.2, 8.9, 1, square)` | Colours of light a grid of rods keeps out |
 | `powerflow([1, -0.4, -0.6], [1,2,0.1], [2,3,0.2], [1,3,0.2])` | What each power line carries, and if one breaks |
+| `turnmatch(square, 5)` | Turns where a copy of the grid lands on itself (Σ) |
+| `turnmatch(cubic, [1,1,1])` | The same for a crystal, with its twins |
+| `vanishing((0,0), (4,0), (3,2), (1,1.5))` | Vanishing points and horizon of a tile in a picture |
+| `softcells((0.9, 0.3), 0.5)` | How much a spot belongs to each cell (fuzzy) |
+| `latticescore(34, [1,21])` | How good evenly stepped spots are for averages |
+| `pressurecheck(8)` | Can pressure hold the flow on this layout? (inf-sup) |
+| `texeldensity(1024, 0.25, 2)` | How sharp a picture looks on a wall |
+| `insecteye(25, 1.5, 0.5)` | How well an eye of many lenses sees |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

@@ -89,7 +89,7 @@ Axes|Ejes|Axes|Achsen|अक्ष
 Tools|Herramientas|Outils|Werkzeuge|औज़ार
 Meaning|Significado|Sens|Bedeutung|अर्थ
 Show|Mostrar|Afficher|Anzeigen|दिखाएँ
-Facts|Datos|Infos|Fakten|तथ्य
+Properties|Propiedades|Propriétés|Eigenschaften|गुण
 Find anything|Buscar|Rechercher|Suchen|कुछ भी खोजें
 Use it|Usar|Utiliser|Benutzen|इस्तेमाल करें
 Take it off|Quitar|Retirer|Entfernen|हटाएँ

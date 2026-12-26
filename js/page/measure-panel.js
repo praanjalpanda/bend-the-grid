@@ -43,6 +43,7 @@ function moreGridFacts(){ // how evenly the lines follow each other, and what yo
   const rgb_=n=>(css(n).match(/[\d.]+/g)||[]).slice(0,3).map(Number),bold=.65*(plain()?1:1.35),cr_=['--lx','--ly'].map(n=>contrastOf(rgb_(n),rgb_('--bg'),bold)); // the main lines are drawn this strong
   if(whole.length&&cr_.every(isFinite))whole.push(['Lines against the page (contrast)',`x-lines ${cr_[0].toFixed(1)}, y-lines ${cr_[1].toFixed(1)}. ${Math.min(...cr_)<3?'Below 3 is hard for some eyes to see':'3 or more is easy to see'}`]);
   if(whole.length)box.insertAdjacentHTML('beforeend',`<p>The whole grid, as far as you can see it:</p><table class="cases">${whole.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`);
+  if(whole.length)gridProps(P,box4,gridSteps(P.inv,P.inv.box(box4),nice(v.w/12)),spots);
   const cr=[0,1].map(j=>{const l=spots.map(q=>crossRatio(P,j,q)).filter(isFinite).sort((a,b)=>a-b);if(l.length<8)return'';const a=l[l.length*.1|0],b=l[l.length*.9|0];return b-a<2e-3?`${nm(+((a+b)/2).toFixed(3))} everywhere`:`${nm(+a.toFixed(3))} to ${nm(+b.toFixed(3))}`}),m=go_(()=>movesOf(P,spots))||[];
   box.insertAdjacentHTML('beforeend',(cr.every(Boolean)?`<p>Cross ratio of 4 lines in a row: ${cr[0]} for the x-lines, ${cr[1]} for the y-lines. Even spacing gives 1.333, and it stays that when you look at the page from an angle.</p>`:'')+(m.length?`<p>These moves put every line on another line of the grid: ${m.join(', ')}.</p>`:''))}
 function gridFacts_(){ // numbers for the middle of the view, and what is true all over

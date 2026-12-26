@@ -32,3 +32,10 @@ Object.assign(ASK_STEPS,{
   arraystrength:k=>[['Look at one column at a time. Does every value turn up equally often?',cellOf('arraystrength',k,'Different')],['Then every two columns together, then every three, until it fails',ASK.arraystrength[1](k).said[0]]],
   powerflow:k=>[['At every place, what goes in = what leaves along its lines'],['Each line carries the difference between its ends ÷ how much it resists',rowsSaid('powerflow',k,1,12)],['Take out one line at a time and do it again',rowsSaid('powerflow',k,2,12)]]
 });
+Object.assign(ASK_STEPS,{
+  softcells:k=>[['Along each axis, a cell counts fully in its middle and fades out over the soft edge'],['Multiply how much x belongs by how much y belongs',rowsSaid('softcells',k,1,9)],['The shares of all cells add up to','1']],
+  vanishing:k=>[['Make opposite sides longer until they cross',`${cellOf('vanishing',k,'Sides 1')},  ${cellOf('vanishing',k,'Sides 2')}`],['Join the two crossings',cellOf('vanishing',k,'Horizon')],['The diagonals cross at the real middle',cellOf('vanishing',k,'Middle')]],
+  pressurecheck:k=>[['Write down how each pressure pushes each speed, and how stiff the flow is'],['Look for a pressure that pushes nothing, other than an even one',rowsSaid('pressurecheck',k,1)],['Of the rest, the weakest push gives the grip',rowsSaid('pressurecheck',k,2)]],
+  texeldensity:k=>[['Dots of the picture that the wall uses',cellOf('texeldensity',k,'Dots across')],['Divide by how wide the wall is',cellOf('texeldensity',k,'Dots for each')]],
+  insecteye:k=>[['Lens width ÷ eye radius',cellOf('insecteye',k,'Angle')],['Wavelength ÷ lens width',cellOf('insecteye',k,'Blur')],['Two lenses are needed for one stripe pair',cellOf('insecteye',k,'Finest')]]
+});

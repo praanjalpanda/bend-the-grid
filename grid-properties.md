@@ -790,3 +790,45 @@ The list’s count holds: 147 rows, each number once, and 29 repeats. It starts 
 | `powerflow` | The simple model: no losses, no limits on a line | Voltages that differ |
 | Line contrast | The main grid lines | The thin ones are fainter on purpose |
 | `discrepancy` | Flat squares, up to 2000 spots, exact | More directions |
+
+## Pass 4, and every property as a property (26 December 2026)
+
+Every property in the lists is now in two places: in the Grid panel, on the grid, an axis or a point, and as a command.
+
+- **Properties you set** are under Axes, Points, Tools, Meaning and Show.
+- **Properties you read** are under **Properties**. The grid, the axes and the chosen point fill themselves in.
+- **Any other one** goes on with **Add a property**, with a box for each number. All 793 are there. A test fails if a command has no boxes.
+
+### The nine rows of Pass 4
+
+| Row | As a property | As a command |
+|---|---|---|
+| 148 Soft cells | Show, Soft cell edges | `softcells` |
+| 149 Gappiness (lacunarity) | Properties, The grid | `lacunarity` |
+| 150 Lines on the same spot | Axes, Lines on the same spot | `basisbumps` |
+| 151 Turns where a copy matches | Show, Turned copy on top | `turnmatch`, `moire` |
+| 152 Vanishing points and horizon | Show, Horizon sliders, and Properties | `vanishing` |
+| 153 Clocks at different speeds (lapse) | Tools, Let the grid move | `slicetime` |
+| 154 Score for averages (Zaremba ρ) | Properties, The grid | `latticescore` |
+| 155 Loops and links (α, γ) | Properties, The grid | `netfacts`, `tilingfacts` |
+| 156 How it is stored | Properties, The grid | `gridbytes` |
+
+### Things Pass 4 named but did not reach
+
+| Thing | Where |
+|---|---|
+| Pressure on a flow grid (inf-sup) | `pressurecheck` |
+| Dots of a picture for each metre of wall | `texeldensity` |
+| An eye of many lenses | `insecteye` |
+| Twins in a crystal | `turnmatch(cubic, [1,1,1])` |
+| Two layers with different steps | `moire`, with a third number |
+
+### Checked against known numbers
+
+| What | App | Known |
+|---|---|---|
+| Square grid, Σ5 and Σ13 | 36.87° and 22.62° | the same |
+| Triangle grid, Σ7 | 21.79° | the same |
+| Best evenly stepped spots, N = 34 | ρ = 13 | 13 |
+| Ghost grid at 5° | 11.46 times the step | the same |
+| 10 by 10 frame of bars | 17 ways to move | 17 |

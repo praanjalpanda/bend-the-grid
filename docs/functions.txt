@@ -1,0 +1,350 @@
+#Work out a formula
+solve|equation...=one or more equations or inequalities;letter?=the letter to find;from?=look from;to?=and up to|The answers. With two or more equations it finds all letters together
+factor|f=a formula, or a whole number|Written as things multiplied
+expand|f=a formula|Brackets multiplied out
+simplify|f=a formula|The shortest way to write it
+partfrac|f=a fraction in x|Split into simple fractions
+inversefunction|f=a formula in x|The function that undoes it
+derivative|f=a formula in x|Its slope, as a formula. d/dx in front does the same
+antiderivative|f=a formula in x|Its integral, as a formula
+int|f=a formula;letter=like x;from=lower end;to=upper end|The area under it, as a number
+sum|f=a formula;letter=like n;from=first;to=last, ∞ works|All of them added
+prod|f=a formula;letter=like n;from=first;to=last|All of them multiplied
+limit|f=a formula;letter=like x;to=what it moves to|Where it heads
+gradient|f=a formula in x and y, or x, y and z|Its slope in each direction
+divergence|part...=one part for each letter|How much a flow spreads out
+curl|part...=one part for each letter|How much a flow spins
+laplace|f=a formula in t|Its Laplace transform, in s
+invlaplace|F=a formula in s|Back to a formula in t
+dsolve|equation=with y, y′, y″ and so on;condition?...=like y(0)=1|The formula for y
+#Draw from a formula
+roots|f=a formula in x|Dots where it is 0
+extrema|f=a formula in x|Dots at its peaks and dips
+inflections|f=a formula in x|Dots where the bend flips
+intersect|f=a curve;g=another curve|Dots where they meet
+tangent|f=a formula in x;x=where|The tangent line there
+normalline|f=a formula in x;x=where|The line at right angles there
+osculating|f=a formula in x;x=where|The best-fitting circle there
+taylor|f=a formula in x;x=where;power?=highest power|The curve of its power series
+fourier|f=a formula in x;count?=how many waves;half?=half the length it repeats over|Its Fourier series
+riemann|f=a formula in x;from=left end;to=right end;bars?=how many|Bars under it, by the middle
+leftsum|f=a formula in x;from=left end;to=right end;bars?=how many|Bars by the left end
+rightsum|f=a formula in x;from=left end;to=right end;bars?=how many|Bars by the right end
+lowersum|f=a formula in x;from=left end;to=right end;bars?=how many|Bars that stay under
+uppersum|f=a formula in x;from=left end;to=right end;bars?=how many|Bars that go over
+trapezoids|f=a formula in x;from=left end;to=right end;count?=how many|Area with slanted tops
+between|f=a formula in x;g=another;from=left end;to=right end|The area between them
+newton|f=a formula in x;start=first guess|Newton’s steps to a root
+cobweb|f=a formula in x;start=first value;steps?=how many|The answer fed back in
+bifurcation||The logistic map’s famous picture
+slopefield|slope=y′ in x and y|Little slopes all over
+ode|slope=y′ in x and y;start=a point|The curve through it
+vectorfield|u=arrow along x;v=along y;w?=along z, in 3D|Arrows all over
+system|u=x′ in x and y;v=y′;start=a point|The path from it
+flow|u=x′ in x and y;v=y′|Moving specks
+heat|f=a formula in x and y, or x, y and z in 3D|A colour map
+contours|f=a formula in x and y;levels?=a list of heights|Contour lines
+complexplot|f=a formula in z|Colours show direction, brightness shows size
+mandelbrot||The Mandelbrot set
+julia|c=a complex number|The Julia set of z² + c
+basins|f=the step, in z|Colours each spot by where it ends up
+fouriertransform|f=a formula in x that fades away|Its Fourier transform
+fractionalderivative|f=a formula in x;order=−3 to 4, 1/2 works|A half slope, for example
+#Points, lines and shapes
+segment|a=one end;b=the other|A line between them, and its length
+line|a=a point;b=another|The endless line
+ray|a=where it starts;b=a point on it|Half a line
+vector|a=tail;b=tip|An arrow
+circle|middle=a point;radius=a number, or a point on it;facing?=in 3D, the way it faces|A circle. Three points give the circle through them
+polygon|corner...=3 or more points|A polygon with its area
+polyline|point...=2 or more points|Joined-up lines
+regular|a=one end of a side;b=the other;sides=how many|A regular polygon
+triangle|a=first side;b=second;c=third|The triangle with those sides
+arc|middle=a point;start=a point;end=a point|Part of a circle
+semicircle|a=one end;b=the other|Half a circle
+sector|middle=a point;start=a point;end=a point|A slice of a circle
+ellipse|a=one focus;b=the other;p=a point on it|An ellipse
+hyperbola|a=one focus;b=the other;p=a point on it|A hyperbola
+parabola|focus=a point;a=a point on the base line;b=another|A parabola
+conic|a=point;b=point;c=point;d=point;e=point|The conic through five points
+spline|point...=3 or more points|A smooth curve through them
+midpoint|a=a point;b=another|The point halfway
+centroid|corner...=3 or more points|The balance point
+bisector|a=a point;b=another|The line halfway between
+perpendicular|a=on the line;b=on the line;p=where the new one goes through|A line at right angles
+parallel|a=on the line;b=on the line;p=where the new one goes through|A line alongside
+anglebisector|a=on one side;corner=a point;b=on the other side|The line that halves the angle
+incircle|a=corner;b=corner;c=corner|The circle inside a triangle
+incenter|a=corner;b=corner;c=corner|Its middle
+excircle|a=corner;b=corner;c=corner|A circle outside, touching all sides
+circumcenter|a=corner;b=corner;c=corner|The middle of the circle through the corners
+orthocenter|a=corner;b=corner;c=corner|Where the heights meet
+ninepoint|a=corner;b=corner;c=corner|The nine-point circle
+eulerline|a=corner;b=corner;c=corner|The line through the centres
+hull|point...=3 or more points|The outline round them
+voronoi|point...=3 or more points|The area nearest to each
+delaunay|point...=3 or more points|Triangles between them
+spanningtree|point...=2 or more points|The shortest tree that joins them
+roundtrip|point...=3 or more points|The shortest round trip
+tangentsfrom|p=a point;middle=of the circle;radius=of the circle|Both tangents
+commontangents|m1=middle;r1=radius;m2=middle;r2=radius|Lines that touch both circles
+closest|p=a point;f=a formula in x|The nearest point on the curve
+invert|p=a point;middle=of the circle;radius=of the circle|Its partner through the circle
+compass|a=a point;b=another;middle=a point|A circle with the radius ab, put somewhere else
+locus|p=a moving point, by t;at=the value of t;from?=t from;to?=t to|The path of a moving point
+#Move points and shapes
+reflect|thing=a point or a whole shape;a=a line like x+1, or a point on it;b?=another point on it|Its mirror image
+rotate|thing=a point or a whole shape;middle=a point;angle=in radians, or degrees if you set that|Turned
+translate|thing=a point or a whole shape;a=start of the arrow;b=its end|Slid along
+dilate|thing=a point or a whole shape;middle=a point;size=how many times|Made bigger or smaller
+shear|shape=a whole shape;amount=how far each step up slides|Slanted
+stretch|shape=a whole shape;across=times wider;up=times taller|Stretched
+#Measure
+distance|a=a point;b=another|How far apart
+angle|a=on one side;corner=a point;b=on the other side|The angle
+area|corner...=3 or more points|The area
+perimeter|corner...=3 or more points|The way round
+slope|a=a point;b=another|The slope between them
+#3D shapes
+sphere|middle=a point;radius=a number, or a point on it|A ball
+plane|a=a point;b=a point;c=a point|The plane through them
+cube|middle=a point;side=length of a side|A cube
+box|a=one corner;b=the opposite corner|A box
+cylinder|a=middle of one end;b=middle of the other;radius=a number|A cylinder
+cone|a=middle of the base;b=tip;radius=a number|A cone
+pyramid|corner...=corners of the base, then the tip|A pyramid
+prism|corner...=corners of the base, then the height|A prism
+tetrahedron|middle=a point;size=a number|4 triangles
+octahedron|middle=a point;size=a number|8 triangles
+icosahedron|middle=a point;size=a number|20 triangles
+dodecahedron|middle=a point;size=a number|12 pentagons
+torus|middle=a point;big=radius of the ring;small=radius of the tube|A doughnut
+ellipsoid|middle=a point;a=half-width along x;b=along y;c=along z|A squashed ball
+revolve|f=a formula in x;from=left end;to=right end|The curve spun round the x-axis
+tangentplane|f=a surface;p=a point|The plane that touches it
+meet|a=a surface;b=another|The curve where they meet
+#Charts from a list
+histogram|list=numbers;width?=of a bar|A histogram
+boxplot|list=numbers|A box plot
+dotplot|list=numbers|A dot plot
+barchart|list=numbers|A bar chart
+piechart|list=numbers|A pie chart
+linechart|list=numbers|A line chart
+stepplot|list=numbers|A step chart
+normalplot|list=numbers|Straight if it is bell-shaped
+residualplot|x=numbers;y=as many|What the best line misses
+#Lists and averages
+mean|list=numbers|The average. average() too
+median|list=numbers|The middle one
+mode|list=numbers|The most common one
+total|list=numbers|All added
+count|list=numbers|How many. length() too
+min|list=numbers, or several numbers|The smallest
+max|list=numbers, or several numbers|The biggest
+variance|list=numbers|Spread squared, for a sample
+stdev|list=numbers|Spread, for a sample
+varp|list=numbers|Spread squared, for everyone
+stdevp|list=numbers|Spread, for everyone
+mad|list=numbers|Average distance from the average
+iqr|list=numbers|Spread of the middle half
+lowerquartile|list=numbers|A quarter are below it
+upperquartile|list=numbers|Three quarters are below it
+quantile|list=numbers;share=0 to 1|The value with that share below it
+percentile|list=numbers;percent=0 to 100|The value with that many % below it
+quartile|list=numbers;which=1, 2 or 3|That quartile
+geomean|list=numbers|Average for things that multiply
+harmmean|list=numbers|Average for speeds
+rms|list=numbers|Root of the average square
+skewness|list=numbers|How lopsided
+kurtosis|list=numbers|How heavy the ends are
+corr|a=numbers;b=as many|Correlation, −1 to 1
+covar|a=numbers;b=as many|How they move together
+spearman|a=numbers;b=as many|Correlation of their ranks
+ttest|a=numbers;b=as many, or one number|p-value of a t-test
+sort|list=numbers;by?=another list to sort by|In order
+reverse|list=numbers|Back to front
+unique|list=numbers|Each one once
+cumulative|list=numbers|Running total
+differences|list=numbers|Steps between neighbours
+join|list...=lists|One after the other
+union|list...=lists|In any of them
+intersection|a=a list;b=another|In both
+setdiff|a=a list;b=another|In the first only
+repeat|list=numbers;times=how many|Again and again
+shuffle|list=numbers;draw?=another number gives another order|Mixed up
+random|count=how many, or a list to pick from;draw?=another number gives others|Random numbers from 0 to 1
+movingaverage|list=numbers;width=how many at a time|Smoothed
+zscores|list=numbers|How many spreads from the average
+residuals|x=numbers;y=as many|What the best line misses
+next|list=numbers|The list moved along by one
+#Whole numbers
+primes|count=how many|The first primes
+divisors|n=a whole number|All its divisors
+primefactors|n=a whole number|Its prime factors
+digits|n=a whole number|Its digits
+pascal|n=which row|A row of Pascal’s triangle
+collatzpath|n=a whole number|Its way down to 1
+isprime|n=a whole number|1 if it is prime
+nextprime|n=a number|The next prime
+prevprime|n=a number|The prime before
+prime|n=which one|The nth prime
+primepi|n=a number|How many primes up to it
+divisorsum|n=a whole number|Its divisors added
+isperfect|n=a whole number|1 if it is perfect
+totient|n=a whole number|How many below it share no factor
+mobius|n=a whole number|The Möbius function
+gcd|a=a whole number;b=another|Biggest shared divisor
+lcm|a=a whole number;b=another|Smallest shared multiple
+mod|a=a number;b=another|The remainder
+modpow|a=a number;power=a whole number;m=the clock size|Power, then remainder
+modinverse|a=a number;m=the clock size|What undoes a times
+ncr|n=how many there are;k=how many you pick|Ways to choose
+npr|n=how many there are;k=how many you pick|Ways to choose, order counts
+fact|n=a number|n!
+doublefact|n=a whole number|n!!
+subfactorial|n=a whole number|Orders with nothing in its place
+fib|n=which one|Fibonacci numbers
+lucas|n=which one|Lucas numbers
+catalan|n=which one|Catalan numbers
+bell|n=how many things|Ways to group them
+partitions|n=a whole number|Ways to split it up
+bernoulli|n=which one|Bernoulli numbers
+harmonic|n=how many|1 + ½ + ⅓ + …
+stirling|n=how many things;k=how many groups|Ways to group them
+polygonal|sides=of the shape;n=which one|Triangle numbers, square numbers and so on
+digitsum|n=a whole number|Its digits added
+collatz|n=a whole number|Steps down to 1
+dicesum|dice=how many;total=what they make|Chance of that total
+birthday|people=how many|Chance of a shared birthday
+#Everyday functions
+sin|x=an angle|Sine. cos, tan, sec, csc and cot too
+asin|x=−1 to 1|The angle. acos and atan too
+sinh|x=a number|Hyperbolic sine. cosh, tanh, sech, csch, coth, asinh, acosh and atanh too
+atan2|y=up;x=across|The angle of the point (x, y)
+sqrt|x=a number|Square root
+cbrt|x=a number|Cube root
+nroot|x=a number;n=which root|The nth root
+abs|x=a number|Its size without the sign
+sign|x=a number|−1, 0 or 1
+exp|x=a number|e to that power
+ln|x=above 0|Natural logarithm
+log|x=above 0;base?=of the logarithm (10)|Logarithm
+logbase|x=above 0;base=of the logarithm|Logarithm to any base
+floor|x=a number|Rounded down
+ceil|x=a number|Rounded up
+round|x=a number;places?=how many decimals (0)|Rounded
+roundto|x=a number;places=how many decimals|Rounded
+trunc|x=a number|Without its decimals
+frac|x=a number|Only its decimals
+step|x=a number|0 below 0, 1 from 0 up
+sinc|x=a number|sin(x)/x
+sigmoid|x=a number|An S from 0 to 1
+hav|x=an angle|Haversine
+versin|x=an angle|1 − cos x
+real|z=a complex number|The real part. imag, conj, arg too
+deadzone|x=a push, −1 to 1;low?=nothing below (0.125);high?=full above (0.925)|What a joystick gives
+stickx|x=push across;y=push up;low?=nothing below (0.125);high?=full above (0.925)|The x of a round dead zone. sticky gives the y
+#Letters that remember
+backlash|a=a slider;gap=how loose the fit is|Moves only once the gap is taken up
+latch|a=a slider;low=turns off here;high=turns on here|1 or 0
+highest|a=a slider|The most it has ever been
+lowest|a=a slider|The least it has ever been
+before|a=a slider|What it was before the last change
+lastway|a=a slider|1 going up, −1 going down
+#Chance curves
+normalpdf|x=a number;middle?=0;spread?=1|Height of the bell curve
+normalcdf|x=a number;middle?=0;spread?=1|Chance to be below x
+normalinv|p=a chance;middle?=0;spread?=1|The value with that chance below it
+tpdf|x=a number;free=degrees of freedom|t curve
+tcdf|x=a number;free=degrees of freedom|Chance to be below x
+tinv|p=a chance;free=degrees of freedom|The value
+chipdf|x=a number;free=degrees of freedom|Chi-squared curve
+chicdf|x=a number;free=degrees of freedom|Chance to be below x
+chiinv|p=a chance;free=degrees of freedom|The value
+fpdf|x=a number;a=free on top;b=free below|F curve
+fcdf|x=a number;a=free on top;b=free below|Chance to be below x
+finv|p=a chance;a=free on top;b=free below|The value
+exppdf|x=a number;rate?=1|Waiting-time curve
+expcdf|x=a number;rate?=1|Chance to be below x
+expinv|p=a chance;rate?=1|The value
+uniformpdf|x=a number;from?=0;to?=1|Flat curve
+uniformcdf|x=a number;from?=0;to?=1|Chance to be below x
+binompdf|k=how many wins;n=how many tries;p=chance of a win|Chance of exactly k
+binomcdf|k=how many wins;n=how many tries;p=chance of a win|Chance of k or fewer
+binominv|chance=0 to 1;n=how many tries;p=chance of a win|The number of wins
+poissonpdf|k=how many;average=usual number|Chance of exactly k
+poissoncdf|k=how many;average=usual number|Chance of k or fewer
+poissoninv|chance=0 to 1;average=usual number|The number
+geompdf|k=which try;p=chance of a win|First win on try k
+geomcdf|k=which try;p=chance of a win|First win by try k
+hypergeompdf|k=wins drawn;all=how many there are;wins=how many are wins;draws=how many you draw|Drawing without putting back
+nbinompdf|k=losses;wins=how many wins you wait for;p=chance of a win|Losses before that many wins
+lognormalpdf|x=above 0;middle?=0;spread?=1|Lognormal curve. lognormalcdf and lognormalinv too
+gammapdf|x=above 0;shape=a number;scale?=1|Gamma curve. gammacdf and gammainv too
+betapdf|x=0 to 1;a=a number;b=a number|Beta curve. betacdf and betainv too
+weibullpdf|x=above 0;shape=a number;scale?=1|Weibull curve. weibullcdf too
+cauchypdf|x=a number;middle?=0;spread?=1|Cauchy curve. cauchycdf too
+logisticpdf|x=a number;middle?=0;spread?=1|Logistic curve. logisticcdf too
+trianglepdf|x=a number;from=lowest;peak=most likely;to=highest|Triangle curve
+#Special functions
+gamma|x=a number;from?=for the upper part only|Gamma function
+beta|a=a number;b=a number|Beta function
+betaregularized|a=a number;b=a number;x=0 to 1|Share of the beta function
+gammaregularized|a=a number;x=a number|Share of the gamma function
+digamma|x=a number|Slope of ln gamma
+polygamma|n=which slope;x=a number|Further slopes
+erf|x=a number|Error function. erfc and erfinv too
+besselj|n=which one;x=a number|Bessel J
+bessely|n=which one;x=a number|Bessel Y
+airyai|x=a number|Airy Ai. airybi too
+lambertw|x=a number;branch?=0 or −1 (0)|Undoes x·eˣ
+zeta|x=a number|Riemann zeta
+sinintegral|x=a number|Sine integral. cosintegral too
+expintegral|x=a number|Exponential integral
+fresnels|x=a number|Fresnel S. fresnelc too
+legendre|n=which one;x=a number|Legendre polynomial
+chebyshev|n=which one;x=a number|Chebyshev polynomial
+hermite|n=which one;x=a number|Hermite polynomial
+laguerre|n=which one;x=a number|Laguerre polynomial
+ellipk|m=0 to 1|Elliptic integral K. ellipe gives E
+jacobisn|x=a number;m=0 to 1|Jacobi sn. jacobicn and jacobidn too
+kepler|M=mean anomaly;e=how stretched, 0 to 1|Solves Kepler’s equation
+#Hearing, chances and genes
+mel|hz=a pitch|In mel. frommel goes back
+bark|hz=a pitch|In Bark. frombark goes back
+erbrate|hz=a pitch|In ERB. fromerb goes back
+logit|p=a chance|Log odds. expit goes back
+probit|p=a chance|Spreads from the middle
+haldane|r=crossover rate|Centimorgans. kosambi too
+wet|heat=in °C;share=0 to 1|Water in air, for the moist air grid
+#Money
+payment|rate=for each time;times=how many;loan=what you borrow|What you pay each time
+futurevalue|rate=for each time;times=how many;save=each time;now?=what you have (0)|What you will have
+presentvalue|rate=for each time;times=how many;pay=each time;end?=paid at the end (0)|What it is worth today
+periods|rate=for each time;pay=each time;loan=what you borrow|How long to pay it off
+interestrate|times=how many;pay=each time;loan=what you borrow|The rate you are paying
+compound|start=what you have;rate=a year;times=times a year;years=how long|What it grows to
+#Tables of numbers
+det|table=square|Determinant
+inverse|table=square|Inverse
+transpose|table=any|Rows become columns
+trace|table=square|The diagonal added
+rank|table=any|How many rows count
+rref|table=any|Row reduced
+matmul|a=a table;b=another|Multiplied
+eigenvalues|table=square|Eigenvalues
+eigenvectors|table=square|Eigenvectors
+charpoly|table=square|Characteristic polynomial
+identity|n=1 to 12|1s down the diagonal
+nullspace|table=any|What it sends to 0
+columnspace|table=any|What its columns reach
+rowspace|table=any|What its rows reach
+lu|table=square|LU parts
+qr|table=any|QR parts
+svd|table=any|Singular values, U and V
+diagonalize|table=square|Diagonal form
+norm|table=any|Its length
+dot|a=an arrow;b=another|Dot product
+cross|a=an arrow;b=another|Cross product
+#Sound
+tone|hz=a pitch|Plays it
