@@ -824,6 +824,39 @@ Everything here is in **Help**, ready to press.
 | `gridbytes(200, 100, 16, 10)` | What a grid costs to store, and rounding |
 | `evenball(1+4e^(-3(x^2+y^2)), 12)` | Even cells on a ball by weight (3D) |
 | `slicetime([[-0.75, 0.5], [0.5, 1]])` | Lapse, shift and tilted light |
+| `extremepoint(max(abs(x)-1,0)^2+y^2-1, (1,1))` | Is it a corner of the shape, and a sharp one? |
+| `lookalikes([1,2], [2,3], [3,1], [3,4])` | Which points are alike when you may stretch |
+| `toldapart([1], [1,2])` | Can regions tell these points apart? |
+| `escapetime(z^2+1, 0, 2)` | Steps until a map throws it out |
+| `smallball(2, 2, 0.5)` | Room in a small ball where space is curved |
+| `purestate([[0.5,0.5],[0.5,0.5]])` | A state as a point: pure or mixed |
+| `pointword(sober)` | More words: sober, free, trapped, caustic, Frenkel … |
+| `fractionfit(pi)` | How fast fractions close in (irrationality exponent) |
+| `digitcheck(pi, 1000)` | Are the digits even? Normal, random or neither |
+| `tropicalpoint((12, 3/4), 2)` | How often 2 goes into each part |
+| `gravityzone(149600000, 1, 332946, 384400)` | Whose pull rules here? Hill and influence |
+| `lightcones((0,0), (1,5))` | What it can reach, and what can reach it |
+| `blackhole(1, 1)` | Inside, trapped, and time left |
+| `stresspoint([[80,30,0],[30,20,0],[0,0,0]])` | Pulls, shear and von Mises at a spot |
+| `holestress(100, 1, (0,1))` | Stress near a round hole |
+| `holeraise(3, 1)` | How much an oval hole raises it |
+| `notchexponent(270)` | How stress grows at a notch or crack |
+| `flowpoint(-y, x, (1,0), 1000)` | Spin, stretch and pressure of a flow |
+| `gaspoint(298.15, 100000, 39.948)` | Energy and entropy of a gas, per volume |
+| `standingwave(2, 340, 3)` | Nodes and antinodes of a string |
+| `waterphase(273.16, 611.657)` | Ice, water or steam here? |
+| `phaserule(1, 3)` | How many knobs are still free (Gibbs) |
+| `scalinglaws(0.62999, 0.03631, 3)` | All critical powers from two |
+| `vacuumvalue(-2, 1)` | How much order it settles at |
+| `swapphase(1/3)` | Bosons, fermions and anyons |
+| `sitedefect(Y, Zr)` | Name a defect and its charge (Kröger–Vink) |
+| `defectenergy(2.4, 0, 0, 1000)` | How many defects at this heat |
+| `sitefactor(0.9, 0.0063, 1.5)` | How full a site is, and its wobble |
+| `bondsum(Ti, O, [1.9525,1.9525,1.9525,1.9525,1.9525,1.9525])` | Do the bonds add up to its charge? |
+| `oxidation(KMnO4)` | Oxidation state of every atom |
+| `hybridmix(109.47)` | sp, sp² or sp³ from an angle |
+| `handcentre([0,0,1], [1,0,-0.3], [-0.5,-0.9,-0.3], [-0.5,0.9,-0.3])` | Left- or right-handed (R or S) |
+| `densitypoint(e^(-(x-1)^2-y^2-z^2)+e^(-(x+1)^2-y^2-z^2), (0,0,0))` | Atom, bond, ring or cage |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

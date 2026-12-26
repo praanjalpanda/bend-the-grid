@@ -456,3 +456,78 @@ Records 3 and 4 only hold what the catalogue and record 4 already gave. Record 2
 | Local detail in splines | Along one line (`zoombumps`) | Patches on a surface |
 | Random space-time triangles | One space and one time dimension | The moves for more dimensions |
 | `cutlocus` | About 1 part in 100 | Finer rays |
+
+## Point properties, run 3 (26 December)
+
+All 39 rows of the list.
+
+| Row | What | In the app | Was it in? |
+|---|---|---|---|
+| 1 | Corner of a convex shape | `extremepoint` | new |
+| 2 | Sharp exposed corner | `extremepoint` | new |
+| 3 | Look-alike class | `lookalikes` | new, it was only in words |
+| 4 | Reachable edge point | `pointword(accessible)`, `landingrays` | in already |
+| 5 | Depth of a corner | `pointdepth` | in already |
+| 6 | Escape time | `escapetime`, `mandelbrot()`, `basins` | the count is new |
+| 7 | On a link between rest points | `saddleroads` | in already |
+| 8 | Algebraic or transcendental | `numberkind` | in already |
+| 9 | Inside a gravity zone | `gravityzone`, `hillsphere` | influence, L1 and inside or outside are new |
+| 10 | Causal past and future | `lightcones`, `lightorder` | the two wedges are new |
+| 11 | Inside a black hole | `blackhole` | new |
+| 12 | Trapped | `blackhole`, `pointword(trapped)` | new |
+| 13 | Paths that end | `blackhole`, `pointword(singularity)` | new, with the three kinds the list didn’t reach |
+| 14 | How many phases meet | `waterphase`, `phaserule` | new |
+| 15 | Stress at a point | `stresspoint`, `mohr` | 3D is new |
+| 16 | Stress raise | `holestress`, `holeraise` | new |
+| 17, 18 | Pressure, flow velocity | `flowpoint`, `flow`, `heat` | the facts at a spot are new |
+| 19, 20 | Entropy, energy at a point | `gaspoint` | new |
+| 21 | Order at a point | `vacuumvalue`, `directororder` | new |
+| 22, 23 | Defect type and its charge | `sitedefect` | new |
+| 24 | Cost to make the defect | `defectenergy` | new |
+| 25, 26 | How full, wobble size | `sitefactor` | new |
+| 27 | Bond budget | `bondsum` | new |
+| 28 | Oxidation state | `oxidation` | new |
+| 29 | Orbital mix | `hybridmix` | new |
+| 30 | Principal or free | `pointword(free)`, `pointword(ultrafilter)` | half was in |
+| 31 | Point as a probe | `pointword(probe)`, `pointword(locale)` | half was in |
+| 32 | Computable | `pointword(computable)` | in already |
+| 33 | Definable | `pointword(definable)` | new. The list didn’t reach it |
+| 34, 35 | Truly random, even digits | `digitcheck`, `pointword(random)`, `pointword(normal)` | counting real digits is new |
+| 36 | How well fractions fit | `fractionfit` | new |
+| 37 | Tropical shadow | `tropicalpoint`, `tropicalcurve` | the point is new |
+| 38 | Point as a state | `purestate`, `blochmix` | new |
+| 39 | Can it be told apart | `toldapart` | new |
+
+The 24 rows the list calls old were checked too. These had no command of their own, so they got one:
+
+| What | In the app |
+|---|---|
+| Room in a small ball | `smallball` |
+| Crack and notch power | `notchexponent`. `cornerexponent` is a different power, for flows |
+| Critical powers | `scalinglaws` |
+| Anyon exchange | `swapphase` |
+| Nodes, antinodes, resonance | `standingwave` |
+| Handedness, R or S | `handcentre` |
+| Electron cloud labels | `densitypoint` |
+| Frenkel, Schottky, colour centre, caustic, gauge charge, sober | `pointword` |
+
+### Checked against known numbers
+
+| What | App | Known |
+|---|---|---|
+| Water boils at 101325 Pa | 373.124 K | 373.124 K |
+| Entropy of argon at 298.15 K and 1 bar | 154.85 | 154.85 J/(mol K) |
+| Entropy of helium there | 126.15 | 126.15 J/(mol K) |
+| Notch of 270° | 0.54448 | 0.5445 |
+| Earth’s Hill sphere | 1.4966 million km | about 1.5 million km |
+| Time left at a horizon, mass 1 | 3.1416 | π |
+
+### Where these stop
+
+| What | How far it goes | What is missing for more |
+|---|---|---|
+| `blackhole` | No spin, no charge | The rotating version of the light fronts |
+| `waterphase` | Ordinary ice | The other kinds of ice, above 208 MPa |
+| `bondsum` | 17 pairs with oxygen, any other with its length typed in | A bigger table |
+| `oxidation` | The school rules | Which atom pulls harder, for odd cases |
+| `digitcheck` | Counts digits | A proof for π. Nobody has one |
