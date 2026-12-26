@@ -27,3 +27,8 @@ Object.assign(ASK_STEPS,{
   lacunarity:k=>[['For each box size, add up what is inside at every place'],['Average of the squares ÷ square of the average',rowsSaid('lacunarity',k,1,9)]],
   latinsquare:k=>[['Letter: row + column, going round',rowsSaid('latinsquare',k,1,15)],[k.n(0)%2?'Number: row + 2 × column, going round':'With an even size that second rule repeats, so there are only letters',k.n(0)%2?'every pair once':'one square']]
 });
+// pass 3
+Object.assign(ASK_STEPS,{
+  arraystrength:k=>[['Look at one column at a time. Does every value turn up equally often?',cellOf('arraystrength',k,'Different')],['Then every two columns together, then every three, until it fails',ASK.arraystrength[1](k).said[0]]],
+  powerflow:k=>[['At every place, what goes in = what leaves along its lines'],['Each line carries the difference between its ends ÷ how much it resists',rowsSaid('powerflow',k,1,12)],['Take out one line at a time and do it again',rowsSaid('powerflow',k,2,12)]]
+});

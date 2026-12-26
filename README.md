@@ -927,6 +927,10 @@ Everything here is in **Help**, ready to press.
 | `latinsquare(5)` | A fair plan for a test |
 | `weave(2, 2)` | Cloth from over and under |
 | `hopfrings(4, 2, 3)` | Rings that wind, linked 6 times (3D) |
+| `discrepancy(halton, 100)` | How evenly do these spots fill a square? |
+| `arraystrength([[0,0,0],[0,1,1],[1,0,1],[1,1,0]])` | Is this plan of tests fair from every side? |
+| `rodgap(0.2, 8.9, 1, square)` | Colours of light a grid of rods keeps out |
+| `powerflow([1, -0.4, -0.6], [1,2,0.1], [2,3,0.2], [1,3,0.2])` | What each power line carries, and if one breaks |
 | `readings((1.5, sqrt(3)/2), (1,0), (1/2, sqrt(3)/2))` | read a point two ways on slanted axes, and the partner axes |
 | `scaletype(interval)` | what a kind of scale lets you say: names, order, even gaps, true zero |
 | `numberworld(modular)` | what an axis of some kind of number looks like |

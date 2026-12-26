@@ -748,3 +748,45 @@ The list gives the flat code as [[2L(L−1), 1, L]]. The app counts the checks a
 | `skewfamily` | Tries 169 lines, every pair | A proof by algebra |
 | Ghost dots | A rule of thumb from contrast, thickness and straightness | Nobody has a formula for it |
 | `bottleneck` | Networks up to 18 dots, exact | A quicker way for big ones |
+
+## Whole-grid properties, pass 3 (26 December)
+
+| Row | What | In the app | |
+|---|---|---|---|
+| 140 | Special fibres | `hopfrings(4, 2, 3)` in 3D | new: it draws both special rings and says how often the others go round |
+| 141 | Snug circle in every cell | Facts, True everywhere (incircular) | in already |
+| 142 | Grid convergence | Facts, Show, `convergence` | the range over the whole view is new |
+| 143 | Over and under | `weave` | in since pass 2 |
+| 144 | Line contrast | Facts, from the colours you use | new |
+| 145 | Readable by touch | Facts, how wide to print it | new |
+| 146 | Projection strength | `arraystrength` | new |
+| 147 | Discrepancy | `discrepancy` | new |
+
+Also added: `rodgap` (band gap, row 138, for light among rods), `powerflow` (power grids, which the list didn’t reach), and most stretch ÷ least stretch under Facts, so both ways to measure the worst cell are there.
+
+The list’s count holds: 147 rows, each number once, and 29 repeats. It starts from 139, which fits the 140 above once ruler type and unit circle shape are joined.
+
+### Its fixed test table
+
+| Check | App |
+|---|---|
+| Special points add up to 1, 1 and 2 for polar, elliptic and bipolar, so infinity holds 1, 1 and 0 | the same |
+| 60° grid: 1 by sides, 1.732 by stretch | the same |
+| 3 by 3 network: takes 2 dots to cut, 4 steps across, bandwidth 3 | the same |
+
+### Checked against known numbers
+
+| What | App | Known |
+|---|---|---|
+| Gap of square rods, 0.2 wide, ε 8.9 | 31.4% | 31.4% |
+| Gap for both, triangle holes, 0.48 wide, ε 13 | 19.0% | 18.6% in the book, 18.9% in another run |
+| Black on white | 21 | 21 |
+
+### Where these stop
+
+| What | How far it goes | What is missing for more |
+|---|---|---|
+| `rodgap` | Round rods, 60 to 90 plane waves, gaps of 3% or more | More waves, and a quicker way to solve them |
+| `powerflow` | The simple model: no losses, no limits on a line | Voltages that differ |
+| Line contrast | The main grid lines | The thin ones are fainter on purpose |
+| `discrepancy` | Flat squares, up to 2000 spots, exact | More directions |
