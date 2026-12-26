@@ -1,5 +1,6 @@
 // ---------- handles: take hold of the grid and bend it ----------
-const far1=u=>Math.abs(u)>BIG?0:1/(Math.sign(u||1)*Math.max(.1,Math.abs(+u.toFixed(2)))); // a distance on screen -> the number the grid keeps
+const dragPlaces=()=>Math.max(2,Math.min(12,Math.ceil(Math.log10(Math.min(W,H)/views[2].w)))); // as many decimals as one dot on the screen can tell apart
+const far1=u=>Math.abs(u)>BIG?0:1/(Math.sign(u||1)*Math.max(.1,Math.abs(+u.toFixed(dragPlaces())))); // a distance on screen -> the number the grid keeps
 function bendTo(a,k){ // a new radius. If the other axis's lines meet at this axis's centre, they keep doing so
   const q=dim===3?g:flat(g),F=frame(q);for(const[b,m]of a==='x'?[['y','m']]:a==='y'?[['x','m']]:[['y','n']]){const s=dot(F[a].n,F[b].e);if(g[a+'k']&&g[b+m]&&Math.abs(g[b+m]-g[a+'k']*s)<1e-9)g[b+m]=k*s}g[a+'k']=k}
 const grips=()=>[...gridGrips(),...layerGrips()];

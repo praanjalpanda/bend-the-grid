@@ -11,7 +11,7 @@ function dragSliders(names,o,want){const S=sliderRows();let p=names.map(n=>A.env
   if(names.length===1){const r=S.get(names[0]);let b=off(p);for(let i=0;i<=60;i++){const v=[r.min+(r.max-r.min)*i/60],d=off(v);if(d<b-1e-9&&d<.5*b){b=d;p=v}}}
   for(let it=0;it<25;it++){const q=f(p),h=1e-5,J=p.map((v,i)=>{const w=[...p];w[i]+=h;const z=f(w);return[(z[0]-q[0])/h,(z[1]-q[1])/h]}),d=[want[0]-q[0],want[1]-q[1]],M=J.map((a,i)=>[...J.map((b,j)=>a[0]*b[0]+a[1]*b[1]+(i===j?1e-9:0)),a[0]*d[0]+a[1]*d[1]]),s=MAT.rref(M).map(r=>r.at(-1));if(s.length<p.length||!s.every(isFinite))break;let k=1;const w=off(p);while(k>1e-3&&!(off(p.map((v,i)=>lim(v+k*s[i],i)))<=w))k/=2;if(k<=1e-3)break;p=p.map((v,i)=>lim(v+k*s[i],i))}
   names.forEach((n,i)=>rewriteRow(S.get(n),`${n.replace(/_(\w+)/,'_{$1}')}=${snap_(S.get(n),p[i])}`));changed()}
-const snap_=(r,v)=>{const s=evalText(r.st||'',A.env);return s>0?+(Math.round(v/s)*s).toPrecision(12):+v.toFixed(3)};
+const snap_=(r,v)=>{const s=evalText(r.st||'',A.env);return s>0?+(Math.round(v/s)*s).toPrecision(12):+v.toFixed(5)};
 
 // ---------- actions that repeat ----------
 const ticks=new Map(),stopTick=id=>{clearInterval(ticks.get(id));ticks.delete(id)};
@@ -19,7 +19,7 @@ function toggleTick(r){if(ticks.has(r.id))stopTick(r.id);else ticks.set(r.id,set
 
 // ---------- answers in words, with tables ----------
 function answerHtml(o,r){const a=o.answer,line_=t=>`<div class="m">${a.plain?esc(t):mathsy(t)}</div>`;return(a.said||[]).map(t=>`<p class="big">${esc(t)}</p>`).join('')+(a.lines||[]).map(line_).join('')+(a.note?`<p>${esc(a.note)}</p>`:'')+(a.table?`<div class="scroll"><table class="ans">${a.table.map((r,i)=>`<tr>${r.map(c=>`<${i||a.maths?'td':'th'}>${a.maths?pretty(c):esc(c)}</${i||a.maths?'td':'th'}>`).join('')}</tr>`).join('')}</table></div>`:'')+(a.graph&&dim===(a.deep?3:2)?`<button ${a.asis?'data-asis="1" ':''}data-graph="${esc(a.graph.join('; '))}">Graph ${a.graph.length>1?'them':'this'}</button>`:'')+(a.steps&&r?stepsHtml(a.steps,r):'')}
-const bendBy=m=>{go({...PLAIN,own:['x','y'].map((_,i)=>`${+m[i][0].toPrecision(6)}x+${+m[i][1].toPrecision(6)}y`).concat('')});if(document.body.classList.contains('nogrid')&&innerWidth>1020)$('gridb').click()}; // a 2 by 2 matrix is a rule for where each point goes
+const bendBy=m=>{go({...PLAIN,own:['x','y'].map((_,i)=>`${+m[i][0].toPrecision(12)}x+${+m[i][1].toPrecision(12)}y`).concat('')});if(document.body.classList.contains('nogrid')&&innerWidth>1020)$('gridb').click()}; // a 2 by 2 matrix is a rule for where each point goes
 
 // ---------- suggestions while typing a name ----------
 const KNOWN=()=>{const m=new Map();for(const l of Object.values(dim===3?{...HELP3,...HELP}:HELP))for(const[c,t]of l){const w=/^(?:y=)?([a-z]+)\(/.exec(c)?.[1];if(w&&!m.has(w))m.set(w,[c.replace(/^y=/,''),t])}return m};

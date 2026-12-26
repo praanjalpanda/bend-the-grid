@@ -1,13 +1,13 @@
 // ---------- controls: one card per axis, one for the whole grid ----------
-const BIG=200,inf=v=>v?String(+(1/v).toFixed(2)):'∞';
+const five=v=>{const r=+(+v).toFixed(5);return String(r||!+v?r+0:+(+v).toPrecision(5))},BIG=200,inf=v=>v?five(1/v):'∞'; // every setting is written with up to 5 decimals
 const KIND={ // name in the box, slider limits, value -> text, text -> value
-  ang:[-180,180,1,v=>String(+v.toFixed(1)),t=>+t],num:[-1,1,.01,v=>String(+v.toFixed(3)),t=>Math.max(-3,Math.min(3,+t))],
+  ang:[-180,180,1,five,t=>+t],num:[-1,1,.01,five,t=>Math.max(-3,Math.min(3,+t))],
   inv:[-1,1,.01,inf,t=>{if(/^[+-]?(∞|inf.*)?$/i.test(t))return 0;const n=+t;return Math.abs(n)>BIG?0:n===0?NaN:1/(Math.sign(n)*Math.max(.1,Math.abs(n)))}],
   rad:[0,1,.01,v=>inf(Math.abs(v)),t=>Math.abs(KIND.inv[4](t))],
-  pin:[-.7,2,.01,v=>String(+v.toFixed(3)),t=>Math.max(-.7,Math.min(2,+t))],cut:[0,.9,.01,v=>String(+v.toFixed(3)),t=>Math.max(0,Math.min(.9,+t))],len:[.5,20,.1,v=>String(+v.toFixed(2)),t=>Math.max(.5,Math.min(50,+t))],big:[-3,3,.05,v=>String(+v.toFixed(3)),t=>Math.max(-20,Math.min(20,+t))],
-  plc:[-6,6,.1,v=>String(+v.toFixed(3)),t=>Math.max(-50,Math.min(50,+t))],one:[0,1,.01,v=>String(+v.toFixed(3)),t=>Math.max(0,Math.min(1,+t))],pos:[0,3,.05,v=>String(+v.toFixed(3)),t=>Math.max(0,Math.min(10,+t))],idx:[-1,2,.05,v=>String(+v.toFixed(3)),t=>Math.max(-1,Math.min(2,+t))],alp:[0,3,.05,v=>String(+(v-1).toFixed(3)),t=>Math.max(0,Math.min(3,+t+1))],sml:[-.5,.5,.005,v=>String(+v.toFixed(3)),t=>Math.max(-3,Math.min(3,+t))],
-  mul:[-1,1,.01,v=>String(+Math.exp(v).toFixed(2)),t=>+t>0?Math.min(2,Math.max(-2,Math.log(+t))):NaN]};
-const tidyInv=v=>v&&Math.abs(v)>=1/BIG?1/+(1/v).toFixed(2):0;
+  pin:[-.7,2,.01,five,t=>Math.max(-.7,Math.min(2,+t))],cut:[0,.9,.01,five,t=>Math.max(0,Math.min(.9,+t))],len:[.5,20,.1,five,t=>Math.max(.5,Math.min(50,+t))],big:[-3,3,.05,five,t=>Math.max(-20,Math.min(20,+t))],
+  plc:[-6,6,.1,five,t=>Math.max(-50,Math.min(50,+t))],one:[0,1,.01,five,t=>Math.max(0,Math.min(1,+t))],pos:[0,3,.05,five,t=>Math.max(0,Math.min(10,+t))],idx:[-1,2,.05,five,t=>Math.max(-1,Math.min(2,+t))],alp:[0,3,.05,v=>five(v-1),t=>Math.max(0,Math.min(3,+t+1))],sml:[-.5,.5,.005,five,t=>Math.max(-3,Math.min(3,+t))],
+  mul:[-1,1,.01,v=>five(Math.exp(v)),t=>+t>0?Math.min(2,Math.max(-2,Math.log(+t))):NaN]};
+const tidyInv=v=>v&&Math.abs(v)>=1/BIG?1/+(1/v).toFixed(5):0;
 const extraRows=a=>[['u','Step size, ×','mul'],['e','Spread out from the middle','num'],['h','Crowd lines towards the edges','pos'],['c','How fast the bend changes','num'],['a','Kind of changing bend: −1 steady, 1 log spiral','alp'],...dim===3?[['t','Torsion, twist out of its plane','num']]:[]];
 const axisRows=a=>[...axisRows_(a),...extraRows(a)];const axisRows_=a=>{const[p,q]={x:'yz',y:'xz',z:'yx'}[a];return dim===2?[['d','Direction (°)','ang'],['k','Radius of curvature','rad'],['m','Meeting point, how far out','inv'],['s','Spacing, × each step','mul']]
   :[['d','Direction (°)','ang'],['l','Lift out of the flat plane (°)','ang'],['k','Radius of curvature','rad'],['r','Which way it bends (°)','ang'],['m',`Meeting point going along ${p}, how far out`,'inv'],['n',`Meeting point going along ${q}, how far out`,'inv'],['s','Spacing, × each step','mul']]};

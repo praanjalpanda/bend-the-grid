@@ -457,6 +457,10 @@ for(const t of['x^2+y^2-4','sin(x)cos(y)+e^(x-y)','(x+1)^(1/3)-x^(2/3)','x^-1+y^
 const two=X.compAll([A('x+y'),A('x y')]);for(let i=0;i<X.HOT+9;i++)assert.deepEqual(two(i,2),[i+2,2*i]);
 const F=(x,y)=>(x-.3)**2+(y+.2)**2-.0004,c=X.contour(F,-6,6,-6,6,360);assert(c.length>=4,'a very small ring is still found');
 const J={how:'mul',s:1,w:0,bg:0,cut:null,l:[[2,2,-.5,1,0,0,2],[-2,-1,1.5,1,0,0,2],[0,3,1/3,1,0,0,2]]},f=X.plainField(J);for(let i=0;i<40;i++){const p=[(i*1.37)%9-4.4,(i*2.11)%8-3.9],l=f.all(...f.at(...p));assert(l.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1e-6),'the spot itself is among those with its address: '+p)}});
+when('decimals',()=>{ // every setting box shows and keeps 5 decimals
+const s=fs.readFileSync('js/page/grid-panel.js','utf8'),X=new Function(s.slice(s.indexOf('const five='),s.indexOf('const extraRows='))+';return{KIND,five,tidyInv}')();const V={ang:89.73214,num:.12345,inv:3.14159,rad:2.71828,pin:.12345,cut:.12345,len:1.23456,big:1.23456,plc:1.23456,one:.12345,pos:1.23456,idx:.12345,alp:.12345,sml:.12345,mul:1.23456};
+for(const k in X.KIND){assert(V[k],'no sample for '+k);const[,,,show,read]=X.KIND[k];assert.equal(show(read(String(V[k]))),String(V[k]),k)}
+assert.equal(X.five(0),'0');assert.equal(X.five(-0),'0');assert.equal(X.five(.0000012345678),'0.0000012346');assert.equal(X.five(90),'90');assert.equal(X.five(-179.999996),'-180')});
 when('families',()=>{ // Arnold's list of flat spots, each one as it stands and after bending the letters
 const X=new Function(src+';return{FLAT}')();const poly=(str,n,N)=>{const T=X.FLAT.tab(n,N),c=new Float64Array(T.L);for(const t of str.replace(/ /g,'').replace(/-/g,'+-').split('+').filter(Boolean)){const m=/^(-?[\d.]*)(.*)$/.exec(t),e=[0,0,0].slice(0,n);for(const q of m[2].matchAll(/([xyz])(?:\^(\d+))?/g))e['xyz'.indexOf(q[1])]+=+(q[2]||1);c[T.at(e)]+=m[1]===''?1:m[1]==='-'?-1:+m[1]}return[T,c]};
 const bend=(T,c)=>{const n=T.n,L=X.FLAT.line(T,n===2?[.8,.6]:[.8,.6,.1]),M=X.FLAT.line(T,n===2?[-.5,.9]:[-.5,.9,.2]),K=n===3?X.FLAT.line(T,[.1,-.3,1.1]):null,q=(l,a,b)=>{l[T.at(n===2?[a,b]:[a,b,0])]+=.3;return l};return X.FLAT.into(T,c,T,[q(L,1,1),q(M,2,0),...K?[q(K,0,2)]:[]])};
