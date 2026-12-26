@@ -6,6 +6,7 @@ Ordinary graphing tools fix the grid and let you change the equation. Here you c
 
 - **Keep equation:** the formula stays, and its shape changes with the grid.
 - **Keep shape:** the shape stays, and its formula is rewritten live for the new grid.
+- **And also keep:** with a graph chosen, pick one more thing to give back after the bend, like its length, area, symmetry or its angle to the grid lines. The bent graph stays as a faint line. **Properties → A curve** compares Keep equation and Keep shape side by side.
 
 **Try it: https://praanjalpanda.github.io/bend-the-grid/**
 
@@ -658,6 +659,38 @@ Everything here is in **Help**, ready to press.
 | `convergenceradius(1/(1+x^2), 0)` | How far a power series works |
 | `pointradii(torus, 10, 6)` | Safe, convex and focal radius, shortest loop |
 | `curvereach((2cos(t), sin(t)), 0, 2pi)` | How thick you can make a curve |
+| `curvefacts(x^2/4+y^2=1)` | Everything about a curve: size, bends, loops, symmetry |
+| `algebrafacts(x^4+y^4=1)` | What its equation says: degree, class, genus, flexes, asymptotes |
+| `curvelocks(x^2+y^2=1, logpolar)` | Keep equation against Keep shape |
+| `gridunits(x^2+y^2=1, tilted)` | Lengths, areas and angles in grid units |
+| `keepcurve(y=x, polar, length, 0, 1)` | Bend a curve but keep one thing about it |
+| `gridcrossings(x^2+y^2=1)` | A curve against the lines of the grid |
+| `naturalequation((cos(t)+t sin(t), sin(t)-t cos(t)), 0.5, 4)` | A curve told by its own bend (Cesàro and Whewell) |
+| `polarform(y=x^2)` | An equation in r and θ |
+| `pedalequation((e^(0.2t)cos(t), e^(0.2t)sin(t)), 0, 6)` | Pedal equation: tangent distance against distance |
+| `widthof(x^2/4+y^2=1)` | How wide it is, every way (support function) |
+| `chaincode(x^2+y^2=4, 0.5)` | A curve as steps from dot to dot |
+| `curvegap(x^2+y^2=1, x^2+y^2=1.21)` | How far apart two curves are (Hausdorff, Fréchet) |
+| `curvemotion((2cos(t), sin(t)), 0, 2pi)` | Moving along a curve: speed, jerk, action, what is kept |
+| `hodograph((2cos(t), sin(t)), 0, 2pi)` | The velocity arrow’s own curve (hodograph) |
+| `functionfacts(2sin(3x+1))` | What a curve does as a function |
+| `graphtotals(x^3-3x, -2, 2)` | Steepest slope, total up and down, average height |
+| `ruleof(2sin(3x))` | The rule with slopes that a curve obeys |
+| `curveflux(x^2+y^2=1, (x, y))` | How much of a field crosses a curve |
+| `weightedlength(x^2+y^2=1, x^2+y^2)` | Length where some places count more |
+| `curvewaves((2cos(t)+cos(3t), 2sin(t)-sin(3t)))` | A closed curve from wheels on wheels (Fourier) |
+| `roadbank(x^2/400+y^2/100=1, 8)` | How far a road has to lean in its bends |
+| `loopenergy(x^2/4+y^2=1)` | How tight a loop is: Möbius energy and ropelength |
+| `humoments(x^2/4+y^2=1)` | Seven numbers of a shape (Hu) |
+| `middleline(x^2/9+y^2=1)` | Middle line of a shape (skeleton) |
+| `blurredbends(((3+cos(4t))cos(t), (3+cos(4t))sin(t)))` | Where a curve bends as it is blurred |
+| `neighbourlayout(x^2/4+y^2=1, x^2/9+y^2=1)` | What each spot of a shape sees, or how alike two shapes are |
+| `smoothingfate(((3+cos(4t))cos(t), (3+cos(4t))sin(t)))` | What a curve becomes as its bumps melt away |
+| `crosscurves(x^2+y^2)` | Curves that cross a family at 90° |
+| `isogonal(45, polar, (1,0), 3)` | A path at one angle to the grid lines |
+| `fitgap([[0,0.1],[1,0.9],[2,2.2],[3,2.8]], x)` | How well a curve fits spots, with its band |
+| `knotof((sin(t)+2sin(2t), cos(t)-2cos(2t), -sin(3t)))` | Which knot a path in space makes |
+| `colourblind(#ff5a9d, #ff9a3c, #33c2a8)` | Can everyone tell these colours apart? |
 | `windingnumber((3cos(t)+cos(3t), 2sin(2t)), (2,0))` | How often a curve goes round a point |
 | `normalcone((0,0),(4,0),(5,3),(1,4), 2)` | Every way that points straight out of a corner |
 | `cornerkind([4,4,4])` | Shapes round a corner: point, flat or ripple |

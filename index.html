@@ -86,6 +86,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <div role="tabpanel" id="q9" aria-labelledby="g9" hidden><details id="about" open><summary>The grid</summary><div id="facts"></div><div id="addedG"></div><label class="padd">Add a property to the grid<input type="text" id="paddG" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistG" class="plist" hidden></div></details>
 <details id="onaxes" open><summary>The axes</summary><div id="axfacts"></div><div id="addedA"></div><label class="padd">Add a property to an axis<input type="text" id="paddA" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistA" class="plist" hidden></div></details>
 <details id="onpoint" open><summary>A point</summary><label class="mline">Which one<select id="ptwho"></select></label><p class="note">Or click a spot on the picture. It uses the graph you have chosen in the list.</p><div id="ptfacts"></div><div id="addedP"></div><label class="padd">Add a property to this point<input type="text" id="paddP" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistP" class="plist" hidden></div></details>
+<details id="oncurve" open><summary>A curve</summary><label class="mline">Which one<select id="cvwho"></select></label><div id="cvfacts"></div><div id="addedC"></div><label class="padd">Add a property to this curve<input type="text" id="paddC" placeholder="Search, or click to see them all" autocomplete="off" spellcheck="false"></label><div id="plistC" class="plist" hidden></div></details>
 <details id="out" open><summary>This grid’s formula</summary><div id="res"></div><p id="ghost" hidden>No bent line reaches the grey part, so it shows the plain grid.</p></details><p id="factsnone" class="note" hidden>This is plain paper, so it needs no formula. Bend it and one shows up here.</p></div>
 </div>
 </div>
@@ -135,6 +136,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <script src="js/maths/grid-fields.js"></script>
 <script src="js/maths/grid-spread.js"></script>
 <script src="js/maths/grid-shares.js"></script>
+<script src="js/maths/curve-facts.js"></script>
+<script src="js/maths/curve-asks.js"></script>
+<script src="js/maths/curve-more.js"></script>
 <script src="js/maths/read.js"></script>
 <script src="js/maths/integrals.js"></script>
 <script src="js/maths/extras.js"></script>
@@ -187,6 +191,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <script src="js/page/tables.js"></script>
 <script src="js/page/formulas.js"></script>
 <script src="js/page/draw.js"></script>
+<script src="js/page/locks.js"></script>
 <script src="js/page/draw-2d.js"></script>
 <script src="js/page/draw-3d.js"></script>
 <script src="js/page/handles.js"></script>

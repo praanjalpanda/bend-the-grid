@@ -42,7 +42,7 @@ li.folder,li.note{background:var(--fill)}li.table .ex{padding-left:0}
 .ex input[type=text]{width:52px;height:30px;padding:0 4px;font-weight:600;font-size:14px;text-align:center;color:var(--ink)}
 .sld{display:flex;align-items:center;gap:6px}.sld input[type=range]{flex:1;accent-color:var(--c)}
 .keep{display:inline-flex;margin-top:2px;padding:2px;gap:2px;border:1px solid var(--line);border-radius:6px}.keep button{min-height:28px;border:0;border-radius:4px;background:none;color:var(--soft)}.keep [aria-pressed=true]{background:var(--fill);color:var(--ink);box-shadow:inset 0 -2px var(--c)}
-.ex .ret{display:none;align-items:center;gap:8px;min-height:32px;font-weight:400;color:var(--ink)}li.act .ret,li.held .ret{display:flex}.ret input{accent-color:var(--c)}
+li:not(.act) .lockpick:not(.on){display:none}.lockpick{margin:6px 0}.lockinfo p{margin:4px 0}.ex .ret{display:none;align-items:center;gap:8px;min-height:32px;font-weight:400;color:var(--ink)}li.act .ret,li.held .ret{display:flex}.ret input{accent-color:var(--c)}
 .ex .m,.new .m{font:500 18px/1.4 var(--math);color:var(--ink);overflow-wrap:anywhere;margin:2px 0 4px}.new .s{font-size:16px}.big{overflow-wrap:anywhere}
 .ex dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 12px;margin:8px 0}.ex dt{font-weight:600}.ex dd{margin:0;color:var(--ink);overflow-wrap:anywhere;font:500 15px/1.4 var(--math)}
 .steps{margin:6px 0;padding:0 0 0 20px}.steps li{padding:4px 0;color:var(--ink)}

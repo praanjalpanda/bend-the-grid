@@ -2,7 +2,7 @@
 
 This is made from the app itself by `docs/make.mjs`, so it always matches it. For a first look, read the [README](README.md) instead.
 
-It covers 793 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
+It covers 825 properties that are also commands, 333 functions and drawing words, 52 tools, and every slider and setting. Help has more lines than that, because some commands have several examples there.
 
 ## Contents
 
@@ -17,6 +17,7 @@ It covers 793 properties that are also commands, 333 functions and drawing words
 - [Grid properties](#grid-properties)
 - [Axis properties](#axis-properties)
 - [Point properties](#point-properties)
+- [Curve properties](#curve-properties)
 - [Everything else you can ask](#everything-else-you-can-ask)
 - [Functions and drawing words](#functions-and-drawing-words)
 
@@ -1344,12 +1345,15 @@ Ready-made: Fine disc, Under a curve, Zoom to a point, Thirds, Finer near two po
 
 #### Keep something else
 
-Keep equation bends the chosen graph. This redraws it, dashed, with its old length, area or ends.
+Keep equation bends the chosen graph. This redraws it, dashed, with one thing put back. To keep it on the graph itself, use “And also keep” under its line.
 
 | Box | What goes in it | Usually |
 |---|---|---|
-| Keep its | one of: Length, Area, Two ends in place, Total of a rule along it | Length |
-| The rule, at (x, y) | a rule | `1+y^2` |
+| Keep | one of: Length, by resizing it, Length, by cutting it, Area inside, Its two ends, Total of a rule along it, Roundness, or length against the gap of its ends, Angle to the grid lines, How it bends (the same shape, carried along), How much it turns in all, Straightness, Closedness, Symmetry, Degree of its equation, The four sides it touches, Chosen spots of it, Stiffness, so it bends as little as it can, Least bending, with its length and ends, Speed: how far you get in the same time, Length, by resizing its formula, Total of a field along it, Length in grid units | Length, by resizing it |
+| For a total: the rule at (x, y) | a rule | `1+y^2` |
+| For spots and stiffness: where along it, 0 to 1 | text | `0, 0.5, 1` |
+| For a field: across, at (x, y) | a rule | `-y` |
+| and up | a rule | `x` |
 
 ### Drawing tools
 
@@ -1480,6 +1484,7 @@ The `…` button beside a line. Which ones show depends on what the line is.
 | Fit the view to it | Moves and zooms so all of it is in view |
 | Move up, Move down, Duplicate | Puts it elsewhere in the list, or makes a copy |
 | Keep equation, Keep shape | On a bent grid: read x and y on the bent grid, or keep the drawing as it was on plain paper |
+| And also keep | One more thing to give back to the graph: length, by resizing it; length, by cutting it; area inside; its two ends; total of a rule along it; roundness, or length against the gap of its ends; angle to the grid lines; how it bends (the same shape, carried along); how much it turns in all; straightness; closedness; symmetry; degree of its equation; the four sides it touches; chosen spots of it; stiffness, so it bends as little as it can; least bending, with its length and ends; speed: how far you get in the same time; length, by resizing its formula; total of a field along it; length in grid units. The bent graph stays as a faint line |
 | Retain when I switch | Keeps it when you change grids. A ✕ on each layer takes that one away |
 | Slider: Speed, Slider step, When it plays, Repeat every | How a slider moves by itself |
 | Slider: When you let go, Back to, How fast, Big step | What it does after you let go |
@@ -6619,11 +6624,11 @@ Example: `solidangle([1,0,0], [0,1,0], [0,0,1])`
 
 Example: `copiesof(torus, 10, 6, (1,2))`
 
-## Everything else you can ask
+## Curve properties
 
-About a curve, a list, a shape, a solid or an equation.
+What is true of a graph, by itself and on the grid. Most of them fill themselves in under **Properties**, **A curve**, for the graph you choose. Add any of them there, or type it.
 
-### Everything else you can ask: About a function
+### Curve properties: About a function
 
 **`domain(f)`** Where it has a value
 
@@ -6661,6 +6666,414 @@ Example: `period(sin(3x))`
 
 Example: `parity(x^3)`
 
+### Curve properties: Algebra as shapes
+
+**`newtonpolygon(curve)`** Newton polygon of a curve
+
+- `curve` a polynomial in x and y
+
+Example: `newtonpolygon(x^3+x*y+y^2+1)`
+
+### Curve properties: Calculus
+
+**`arclength(f, a, b)`** Length of a curve
+
+- `f` a formula in x
+- `a` from x
+- `b` to x
+
+Example: `arclength(x^2, 0, 1)`
+
+**`surfacearea(f, a, b)`** Surface of a spun curve
+
+- `f` a formula in x
+- `a` from x
+- `b` to x
+
+Example: `surfacearea(x, 0, 1)`
+
+**`averagevalue(f, a, b)`** Average height
+
+- `f` a formula in x
+- `a` from x
+- `b` to x
+
+Example: `averagevalue(x^2, 0, 3)`
+
+### Curve properties: Curves up close
+
+**`evolute(f)`** Evolute: the middles of the best-fitting circles
+
+- `f` a formula in x
+
+Example: `evolute(x^2)`
+
+**`involute(path, [t0])`** Involute: unwind a string
+
+- `path` a path in t
+- `t0` *(may be left out)* where the string starts to come off (0)
+
+Example: `involute((cos(t), sin(t)))`
+
+**`parallelcurve(f, distance)`** Parallel curve, always the same distance away
+
+- `f` a formula in x, or a path
+- `distance` how far away
+
+Example: `parallelcurve(x^2, 1)`
+
+**`cesaro(bend)`** A curve from how sharply it bends (Cesàro)
+
+- `bend` the bend as a formula in s, the length so far
+
+Example: `cesaro(s/2)`
+
+**`whewell(angle)`** A curve from which way it faces (Whewell)
+
+- `angle` the direction as a formula in s, in radians
+
+Example: `whewell(s^2/4)`
+
+**`supportcurve(h)`** A curve from its support function, with length and area
+
+- `h` distance from the middle to the tangent facing t
+
+Example: `supportcurve(2+0.2cos(3t))`
+
+**`curvegenus(curve)`** Degree and genus of a curve
+
+- `curve` an equation in x and y
+
+Example: `curvegenus(y^2 = x^3 - x)`
+
+**`elasticdistance(first, second, [a], [b])`** How different two curves are as shapes
+
+- `first` a path in t
+- `second` another path
+- `a` *(may be left out)* t from (0)
+- `b` *(may be left out)* t to (1)
+
+Example: `elasticdistance((t, sin(t)), (t, t^2/4), 0, 3)`
+
+### Curve properties: Equations and spaces with rules
+
+**`envelope(family, [a], [b])`** The edge a family of curves leans on
+
+- `family` an equation with t in it
+- `a` *(may be left out)* t from (−10)
+- `b` *(may be left out)* t to (10)
+
+Example: `envelope(y=t x-t^2, -4, 4)`
+
+### Curve properties: Holes, flows and nets
+
+**`curveflow(shape, [how], [time], [grain])`** A shape that pulls itself smooth
+
+- `shape` the corners of a closed shape
+- `how` *(may be left out)* shorten, keep area, spread, elastic or grain (shorten)
+- `time` *(may be left out)* how long (0.5)
+- `grain` *(may be left out)* for grain: how many directions (2)
+
+Example: `curveflow([[3,0],[1,1],[0,3],[-1,1],[-3,0],[-1,-1],[0,-3],[1,-1]], shorten, 0.6)`
+
+### Curve properties: Shapes
+
+**`conicparts(conic)`** Foci, axes and area of a conic
+
+- `conic` a curve of degree 2
+
+Example: `conicparts(x^2/9+y^2/4=1)`
+
+### Curve properties: Solve and rearrange
+
+**`degree(f)`** Degree
+
+- `f` a polynomial
+
+Example: `degree(x^3-2x)`
+
+### Curve properties: What a point is worth
+
+**`curvereach(curve, a, b)`** How thick you can make a curve
+
+- `curve` a path in t
+- `a` t from
+- `b` t to
+
+Example: `curvereach((2cos(t), sin(t)), 0, 2pi)`
+
+### Curve properties: Zooming in on a point
+
+**`turningnumber(curve)`** Full turns made along a curve
+
+- `curve` a closed path in t
+
+Example: `turningnumber((sin(t), sin(2t)))`
+
+### Curve properties: A whole curve
+
+**`curvefacts(curve, [a], [b])`** Everything about a curve: size, bends, loops, symmetry
+
+- `curve` an equation, a graph or a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `curvefacts(x^2+y^2=1)`, `curvefacts(x^2/4+y^2=1)`
+
+**`algebrafacts(equation)`** What its equation says: degree, class, genus, flexes, asymptotes
+
+- `equation` an equation in x and y
+
+Example: `algebrafacts(x^4+y^4=1)`
+
+**`curvelocks(curve, grid, [a], [b])`** Keep equation against Keep shape
+
+- `curve` an equation, a graph or a path in t
+- `grid` tilted, polar, logpolar, or a rule like (x cos(y), x sin(y))
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `curvelocks(x^2+y^2=1, logpolar)`
+
+**`gridunits(curve, grid, [a], [b])`** Lengths, areas and angles in grid units
+
+- `curve` an equation, a graph or a path in t
+- `grid` tilted, polar, logpolar, or a rule like (x cos(y), x sin(y))
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `gridunits(x^2+y^2=1, tilted)`
+
+**`keepcurve(curve, grid, [what])`** Bend a curve but keep one thing about it
+
+- `curve` an equation, a graph or a path in t
+- `grid` tilted, polar, logpolar, or a rule
+- `what` *(may be left out)* length, cut, area, ends, total, ratio, angle, bend, turning, straight, closed, symmetry, degree, box, points, stiff, law, speed, formula, flow or gridlength (length)
+
+Or `keepcurve(curve, grid, what, a, b, [rule])`
+
+- `curve` an equation, a graph or a path in t
+- `grid` tilted, polar, logpolar, or a rule
+- `what` what to keep
+- `a` from
+- `b` to
+- `rule` *(may be left out)* for total a rule in x and y, for flow a field like (-y, x)
+
+Example: `keepcurve(y=x, polar, length, 0, 1)`
+
+**`gridcrossings(curve, [grid])`** A curve against the lines of the grid
+
+- `curve` an equation, a graph or a path in t
+- `grid` *(may be left out)* for the angles: tilted, polar, logpolar, or a rule (square)
+
+Or `gridcrossings(curve, a, b)`
+
+- `curve` an equation, a graph or a path in t
+- `a` from
+- `b` to
+
+Example: `gridcrossings(x^2+y^2=1)`
+
+**`naturalequation(curve, [a], [b])`** A curve told by its own bend (Cesàro and Whewell)
+
+- `curve` an equation, a graph or a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `naturalequation((cos(t)+t sin(t), sin(t)-t cos(t)), 0.5, 4)`
+
+**`polarform(equation)`** An equation in r and θ
+
+- `equation` an equation in x and y
+
+Example: `polarform(y=x^2)`
+
+**`pedalequation(curve, [a], [b])`** Pedal equation: tangent distance against distance
+
+- `curve` an equation, a graph or a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `pedalequation((e^(0.2t)cos(t), e^(0.2t)sin(t)), 0, 6)`
+
+**`widthof(curve, [a], [b])`** How wide it is, every way (support function)
+
+- `curve` an equation, a graph or a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `widthof(x^2/4+y^2=1)`
+
+**`chaincode(curve, [step], [a], [b])`** A curve as steps from dot to dot
+
+- `curve` an equation, a graph or a path in t
+- `step` *(may be left out)* how far apart the dots are (0.5)
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `chaincode(x^2+y^2=4, 0.5)`
+
+**`curvegap(first, second, [a], [b])`** How far apart two curves are (Hausdorff, Fréchet)
+
+- `first` a curve
+- `second` another curve
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `curvegap(x^2+y^2=1, x^2+y^2=1.21)`
+
+**`curvemotion(path, [a], [b])`** Moving along a curve: speed, jerk, action, what is kept
+
+- `path` a path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `curvemotion((2cos(t), sin(t)), 0, 2pi)`
+
+**`hodograph(path, [a], [b])`** The velocity arrow’s own curve (hodograph)
+
+- `path` a flat path in t
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `hodograph((2cos(t), sin(t)), 0, 2pi)`
+
+**`functionfacts(f)`** What a curve does as a function
+
+- `f` a formula in x
+
+Example: `functionfacts(2sin(3x+1))`
+
+**`graphtotals(f, [a], [b])`** Steepest slope, total up and down, average height
+
+- `f` a formula in x
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `graphtotals(x^3-3x, -2, 2)`
+
+**`ruleof(curve)`** The rule with slopes that a curve obeys
+
+- `curve` a formula in x, an equation or a path in t
+
+Example: `ruleof(2sin(3x))`
+
+**`curveflux(curve, field, [a], [b])`** How much of a field crosses a curve
+
+- `curve` an equation, a graph or a path in t
+- `field` two rules, like (x, y)
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `curveflux(x^2+y^2=1, (x, y))`
+
+**`weightedlength(curve, weight, [a], [b])`** Length where some places count more
+
+- `curve` an equation, a graph or a path in t
+- `weight` how much each spot counts, like x^2+y^2
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `weightedlength(x^2+y^2=1, x^2+y^2)`
+
+**`curvewaves(curve, [a], [b])`** A closed curve from wheels on wheels (Fourier)
+
+- `curve` a closed curve
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `curvewaves((2cos(t)+cos(3t), 2sin(t)-sin(3t)))`
+
+**`roadbank(curve, [speed], [gravity], [a], [b])`** How far a road has to lean in its bends
+
+- `curve` the road, in metres
+- `speed` *(may be left out)* metres each second (10)
+- `gravity` *(may be left out)* metres each second, each second (9.81)
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `roadbank(x^2/400+y^2/100=1, 8)`
+
+**`loopenergy(curve)`** How tight a loop is: Möbius energy and ropelength
+
+- `curve` a closed curve
+
+Example: `loopenergy(x^2/4+y^2=1)`
+
+**`humoments(curve)`** Seven numbers of a shape (Hu)
+
+- `curve` a closed curve
+
+Example: `humoments(x^2/4+y^2=1)`
+
+**`middleline(curve)`** Middle line of a shape (skeleton)
+
+- `curve` a closed curve
+
+Example: `middleline(x^2/9+y^2=1)`
+
+**`blurredbends(curve)`** Where a curve bends as it is blurred
+
+- `curve` a closed curve
+
+Example: `blurredbends(((3+cos(4t))cos(t), (3+cos(4t))sin(t)))`
+
+**`neighbourlayout(curve, [second])`** What each spot of a shape sees, or how alike two shapes are
+
+- `curve` an equation, a graph or a path in t
+- `second` *(may be left out)* another curve, to compare
+
+Example: `neighbourlayout(x^2/4+y^2=1, x^2/9+y^2=1)`
+
+**`smoothingfate(curve)`** What a curve becomes as its bumps melt away
+
+- `curve` an equation, a graph or a path in t
+
+Example: `smoothingfate(((3+cos(4t))cos(t), (3+cos(4t))sin(t)))`
+
+**`crosscurves(family)`** Curves that cross a family at 90°
+
+- `family` a formula in x and y that stays the same along each curve
+
+Example: `crosscurves(x^2+y^2)`
+
+**`isogonal(angle, [grid], [start], [far])`** A path at one angle to the grid lines
+
+- `angle` to the x-lines, in degrees
+- `grid` *(may be left out)* tilted, polar, logpolar, or a rule (polar)
+- `start` *(may be left out)* the address to start at ((1, 0))
+- `far` *(may be left out)* how far to go (6)
+
+Example: `isogonal(45, polar, (1,0), 3)`
+
+**`fitgap(points, [f], [free])`** How well a curve fits spots, with its band
+
+- `points` spots like [[0,1],[1,3],[2,5]]
+- `f` *(may be left out)* the curve, a formula in x (x)
+- `free` *(may be left out)* how many numbers were fitted (2)
+
+Example: `fitgap([[0,0.1],[1,0.9],[2,2.2],[3,2.8]], x)`
+
+**`knotof(path, [a], [b])`** Which knot a path in space makes
+
+- `path` a closed path in space
+- `a` *(may be left out)* from
+- `b` *(may be left out)* to
+
+Example: `knotof((sin(t)+2sin(2t), cos(t)-2cos(2t), -sin(3t)))`
+
+**`colourblind(colour, …)`** Can everyone tell these colours apart?
+
+- `colour` *(as many as you like)* colours like #ff5a9d
+
+Example: `colourblind(#ff5a9d, #ff9a3c, #33c2a8)`
+
+## Everything else you can ask
+
+About a list, a shape, a solid or an equation.
+
+### Everything else you can ask: About a function
+
 **`maximize(f, [rule, …])`** Biggest value
 
 - `f` what should be as big as it can be
@@ -6676,12 +7089,6 @@ Example: `maximize(x(1-x))`, `maximize(x(4-x))`
 Example: `minimize(x^2+y^2, x+y=4)`
 
 ### Everything else you can ask: Algebra as shapes
-
-**`newtonpolygon(curve)`** Newton polygon of a curve
-
-- `curve` a polynomial in x and y
-
-Example: `newtonpolygon(x^3+x*y+y^2+1)`
 
 **`tropicalcurve(curve)`** Tropical curve
 
@@ -6708,14 +7115,6 @@ Example: `liesphere((0,0), 1, (3,0), 2)`
 
 ### Everything else you can ask: Calculus
 
-**`arclength(f, a, b)`** Length of a curve
-
-- `f` a formula in x
-- `a` from x
-- `b` to x
-
-Example: `arclength(x^2, 0, 1)`
-
 **`volume(f, a, b)`** Volume of a spun curve
 
 - `f` a formula in x
@@ -6723,22 +7122,6 @@ Example: `arclength(x^2, 0, 1)`
 - `b` to x
 
 Example: `volume(sqrt(x), 0, 4)`
-
-**`surfacearea(f, a, b)`** Surface of a spun curve
-
-- `f` a formula in x
-- `a` from x
-- `b` to x
-
-Example: `surfacearea(x, 0, 1)`
-
-**`averagevalue(f, a, b)`** Average height
-
-- `f` a formula in x
-- `a` from x
-- `b` to x
-
-Example: `averagevalue(x^2, 0, 3)`
 
 **`simpson(f, a, b, [n])`** Simpson’s rule
 
@@ -6964,26 +7347,6 @@ Example: `raisedegree([[0,0],[1,3],[4,0]])`
 
 ### Everything else you can ask: Curves up close
 
-**`evolute(f)`** Evolute: the middles of the best-fitting circles
-
-- `f` a formula in x
-
-Example: `evolute(x^2)`
-
-**`involute(path, [t0])`** Involute: unwind a string
-
-- `path` a path in t
-- `t0` *(may be left out)* where the string starts to come off (0)
-
-Example: `involute((cos(t), sin(t)))`
-
-**`parallelcurve(f, distance)`** Parallel curve, always the same distance away
-
-- `f` a formula in x, or a path
-- `distance` how far away
-
-Example: `parallelcurve(x^2, 1)`
-
 **`ribaucour(path, radius)`** Ribaucour partner: roll a circle that changes size
 
 - `path` a path in t
@@ -6991,44 +7354,11 @@ Example: `parallelcurve(x^2, 1)`
 
 Example: `ribaucour((3cos(t), 3sin(t)), 1+0.5cos(3t))`
 
-**`cesaro(bend)`** A curve from how sharply it bends (Cesàro)
-
-- `bend` the bend as a formula in s, the length so far
-
-Example: `cesaro(s/2)`
-
-**`whewell(angle)`** A curve from which way it faces (Whewell)
-
-- `angle` the direction as a formula in s, in radians
-
-Example: `whewell(s^2/4)`
-
-**`supportcurve(h)`** A curve from its support function, with length and area
-
-- `h` distance from the middle to the tangent facing t
-
-Example: `supportcurve(2+0.2cos(3t))`
-
-**`curvegenus(curve)`** Degree and genus of a curve
-
-- `curve` an equation in x and y
-
-Example: `curvegenus(y^2 = x^3 - x)`
-
 **`shapemodes(shape, …)`** The main ways a set of shapes differs
 
 - `shape` *(as many as you like)* three or more shapes, each a list of corners
 
 Example: `shapemodes([[0,0],[4,0],[0,3]], [[0,0],[4,0],[1,3]], [[0,0],[4,0],[2,3.2]], [[0,0],[4,0],[3,2.9]])`
-
-**`elasticdistance(first, second, [a], [b])`** How different two curves are as shapes
-
-- `first` a path in t
-- `second` another path
-- `a` *(may be left out)* t from (0)
-- `b` *(may be left out)* t to (1)
-
-Example: `elasticdistance((t, sin(t)), (t, t^2/4), 0, 3)`
 
 ### Everything else you can ask: Equations about slopes
 
@@ -7055,14 +7385,6 @@ Example: `odesystem([[1,2],[2,1]], [1,0])`
 - `r` how far to grow it
 
 Example: `offsetarea(12, 14, 2)`
-
-**`envelope(family, [a], [b])`** The edge a family of curves leans on
-
-- `family` an equation with t in it
-- `a` *(may be left out)* t from (−10)
-- `b` *(may be left out)* t to (10)
-
-Example: `envelope(y=t x-t^2, -4, 4)`
 
 **`motionrule(energy, [now])`** Equations of motion from the energy
 
@@ -7116,15 +7438,6 @@ Example: `roundflow(3, 2)`
 - `time` *(may be left out)* when (0)
 
 Example: `kinkpair(1.5, -0.6, 0)`
-
-**`curveflow(shape, [how], [time], [grain])`** A shape that pulls itself smooth
-
-- `shape` the corners of a closed shape
-- `how` *(may be left out)* shorten, keep area, spread, elastic or grain (shorten)
-- `time` *(may be left out)* how long (0.5)
-- `grain` *(may be left out)* for grain: how many directions (2)
-
-Example: `curveflow([[3,0],[1,1],[0,3],[-1,1],[-3,0],[-1,-1],[0,-3],[1,-1]], shorten, 0.6)`
 
 ### Everything else you can ask: Knots and lattices
 
@@ -7389,12 +7702,6 @@ Example: `melnikov(0.25, 0.3, 1)`
 
 Example: `relation(y=2x, y=1-x/2)`
 
-**`conicparts(conic)`** Foci, axes and area of a conic
-
-- `conic` a curve of degree 2
-
-Example: `conicparts(x^2/9+y^2/4=1)`
-
 ### Everything else you can ask: Signals and control
 
 **`spectrogram(f, [window])`** Which frequencies, and when
@@ -7460,12 +7767,6 @@ Example: `polydiv(x^3-1, x-1)`
 - `f` a polynomial
 
 Example: `coefficients(x^3-2x+5)`
-
-**`degree(f)`** Degree
-
-- `f` a polynomial
-
-Example: `degree(x^3-2x)`
 
 **`discriminant(f)`** Discriminant
 
@@ -7714,24 +8015,6 @@ Example: `partscheck(sin(x), x^2, 0, 1, 10)`
 - `prices` today
 
 Example: `stateprices([[1,1],[2,0.5]], [0.95, 1])`
-
-### Everything else you can ask: What a point is worth
-
-**`curvereach(curve, a, b)`** How thick you can make a curve
-
-- `curve` a path in t
-- `a` t from
-- `b` t to
-
-Example: `curvereach((2cos(t), sin(t)), 0, 2pi)`
-
-### Everything else you can ask: Zooming in on a point
-
-**`turningnumber(curve)`** Full turns made along a curve
-
-- `curve` a closed path in t
-
-Example: `turningnumber((sin(t), sin(2t)))`
 
 ### Everything else you can ask: More
 

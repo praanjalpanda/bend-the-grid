@@ -1,19 +1,19 @@
 // ---------- what goes in each box of every command, in plain words. The Properties panel and the documentation are both made from this ----------
-// name | G the grid, A an axis, P a point, - something else | box=what it is; box?=may be left out (what is used then); box...=as many as you like. Two ways to fill it: a || between them
-// @ at the end says where it comes from by itself: @x @y @p the point, @z the point as x + iy, @o all your points, @i its index, @f the graph as a formula, @F as an equation, @H as a height, @C as a path, @R as an area, @u @v as a flow
-const INPUTS_TEXT=`domain|-|f=a formula in x@f
-range|-|f=a formula in x@f
-discontinuities|-|f=a formula in x@f
-asymptotes|-|f=a formula in x@f
-period|-|f=a formula in x@f
-parity|-|f=a formula in x@f
+// name | G the grid, A an axis, P a point, C a curve, - something else | box=what it is; box?=may be left out (what is used then); box...=as many as you like. Two ways to fill it: a || between them
+// @ at the end says where it comes from by itself: @x @y @p the point, @z the point as x + iy, @o all your points, @i its index, @f the graph as a formula, @F as an equation, @H as a height, @C as a path, @R as an area, @u @v as a flow, @K as whatever kind of curve it is, @a @b the part of it that is drawn
+const INPUTS_TEXT=`domain|C|f=a formula in x@f
+range|C|f=a formula in x@f
+discontinuities|C|f=a formula in x@f
+asymptotes|C|f=a formula in x@f
+period|C|f=a formula in x@f
+parity|C|f=a formula in x@f
 maximize|-|f=what should be as big as it can be@f;rule?...=a condition, like x+y=4
 minimize|-|f=what should be as small as it can be@f;rule?...=a condition, like x+y=4
 maximise|-|f=what should be as big as it can be@f;rule?...=a condition, like x+y=4
 minimise|-|f=what should be as small as it can be@f;rule?...=a condition, like x+y=4
 addressparts|A|address=the memory address, 0x… works too;line=bytes in one cache line, or the page size;sets=how many sets the cache has, 1 for a page
 dnaspan|A|first=first letter, counted from 1;last=last letter, counted from 1
-newtonpolygon|-|curve=a polynomial in x and y@F
+newtonpolygon|C|curve=a polynomial in x and y@F
 tropicalcurve|-|curve=a polynomial in x and y@F
 valuation|P|number=a whole number or a fraction;prime=the prime to divide by||f=a formula in one letter
 weightedprojective|P|numbers=the numbers of the point;weights=a whole weight for each
@@ -52,10 +52,10 @@ fibrespread|P|directions=a list of directions [x, y, z]
 corticaldepth|P|inner=area of the inner surface;outer=area of the outer surface;share=share of the volume, 0 to 1
 probesite|P|channel=the channel’s number, from 0;columns=how many columns the probe has;rowgap=gap between rows, in µm;colgap?=gap between columns (same as the row gap)
 homunculus|A|part=a body part, like thumb, lips or foot
-arclength|-|f=a formula in x@f;a=from x;b=to x
+arclength|C|f=a formula in x@f;a=from x@a;b=to x@b
 volume|-|f=a formula in x@f;a=from x;b=to x
-surfacearea|-|f=a formula in x@f;a=from x;b=to x
-averagevalue|-|f=a formula in x@f;a=from x;b=to x
+surfacearea|C|f=a formula in x@f;a=from x;b=to x
+averagevalue|C|f=a formula in x@f;a=from x;b=to x
 simpson|-|f=a formula in x@f;a=from x;b=to x;n?=how many strips (10)
 curvature|P|f=a formula in x@f;x=where@x
 implicitderivative|P|equation=an equation in x and y@F
@@ -177,17 +177,17 @@ slopeweights|P|places=the spots you know;x=where you want the slope@x;which=1 sl
 gridnodes|A|kind=equal, gauss, lobatto, chebyshev, leja and more;count=how many spots
 sparsegrid|G|level=how fine
 curvenumbers|P|f=a formula in x@f;x=where@x
-evolute|-|f=a formula in x@f
-involute|-|path=a path in t@C;t0?=where the string starts to come off (0)
-parallelcurve|-|f=a formula in x, or a path@f;distance=how far away
+evolute|C|f=a formula in x@f
+involute|C|path=a path in t@C;t0?=where the string starts to come off (0)
+parallelcurve|C|f=a formula in x, or a path@f;distance=how far away
 pedalcurve|P|f=a formula in x, or a path@f;point?=the point to drop onto the tangents ((0, 0))@p
 ribaucour|-|path=a path in t;radius=the size of the rolling circle, in t
-cesaro|-|bend=the bend as a formula in s, the length so far
-whewell|-|angle=the direction as a formula in s, in radians
-supportcurve|-|h=distance from the middle to the tangent facing t
-curvegenus|-|curve=an equation in x and y@F
+cesaro|C|bend=the bend as a formula in s, the length so far
+whewell|C|angle=the direction as a formula in s, in radians
+supportcurve|C|h=distance from the middle to the tangent facing t
+curvegenus|C|curve=an equation in x and y@F
 shapemodes|-|shape...=three or more shapes, each a list of corners
-elasticdistance|-|first=a path in t;second=another path;a?=t from (0);b?=t to (1)
+elasticdistance|C|first=a path in t;second=another path;a?=t from (0);b?=t to (1)
 distances|P|a=first spot;b=second spot@p;power?=any power, 1 or more
 windtime|G|from=first place;to=second place;speed=your own speed;wind=the wind, as an arrow
 gapround|A|a=first number;b=second number;turn?=size of a full turn (360)
@@ -217,7 +217,7 @@ conformalpoint|P|a=a point@p;b?=a second one
 gaussmap|P|f=a surface z = f(x, y)@H;x=where@x;y=and@y
 offsetarea|-|area=of the shape;edge=length of its edge;r=how far to grow it
 surfaceframe|P|f=a surface z = f(x, y)@H;x=x along the path, in t;y=y along the path;t=where on the path
-envelope|-|family=an equation with t in it;a?=t from (−10);b?=t to (10)
+envelope|C|family=an equation with t in it;a?=t from (−10);b?=t to (10)
 beltrami|P|X=where x goes;Y=where y goes;x=where@x;y=and@y
 similaritycurvature|P|path=a path in t@C;t=where on it
 cornerexponent|P|angle=inside the shape, in degrees
@@ -290,7 +290,7 @@ sheets|-|curve=a polynomial in x and y, set to 0
 roundflow|-|radius=of the ball;dimension=1 for a circle, 2 for a ball’s surface
 kinkpair|-|a=first number, not 0;b=second number;time?=when (0)
 mirrorthrough|P|curve=an equation in x and y@F;spot=the spot to mirror@p
-curveflow|-|shape=the corners of a closed shape;how?=shorten, keep area, spread, elastic or grain (shorten);time?=how long (0.5);grain?=for grain: how many directions (2)
+curveflow|C|shape=the corners of a closed shape;how?=shorten, keep area, spread, elastic or grain (shorten);time?=how long (0.5);grain?=for grain: how many directions (2)
 persistence|G|spots=2 to 36 spots
 cutlocus|P|surface=three formulas in u and v;start=where to start from
 meshedit|G|change=collapse, split, flip, fuse, spike or open, with the corners;face...=each face by its corners
@@ -598,7 +598,7 @@ floquet|-|table=formulas in t;time=how long until it repeats
 returnmap|P|u=x′ in x, y and t;v=y′;time=how long until the push repeats;start?=where ((1, 0))@p
 melnikov|-|drag=how much it is slowed;push=how strong the push is;speed=how fast the push swings
 relation|-|a=an equation, or a point;b=another;c?...=more points
-conicparts|-|conic=a curve of degree 2@F
+conicparts|C|conic=a curve of degree 2@F
 spectrogram|-|f=a formula in x@f;window?=how wide a piece to listen to (1)
 scalogram|-|f=a formula in x@f
 wigner|-|f=a formula in x@f
@@ -611,7 +611,7 @@ hopfrings|G|rings?=2 to 24 (8);p?=turns one way (1);q?=turns the other way (1)
 completesquare|-|f=a quadratic, or a circle@F
 polydiv|-|top=a polynomial;bottom=another
 coefficients|-|f=a polynomial@f
-degree|-|f=a polynomial@f
+degree|C|f=a polynomial@f
 discriminant|-|f=a polynomial@f
 numerator|-|f=a fraction@f
 denominator|-|f=a fraction@f
@@ -741,7 +741,7 @@ convergenceradius|P|f=a formula in x@f;x=where@x
 windingnumber|P|curve=a closed path in t@C;point=the point@p
 normalcone|P|corner...=corners, then which one
 mapkind|P|rule=where (x, y) goes;spot?=where ((0, 0))@p
-curvereach|-|curve=a path in t@C;a=t from;b=t to
+curvereach|C|curve=a path in t@C;a=t from@a;b=t to@b
 cornerkind|P|shapes=how many sides each shape round the corner has
 residuefield|P|f=a polynomial with whole numbers;prime=below 100
 pointradii|P|page=plane, torus, tube, Möbius, Klein, sphere, projective, hyperbolic, cone, or a surface;size?...=its lengths, or the spot
@@ -785,7 +785,7 @@ continuedfraction|P|number=any number@x
 roman|A|number=1 to 3999
 repeating|P|number=a fraction@x
 decimals|P|number=any number@x;digits?=how many (50)
-turningnumber|-|curve=a closed path in t@C
+turningnumber|C|curve=a closed path in t@C
 invertpoint|P|point=the point@p;middle=of the circle;radius=of the circle
 tangentcone|P|curve=an equation in x and y@F;spot=where@p
 blowup|P|curve=an equation in x and y@F;spot?=where ((0, 0))@p
@@ -793,5 +793,37 @@ curveroom|P|curve=a path in t@C;a=t from;b=t to;t=where on it
 farheight|P|point=the point@p;direction=which way the runner goes
 solidangle|P|edge...=directions of the edges, in order
 copiesof|P|page=torus, tube, Möbius, Klein, projective or cone;size...=its lengths, then the point
+curvefacts|C|curve=an equation, a graph or a path in t@K;a?=from@a;b?=to@b
+algebrafacts|C|equation=an equation in x and y@F
+curvelocks|C|curve=an equation, a graph or a path in t@K;grid=tilted, polar, logpolar, or a rule like (x cos(y), x sin(y));a?=from@a;b?=to@b
+gridunits|C|curve=an equation, a graph or a path in t@K;grid=tilted, polar, logpolar, or a rule like (x cos(y), x sin(y));a?=from@a;b?=to@b
+keepcurve|C|curve=an equation, a graph or a path in t@K;grid=tilted, polar, logpolar, or a rule;what?=length, cut, area, ends, total, ratio, angle, bend, turning, straight, closed, symmetry, degree, box, points, stiff, law, speed, formula, flow or gridlength (length)||curve=an equation, a graph or a path in t@K;grid=tilted, polar, logpolar, or a rule;what=what to keep;a=from;b=to;rule?=for total a rule in x and y, for flow a field like (-y, x)
+gridcrossings|C|curve=an equation, a graph or a path in t@K;grid?=for the angles: tilted, polar, logpolar, or a rule (square)||curve=an equation, a graph or a path in t;a=from;b=to
+naturalequation|C|curve=an equation, a graph or a path in t@K;a?=from@a;b?=to@b
+polarform|C|equation=an equation in x and y@F
+pedalequation|C|curve=an equation, a graph or a path in t@K;a?=from@a;b?=to@b
+widthof|C|curve=an equation, a graph or a path in t@K;a?=from@a;b?=to@b
+chaincode|C|curve=an equation, a graph or a path in t@K;step?=how far apart the dots are (0.5);a?=from@a;b?=to@b
+curvegap|C|first=a curve@K;second=another curve;a?=from@a;b?=to@b
+curvemotion|C|path=a path in t@C;a?=from@a;b?=to@b
+hodograph|C|path=a flat path in t@C;a?=from@a;b?=to@b
+functionfacts|C|f=a formula in x@f
+graphtotals|C|f=a formula in x@f;a?=from@a;b?=to@b
+ruleof|C|curve=a formula in x, an equation or a path in t@K
+curveflux|C|curve=an equation, a graph or a path in t@K;field=two rules, like (x, y);a?=from@a;b?=to@b
+weightedlength|C|curve=an equation, a graph or a path in t@K;weight=how much each spot counts, like x^2+y^2;a?=from@a;b?=to@b
+curvewaves|C|curve=a closed curve@K;a?=from@a;b?=to@b
+roadbank|C|curve=the road, in metres@K;speed?=metres each second (10);gravity?=metres each second, each second (9.81);a?=from@a;b?=to@b
+loopenergy|C|curve=a closed curve@K
+humoments|C|curve=a closed curve@K
+middleline|C|curve=a closed curve@K
+blurredbends|C|curve=a closed curve@K
+neighbourlayout|C|curve=an equation, a graph or a path in t@K;second?=another curve, to compare
+smoothingfate|C|curve=an equation, a graph or a path in t@K
+crosscurves|C|family=a formula in x and y that stays the same along each curve@H
+isogonal|C|angle=to the x-lines, in degrees;grid?=tilted, polar, logpolar, or a rule (polar);start?=the address to start at ((1, 0));far?=how far to go (6)
+fitgap|C|points=spots like [[0,1],[1,3],[2,5]];f?=the curve, a formula in x (x)@f;free?=how many numbers were fitted (2)
+knotof|C|path=a closed path in space@C;a?=from@a;b?=to@b
+colourblind|C|colour...=colours like #ff5a9d
 tobase|A|number=a whole number;base=2 to 36`;
 const INPUTS=Object.fromEntries(INPUTS_TEXT.split('\n').map(l=>{const[n,own,...r]=l.split('|');return[n,{own,forms:r.join('|').split('||').map(f=>f.split(';').map(s=>{const i=s.indexOf('='),m=/^(\w+)(\?)?(\.\.\.)?$/.exec(s.slice(0,i)),c=/^(.*)@([a-zA-Z])$/.exec(s.slice(i+1));return{k:m[1],opt:!!m[2],more:!!m[3],d:c?c[1]:s.slice(i+1),from:c?.[2]||''}}))}]}));

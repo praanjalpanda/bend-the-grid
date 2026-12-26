@@ -832,3 +832,75 @@ Every property in the lists is now in two places: in the Grid panel, on the grid
 | Best evenly stepped spots, N = 34 | ρ = 13 | 13 |
 | Ghost grid at 5° | 11.46 times the step | the same |
 | 10 by 10 frame of bars | 17 ways to move | 17 |
+
+## Curves, Passes 1 and 2: 143 rows and 27 locks
+
+Everything about one graph is under **Properties → A curve**. It fills itself in for the graph you choose, and every part is also a command. "Curve" below means that panel.
+
+### Locks
+
+| Lock | Where | Command |
+|---|---|---|
+| L1 Keep equation, L2 Keep shape | under every graph, and side by side in Curve, Both locks | `curvelocks` |
+| L3 length (resized or cut), L4 area, L5 two ends, total of a rule | And also keep | `keepcurve` |
+| L6 angle to the lines | And also keep | `keepcurve(…, angle)`, `isogonal` |
+| L7 how it bends, L8 total turning | And also keep | `keepcurve(…, bend)`, `(…, turning)` |
+| L9 straight, and staying a shortest way (Pass 2) | And also keep | `keepcurve(…, straight)` |
+| L10, L21 closed | And also keep | `keepcurve(…, closed)` |
+| L11 symmetry, L12 degree | And also keep | `keepcurve(…, symmetry)`, `(…, degree)` |
+| L13 speed | And also keep | `keepcurve(…, speed)` |
+| L14 slope in grid units | Keep equation does this | `gridunits` |
+| L15 roundness or tortuosity | And also keep | `keepcurve(…, ratio)` |
+| L16 the law it follows (least bending) | And also keep | `keepcurve(…, law)` |
+| L17 the sides it touches, L18 chosen spots | And also keep | `keepcurve(…, box)`, `(…, points)` |
+| L19 as stiff as it can be (ARAP) | And also keep | `keepcurve(…, stiff)` |
+| L20 shapes everywhere, and areas everywhere (Pass 2) | Show, Keep this true | |
+| Length in grid units (Pass 2) | And also keep, with Keep shape on | `keepcurve(…, gridlength)` |
+| Length, by resizing the formula (Pass 2) | And also keep | `keepcurve(…, formula)` |
+| Any total of a field (Pass 2) | And also keep | `keepcurve(…, flow)` |
+
+### Properties
+
+| Rows (Pass 1 numbers, N for Pass 2) | Where in Curve | Command |
+|---|---|---|
+| 1 to 3, 10 to 26: equation, degree, class, genus, crossings, tips, flexes, bitangents, asymptotes, foci, Newton polygon, gonality, family | Its equation | `algebrafacts` |
+| 4 polar form, 5 and 6 Whewell and Cesàro, 7 pedal, 8 support, 9 chain code | own cards | `polarform`, `naturalequation`, `pedalequation`, `widthof`, `chaincode` |
+| 27 to 33, 37 to 40: turning, bending, vertices, flips, reach, width, roughness | How it bends, How big | `curvefacts` |
+| 34 to 36 evolute, involute, parallel curves (and Bertrand mates) | Add a property | `evolute`, `involute`, `parallelcurve` |
+| 41 to 48: length, area, roundness, across, middle, spread, arc against chord, circles inside and outside | How big | `curvefacts` |
+| 49 to 51, 53 to 58: closed, simple, crossings, winding, pieces, Arnold’s numbers | How it hangs together | `curvefacts` |
+| 52 knot, 30 torsion, 53 writhe of a path in space | in 3D: In space | `knotof` |
+| 59 to 68, 70: lines crossed and touched, coordinate line, isogonal, function in each address, seams, terms, shared symmetry, crossings hit | Against the grid, Both locks | `gridcrossings` |
+| 69 the field it follows | Its equation | `algebrafacts` |
+| 71 to 80, 82, N1 to N5: as a function | As a function of x, own card | `functionfacts`, `graphtotals`, `ruleof` |
+| 81 Fourier spectrum | own card | `curvewaves` |
+| 83 to 91, N7 to N9, N21: motion, velocity picture, net velocity, area swept, bend and speed | own cards, for a path in t | `curvemotion`, `hodograph` |
+| 92 to 95 elastica, catenary, cycloid, conic, roulettes | How it bends | `curvefacts` |
+| 96 to 98 envelope, curves at 90°, family | Add a property | `envelope`, `crosscurves` |
+| 99, 100 Hausdorff and Fréchet, 101 shape space | Add a property, How big | `curvegap`, `procrustes`, `elasticdistance` |
+| 102 to 106 splines, joins, fairness | Its equation, How it bends | `algebrafacts`, `bspline`, `raisedegree`, `knotinsert`, `joincheck` |
+| 107, 108, 110, 111 fit, noise, band | Add a property | `fitgap` |
+| 109 tortuosity | How big | `curvefacts` |
+| 113 to 124 colour, width, dash, cut off, detail, raised print, colour-blind | On this screen | `colourblind` |
+| 125 affine numbers | What slanting the page keeps | `curvefacts` |
+| N6 flow across, N22 weighted length | Add a property | `curveflux`, `weightedlength` |
+| N10 to N13 grid units | Both locks | `gridunits` |
+| N14, N15 share of a rubber band and of a box, N25 symmetry, N26 what it melts to | How big, How it hangs together | `curvefacts`, `smoothingfate` |
+| N16 bends under blur, N17 what each spot sees, N18 middle line, N19 Hu numbers, N20 road bank | own cards | `blurredbends`, `neighbourlayout`, `middleline`, `humoments`, `roadbank` |
+| N23 Möbius energy, N24 ropelength | How big, own card | `loopenergy` |
+
+### Checked against the files
+
+| What | App | File |
+|---|---|---|
+| Unit circle on polar, whole and r ≥ 0 only | 5.8698 and 2.9349 | 5.870 and 2.935 |
+| Spiral on polar and tilted | 48.292 and 21.720 | the same |
+| Spiral on log-polar | 1285.13 | 1285.14 |
+| y = x on tilted, grid length with Keep shape | 1.2296, back to 1.4142 × 1.1501 | the same |
+| Circle on tilted, grid area with Keep shape | 3.6276 | the same |
+| y = x² on polar, Keep equation | **1.2936** | 1.2943 |
+| y = x² on tilted, grid length with Keep shape | **1.3665** | 1.3652 |
+| y = x² on polar, grid length with Keep shape | **1.6458** | 1.6461 |
+| y = x² on log-polar, Keep equation | **2.7290** | 2.7288 |
+
+The four in bold were worked out again with 200,000 steps, which gave the app’s numbers. The file rounded them from a few steps by hand.
